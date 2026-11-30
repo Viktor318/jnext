@@ -2082,8 +2082,19 @@ void MainWindow::handle_load_path(const QString& path, bool jns_probed) {
             refuse_jns(shown, QString::fromStdString(tail));
             return;
         }
-        if (handle_program_path(QString::fromStdString(extracted), shown, jns_probed))
+        if (handle_program_path(QString::fromStdString(extracted), shown, jns_probed)) {
             offer_archive_pok(archive, member, file);
+            // A tape that loaded ALONE from an archive holding other files: say where the
+            // rest would have to be. Said, never done: the card is the user's.
+            const QString notice = QString::fromStdString(archive.companion_notice(member));
+            if (!notice.isEmpty()) {
+                // Beside the trainers message when offer_archive_pok() just showed one.
+                const QString cur = statusBar()->currentMessage();
+                const QString msg = cur.isEmpty() ? notice : cur + QStringLiteral("  |  ") + notice;
+                statusBar()->showMessage(msg, 15000);
+                Log::platform()->info("status bar: {}", msg.toStdString());
+            }
+        }
         return;
     }
     handle_program_path(path, QString(), jns_probed);
@@ -2109,6 +2120,13 @@ bool MainWindow::handle_program_path(const QString& path, const QString& shown,
     // and only then failed to load it.
     if (jnext::pok::is_pok_path(file)) {
         open_pok_file(path);
+        return false;
+    }
+
+    // A NextBASIC program is started by NextZXOS, not by a JNEXT loader: say what works.
+    if (program_archive::is_nextbasic_ext(file)) {
+        refuse_jns(name, QString::fromStdString(program_archive::nextbasic_refusal(
+                             file.substr(file.find_last_of("/\\") + 1))));
         return false;
     }
 
@@ -2283,7 +2301,7 @@ void MainWindow::on_insert_sd() {
     if (current.isEmpty()) current = app_config_.data().sd_card_path;
     QString path = QFileDialog::getOpenFileName(
         this, tr("Insert SD Card Image"), QFileInfo(current).absolutePath(),
-        tr("Disk Images (*.img *.bin *.raw);;All Files (*)"));
+        tr("Disk Images (%1);;All Files (*)").arg(QString::fromLatin1(sdcard::kDiskImageFilterPatterns)));
     if (!path.isEmpty()) handle_sd_card_path(path);
 }
 
@@ -2296,7 +2314,7 @@ void MainWindow::on_insert_sd2() {
     if (current.isEmpty()) current = app_config_.data().sd_card_path;
     QString path = QFileDialog::getOpenFileName(
         this, tr("Insert Second SD Card Image"), QFileInfo(current).absolutePath(),
-        tr("Disk Images (*.img *.bin *.raw);;All Files (*)"));
+        tr("Disk Images (%1);;All Files (*)").arg(QString::fromLatin1(sdcard::kDiskImageFilterPatterns)));
     if (!path.isEmpty()) handle_sd_card_path(path, 1);
 }
 
@@ -2492,7 +2510,7 @@ void MainWindow::on_delete_backup() {
 void MainWindow::run_card_op() {
     const CardOp op = card_op_;
     const std::string dir  = sdcard::default_sdcard_dir();
-    const std::string card = sdcard::default_sdcard_image_path();
+    std::string card = sdcard::default_sdcard_image_path();
     // Bind `file` as the write journal of the card now at the default path (size and mtime of that card).
     auto bind_over = [&](const std::string& file) {
         std::error_code bec;
@@ -2561,6 +2579,7 @@ void MainWindow::run_card_op() {
     // go back it is bound only when it is the one that belongs to the card that came back (its old copy,
     // restored at the same path). Otherwise the card is mounted plain: a session never starts writing into
     // a file it did not have.
+    card = sdcard::default_sdcard_image_path();   // the work may have changed which name is on disk
     std::string file = session_file;
     if (op == CardOp::GoBack && !(file.empty() ? false : sdcard::upgrade::file_binds_to_card(card, file)))
         file.clear();

@@ -2435,10 +2435,6 @@ A fájl hiányzik, nem olvasható, vagy nem érvényes a típusának megfelelőe
         <translation>SD-kártyakép behelyezése</translation>
     </message>
     <message>
-        <source>Disk Images (*.img *.bin *.raw);;All Files (*)</source>
-        <translation>Lemezképek (*.img *.bin *.raw);;Minden fájl (*)</translation>
-    </message>
-    <message>
         <source>Insert Second SD Card Image</source>
         <translation>Második SD-kártyakép behelyezése</translation>
     </message>
@@ -3077,6 +3073,10 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
     <message>
         <source>Enable magic breakpoints (ED FF / FD 00)</source>
         <translation>Mágikus töréspontok bekapcsolása (ED FF / FD 00)</translation>
+    </message>
+    <message>
+        <source>Disk Images (%1);;All Files (*)</source>
+        <translation>Lemezképek (%1);;Minden fájl (*)</translation>
     </message>
 </context>
 <context>
@@ -3828,10 +3828,6 @@ A beállítások a már futó gépre nem hatnak: a jnext következő indításak
         <translation>SD-kártyakép kiválasztása</translation>
     </message>
     <message>
-        <source>Disk Images (*.img *.bin *.raw);;All Files (*)</source>
-        <translation>Lemezképek (*.img *.bin *.raw);;Minden fájl (*)</translation>
-    </message>
-    <message>
         <source>Source search path</source>
         <translation>Forráskeresési útvonal</translation>
     </message>
@@ -4088,6 +4084,10 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
     <message>
         <source>Solo: while any channel is ticked, only the ticked ones are heard. Not saved.</source>
         <translation>Szóló: ha bármelyik csatornánál van pipa, csak a bepipáltak szólnak. Nem mentődik.</translation>
+    </message>
+    <message>
+        <source>Disk Images (%1);;All Files (*)</source>
+        <translation>Lemezképek (%1);;Minden fájl (*)</translation>
     </message>
 </context>
 <context>
@@ -4977,6 +4977,22 @@ Csak akkor frissül, amikor az emulátor szünetel.</translation>
     <message>
         <source>The machine sees a change when it next reads the folder. Do not change files a running program is using.</source>
         <translation>A gép akkor látja a változást, amikor legközelebb beolvassa a mappát. Ne módosítson olyan fájlt, amelyet egy futó program használ.</translation>
+    </message>
+    <message>
+        <source>New Folder &gt;</source>
+        <translation>Új mappa &gt;</translation>
+    </message>
+    <message>
+        <source>Make a folder in the folder the host pane shows (F7 in that pane)</source>
+        <translation>Mappa létrehozása a gazdagép oldalán látható mappában (abban a panelben: F7)</translation>
+    </message>
+    <message>
+        <source>&lt; New Folder</source>
+        <translation>&lt; Új mappa</translation>
+    </message>
+    <message>
+        <source>Make a folder in the folder the SD card pane shows (F7 in that pane)</source>
+        <translation>Mappa létrehozása az SD-kártya oldalán látható mappában (abban a panelben: F7)</translation>
     </message>
 </context>
 <context>

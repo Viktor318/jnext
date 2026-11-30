@@ -1381,7 +1381,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
             auto read_cmdline = [this](uint16_t address) {
                 std::string value;
                 for (int i = 0; i < 255; ++i) {
-                    const char ch = static_cast<char>(mmu_.read(
+                    const char ch = static_cast<char>(mmu_.peek(
                         static_cast<uint16_t>(address + i)));
                     if (ch == '\0' || ch == '\r' || ch == ':') break;
                     value.push_back(ch);
@@ -1403,7 +1403,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
             auto read_filespec = [this](uint16_t address) {
                 std::string value;
                 for (int i = 0; i < 255; ++i) {
-                    const char ch = static_cast<char>(mmu_.read(
+                    const char ch = static_cast<char>(mmu_.peek(
                         static_cast<uint16_t>(address + i)));
                     if (ch == '\0') break;
                     value.push_back(ch);
@@ -1810,7 +1810,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                         const uint16_t want = r.BC;
                         std::vector<uint8_t> bytes(want);
                         for (uint16_t i = 0; i < want; ++i)
-                            bytes[i] = mmu_.read(static_cast<uint16_t>(r.IX + i));
+                            bytes[i] = mmu_.peek(static_cast<uint16_t>(r.IX + i));
                         std::size_t written = 0;
                         const uint8_t err = esxdos_hostfs_.write(
                             handle, bytes.data(), bytes.size(), written);
@@ -2067,7 +2067,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                     if (code == 0) {
                         // A custom message: bit-7 terminated, at most 32 bytes.
                         while (n < 32) {
-                            msg[n] = mmu_.read(static_cast<uint16_t>(r.IX + n));
+                            msg[n] = mmu_.peek(static_cast<uint16_t>(r.IX + n));
                             if (msg[n++] & 0x80) break;
                         }
                     } else {
@@ -2175,7 +2175,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                     const uint16_t actual = r.BC;
                     esxdos_stub_file_.reserve(esxdos_stub_file_.size() + actual);
                     for (uint16_t i = 0; i < actual; ++i)
-                        esxdos_stub_file_.push_back(mmu_.read(static_cast<uint16_t>(r.IX + i)));
+                        esxdos_stub_file_.push_back(mmu_.peek(static_cast<uint16_t>(r.IX + i)));
                     esxdos_stub_file_pos_ = esxdos_stub_file_.size();
                     r.BC = actual;
                     r.DE = actual;
@@ -7956,7 +7956,7 @@ bool Emulator::inject_binary(const std::string& path, uint16_t org, uint16_t pc)
     Log::emulator()->info("--inject: loaded {} bytes from '{}' at {:#06x}, PC={:#06x}",
                            static_cast<int>(size), path, org, pc);
     Log::emulator()->debug("--inject: first bytes at {:#06x}: {:02x} {:02x} {:02x} {:02x}",
-                            org, mmu_.read(org), mmu_.read(org+1), mmu_.read(org+2), mmu_.read(org+3));
+                            org, mmu_.peek(org), mmu_.peek(org+1), mmu_.peek(org+2), mmu_.peek(org+3));
     return true;
 }
 
@@ -11149,7 +11149,12 @@ void Emulator::run_frame()
             // round a loop. A redundant resume on an already-running machine
             // raises no arm at all, so it cannot swallow a later hit.
             const bool step_off = debug_state_.consume_step_off();
-            if (!step_off && debug_state_.should_break(pc)) {
+            // GH #584: a slot that starts inside an instruction (a long DD/FD run cut after a
+            // prefix M1, Z80Cpu::prefix_pending()) is no instruction start: PC-keyed stops skip it,
+            // as they skip every address inside a short chain. Pause, Step Into and RUN_TO_CYCLE
+            // stay per slot, so an endless chain still stops.
+            const bool inside_instr = cpu_.prefix_pending() != 0;
+            if (!step_off && !inside_instr && debug_state_.should_break(pc)) {
                 debug_state_.pause();
                 // Early return: leave frame_cycle_ as-is so resume continues
                 // from this point.  The display shows the previous frame.
@@ -11167,7 +11172,7 @@ void Emulator::run_frame()
             // legacy test and leave this gate to re-match the address the user
             // is standing on, re-pausing with no progress made. That is #221
             // exactly, reintroduced for subscriptions.
-            if (!step_off && debug_state_.execute_events_armed() &&
+            if (!step_off && !inside_instr && debug_state_.execute_events_armed() &&
                 debug_state_.run_execute_gate(pc)) {
                 debug_state_.pause();
                 return;
@@ -11207,7 +11212,8 @@ void Emulator::run_frame()
             const bool tap_fast = tape_.is_loaded() && tape_.fast_load() && !tape_.at_end();
             const bool tzx_fast = tzx_tape_.is_loaded() && tzx_tape_.fast_load() &&
                                   !tzx_tape_.at_end();
-            const bool ld_break = pc == tape_trap::LD_BREAK_ADDR &&
+            // (A trap substitutes an instruction start: never with a DD/FD prefix pending, GH #584.)
+            const bool ld_break = pc == tape_trap::LD_BREAK_ADDR && !cpu_.prefix_pending() &&
                                   (tap_fast || tzx_fast) &&
                                   (cpu_.get_registers().AF & 0x40) &&
                                   tape_trap::ld_bytes_rom_present(mmu_);
@@ -11237,7 +11243,7 @@ void Emulator::run_frame()
             // tap_saver_.active() is the armed flag for EVERY format (GH #89:
             // a TZX / WAV save arms it too, start_tape_save()), so this test
             // costs exactly what it did before TZX / WAV existed.
-            if (tap_saver_.active() && pc == TapSaver::SA_BYTES_ADDR &&
+            if (tap_saver_.active() && pc == TapSaver::SA_BYTES_ADDR && !cpu_.prefix_pending() &&
                 TapSaver::sa_bytes_rom_present(mmu_)) {
                 tap_saver_.handle_sa_bytes_trap(*this);
                 skip_trap_cycles_(100ULL * clock_.cpu_divisor());
@@ -11899,7 +11905,7 @@ uint64_t Emulator::step_one_instruction()
                     const uint16_t i = static_cast<uint16_t>(a - c->pc);
                     if (i < 4) return c->pi->b[i];
                     const Mmu::Route r = c->emu->mmu_.route_with(a, c->pi->data_divmmc, c->pi->mf);
-                    return r.ptr ? *r.ptr : 0xFF;
+                    return r.ptr ? *r.ptr : c->emu->mmu_.sram_a_dat();
                 },
                 &fctx);
             te.set_fetch_space(jnext::dbg::MemSpace::cpu());   // provisional, see below
@@ -11945,7 +11951,9 @@ uint64_t Emulator::step_one_instruction()
             const Z80Registers& regs2 = cpu_.registers();
             cs_pc = regs2.PC;
             cs_sp = regs2.SP;
-            if (cpu_.nmi_pending() || (cpu_.int_pending() && regs2.IFF1)) {
+            // Not with a DD/FD prefix pending: execute() accepts neither there (GH #584).
+            if (!cpu_.prefix_pending() &&
+                (cpu_.nmi_pending() || (cpu_.int_pending() && regs2.IFF1))) {
                 ++call_stack_predictions_;
                 DebugState::InspectionScope inspect(debug_state_);
                 cs_space = predict_fetch(cs_pc);
@@ -12023,7 +12031,9 @@ uint64_t Emulator::step_one_instruction()
         //
         // Off, this is one pointer load and one branch (DebugState).
         if (std::bitset<65536>* cov = debug_state_.coverage_sink()) {
-            if (cpu_.fetched_opcode_last_execute()) (*cov)[pc_pre_exec] = true;
+            // Coverage is instruction starts: not a slot that resumed inside one (GH #584).
+            if (cpu_.fetched_opcode_last_execute() && !cpu_.resumed_last_execute())
+                (*cov)[pc_pre_exec] = true;
         }
 
         // GH #203 — Step Out decision. It sits HERE, between execute() and the
@@ -15199,7 +15209,16 @@ void Emulator::save_state(StateWriter& w) const
     // handler and ordinary code can also run with SP two bytes below an
     // earlier value. Append after the input block so older snapshots remain
     // readable; their absent field keeps the reset default false.
-    w.write_bool(cpu_.stackless_retn_active());
+    //
+    // GH #584: the same byte carries the DD/FD prefix pending after a cut run
+    // (Z80Cpu::prefix_pending()), in two more bits, so the stream keeps its length: bit 0 the
+    // latch above, bit 1 a pending DD, bit 2 a pending FD. A snapshot of the older bool form
+    // (0 or 1) has no prefix pending.
+    {
+        const uint8_t pp = cpu_.prefix_pending();
+        w.write_u8(static_cast<uint8_t>((cpu_.stackless_retn_active() ? 1 : 0) |
+                                        (pp == 0xDD ? 2 : pp == 0xFD ? 4 : 0)));
+    }
     put_sentinel();   // "stackless_nmi"
 
     // GH #251 — the joystick serial cable's CURSOR, so a rewind rewinds the
@@ -15684,10 +15703,21 @@ bool Emulator::load_state(StateReader& r)
     // predating this field end immediately after the input sentinel and keep
     // the CPU reset default (inactive).
     if (!r.eof()) {
-        cpu_.set_stackless_retn_active_for_load(r.read_bool());
+        const uint8_t v = r.read_u8();
+        // Bit 0 the stackless latch, bit 1 a pending DD, bit 2 a pending FD (GH #584); both
+        // prefix bits, or any other bit, is a corrupt stream.
+        if ((v & ~uint8_t{7}) != 0 || (v & 6) == 6) {
+            last_state_error_ = "bad-prefix-pending";
+            ++state_error_generation_;
+            Log::emulator()->error("load_state: stackless/prefix byte {:#04x} is not valid", v);
+            return false;
+        }
+        cpu_.set_stackless_retn_active_for_load((v & 1) != 0);
+        cpu_.set_prefix_pending_for_load((v & 2) ? 0xDD : (v & 4) ? 0xFD : 0);
         if (!check_sentinel("stackless_nmi")) return false;
     } else {
         cpu_.set_stackless_retn_active_for_load(false);
+        cpu_.set_prefix_pending_for_load(0);
     }
 
     // GH #251 — the joystick serial cable's cursor. Same append-only shape as
@@ -16292,15 +16322,21 @@ jnext::dbg::MemSpace Emulator::predict_fetch(uint16_t pc) const
 
 Emulator::PredictedInstr Emulator::predict_instruction_(uint16_t pc) const
 {
-    // A floating route answers 0xFF, as finish_read_() does.
-    auto byte_at = [this](uint16_t a, bool divmmc, bool mf) -> uint8_t {
+    // A floating route answers the SRAM port-A latch, as finish_read_() does: the
+    // last byte an SRAM read gave, which each byte of the instruction fetched from
+    // SRAM then moves (GH #587). Predicted in bus order.
+    uint8_t latch = mmu_.sram_a_dat();
+    auto byte_at = [this, &latch](uint16_t a, bool divmmc, bool mf) -> uint8_t {
         const Mmu::Route r = mmu_.route_with(a, divmmc, mf);
-        return r.ptr ? *r.ptr : 0xFF;
+        if (!r.ptr) return latch;
+        if (Mmu::route_loads_sram_latch(r)) latch = *r.ptr;
+        return *r.ptr;
     };
     PredictedInstr p{};
     const M1Overlays o = predict_m1_overlays_(pc);
     p.first = mmu_.route_with(pc, o.divmmc, o.mf);
-    p.b[0] = p.first.ptr ? *p.first.ptr : 0xFF;
+    p.b[0] = p.first.ptr ? *p.first.ptr : latch;
+    if (Mmu::route_loads_sram_latch(p.first)) latch = p.b[0];
     bool hold = o.hold, mf = o.mf;
     // Which of the next bytes is an M1 (the shape of Z80Cpu::fetch_prefix_chain_):
     // after CB or ED one more; after DD or FD the DD/FD bytes and the opcode
@@ -16349,10 +16385,13 @@ std::function<uint8_t(uint16_t)> Emulator::predict_data_reader(uint16_t pc) cons
     const PredictedInstr p = predict_instruction_(pc);
     const Mmu* mmu = &mmu_;
     const bool divmmc = p.data_divmmc, mf = p.mf;
-    // A floating route answers 0xFF, as predict_instruction_() and finish_read_() do.
+    // A floating route answers the SRAM port-A latch, as predict_instruction_() and
+    // finish_read_() do. The latch is read when the reader is CALLED, i.e. as it is
+    // before the instruction runs: the instruction's own SRAM fetches move it before
+    // its data cycle, which this display aid does not follow (GH #587).
     return [mmu, divmmc, mf](uint16_t a) -> uint8_t {
         const Mmu::Route r = mmu->route_with(a, divmmc, mf);
-        return r.ptr ? *r.ptr : 0xFF;
+        return r.ptr ? *r.ptr : mmu->sram_a_dat();
     };
 }
 

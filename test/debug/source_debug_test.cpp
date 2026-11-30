@@ -733,6 +733,55 @@ static void interrupt_machine(Machine& m) {
               m.pc() == 0x8001, m.where());
     }
     {
+        // GH #584: a slot can end inside an instruction (a DD/FD run cut after a prefix M1), and the step
+        // loop's per-instruction deliveries (PC breakpoint, `Execute` Stop) apply to instruction starts only,
+        // as in run_frame(). NOP at $8000 (statement 1), 200 DD from $8001, NOP at $80C9, statement 2 at $80CA.
+        const fs::path pfx = dir / "pfx.sld";
+        write_text(pfx, x_sld(p80, {{"1", 0x8000}, {"2", 0x80CA}}));
+        auto stop_pc = [&](uint16_t at, bool sub) {
+            Machine m;
+            m.emu.mmu().write(0x8000, 0x00);
+            for (int i = 0; i < 200; ++i) m.emu.mmu().write(static_cast<uint16_t>(0x8001 + i), 0xDD);
+            m.emu.mmu().write(0x80C9, 0x00);
+            m.emu.mmu().write(0x80CA, 0x18); m.emu.mmu().write(0x80CB, 0xFE);
+            m.dbg->load_source_map(pfx.string(), false);
+            if (sub) {
+                Subscription e;
+                e.kind = EventKind::Execute;
+                e.filter.lo = e.filter.hi = at;
+                e.action = Action::Stop;
+                m.dbg->subscribe(m.a, e);
+            } else {
+                m.emu.debug_state().breakpoints().add_pc(at);
+            }
+            m.dbg->source_step(m.a, Step::Into);
+            return m.pc();
+        };
+        const uint16_t bp_in = stop_pc(0x8001 + 65, false), sub_in = stop_pc(0x8001 + 65, true);
+        const uint16_t bp_at = stop_pc(0x8001, false), sub_at = stop_pc(0x8001, true);
+        check("SRCDBG-STEP-PFX-01", "a source step across a 200 DD run does not stop at a PC breakpoint or an Execute Stop "
+                                    "on the address a cut slot starts at (inside the instruction); the same two on the run's first byte stop it",
+              bp_in == 0x80CA && sub_in == 0x80CA && bp_at == 0x8001 && sub_at == 0x8001,
+              "bp_in=" + std::to_string(bp_in) + " sub_in=" + std::to_string(sub_in) + " bp_at=" +
+                  std::to_string(bp_at) + " sub_at=" + std::to_string(sub_at));
+    }
+    {
+        // GH #584: the step's boundary test is an instruction-start test too. A statement record at the address a
+        // cut slot starts at ($8001 + 65, inside the DD run) is not a place a step may stop: it ends at the next
+        // record, $80CA, after the run's instruction has completed.
+        const fs::path pfx2 = dir / "pfx2.sld";
+        write_text(pfx2, x_sld(p80, {{"1", 0x8000}, {"2", 0x8042}, {"3", 0x80CA}}));
+        Machine m;
+        m.emu.mmu().write(0x8000, 0x00);
+        for (int i = 0; i < 200; ++i) m.emu.mmu().write(static_cast<uint16_t>(0x8001 + i), 0xDD);
+        m.emu.mmu().write(0x80C9, 0x00);
+        m.emu.mmu().write(0x80CA, 0x18); m.emu.mmu().write(0x80CB, 0xFE);
+        m.dbg->load_source_map(pfx2.string(), false);
+        m.dbg->source_step(m.a, Step::Into);
+        check("SRCDBG-STEP-PFX-02", "a source step does not stop at a statement record that falls inside a DD run (the cut slot's address); it ends at the next one after the run",
+              m.pc() == 0x80CA, m.where());
+    }
+    {
         // sub.bas:1 is one instruction, the write: the watchpoint fires on the
         // step's last instruction, which also reaches the next statement.
         Machine m;
@@ -3023,16 +3072,19 @@ static void interrupt_machine(Machine& m) {
         divmmc_instant_machine(m);
         m.emu.divmmc().rom_data()[5] = 0x22;
         m.emu.mmu().write(0x0005, 0x11);
-        m.dbg->nextreg_write(m.a, 0x52, 0xE5);   // slot 2 ($4000) floating (zxnext.vhd:3061): reads 0xFF
-        bool same_ram = operand(m, 0x4000) == 0xFF && peeked(m, 0x4000) == 0xFF;
+        m.dbg->nextreg_write(m.a, 0x52, 0xE5);   // slot 2 ($4000) floating (zxnext.vhd:3061): reads the SRAM port-A latch
+        // A peek never changes what the next read returns (GH #587; the owner approved dropping the literal 0xFF).
+        const uint8_t fl1 = peeked(m, 0x4000);
+        (void)peeked(m, 0x8005);                 // an SRAM peek between the two
+        bool same_ram = operand(m, 0x4000) == peeked(m, 0x4000) && peeked(m, 0x4000) == fl1;
         const uint16_t probes[] = {0x0000, 0x0005, 0x1FFF, 0x2000, 0x3FFF, 0x4000, 0x8005, 0xC000, 0xFFFF};
         for (uint16_t a : probes) same_ram = same_ram && operand(m, a) == peeked(m, a);
         m.dbg->step_into(m.a);   // CALL $0000
         m.dbg->step_into(m.a);   // INC A, in the DivMMC ROM; the PC is now $0001 with the DivMMC held
-        bool same_held = m.pc() == 0x0001 && operand(m, 0x4000) == 0xFF && peeked(m, 0x4000) == 0xFF;
+        bool same_held = m.pc() == 0x0001 && operand(m, 0x4000) == peeked(m, 0x4000);
         for (uint16_t a : probes) same_held = same_held && operand(m, a) == peeked(m, a);
         check("OPRD-03", "away from an entry point operand_reader() equals peek(Cpu) over the whole map: "
-                         "with the DivMMC armed and the PC at $8000, and with it active (PC at $0001); a floating slot ($4000, NR 0x52 = 0xE5) reads 0xFF through both",
+                         "with the DivMMC armed and the PC at $8000, and with it active (PC at $0001); a floating slot ($4000, NR 0x52 = 0xE5) reads the same latch byte through both, and a peek in between does not change it",
               same_ram && same_held && peeked(m, 5) == 0x22,
               std::string("armed=") + (same_ram ? "1" : "0") + " held=" + (same_held ? "1" : "0") + " pc=" + hex(m.pc()));
     }

@@ -532,15 +532,15 @@ sources. With versions for Linux, Windows and MacOS (Apple Silicon and Intel).
 
 New features since last release (vA.B.C):
 
-**For users**
+**For users:**
 
 - <one line per feature>
 
-**For developers**
+**For developers:**
 
 - <one line per feature>
 
-Plus the regular list of rendering, timing and compatibility fixes — see the ChangeLog.
+Plus the regular list of rendering, timing, compatibility and bug fixes — see the ChangeLog.
 
 **User guide:** https://www.jnext.es/user-guide/
 **Downloads:** https://github.com/jorgegv/jnext/releases
@@ -555,17 +555,17 @@ JNEXT is a ZX Spectrum Next emulator written against the official FPGA VHDL sour
 
 New features since last release (vA.B.C):
 
-[b]For users[/b]
+[b]For users:[/b]
 [list]
 [*]<one line per feature>
 [/list]
 
-[b]For developers[/b]
+[b]For developers:[/b]
 [list]
 [*]<one line per feature>
 [/list]
 
-Plus the regular list of rendering, timing and compatibility fixes — see the ChangeLog.
+Plus the regular list of rendering, timing, compatibility and bug fixes — see the ChangeLog.
 
 [b]User guide:[/b] [url=https://www.jnext.es/user-guide/]https://www.jnext.es/user-guide/[/url]
 [b]Downloads:[/b] [url=https://github.com/jorgegv/jnext/releases]https://github.com/jorgegv/jnext/releases[/url]

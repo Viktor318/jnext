@@ -32,7 +32,7 @@ the guest's own driver talks to. Both are called out below.
 | `.pok` | yes | — | `platform/pok_trainers.*`, `gui/pok_dialog.*` | Not a loader: a list of trainers applied to the machine that is already running, through the debugger backend; Qt window only (see POK trainers) |
 
 Format selection is by **file extension**: for `--load` in `src/main.cpp`
-(the `ext` chain, `src/main.cpp:3660-3718`), and again in the GUI's file dialogs and in the headless
+(the `ext` chain, `src/main.cpp:3670-3728`), and again in the GUI's file dialogs and in the headless
 snapshot writer. There is no content sniffing of programs, and an extension jnext does not
 recognise is a hard error naming the supported set rather than a guess at what
 the file might be. The one exception is an archive (below), which is recognised
@@ -1432,6 +1432,22 @@ every message that carries one goes through `display_name()`, which escapes C0, 
 C1 and anything outside well-formed UTF-8 as `\xNN`, so no consumer can print an
 escape sequence. An archive file over 256 MiB is refused too, before it is read. `extraction_name()` also prefixes `_` to a Windows device name (`CON.TAP`, `NUL.Z80`, `COM1.NEX`), on every OS, because Windows 10 refuses to create those files.
 
+**NextBASIC and tapes with companions.** A `.bas` is not in `is_program_ext()`: only NextZXOS
+starts a NextBASIC program, so the loaders refuse it with ONE text, `nextbasic_refusal()`,
+used by the command line (`main.cpp`, before the machine starts, exit 1) and by
+`MainWindow::handle_program_path()`. An archive with no program but with `.bas` members
+gets the same route from `ProgramArchive::no_program_why()` (at most 3 names, then
+"and N more"; `choose()` and the window's refusal both read it). A tape (`.tap`,
+`.tzx`, `.wav`) that `choose()` picked from an archive whose folder (its level and
+below, junk ignored) holds other files loads as before, and
+`ProgramArchive::companion_notice()` says so once: on the log (`main.cpp`) and in the
+status bar (`handle_load_path()`); it counts the files in one pass and names 3. A
+NEX with data keeps its served directory and gets no notice. The texts point at the
+SD card file manager and `--sdcard-file-add` and at the NextZXOS Browser, and offer to
+copy nothing: **a load never writes to the user's card**, so no load path calls the
+card-writing code (`sdcard_file_add`). The browser build refuses a `.bas` and a
+non-NEX archive with its own page text before these are reached.
+
 **A NEX with its data files.** `ProgramArchive::choose()` is the one rule for
 which program an archive loads (the command line, the browser and, before its
 picker, the window): exactly one program; or exactly one `.nex` whose every
@@ -1738,7 +1754,9 @@ backend calls `SdcardGuiProvisioner::progress`, which pumps the event loop: the
 cadence is the backends' business, not a worker thread's. The rule exists once.
 `StallWatch` answers "how long since the byte count last changed", `download_step`
 is the per-tick decision both backends take (report, honour a cancel, test the
-watch), `DownloadTimings` carries the two numbers and the WinHTTP read size (tests
+watch; it only records a stop with `PartialDownload::stop`, and the backend, once its
+transfer is closed, settles the partial with `settle_stop`: the network is let go of
+before any file work), `DownloadTimings` carries the two numbers and the WinHTTP read size (tests
 pass short ones to `http_download`; `default_http_download` forwards the production
 values), and the dialog uses the same watch for its notice: once 5 s
 (`kStallNoticeMs`) pass with no byte its label gains `Stalled: no data received for N s`, the seconds counting up
@@ -1832,6 +1850,28 @@ that number. The error side is pinned the same way: `PROV-STALL-09` makes a serv
 close without answering and a port refuse the connection, one per stage of the
 asynchronous sequence, and requires the transport's own reason at once, never a
 stall.
+
+The stall-family rows time the backend's decision, not its return. The decision is the
+last `ProgressFn` call it makes: a stall is decided in the step that reports and then
+tests the clock, a cancel in the step whose call returned false. What follows (settling the
+partial on disk, closing handles, tearing the transport down) is host work that no contract
+bounds, and on a host whose file close can block for seconds under I/O load it took a minute or
+more. That nothing waited on the network afterwards is checked at the loopback server, in
+two ways. The backends close the transfer before settling the partial, so the server
+sees the client's close within a second of the decision (`rs::Server::wait_client_close()`,
+net of the process's own stalls; under wine an abandoned request keeps its socket until the
+server closes it, so there that half is not observable). And its hold of the silent connection is far longer than any row (60 s, 120 s for the
+production-numbers row), and `rs::Server::holds_run_out()` must still be zero when the call
+returns, because a hold that ran out means the backend waited for the server. A cancel row
+also requires that the false-returning call is the last one the backend made, which a
+backend that merely noticed a later tick would fail. The tick-gap bound (800 ms between
+consecutive calls, 1200 ms for the 30 s production-numbers row, which runs longest
+and sees the most host jitter) is net of the process's own stalls: a sentinel thread (`host_stalls.h`)
+wakes every 10 ms and records each wake more than 20 ms late, and the rows subtract those
+spans from each gap. A process frozen by the host delays every thread alike and is excused;
+a long wait the backend makes by itself does not delay the sentinel and is still caught.
+`PROV-STALL-12` pins the sentinel's arithmetic and `PROV-STALL-13` the server's hold
+counter and `release()`, `PROV-STALL-14` the server's observation of the client's close (the server sees only the close of a connection it is holding, so the row gives up only once the hold has begun, `holds_begun()`, which the row also checks against a raw client that withholds the end of its request) and `PROV-STALL-15` that `download_step` decides without settling.
 
 What a failed fetch says is the callers' business, once. Every failure of
 a fetch is built by `sdcard::fetch_failure(what, url, reason, next)`: `<what>:
@@ -2184,7 +2224,7 @@ directory, then home, and ignores a value that is relative, holds a NUL or (Wind
 (`src/gui/sdcard_card_model.*`) are a view over the logic above and decide nothing. The card pane is a `QListView` on
 `SdCardModel`: one directory as `cardops::list_dir` gives it, shown through `display_name`, every path it hands out built from
 an entry's `open_name` (an entry without one is shown and never acted on), and a drag payload whose lines are `%XX`-escaped
-so a name with a newline, a percent or a high byte survives. Both panes are plain lists. The host pane is a `QListView` on `SdHostModel`, a flat list over a `QFileSystemModel` (which keeps the listing, the sort, the icons and the watching; `SdHostModel` forwards its row changes, so a selection survives a re-sort). Every folder but the root (the card's `/`, the filesystem root) has an "up" row first in both models: the `up-dir.svg` icon (a list-row icon, listed in the toolbar icon set but shown by no toolbar button), the text `..`, `ItemIsEnabled` only, so it can never be selected, dragged or be the target of an action; a double-click and Enter (`DropView::activate`) on it go to the parent, on a folder they enter it. The note is a row of its own under the panes; the slot selector and the Read-only box are in the bottom row beside Close, so the two panes are the same size with aligned edges; the selector entries read `SD Card N: <file name>` (the full path as tooltip) or `SD Card N: <empty>` and are rebuilt whenever a slot's image changes. The default size is `SdManagerDialog::default_size()` (1080x624, the earlier 900x520 plus 20%). A card path is BYTES (code page 437) and a `QString` is Unicode, so every card path that crosses into Qt is carried as Latin-1 (`SdCardModel::card_text` / `card_bytes`, one code point per byte, lossless both ways) and the stored `card_dir` is the `%XX` escape of those bytes; host paths are UTF-8 and display strings are escaped ASCII. The copy engines take that verified path as bytes (`card_path_is_bytes` of `extract_from_image`, `dest_is_bytes` of `add_to_image`; FatFs matches CP437 bytes natively), so no 8.3 alias is ever substituted: an alias can resolve to ANOTHER entry on a card with a duplicate short name. The command line keeps refusing a byte above 0x7E. That mode has a precondition, stated in both engine headers: every component of the path is the `open_name` its listing gives for that entry. The engines enforce what they can see: a control byte or DEL is refused, and a component that FatFs resolves to a different directory slot than the entry carrying that name (`resolves_elsewhere()` in `add_to_image`, the slot comparison in `extract_from_image`) is refused with `DestInvalid` / `SourceUnreadable` instead of writing through to, or reading, the other entry. Every operation first re-reads
+so a name with a newline, a percent or a high byte survives. Both panes are plain lists. The host pane is a `QListView` on `SdHostModel`, a flat list over a `QFileSystemModel` (which keeps the listing, the sort, the icons and the watching; `SdHostModel` forwards its row changes, so a selection survives a re-sort). Every folder but the root (the card's `/`, the filesystem root) has an "up" row first in both models: the `up-dir.svg` icon (a list-row icon, listed in the toolbar icon set but shown by no toolbar button), the text `..`, `ItemIsEnabled` only, so it can never be selected, dragged or be the target of an action; a double-click and Enter (`DropView::activate`) on it go to the parent, on a folder they enter it. Each pane's actions are `QAction`s on its view, shown in its context menu, with `Qt::WidgetShortcut` keys (F2 Rename, Delete, F7 New Folder, F5 Refresh on the card), so a key acts on the focused pane only; the buttons between the panes (Copy >, < Copy, New Folder >, < New Folder) call the same functions, and `update_actions()` enables each button with the same condition as its pane's action. The note is a row of its own under the panes; the slot selector and the Read-only box are in the bottom row beside Close, so the two panes are the same size with aligned edges; the selector entries read `SD Card N: <file name>` (the full path as tooltip) or `SD Card N: <empty>` and are rebuilt whenever a slot's image changes. The default size is `SdManagerDialog::default_size()` (1080x624, the earlier 900x520 plus 20%). A card path is BYTES (code page 437) and a `QString` is Unicode, so every card path that crosses into Qt is carried as Latin-1 (`SdCardModel::card_text` / `card_bytes`, one code point per byte, lossless both ways) and the stored `card_dir` is the `%XX` escape of those bytes; host paths are UTF-8 and display strings are escaped ASCII. The copy engines take that verified path as bytes (`card_path_is_bytes` of `extract_from_image`, `dest_is_bytes` of `add_to_image`; FatFs matches CP437 bytes natively), so no 8.3 alias is ever substituted: an alias can resolve to ANOTHER entry on a card with a duplicate short name. The command line keeps refusing a byte above 0x7E. That mode has a precondition, stated in both engine headers: every component of the path is the `open_name` its listing gives for that entry. The engines enforce what they can see: a control byte or DEL is refused, and a component that FatFs resolves to a different directory slot than the entry carrying that name (`resolves_elsewhere()` in `add_to_image`, the slot comparison in `extract_from_image`) is refused with `DestInvalid` / `SourceUnreadable` instead of writing through to, or reading, the other entry. Every operation first re-reads
 `card_slots()` and `held_host_files()`: the card in the slot may have changed under the window, a recording may have started.
 A change of the CARD while the window is open (polled by a timer every 500 ms, and checked before each operation)
 resets the card pane to the new card's ROOT, because the emulator wins over any remembered or shown state. A change of
@@ -2205,7 +2245,7 @@ read-only reason, or the writes file) are under the panes, so the two panes are 
 `sdcard_manager.card`, `sdcard_manager.card_dir` (stored `%XX`-escaped) and `sdcard_manager.host_dir`, plain `AppConfig`
 fields, settable with `--set` like `paths.last_load_dir`; they are read back only through `resolve_remembered()`, which checks
 them. The message boxes, the text prompts and the trash go through hooks the tests replace (`set_box_hook_for_test`,
-`set_text_hook_for_test`, `set_trash_hook_for_test`); a headless session has no trash. Rows: `SDMW-01..56`
+`set_text_hook_for_test`, `set_trash_hook_for_test`); a headless session has no trash. Rows: `SDMW-01..60`
 (`sdcard_manager_window_test`, offscreen), `AC-104..106` (`app_config_test`).
 
 **The manager in the main window.** `MainWindow::on_sd_manager()` (File ▸ SD Card File Manager..., and the Main toolbar
