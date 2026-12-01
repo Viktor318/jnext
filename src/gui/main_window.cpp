@@ -37,6 +37,7 @@
 #include "platform/speed_report.h"
 #include "core/sdcard_backup.h"
 #include "core/sdcard_provisioner.h"
+#include "gui/update_checker.h"          // GH #593
 #include "core/sdcard_upgrade.h"
 #include "gui/sdcard_download_dialog.h"
 #include "gui/sdcard_manager_dialog.h"   // GH #558
@@ -67,6 +68,8 @@
 #include <QFileDialog>
 #include <QIODevice>
 #include <QMessageBox>
+#include <QDesktopServices>
+#include <QUrl>
 #include <QPushButton>
 #include <QLabel>
 #include <QAction>
@@ -76,6 +79,10 @@
 #include <QInputDialog>
 #include <QTimer>
 #include <QFileInfo>
+#include <QDragEnterEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
+#include <QMimeData>
 
 // ---------------------------------------------------------------------------
 // Qt::Key -> SDL_Scancode mapping
@@ -305,6 +312,7 @@ MainWindow::MainWindow(QWidget* parent)
 {
     setWindowTitle(QString::fromUtf8(JNEXT_WINDOW_TITLE));
     base_window_title_ = windowTitle();
+    setAcceptDrops(true);   // files dropped on the window: run one, or copy to the SD card (see dropEvent)
 
     // Task 66 \u2014 load persisted GUI preferences. This is the production
     // AppConfig ctor (~/.jnext/jnext.conf); MainWindow is only ever
@@ -505,6 +513,22 @@ void MainWindow::set_emulator(Emulator* emu) {
         });
         push_source_dirs();
         push_source_scheme();
+        // GH #517 - Debug > Remote Target...: the manager's one action, here beside Debugger. A dialog connect
+        // that succeeds remembers its values, as paths.last_load_dir is.
+        if (debug_menu_ && debugger_mgr_->remote_target_action())
+            debug_menu_->addAction(debugger_mgr_->remote_target_action());
+        push_remote_settings();
+        connect(debugger_mgr_, &DebuggerManager::remote_settings_used, this,
+                [this](const jnext::remote::dzrp::RemoteSettings& st) {
+            AppConfigData& d = app_config_.data();
+            d.remote_host = st.spec.host;
+            d.remote_port = st.spec.port;
+            d.remote_connect_timeout_ms = static_cast<int>(st.connect_timeout.count());
+            d.remote_response_timeout_ms = static_cast<int>(st.response_timeout.count());
+            remote_ = { d.remote_host, d.remote_port, d.remote_connect_timeout_ms, d.remote_response_timeout_ms,
+                        remote_.program };
+            app_config_.save();
+        });
         connect(debugger_mgr_, &DebuggerManager::source_dir_save_requested, this,
                 [this](const QString& dir) {
             // Only the saved list: the located directory is in force through the manager's
@@ -550,7 +574,7 @@ void MainWindow::toggle_pause() {
     if (debugger_) {
         const bool paused = debugger_->state().paused;
 #ifdef ENABLE_DEBUGGER
-        if (debugger_mgr_ && debugger_mgr_->is_enabled()) {
+        if (debugger_mgr_ && debugger_mgr_->is_enabled() && !debugger_mgr_->showing_remote()) {
             // The window is open: the same verbs as its F5 / F9 keys, so the
             // corruption modal, the step-off and the pause-edge presentation
             // all apply.
@@ -1453,6 +1477,7 @@ void MainWindow::create_menus() {
     // shortcut (#115). Alt+D was ALSO the reason keyboard.cpp could not give
     // the guest Alt+D — that constraint is unchanged, only its owner moved.
     QMenu* debug_menu = menuBar()->addMenu(tr("De&bug"));
+    debug_menu_ = debug_menu;
 
     magic_bp_action_ = debug_menu->addAction(tr("Magic &Breakpoint"));
     magic_bp_action_->setCheckable(true);
@@ -1592,6 +1617,10 @@ void MainWindow::create_menus() {
 
     // --- Help menu ---
     QMenu* help_menu = menuBar()->addMenu(tr("&Help"));
+
+    // GH #593 - no shortcut: F1 and the Alt letters are guest or host keys.
+    QAction* guide = help_menu->addAction(tr("&User Guide"));
+    connect(guide, &QAction::triggered, this, &MainWindow::on_user_guide);
 
     QAction* about = help_menu->addAction(tr("&About JNEXT..."));
     connect(about, &QAction::triggered, this, &MainWindow::on_about);
@@ -1870,6 +1899,87 @@ void MainWindow::open_from_desktop(const QString& path, bool at_launch) {
     }
     Log::platform()->info("desktop open: {}{}", path.toStdString(), at_launch ? " (at launch)" : "");
     handle_load_path(path);
+}
+
+// Files dropped anywhere on the window (a child that takes no drops hands them up). Local files only: the same rule as
+// the SD card pane's. The question is asked AFTER the drop completes: a modal box inside the handler would stall the
+// drag source.
+void MainWindow::dragEnterEvent(QDragEnterEvent* e) {
+    if (SdManagerDialog::accepts_host_drop(*e->mimeData())) { e->setDropAction(Qt::CopyAction); e->accept(); }
+    else e->ignore();
+}
+
+void MainWindow::dragMoveEvent(QDragMoveEvent* e) {
+    if (SdManagerDialog::accepts_host_drop(*e->mimeData())) { e->setDropAction(Qt::CopyAction); e->accept(); }
+    else e->ignore();
+}
+
+void MainWindow::dropEvent(QDropEvent* e) {
+    if (!SdManagerDialog::accepts_host_drop(*e->mimeData())) { e->ignore(); return; }
+    const QStringList paths = SdManagerDialog::local_paths(*e->mimeData());
+    e->setDropAction(Qt::CopyAction);   // never a move: a drop here must not delete the user's files
+    e->accept();
+    QTimer::singleShot(0, this, [this, paths] { offer_drop(paths); });
+}
+
+bool MainWindow::drop_can_run(const QStringList& paths) {
+    if (paths.size() != 1) return false;
+    if (!QFileInfo(paths.first()).isFile()) return false;   // follows a link; a FIFO, socket or device is not a file
+    const std::string s = paths.first().toStdString();
+    return program_archive::is_program_ext(s) || program_archive::is_archive_path(s) || jnext::pok::is_pok_path(s);
+}
+
+void MainWindow::offer_drop(const QStringList& paths) {
+    if (paths.isEmpty()) return;
+    if (unattended_) {   // no dialog, as every other dialog here
+        Log::platform()->warn("drop of {} item(s) ignored: unattended run", paths.size());
+        return;
+    }
+    if (drop_asking_) {
+        Log::platform()->warn("drop ignored: already asking about another drop");
+        return;
+    }
+    const bool can_run = drop_can_run(paths);
+    bool can_copy = false;
+    if (emulator_)
+        for (const auto& si : sdmanager::card_slots(*emulator_)) can_copy = can_copy || si.mounted;
+    if (!can_run && !can_copy) {
+        const QString msg = tr("Nothing to do with the dropped files: JNEXT does not load them and no SD card is inserted");
+        statusBar()->showMessage(msg, 8000);
+        Log::platform()->warn("status bar: {}", msg.toStdString());
+        return;
+    }
+    drop_asking_ = true;
+    const DropChoice choice = drop_choice_callback_ ? drop_choice_callback_(paths, can_run, can_copy)
+                                                    : drop_choice_dialog(paths, can_run, can_copy);
+    drop_asking_ = false;
+    if (choice == DropChoice::Run && can_run) {
+        Log::platform()->info("drop: run {}", paths.first().toStdString());
+        handle_load_path(paths.first());
+    } else if (choice == DropChoice::Copy && can_copy) {
+        on_sd_manager();   // opens or raises the one manager; says why when it cannot
+        if (sd_dialog_) sd_dialog_->set_pending_copy(paths);
+    }
+}
+
+MainWindow::DropChoice MainWindow::drop_choice_dialog(const QStringList& paths, bool can_run, bool can_copy) {
+    const QString what = paths.size() == 1 ? tr("\"%1\"").arg(QFileInfo(paths.first()).fileName())
+                                           : tr("these %1 items").arg(paths.size());
+    QMessageBox box(QMessageBox::Question, tr("Dropped Files"), tr("What should JNEXT do with %1?").arg(what),
+                    QMessageBox::NoButton, this);
+    box.setTextFormat(Qt::PlainText);
+    // A .pok opens its trainers for the running program and resets nothing; every other file cold-boots.
+    if (can_run && !jnext::pok::is_pok_path(paths.first().toStdString()))
+        box.setInformativeText(tr("Run It replaces whatever is running now."));
+    QPushButton* run = can_run ? box.addButton(tr("Run It"), QMessageBox::AcceptRole) : nullptr;
+    QPushButton* copy = can_copy ? box.addButton(tr("Copy to the SD Card..."), QMessageBox::ActionRole) : nullptr;
+    QPushButton* cancel = box.addButton(QMessageBox::Cancel);
+    box.setDefaultButton(cancel);
+    box.setEscapeButton(cancel);
+    box.exec();
+    if (run && box.clickedButton() == run) return DropChoice::Run;
+    if (copy && box.clickedButton() == copy) return DropChoice::Copy;
+    return DropChoice::Cancel;
 }
 
 bool MainWindow::confirm_desktop_open_dialog(const QString& path) {
@@ -2393,7 +2503,7 @@ void MainWindow::on_sd_manager() {
     rem.card_image = session_.sd_card.value_or(app_config_.data().sdmanager_card).toStdString();
     rem.card_dir   = session_.sd_card_dir.value_or(app_config_.data().sdmanager_card_dir).toStdString();
     rem.host_dir   = session_.sd_host_dir.value_or(app_config_.data().sdmanager_host_dir).toStdString();
-    auto* dlg = new SdManagerDialog(*emulator_, rem, load_dialog_seed(), this);
+    auto* dlg = new SdManagerDialog(*emulator_, rem, load_dialog_seed(), this, sd_manager_style_);
     dlg->setAttribute(Qt::WA_DeleteOnClose);
     dlg->setModal(false);
     dlg->set_card_busy([this] { return card_op_ != CardOp::None; });
@@ -2699,6 +2809,74 @@ void MainWindow::on_fullscreen(bool checked) {
     // Sync toggle_fullscreen state with menu action.
     if (checked != is_fullscreen_)
         toggle_fullscreen();
+}
+
+namespace {
+
+constexpr const char* kUserGuideUrl = "https://www.jnext.es/user-guide/";   // GH #593
+
+// Opens `url` in the desktop browser; with none registered, says where it is.
+//
+// THIS SPAWN IS EXEMPT FROM THE `LANG=C` CHILD RULE, and that is recorded rather than
+// hidden. QDesktopServices::openUrl starts the user's browser (on Linux Qt runs xdg-open
+// itself, inheriting jnext's environment); forcing LANG=C would start it in English. The
+// rule exists so that parsed output is deterministic, and nothing here reads the child's
+// output: only openUrl's bool is used.
+void open_in_browser(QWidget* parent, const QString& url)
+{
+    if (QDesktopServices::openUrl(QUrl(url))) return;
+    Log::platform()->warn("could not open {} in a web browser", url.toStdString());
+    QMessageBox box(QMessageBox::Information, QObject::tr("Open Web Page"),
+                    QObject::tr("Could not open a web browser. The page is at %1").arg(url), QMessageBox::Ok, parent);
+    box.setTextFormat(Qt::PlainText);
+    box.setTextInteractionFlags(Qt::TextSelectableByMouse);
+    box.exec();
+}
+
+} // namespace
+
+void MainWindow::on_user_guide() {
+    open_in_browser(this, QString::fromLatin1(kUserGuideUrl));
+}
+
+void MainWindow::start_update_check(sdcard::DownloadFn fetch, std::string url) {
+    if (update_checker_) return;
+    update_checker_ = new UpdateChecker(std::move(fetch), std::move(url), this);
+    connect(update_checker_, &UpdateChecker::finished, this,
+            [this](const update_check::Result& r) { on_update_check_result(r); });
+    update_checker_->start();
+}
+
+void MainWindow::on_update_check_result(const update_check::Result& r) {
+    using update_check::Outcome;
+    if (r.outcome == Outcome::Failed) {
+        // Silent by design: offline is a normal state, so no dialog and no warning.
+        Log::platform()->info("update check: failed: {}", r.error);
+        return;
+    }
+    if (r.outcome == Outcome::Current) {
+        Log::platform()->info("update check: up to date (latest release {}, running {})",
+                              r.latest, JNEXT_VERSION_STRING);
+        return;
+    }
+    Log::platform()->info("update check: JNEXT {} is available (running {})", r.latest, JNEXT_VERSION_STRING);
+    // Non-modal: it never blocks the emulator or a timed exit. r.latest is the
+    // re-formatted vX.Y.Z, never the reply's own text.
+    auto* box = new QMessageBox(QMessageBox::Information, tr("New Version Available"),
+        tr("JNEXT %1 is available. You are running v%2.")
+            .arg(QString::fromStdString(r.latest), QStringLiteral(JNEXT_VERSION_STRING)),
+        QMessageBox::NoButton, this);
+    box->setObjectName(QStringLiteral("updateAvailableBox"));
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    box->setModal(false);
+    box->setTextFormat(Qt::PlainText);
+    box->setInformativeText(tr("You can turn this check off in Settings > Preferences > User Interface."));
+    QPushButton* open = box->addButton(tr("Open Releases Page"), QMessageBox::ActionRole);
+    box->addButton(tr("Close"), QMessageBox::RejectRole);
+    connect(open, &QPushButton::clicked, this, [this] {
+        open_in_browser(this, QString::fromLatin1(update_check::kReleasesPage));
+    });
+    box->show();
 }
 
 void MainWindow::on_about() {
@@ -3478,6 +3656,11 @@ void MainWindow::apply_startup_config(const AppConfigData& cfg, bool program_cpu
     push_source_dirs();
     source_scheme_ = cfg.source_scheme;   // GH #422 stage 2
     push_source_scheme();
+    remote_ = { cfg.remote_host, cfg.remote_port, cfg.remote_connect_timeout_ms, cfg.remote_response_timeout_ms,
+                cfg.remote_program };   // GH #517
+    push_remote_settings();
+    sd_manager_style_ = cfg.sdmanager_style;   // GH #586: an open window follows at once
+    if (sd_dialog_) sd_dialog_->set_style(sd_manager_style_);
     // Machine type and silent are deliberately NOT applied here: main.cpp
     // already merged them into the EmulatorConfig used for Emulator::init()
     // (CLI wins when given), so re-applying the raw AppConfigData value here
@@ -3708,6 +3891,19 @@ void MainWindow::push_source_dirs() {
 #endif
 }
 
+void MainWindow::push_remote_settings() {
+#ifdef ENABLE_DEBUGGER
+    if (!debugger_mgr_) return;
+    jnext::remote::dzrp::RemoteSettings st;
+    st.spec.host = remote_.host;
+    st.spec.port = static_cast<std::uint16_t>(remote_.port);
+    st.connect_timeout = std::chrono::milliseconds(remote_.connect_timeout_ms);
+    st.response_timeout = std::chrono::milliseconds(remote_.response_timeout_ms);
+    debugger_mgr_->set_remote_settings(st);
+    debugger_mgr_->set_remote_program(remote_.program);
+#endif
+}
+
 void MainWindow::push_source_scheme() {
 #ifdef ENABLE_DEBUGGER
     if (debugger_mgr_) debugger_mgr_->set_source_scheme(source_scheme_);
@@ -3732,7 +3928,27 @@ void MainWindow::on_open_preferences() {
                           harvest_host_chords(this),
                           joy_device_provider_ ? joy_device_provider_()
                                                : std::vector<JoyDeviceInfo>{});
-    connect(&dlg, &PreferencesDialog::apply_requested, this, [this](const AppConfigData& cfg) {
+#ifdef ENABLE_DEBUGGER
+    // "Sticky debugger window" is the debugger's own saved `[debugger] attached`; the box
+    // shows the SAVED value and applies only when changed, so an untouched OK keeps a
+    // run's `--set debugger.attached=` override.
+    auto saved_sticky = [this]() {
+        return debugger_mgr_ ? debugger_mgr_->saved_attach() : DebuggerWindow::read_saved_attach();
+    };
+    dlg.set_sticky_debugger(saved_sticky());
+#endif
+    connect(&dlg, &PreferencesDialog::apply_requested, this, [this, &dlg
+#ifdef ENABLE_DEBUGGER
+                                                              , saved_sticky
+#endif
+                                                              ](const AppConfigData& cfg) {
+#ifdef ENABLE_DEBUGGER
+        const bool sticky = dlg.sticky_debugger();
+        if (sticky != saved_sticky()) {
+            if (debugger_mgr_) debugger_mgr_->set_saved_attach(sticky);
+            else DebuggerWindow::write_saved_attach(sticky);
+        }
+#endif
         // GH #406 - the recent list has no control in the dialog, so its copy is
         // only as new as the moment it opened; a load can finish meanwhile.
         AppConfigData merged = cfg;
@@ -3790,7 +4006,7 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
         // Modifiers are matched EXACTLY now; this block used to switch on the
         // key alone, so Shift+F7 in this window triggered Step Over. It no
         // longer does, which is what lets Shift+F7 mean Step Back.
-        if (debugger_mgr_ && debugger_mgr_->is_enabled()) {
+        if (debugger_mgr_ && debugger_mgr_->is_enabled() && !debugger_mgr_->showing_remote()) {
             using namespace jnext::dbgkeys;
             const Combo pressed = combo_from_event(key, modifiers);
             const Keymap& km = debug_keys_;
@@ -4043,7 +4259,7 @@ void MainWindow::keyReleaseEvent(QKeyEvent* event) {
 #ifdef ENABLE_DEBUGGER
             // When the debugger is active F5/F6/F7/F8 belong to it — fall
             // through so the debugger's own release handling can run.
-            if (!(debugger_mgr_ && debugger_mgr_->is_enabled() &&
+            if (!(debugger_mgr_ && debugger_mgr_->is_enabled() && !debugger_mgr_->showing_remote() &&
                   (key == Qt::Key_F5 || key == Qt::Key_F6 ||
                    key == Qt::Key_F7 || key == Qt::Key_F8))) {
                 event->accept();
@@ -4055,7 +4271,7 @@ void MainWindow::keyReleaseEvent(QKeyEvent* event) {
 #endif
         }
 #ifdef ENABLE_DEBUGGER
-        if (debugger_mgr_ && debugger_mgr_->is_enabled()) {
+        if (debugger_mgr_ && debugger_mgr_->is_enabled() && !debugger_mgr_->showing_remote()) {
             if (key == Qt::Key_F5 || key == Qt::Key_F6 || key == Qt::Key_F7 ||
                 key == Qt::Key_F8 || key == Qt::Key_F9) {
                 event->accept();

@@ -202,7 +202,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.4.30</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.0</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -283,7 +283,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.4.30</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.0</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -2088,6 +2088,8 @@
       
         
       
+        
+      
     
     
     
@@ -2339,6 +2341,34 @@
     
   
     3.10.7 Extending the debug subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-subsystems/10-8-remote-targets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.10.8 Remote targets (the debugger as a DZRP client)
   
 
     
@@ -3272,6 +3302,11 @@ images come out byte-identical with the group present or absent.</p>
 <p>It has nothing to do with the images that are emulator <em>output</em> —
 <code>boot-splash</code>, <code>machine-*</code>, <code>layers-*</code> and the rest — which jnext already
 renders itself with <code>--delayed-screenshot</code>.</p>
+<p>The real-Next set-up page's eight pictures (<code>real-next-*.png</code>) are a separate target, <code>make
+docs-screenshots-real-next</code>: <code>tools/docshot/real-next-shots.sh</code> runs the page's whole procedure in emulated
+Nexts inside a private network namespace (the emulator's own screens come from <code>--script</code> screenshots) and
+docshot's Group 5 (<code>--remote tcp:HOST:PORT --remote-pid PID</code>) connects the real <code>DebuggerManager</code> to the stub
+through Debug &gt; Remote Target... for the four Qt ones.</p>
 <p>Every toolbar button in <code>gui-main-window.png</code> draws its icon. The icons are
 the monochrome SVG set in <code>src/gui/icons/</code>, compiled into the binary and
 rendered by jnext itself (<code>src/toolbar_icons/</code>, see <a href="02-repository-layout.html">1.2</a>),

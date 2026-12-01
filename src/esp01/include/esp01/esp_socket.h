@@ -326,7 +326,8 @@ public:
     virtual void poll() = 0;
 
     virtual TransportState     state() const      = 0;
-    /// Empty unless the last transition was a failure.
+    /// Empty unless the last transition was a failure. A failed connect is the system's
+    /// own text, unprefixed: every consumer names the connect in its own sentence.
     virtual const std::string& last_error() const = 0;
 
     /// Why the current `Failed` state is a POLICY REFUSAL rather than a
@@ -380,6 +381,13 @@ public:
     /// Release the socket. `Idle` stays `Idle` (nothing was open); every other
     /// state becomes `Closed`. Always safe, always immediate.
     virtual void close() = 0;
+
+    /// Ask the host's TCP to acknowledge every segment at once instead of holding the ACK back (Linux delayed
+    /// ACK, about 40 ms). A DEBUGGER client's link sets it: a peer that waits for the ACK before it sends its next
+    /// chunk (an ESP-01 module) otherwise idles for the delay on every reply. Best effort, TCP only, a no-op where
+    /// the platform offers nothing (and in transports that own no socket). The AT engine's guest connections never
+    /// call it. Default: ignored.
+    virtual void set_ack_every_segment(bool) {}
 };
 
 /// How a hostname becomes addresses. Fill `out` with every address `host`

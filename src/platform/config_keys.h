@@ -36,6 +36,7 @@ enum class Type : uint8_t {
     Path,         // verbatim
     PathList,     // directories separated by source_search::kListSeparator; no empty entry; empty = the empty list
     HostList,     // comma-separated host names; empty = the empty list
+    Host,         // one link host (remote::valid_link_host): a DNS name, IPv4 or IPv6 literal without brackets; surrounding blanks removed
     DeviceId,     // a controller id (input/joy_source.h); empty = Automatic
     Keep,         // 1..1000000 or `unlimited`
     Combo,        // a debugger key combination (debug/debug_keymap.h grammar)
@@ -67,6 +68,7 @@ enum class KeyId : uint8_t {
     StartupFastBootSeconds,
     StartupFastBootHideScreen,
     StartupLanguage,
+    StartupCheckForUpdates,
     AudioGainDb,
     AudioGainBeeperDb,
     AudioGainAy0Db,
@@ -99,6 +101,7 @@ enum class KeyId : uint8_t {
     SdManagerCard,
     SdManagerCardDir,
     SdManagerHostDir,
+    SdManagerStyle,
     ScreenshotQuickDir,
     ScreenshotQuickFormat,
     SnapshotQuickKeep,
@@ -113,6 +116,11 @@ enum class KeyId : uint8_t {
     InputAltDigitCapsShift,   // hungarian-ui
     DebuggerKey,            // the family `debugger_keys.<action id>`
     SourceColourScheme,
+    RemoteHost,
+    RemotePort,
+    RemoteConnectTimeoutMs,
+    RemoteResponseTimeoutMs,
+    RemoteProgram,
     EspEnabled,
     EspAllowedHosts,
     NextpiEnabled,
@@ -191,6 +199,9 @@ inline constexpr Key KEYS[] = {
     { KeyId::StartupLanguage, "startup", "language", Type::Word, 0, 0,
       "auto|en|hu", nullptr, QT, false, Owner::AppConfig, nullptr,
       "Language of the window and the debugger, auto = the system's" },
+    { KeyId::StartupCheckForUpdates, "startup", "check_for_updates", Type::Bool, 0, 0,
+      "true|false", nullptr, QT, false, Owner::AppConfig, nullptr,
+      "Look for a newer JNEXT release on GitHub when the window opens" },
     { KeyId::AudioGainDb, "audio", "gain_db", Type::Float, -24, 24,
       "-24..24", "--audio-gain-db", QT | SDL | HEADLESS, false, Owner::AppConfig, nullptr,
       "Master gain in dB" },
@@ -290,6 +301,10 @@ inline constexpr Key KEYS[] = {
     { KeyId::SdManagerHostDir, "sdcard_manager", "host_dir", Type::Path, 0, 0,
       "PATH", nullptr, QT, false, Owner::AppConfig, nullptr,
       "Host folder the SD card file manager last showed" },
+    { KeyId::SdManagerStyle, "sdcard_manager", "style", Type::Word, 0, 0,
+      "dual|single", nullptr, QT, false, Owner::AppConfig, nullptr,
+      "Layout of the SD card file manager: dual = the card beside a host folder, single = the card only, "
+      "with drag and drop" },
     { KeyId::ScreenshotQuickDir, "screenshot", "quick_dir", Type::Path, 0, 0,
       "PATH", nullptr, QT, false, Owner::AppConfig, nullptr,
       "Quick Screenshot directory (empty = ~/.jnext/screenshots)" },
@@ -336,6 +351,24 @@ inline constexpr Key KEYS[] = {
       "auto|light|dark|borland", nullptr, QT, true, Owner::AppConfig, nullptr,
       "Colour scheme of the debugger's Source tab: auto (light or dark, after the application), "
       "light, dark or borland (Borland C++ 3.1)" },
+    // The Remote Target (debugger on another jnext). No `flag`: --remote-target also connects,
+    // so it is not "a dedicated option with the same effect" (the keys only seed it).
+    { KeyId::RemoteHost, "remote", "host", Type::Host, 0, 0,
+      "HOST", nullptr, QT, true, Owner::AppConfig, nullptr,
+      "Host of the remote jnext the debugger connects to: a name, an IPv4 address or an IPv6 "
+      "address without brackets; read at the next connect" },
+    { KeyId::RemotePort, "remote", "port", Type::Int, 1, 65535,
+      "1..65535", nullptr, QT, true, Owner::AppConfig, nullptr,
+      "TCP port of the remote jnext's DZRP server (its --dzrp-port)" },
+    { KeyId::RemoteConnectTimeoutMs, "remote", "connect_timeout_ms", Type::Int, 100, 60000,
+      "100..60000", nullptr, QT, true, Owner::AppConfig, nullptr,
+      "Milliseconds to wait for the connection to the remote jnext" },
+    { KeyId::RemoteResponseTimeoutMs, "remote", "response_timeout_ms", Type::Int, 100, 60000,
+      "100..60000", nullptr, QT, true, Owner::AppConfig, nullptr,
+      "Milliseconds to wait for each reply of the remote jnext" },
+    { KeyId::RemoteProgram, "remote", "program", Type::Path, 0, 0,
+      "FILE", nullptr, QT, true, Owner::AppConfig, nullptr,
+      "Program whose source map and symbols the debugger loads for the remote target (empty = none)" },
     { KeyId::EspEnabled, "esp", "enabled", Type::Bool, 0, 0,
       "true|false", "--esp", QT | SDL | HEADLESS, false, Owner::AppConfig, nullptr,
       "Emulated ESP-01 WiFi module" },

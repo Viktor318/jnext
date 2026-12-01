@@ -1088,6 +1088,29 @@
         <source>rebuilt from the stack</source>
         <translation>a veremből visszaépítve</translation>
     </message>
+    <message>
+        <source>Frames marked * were rebuilt from the stack at this stop (call stack reconstructed on a remote target): interrupts are missing, and stale stack data can look like a call.</source>
+        <translation>A *-gal jelölt kereteket a program ennél a megállásnál a veremből építette újra (távoli célgépen a hívási verem visszaállított): a megszakítások hiányoznak, és a veremben maradt régi adat hívásnak látszhat.</translation>
+    </message>
+</context>
+<context>
+    <name>CapabilityGate</name>
+    <message>
+        <source>remote target</source>
+        <translation>távoli célgép</translation>
+    </message>
+    <message>
+        <source>not available on this target</source>
+        <translation>ezen a célgépen nem érhető el</translation>
+    </message>
+    <message>
+        <source>Not available on %1: %2</source>
+        <translation>Nem érhető el itt: %1: %2</translation>
+    </message>
+    <message>
+        <source>registers not known</source>
+        <translation>a regiszterek ismeretlenek</translation>
+    </message>
 </context>
 <context>
     <name>CopperPanel</name>
@@ -1180,6 +1203,85 @@
     <message>
         <source>no usable graphics context is available</source>
         <translation>nincs használható grafikus környezet</translation>
+    </message>
+</context>
+<context>
+    <name>DebuggerManager</name>
+    <message>
+        <source>Re&amp;mote Target...</source>
+        <translation>Távoli célgé&amp;p…</translation>
+    </message>
+    <message>
+        <source>Open the debugger on another JNEXT over DZRP</source>
+        <translation>A hibakereső megnyitása egy másik JNEXT-en, DZRP-n keresztül</translation>
+    </message>
+    <message>
+        <source>Upload Pro&amp;gram...</source>
+        <translation>Pro&amp;gram feltöltése…</translation>
+    </message>
+    <message>
+        <source>Upload Program</source>
+        <translation>Program feltöltése</translation>
+    </message>
+    <message>
+        <source>NEX files (*.nex)</source>
+        <translation>NEX-fájlok (*.nex)</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Nincs kapcsolat</translation>
+    </message>
+    <message>
+        <source>Connecting to %1...</source>
+        <translation>Kapcsolódás: %1…</translation>
+    </message>
+    <message>
+        <source>Failed: %1</source>
+        <translation>Sikertelen: %1</translation>
+    </message>
+    <message>
+        <source>Remote target: %1</source>
+        <translation>Távoli célgép: %1</translation>
+    </message>
+    <message>
+        <source>Remote target: connect failed: %1</source>
+        <translation>Távoli célgép: a kapcsolódás sikertelen: %1</translation>
+    </message>
+    <message>
+        <source>Put a NEX program on the remote target and stop at its entry point</source>
+        <translation>NEX-program feltöltése a távoli célgépre, megállás a belépési pontján</translation>
+    </message>
+    <message>
+        <source>Upload failed: not connected</source>
+        <translation>A feltöltés sikertelen: nincs kapcsolat</translation>
+    </message>
+    <message>
+        <source>Upload failed: %1</source>
+        <translation>A feltöltés sikertelen: %1</translation>
+    </message>
+    <message>
+        <source>Uploaded %1 (%2 pages)</source>
+        <translation>Feltöltve: %1 (%2 lap)</translation>
+    </message>
+    <message>
+        <source>the local machine could not be released (the resume was declined)</source>
+        <translation>a helyi gépet nem sikerült elengedni (a folytatást elutasította)</translation>
+    </message>
+    <message>
+        <source>Connected to %1 (DZRP %2) at %3</source>
+        <translation>Kapcsolódva: %1 (DZRP %2), cím: %3</translation>
+    </message>
+    <message>
+        <source>Connection lost: %1</source>
+        <translation>Megszakadt a kapcsolat: %1</translation>
+    </message>
+    <message>
+        <source>Connection to %1 lost: %2</source>
+        <translation>Megszakadt a kapcsolat ezzel: %1: %2</translation>
+    </message>
+    <message>
+        <source>Remote target: connection to %1 lost: %2</source>
+        <translation>Távoli célgép: megszakadt a kapcsolat ezzel: %1: %2</translation>
     </message>
 </context>
 <context>
@@ -1738,6 +1840,26 @@
         <source>&amp;Reset Layout</source>
         <translation>Elrendezés &amp;visszaállítása</translation>
     </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Újrakapcsolódás</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Kapcsolat bontása</translation>
+    </message>
+    <message>
+        <source>remote target</source>
+        <translation>távoli célgép</translation>
+    </message>
+    <message>
+        <source>JNEXT Debugger - Remote: %1</source>
+        <translation>JNEXT hibakereső – távoli: %1</translation>
+    </message>
+    <message>
+        <source>Remote: %1</source>
+        <translation>Távoli: %1</translation>
+    </message>
 </context>
 <context>
     <name>DisasmPanel</name>
@@ -1816,6 +1938,10 @@
     <message>
         <source>Show in Source</source>
         <translation>Megjelenítés a forrásban</translation>
+    </message>
+    <message>
+        <source>MMU only</source>
+        <translation>Csak MMU</translation>
     </message>
 </context>
 <context>
@@ -3078,6 +3204,62 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
         <source>Disk Images (%1);;All Files (*)</source>
         <translation>Lemezképek (%1);;Minden fájl (*)</translation>
     </message>
+    <message>
+        <source>&amp;User Guide</source>
+        <translation>&amp;Felhasználói kézikönyv</translation>
+    </message>
+    <message>
+        <source>Nothing to do with the dropped files: JNEXT does not load them and no SD card is inserted</source>
+        <translation>A behúzott fájlokkal nincs mit tenni: a JNEXT nem tölti be őket, és nincs behelyezve SD-kártya</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot;</source>
+        <translation>„%1”</translation>
+    </message>
+    <message>
+        <source>these %1 items</source>
+        <translation>ezzel a(z) %1 elemmel</translation>
+    </message>
+    <message>
+        <source>Dropped Files</source>
+        <translation>Behúzott fájlok</translation>
+    </message>
+    <message>
+        <source>What should JNEXT do with %1?</source>
+        <translation>Mit tegyen a JNEXT ezzel: %1?</translation>
+    </message>
+    <message>
+        <source>Run It replaces whatever is running now.</source>
+        <translation>A Futtatás leállítja és lecseréli azt, ami most fut.</translation>
+    </message>
+    <message>
+        <source>Run It</source>
+        <translation>Futtatás</translation>
+    </message>
+    <message>
+        <source>Copy to the SD Card...</source>
+        <translation>Másolás az SD-kártyára…</translation>
+    </message>
+    <message>
+        <source>New Version Available</source>
+        <translation>Új verzió érhető el</translation>
+    </message>
+    <message>
+        <source>JNEXT %1 is available. You are running v%2.</source>
+        <translation>Elérhető a JNEXT %1. Ön a v%2-t használja.</translation>
+    </message>
+    <message>
+        <source>You can turn this check off in Settings &gt; Preferences &gt; User Interface.</source>
+        <translation>Ezt az ellenőrzést a Beállítások &gt; Beállítások &gt; Felhasználói felület lapon kapcsolhatja ki.</translation>
+    </message>
+    <message>
+        <source>Open Releases Page</source>
+        <translation>Kiadások oldalának megnyitása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
 </context>
 <context>
     <name>MemoryPanel</name>
@@ -4089,6 +4271,98 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <source>Disk Images (%1);;All Files (*)</source>
         <translation>Lemezképek (%1);;Minden fájl (*)</translation>
     </message>
+    <message>
+        <source>User Interface</source>
+        <translation>Felhasználói felület</translation>
+    </message>
+    <message>
+        <source>Dual pane shows the card beside a folder of your computer. Single pane shows only the card: drag files to and from your file browser. --set sdcard_manager.style=dual|single sets it for one run.</source>
+        <translation>A kétpaneles nézet a kártyát a számítógép egy mappája mellett mutatja. Az egypaneles csak a kártyát mutatja: a fájlokat a rendszer fájlkezelőjéből húzhatja be és oda húzhatja ki. A --set sdcard_manager.style=dual|single egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Dual pane</source>
+        <translation>Kétpaneles</translation>
+    </message>
+    <message>
+        <source>Single pane</source>
+        <translation>Egypaneles</translation>
+    </message>
+    <message>
+        <source>SD card file manager style:</source>
+        <translation>Az SD-kártya fájlkezelő nézete:</translation>
+    </message>
+    <message>
+        <source>Check for new versions at start-up</source>
+        <translation>Új verzió keresése induláskor</translation>
+    </message>
+    <message>
+        <source>When JNEXT starts, ask GitHub for the newest release and say so if it is newer than this one. Nothing is sent but the request itself. Takes effect at the next start. --set startup.check_for_updates=true|false sets it for one run.</source>
+        <translation>Induláskor a JNEXT megkérdezi a GitHubot a legújabb kiadásról, és szól, ha az újabb ennél. A kérésen kívül semmit nem küld. A következő indításkor lép életbe. A --set startup.check_for_updates=true|false egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Sticky debugger window</source>
+        <translation>Tapadó hibakereső-ablak</translation>
+    </message>
+    <message>
+        <source>The debugger window follows the emulator window when you move or resize it. The same setting as the debugger&apos;s Window &gt; Attach to Emulator Window. --set debugger.attached=true|false sets it for one run. No effect on Wayland, where an application cannot place its own windows.</source>
+        <translation>A hibakereső ablaka követi az emulátor ablakát, ha azt mozgatja vagy átméretezi. Ugyanaz a beállítás, mint a hibakereső Ablak &gt; Csatolás az emulátor ablakához menüpontja. A --set debugger.attached=true|false egy futásra állítja be. Waylanden nincs hatása, ott egy alkalmazás nem helyezheti el a saját ablakait.</translation>
+    </message>
+    <message>
+        <source>Remote target</source>
+        <translation>Távoli célgép</translation>
+    </message>
+    <message>
+        <source>The host &quot;%1&quot; is not valid: %2.</source>
+        <translation>A(z) „%1” gazdagépnév érvénytelen: %2.</translation>
+    </message>
+    <message>
+        <source> Read at the next connect. --set %1.%2=N sets it for one run.</source>
+        <translation> A következő kapcsolódáskor lép életbe. A --set %1.%2=N egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>A host name, an IPv4 address or an IPv6 address (without brackets). Read at the next connect. --remote-target tcp:HOST:PORT or --set remote.host=HOST sets it for one run.</source>
+        <translation>Gépnév, IPv4- vagy IPv6-cím (szögletes zárójel nélkül). A következő kapcsolódáskor lép életbe. A --remote-target tcp:GÉP:PORT vagy a --set remote.host=GÉP egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Gép:</translation>
+    </message>
+    <message>
+        <source>The remote jnext&apos;s DZRP port (its --dzrp-port).</source>
+        <translation>A távoli jnext DZRP-portja (a --dzrp-port értéke).</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>How long to wait for the connection.</source>
+        <translation>Meddig várjon a kapcsolatra.</translation>
+    </message>
+    <message>
+        <source>Connect timeout:</source>
+        <translation>Kapcsolódási időkorlát:</translation>
+    </message>
+    <message>
+        <source>How long to wait for each reply.</source>
+        <translation>Meddig várjon egy-egy válaszra.</translation>
+    </message>
+    <message>
+        <source>Reply timeout:</source>
+        <translation>Válasz időkorlátja:</translation>
+    </message>
+    <message>
+        <source>The program on the remote whose source map and symbols are loaded for it (empty = none). Read at the next connect. --set remote.program=FILE sets it for one run.</source>
+        <translation>A távoli gépen futó program, amelynek forrástérképe és szimbólumai betöltődnek hozzá (üres = nincs). A következő kapcsolódáskor lép életbe. A --set remote.program=FÁJL egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Program:</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -4560,6 +4834,87 @@ Csak akkor frissül, amikor az emulátor szünetel.</translation>
         <source>Double-click to rewind to the start of frame %1</source>
         <translation>Dupla kattintás: visszatekerés a(z) %1. képkocka elejére</translation>
     </message>
+    <message>
+        <source>Open Web Page</source>
+        <translation>Weboldal megnyitása</translation>
+    </message>
+    <message>
+        <source>Could not open a web browser. The page is at %1</source>
+        <translation>Nem sikerült webböngészőt indítani. Az oldal címe: %1</translation>
+    </message>
+    <message>
+        <source>Restore bytes left by a lost session?</source>
+        <translation>Visszaállítja a megszakadt munkamenet után maradt bájtokat?</translation>
+    </message>
+    <message numerus="yes">
+        <source>The previous connection to this Next ended while %n breakpoint patch(es) were in the running program&apos;s memory:
+
+%1
+
+Restore the original bytes? Each byte is written back only where it still holds the patch.</source>
+        <translation>
+            <numerusform>Az előző kapcsolat ehhez a Nexthez úgy szakadt meg, hogy %n töréspont-folt maradt a futó program memóriájában:
+
+%1
+
+Visszaállítja az eredeti bájtokat? Minden bájt csak ott íródik vissza, ahol még a folt van.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remote target: restored %1 of %2 bytes</source>
+        <translation>Távoli célgép: %2 bájtból %1 visszaállítva</translation>
+    </message>
+</context>
+<context>
+    <name>RemoteTargetDialog</name>
+    <message>
+        <source>Remote Target</source>
+        <translation>Távoli célgép</translation>
+    </message>
+    <message>
+        <source>The remote JNEXT&apos;s address: a name, an IPv4 address or an IPv6 address.</source>
+        <translation>A távoli JNEXT címe: gépnév, IPv4- vagy IPv6-cím.</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Gép:</translation>
+    </message>
+    <message>
+        <source>The remote JNEXT&apos;s DZRP port (its --dzrp-port).</source>
+        <translation>A távoli JNEXT DZRP-portja (a --dzrp-port értéke).</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>Connect timeout:</source>
+        <translation>Kapcsolódási időkorlát:</translation>
+    </message>
+    <message>
+        <source>Reply timeout:</source>
+        <translation>Válasz időkorlátja:</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Kapcsolódás</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Kapcsolat bontása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Invalid host: %1</source>
+        <translation>Érvénytelen gép: %1</translation>
+    </message>
 </context>
 <context>
     <name>ScriptPanel</name>
@@ -4994,6 +5349,36 @@ Csak akkor frissül, amikor az emulátor szünetel.</translation>
         <source>Make a folder in the folder the SD card pane shows (F7 in that pane)</source>
         <translation>Mappa létrehozása az SD-kártya oldalán látható mappában (abban a panelben: F7)</translation>
     </message>
+    <message>
+        <source>Copy Here</source>
+        <translation>Másolás ide</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Drag files and folders here from your file browser to copy them onto the card (hold Shift to move them). Drag items out of this list to copy them to your computer.</source>
+        <translation>Húzzon ide fájlokat és mappákat a rendszer fájlkezelőjéből, hogy a kártyára másolja őket (a Shift lenyomva tartásával áthelyezi). A listából kihúzott elemek a számítógépre másolódnak.</translation>
+    </message>
+    <message>
+        <source>Cannot prepare the files to drag: %1</source>
+        <translation>A húzandó fájlokat nem sikerült előkészíteni: %1</translation>
+    </message>
+    <message>
+        <source>Drag out</source>
+        <translation>Kihúzás</translation>
+    </message>
+    <message>
+        <source>Open the folder on the SD card to copy to, then click Copy Here: %1</source>
+        <translation>Nyissa meg az SD-kártyán a célmappát, majd kattintson a Másolás ide gombra: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source> and %n more</source>
+        <translation>
+            <numerusform> és még %n</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>ShortcutCaptureButton</name>
@@ -5281,6 +5666,10 @@ A forrástérkép még nincs ellenőrizve: akkor ellenőrzi, amikor a program el
     <message>
         <source>%1 is not mapped now</source>
         <translation>%1 most nincs belapozva</translation>
+    </message>
+    <message>
+        <source>PC not known: %1</source>
+        <translation>A PC ismeretlen: %1</translation>
     </message>
 </context>
 <context>

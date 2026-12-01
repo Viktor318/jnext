@@ -32,7 +32,7 @@ the guest's own driver talks to. Both are called out below.
 | `.pok` | yes | — | `platform/pok_trainers.*`, `gui/pok_dialog.*` | Not a loader: a list of trainers applied to the machine that is already running, through the debugger backend; Qt window only (see POK trainers) |
 
 Format selection is by **file extension**: for `--load` in `src/main.cpp`
-(the `ext` chain, `src/main.cpp:3670-3728`), and again in the GUI's file dialogs and in the headless
+(the `ext` chain, `src/main.cpp:3777-3840`), and again in the GUI's file dialogs and in the headless
 snapshot writer. There is no content sniffing of programs, and an extension jnext does not
 recognise is a hard error naming the supported set rather than a guess at what
 the file might be. The one exception is an archive (below), which is recognised
@@ -388,8 +388,11 @@ loaders disagree on what `BC` holds at entry, and `load_nex()` follows the one
 that really runs the file: `$00FF` ("no handle") for V1.3 (`nexload2.asm:407`),
 `$0000` for V1.0–V1.2 (`nexload.asm:582-585`).
 
-The rest of the entry state is `NexLoader::apply()`'s, and the comment there
-tabulates it. Both loaders jump through the NextZXOS DivMMC ROM's `RST $20`,
+The entry state is `NexLoader::entry_state()`'s, the one source: the registers, the
+no-handle `BC` above, and the eight MMU slot pages (`FF FF 0A 0B 04 05` and the entry bank's
+two pages). `apply()` and `load_nex()` read it, and so does the program upload to a remote
+target (see the remote jnext target in the backend API chapter), so the three cannot disagree.
+The comment in `NexLoader::apply()` tabulates it. Both loaders jump through the NextZXOS DivMMC ROM's `RST $20`,
 which leaves `AF=$0044`, `HL` = PC, and the entry PC in the word just below
 `SP` (its `push hl : ret`; `load_nex()` writes it). `DE` and `IX` are what each loader's
 own last instructions leave: for V1.0–V1.2, `DE=$6Fxx` from the bank loop and
@@ -1729,6 +1732,19 @@ only the final rename failed) is finished with no request and never refetched; a
 Oversize or Stale one is discarded; a Resumable one is continued, appended at an
 explicit 64-bit offset.
 
+The new-version check is one more caller of `DownloadFn`, and the only one that
+runs on a worker thread. `update_check::run` (`src/core/update_check.cpp`, Qt-free)
+fetches GitHub's latest-release reply into a scratch file through
+`default_http_download`, refuses one over 1 MiB, and reads only its `tag_name`,
+which it accepts only as `[v]N.N.N`; the dialog shows the re-formatted version, never
+the reply's text. `UpdateChecker` (`src/gui/update_checker.cpp`) owns the
+`std::thread`, delivers the result to the GUI thread as a queued call, and on
+destruction cancels through the `ProgressFn` (within a tick), joins, and lets a result
+not yet delivered die with its context. `main.cpp` starts it once, after
+`apply_startup_config`, in the Qt arm only (`startup.check_for_updates`). No networking
+library is added for it. `$JNEXT_UPDATE_CHECK_URL` replaces the URL; the regression
+library and the PGO training point it at a dead `file://` URL, so no run calls GitHub.
+
 `provision_sd_card` wraps the SD distro zip in a retry loop: one attempt is the
 `DownloadFn` call plus the extraction of the image from the zip, because the
 distribution server sometimes answers with a short page that "downloads" fine and
@@ -2245,8 +2261,41 @@ read-only reason, or the writes file) are under the panes, so the two panes are 
 `sdcard_manager.card`, `sdcard_manager.card_dir` (stored `%XX`-escaped) and `sdcard_manager.host_dir`, plain `AppConfig`
 fields, settable with `--set` like `paths.last_load_dir`; they are read back only through `resolve_remembered()`, which checks
 them. The message boxes, the text prompts and the trash go through hooks the tests replace (`set_box_hook_for_test`,
-`set_text_hook_for_test`, `set_trash_hook_for_test`); a headless session has no trash. Rows: `SDMW-01..60`
-(`sdcard_manager_window_test`, offscreen), `AC-104..106` (`app_config_test`).
+`set_text_hook_for_test`, `set_trash_hook_for_test`); a headless session has no trash. Rows: `SDMW-01..83`
+(`sdcard_manager_window_test`, offscreen), `AC-104..108` (`app_config_test`), `PA-41` (`preferences_apply_test`).
+
+**The style, and dragging in and out.** `sdcard_manager.style` (`dual|single`, `sdmanager::Style`, an `AppConfig` field
+with a Preferences combo on the User Interface tab; `--set` lasts one run, as `source.colour_scheme` does) is passed to the dialog's
+constructor and to `set_style()`, which `MainWindow::apply_startup_config()` calls on an open window, so Apply is live.
+`apply_style()` hides the host pane (title, path, list), both Copy buttons, the host's New Folder and the card menu's
+Copy, shows the `drop_hint` label, renames the card's button `New Folder` and wires the drag-out; a switch keeps the host
+folder and changes only the width, to `default_size(style)` (Single is half the dual width). The card pane accepts a drop
+only when `SdManagerDialog::accepts_host_drop()` says so: the payload has URLs, every one a local file, and not the card's own `kMime` (a drag-out payload carries both):
+a drag of an http or smb URL is refused at drag-enter instead of being accepted and ignored. That predicate is the ONE accept rule; the main window uses it too (below). `drop_on_card()` (`card_now()`, `local_paths()`, then `copy_paths_to_card()`) is the same
+path in both styles, so every prompt and refusal is the same. In Single, `DropView::startDrag()` calls
+`prepare_drag_out()`, which copies the selection with `run_transfer` (Card to host, `move = false`, the stamps of the
+listing, the overwrite answer fixed to Cancel because no box can open mid-drag) into a fresh `drag-<n>` directory of the
+drag-out store and returns a `QMimeData` with `kMime` plus the `QUrl`s of what was made. The files exist BEFORE the drag does,
+so nothing depends on when a platform asks for the data: Qt's X11 plugin reads a selection under a 5 s timeout, and
+Windows blocks the event loop inside the drag. A failure shows its report, removes the directory and starts no drag;
+a busy card is a silent no-op through `card_now()`. The store is `<state dir>/drag-out/session-XXXXXX` (a process-lifetime
+`QTemporaryDir`, never the system temp, which is RAM on many Linux hosts); the first drag of a process sweeps sibling
+sessions older than 24 h, and the session is removed at exit (`reset_drag_out_session_for_test()` stands for it).
+
+**Files dropped on the main window.** `MainWindow` takes drops (`setAcceptDrops(true)`: a child that takes none hands the
+event up): `dragEnterEvent` and `dragMoveEvent` accept with `Qt::CopyAction` exactly when `accepts_host_drop()` does, and
+`dropEvent` takes `local_paths()` and DEFERS the question with `QTimer::singleShot(0)` to `offer_drop()`, because a modal
+box inside the handler would stall the drag source (XDND, OLE). A drop there is never a move, whatever the modifiers.
+`offer_drop()` ignores the drop when unattended or while an earlier one is being asked about (`drop_asking_`), works out
+`can_run` (`drop_can_run()`: one path, `QFileInfo::isFile()` so a FIFO or device is never opened, and
+`program_archive::is_program_ext()`, `is_archive_path()` or `jnext::pok::is_pok_path()`: no list of its own) and `can_copy`
+(a slot of `card_slots()` is mounted), asks through `drop_choice_dialog()` (or `set_drop_choice_callback()`, the
+test seam), and re-checks the answer against what was offered. Run is `handle_load_path()`, the route of File > Load.
+Copy is `on_sd_manager()` followed by `SdManagerDialog::set_pending_copy()`: the dialog keeps the paths and shows its
+`pending_bar`, and the write happens only in `copy_pending()` (Copy Here), which passes `card_now(true)` (busy, a card that
+changed, read-only: a refusal KEEPS the pending copy) and then `copy_paths_to_card(paths, false, c)`, the same writer as a drop
+on the card pane, with its overwrite questions and held-file refusals. MainWindow never calls a card operation itself.
+The "replaces whatever is running" line of the box is left out for a `.pok` (it resets nothing). Rows: `SDMW-72..83` (`sdcard_manager_window_test`).
 
 **The manager in the main window.** `MainWindow::on_sd_manager()` (File ▸ SD Card File Manager..., and the Main toolbar
 button after Load, both without a hotkey) raises the open window if there is one (`sd_dialog_`, a `QPointer`: one

@@ -20,7 +20,7 @@ One line per feature. Details are in the user guide (`doc/user-guide`) and the d
 - Second SD card slot (D: in NextZXOS): `--sdcard2 FILE`, with `--sdcard2-readonly` and `--sdcard2-writes`
 - SD card upgrades keep your files: a newer NextZXOS is offered (File > Upgrade SD Card..., `--sdcard-upgrade yes|fresh|ask|no|never`), the files you added or changed and your `--sdcard-writes` files are carried over, the old card is kept as a backup you can go back to (File > Go Back..., `--sdcard-go-back`) or delete (`--sdcard-delete-backup`); an older jnext leaves a newer card alone
 - Rescue commands for the card: `--sdcard-writes-flatten OUT` (a plain image with your writes applied), `--sdcard-export-changes DIR` (your files as ordinary files plus `CHANGES.txt`) and `--sdcard-import-changes DIR` (into another card or a writes file)
-- SD Card File Manager (File menu or the toolbar): browse the card in either slot beside a host folder, copy, move (Shift), rename, delete and make folders both ways with the mouse or drag and drop, on the running machine with no pause and no restart (it sees the change when it next reads the folder); the window follows the card, warns when an image with a writes file is changed from outside; remembers its folders
+- SD Card File Manager (File menu or the toolbar): browse the card in either slot beside a host folder, copy, move (Shift), rename, delete and make folders both ways with the mouse or drag and drop, on the running machine with no pause and no restart (it sees the change when it next reads the folder); the window follows the card, warns when an image with a writes file is changed from outside; remembers its folders; a single-pane style (Preferences) shows only the card, with drag and drop to and from the system's file browser; files and folders dropped on the emulator window can be run or copied to a chosen folder of the card
 - One card, one jnext: a second jnext on the same SD image or writes file is refused (a lock that dies with its holder); the test suites use their own card and never touch yours
 - Start-up errors of a windowed jnext appear in a window as well as on stderr
 - Web page: `keepWrites` saves made on an older NextZXOS card are reset after a NextZXOS update, with an `onNotice('card-writes-reset', ...)` callback
@@ -134,6 +134,7 @@ One line per feature. Details are in the user guide (`doc/user-guide`) and the d
 - Quick Screenshot (Alt+K): no dialog, timestamped name, configurable directory and format
 - Quick Save (Alt+Shift+F5) / Quick Load (Alt+Shift+F9): one-key `.jns` snapshots (`--quick-snapshot-keep N|unlimited`)
 - File > Recent Files (last ten) and File > Reload Last File (Alt+L)
+- Help > User Guide opens the online guide; a dialog at start-up when a newer release is out (Preferences > User Interface, `--set startup.check_for_updates`)
 - Video recording to MP4 via FFmpeg pipe (`--record`)
 - Direct audio recording to WAV (`--wav-record`, no FFmpeg required)
 - Preferences dialog (Settings → Preferences…, Alt+P) saved to `~/.jnext/jnext.conf`; CLI flags always override
@@ -151,7 +152,7 @@ One line per feature. Details are in the user guide (`doc/user-guide`) and the d
 - GitHub Actions: CI (build, FUSE, unit, golden-screenshot regression) and a release workflow publishing packages on `v*` tags
 
 ## Debugger
-- Separate debugger window with full panel layout
+- Separate debugger window with full panel layout; follows the emulator window (Sticky debugger window, on by default, can be turned off)
 - CPU panel T-state counter: T-states since the last stop, or accumulated across stops
 - Panels: CPU registers, disassembly, memory hex editor, MMU, stack, call stack
 - Memory panel physical-page view: `Slot 0-7` show the page mapped in the slot, `Page...` shows any NR page
@@ -211,6 +212,8 @@ One line per feature. Details are in the user guide (`doc/user-guide`) and the d
 - Magic debug port: configurable 16-bit port logs writes as hex/dec/ascii
 - **Start under the debugger**: `--debugger FILE` starts paused where the program starts (NEX entry, a snapshot's PC, power-on with no file), in the debugger window or, with `--headless` and the SDL build, waiting for DeZog on DZRP port 11000 (or only the `--gdb-port` / `--zrcp-port` given); `--break-at ADDR|SYMBOL|file:line` runs to an address once instead
 - **Remote debugging over DZRP (DeZog)**: `--dzrp-port N` in every frontend, loopback-only unless `--debug-listen-address` says otherwise
+- **Debug another JNEXT**: the debugger window connects to a JNEXT started with `--dzrp-port` (Debug > Remote Target, `--remote-target tcp:HOST:PORT`): the Call Stack (frames walked from the stack), Step Out by return address and C variables (frames, locals, globals, writes) work on the remote, registers, memory, slots, NextREGs, sprites, breakpoints with conditions, watchpoints, Step Into / Over / Out and Run to Cursor; what DZRP cannot carry is greyed with the reason, and a lost link leaves the window frozen with Reconnect and Disconnect
+- **Debug a real Next**: the debugger window connects over WiFi to a Next running the dezogif_ng stub (Debug > Remote Target, `--remote-target tcp:ADDRESS:11000`), uploads a NEX and runs, stops, steps and sets breakpoints in RAM; what the stub cannot serve is greyed with the reason, and only Pause reaches a running program
 - **Remote debugging with z88dk-gdb**: `--gdb-port N` serves the GDB Remote Serial Protocol in every frontend
 - **Debugger scripts (`.jds`)**: rules on execution, memory, ports, NextREG writes, frames, interrupts, Copper and DMA with logging, stop, assert and snapshot actions
 - `--script FILE` loads a script (symbols from `--map FILE`); the exit status is the verdict in `--headless` and the SDL build

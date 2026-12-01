@@ -13,6 +13,8 @@
 #include <vector>
 #include <SDL3/SDL.h>
 #include "core/emulator_config.h"
+#include "core/sdcard_provisioner.h"   // GH #593: DownloadFn
+#include "core/update_check.h"          // GH #593
 #include "gui/app_config.h"
 #include "input/joy_assign.h"
 #include "gui/host_shortcuts.h"       // GH #403
@@ -26,10 +28,14 @@
 class Emulator;
 class EmulatorWidget;
 class MouseDispatcher;
+class UpdateChecker;
 class QTimer;
 class QMouseEvent;
 class QWheelEvent;
 class QFocusEvent;
+class QDragEnterEvent;
+class QDragMoveEvent;
+class QDropEvent;
 class PokDialog;
 #ifdef ENABLE_DEBUGGER
 class DebuggerManager;
@@ -280,6 +286,19 @@ public:
     }
     /// The real dialog: Open / Cancel, Cancel the default and the Esc button.
     bool confirm_desktop_open_dialog(const QString& path);
+
+    /// Files dropped on the window: what the user may do with them. Run It = File > Load (one file of a type JNEXT
+    /// loads); Copy = the SD card file manager, which holds them until the user opens a folder and clicks Copy Here.
+    enum class DropChoice { Run, Copy, Cancel };
+    using DropChoiceCallback = std::function<DropChoice(const QStringList& paths, bool can_run, bool can_copy)>;
+    void set_drop_choice_callback(DropChoiceCallback cb) { drop_choice_callback_ = std::move(cb); }
+    /// The real question: Run It (only when can_run), Copy to the SD Card... (only when can_copy), Cancel (default, Esc).
+    DropChoice drop_choice_dialog(const QStringList& paths, bool can_run, bool can_copy);
+    /// What a drop does, after the drag has finished (dropEvent defers to it). Public so a test can drive it.
+    void offer_drop(const QStringList& paths);
+    /// Run It is offered for exactly one regular file of a loadable type (the program, archive and POK tables).
+    static bool drop_can_run(const QStringList& paths);
+
     QString load_dialog_seed() const;
     /// GH #417 - the directory every file dialog that opens "where the last load was"
     /// starts in (Load, Open Tape, Open POK, Save to Tape): this session's value, else the
@@ -434,6 +453,9 @@ public:
 
     /// GH #422 stage 2 - the same for the Source tab's colour scheme (source_scheme_).
     void push_source_scheme();
+    /// GH #517 - the remote.* settings in effect (the command line's over the saved ones) for the debugger's
+    /// Remote Target dialog and --remote-target.
+    void push_remote_settings();
 
     /// Update status bar information.  Called once per second from the frame timer.
     /// Refresh the status bar. `fps` is the EMULATED frame rate (run_frame()
@@ -464,6 +486,15 @@ public:
     /// hungarian-ui - the sound part of `cfg` on the running machine: the gains and the channel
     /// settings, not the oversampling. Preferences' live sound, and part of apply_startup_config().
     void apply_audio_live(const AppConfigData& cfg);
+
+    /// GH #593 - looks for a newer release on a worker thread (never in the
+    /// constructor: main() starts it, when the setting is on). `fetch` and `url` are the
+    /// seams the tests replace.
+    void start_update_check(sdcard::DownloadFn fetch = sdcard::default_http_download,
+                            std::string url = update_check::check_url());
+    /// The worker's result: a strictly newer release shows a non-modal box, every
+    /// other outcome only a log line. Public so the UI suite can drive it.
+    void on_update_check_result(const update_check::Result& result);
 
     /// Access to the live, on-disk-backed preferences (Preferences dialog
     /// reads/writes through this).
@@ -518,6 +549,9 @@ protected:
     void wheelEvent(QWheelEvent* event) override;
     void changeEvent(QEvent* event) override;
     void closeEvent(QCloseEvent* event) override;
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragMoveEvent(QDragMoveEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
 #ifdef Q_OS_MACOS
     void showEvent(QShowEvent* event) override;   // GH #404: register with mac_fullscreen
 #endif
@@ -555,6 +589,7 @@ private:
     void on_scale(int halves);
     void on_fullscreen(bool checked);
     void on_about();
+    void on_user_guide();
 
     // Tape menu slots
     void on_tape_open();
@@ -681,6 +716,8 @@ private:
     /// open_from_desktop() is asking: the question's own event loop can
     /// deliver another desktop open, which must not stack a second question.
     bool desktop_open_asking_ = false;
+    DropChoiceCallback drop_choice_callback_;
+    bool drop_asking_ = false;   // offer_drop() is asking: a second drop must not stack a second question
     EspConfigCallback esp_config_callback_;
 
     // Kempston-mouse host adapter (G43). Mirrors SdlApp's wiring pattern;
@@ -811,6 +848,7 @@ private:
     QAction* go_back_sd_action_    = nullptr;
     QAction* delete_backup_action_ = nullptr;
     QAction* sd_manager_action_    = nullptr;   // GH #558: File > SD Card File Manager...
+    UpdateChecker*          update_checker_ = nullptr;   // GH #593: parented to the window
     QPointer<class SdManagerDialog> sd_dialog_;   // the file manager window (modeless, one instance), null while closed
     enum class CardOp { None, Upgrade, GoBack };
     CardOp   card_op_ = CardOp::None;           // set while the card is out for one of them
@@ -876,7 +914,14 @@ private:
     // the saved list; Preferences takes over). Not app_config_'s, for the same reason
     // as session_ below: a command-line list must never reach jnext.conf.
     QStringList source_dirs_;
+    struct RemoteSession_ {   // GH #517: remote.* IN EFFECT (what the dialog opens with)
+        std::string host = "127.0.0.1";
+        int port = 11000, connect_timeout_ms = 5000, response_timeout_ms = 2000;
+        QString program;
+    } remote_;
+    QMenu* debug_menu_ = nullptr;   // GH #517: the Debug menu, which Debug > Remote Target... joins
     SourceScheme source_scheme_ = SourceScheme::Auto;   // GH #422 stage 2: IN EFFECT (the command line's, else saved)
+    sdmanager::Style sd_manager_style_ = sdmanager::Style::Dual;   // GH #586: the SD card file manager's layout, IN EFFECT
 
     // GH #417 - the four paths/format settings this session reads LIVE, kept apart
     // from app_config_ so a command-line value (`--set paths.last_load_dir=...`)

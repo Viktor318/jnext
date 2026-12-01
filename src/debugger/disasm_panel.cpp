@@ -9,6 +9,8 @@
 #include <cstring>
 #include <cstdlib>
 #include <QPainter>
+#include <QToolTip>
+#include <QCursor>
 #include <QPaintEvent>
 #include <QMouseEvent>
 #include <QWheelEvent>
@@ -89,6 +91,7 @@ DisasmPanel::DisasmPanel(const jnext::dbg::Debugger* dbg, QWidget* parent)
 
     // Goto PC button — centers the view around current PC
     connect(goto_pc_btn_, &QPushButton::clicked, this, [this]() {
+        if (refuse_registers_()) return;   // no PC is known: nothing to go to
         if (dbg_) record_jump_(dbg_->registers().PC);   // GH #366: the button is a jump the user made
         activate_follow_pc();
     });
@@ -184,8 +187,11 @@ void DisasmPanel::toggle_breakpoint(uint16_t addr, int line)
         bps->remove(BreakpointModel::Execute, addr);
     else if (bps->exists(BreakpointModel::Execute, addr, space))
         bps->remove(BreakpointModel::Execute, addr, space);
-    else
+    else {
+        // epic #486 R1.3: adding needs the target to hold execute breakpoints; removing never did
+        if (refuse_(jnext::dbggate::Surface::ExecBp)) return;
         bps->add(BreakpointModel::Execute, addr);
+    }
     // The model's notification has already run. While PAUSED it
     // re-disassembled, so entries_ was rebuilt underneath us; hence the
     // bounds check. While RUNNING refresh() is a no-op by design, and this
@@ -196,6 +202,44 @@ void DisasmPanel::toggle_breakpoint(uint16_t addr, int line)
         entries_[line].breakpoint_live = bps->pc_marked_live(addr, space);
     }
     update();
+}
+
+bool DisasmPanel::refuse_(jnext::dbggate::Surface s)
+{
+    const auto missing = jnext::dbggate::first_missing(s, caps_.caps);
+    if (!missing) return false;
+    const QString tip = jnext::dbggate::unavailable_tooltip(caps_, *missing);
+    last_refusal_ = tip;   // not setToolTip(): that would stay on the whole panel for good
+    QToolTip::showText(QCursor::pos(), tip, this);
+    return true;
+}
+
+bool DisasmPanel::refuse_registers_()
+{
+    if (registers_known_()) return false;
+    const QString tip = jnext::dbggate::registers_unknown_tooltip(caps_);
+    last_refusal_ = tip;
+    QToolTip::showText(QCursor::pos(), tip, this);
+    return true;
+}
+
+bool DisasmPanel::follow_needs_registers_(int line) const
+{
+    if (registers_known_() || !dbg_ || line < 0 || line >= static_cast<int>(entries_.size())) return false;
+    const uint16_t at = entries_[line].line.addr;
+    return disasm_hint::follow_needs_registers(at, dbg_->memory_reader(), follow_data_reader(dbg_, at));
+}
+
+bool DisasmPanel::would_remove_(uint16_t addr, int line) const
+{
+    const BreakpointModel* bps = bp_model_.data();
+    if (!bps) return false;
+    const bool shown = line >= 0 && line < static_cast<int>(entries_.size()) &&
+                       entries_[line].line.addr == addr;
+    const jnext::dbg::MemSpace space = shown ? entries_[line].space
+                                     : dbg_  ? dbg_->source_page(addr)
+                                             : jnext::dbg::MemSpace::cpu();
+    return bps->pc_exists(addr) || bps->exists(BreakpointModel::Execute, addr, space);
 }
 
 void DisasmPanel::navigate_to_address(const QString& text)
@@ -268,6 +312,7 @@ bool DisasmPanel::go_forward()
 disasm_hint::Follow DisasmPanel::follow_of_line(int line) const
 {
     if (!dbg_ || !paused_ || line < 0 || line >= static_cast<int>(entries_.size())) return {};
+    if (follow_needs_registers_(line)) return {};   // the target would come from the zeros registers() returns
     const uint16_t at = entries_[line].line.addr;
     const Z80Registers r = dbg_->registers();
     const DisasmReadFn code = dbg_->memory_reader();
@@ -288,6 +333,7 @@ void DisasmPanel::follow()
 
 void DisasmPanel::follow_line(int line)
 {
+    if (follow_needs_registers_(line)) { refuse_registers_(); return; }
     const disasm_hint::Follow f = follow_of_line(line);
     if (f.kind == disasm_hint::Follow::Kind::Code) show_address(f.addr);
     else if (f.kind == disasm_hint::Follow::Kind::Data) emit show_in_memory_requested(f.addr);
@@ -350,6 +396,9 @@ void DisasmPanel::disassemble_from(uint16_t addr, int count)
     // moves nothing — not the +3 floating-bus latch Mmu::read() would.
     const DisasmReadFn read_fn = dbg_->memory_reader();   // INS-11: a peek
 
+    // No PC is known while the Core registers are invalid (registers() then returns zeros): no line is the current
+    // one and no transfer hint is drawn; the memory is still listed.
+    const bool pc_known = caps_.valid(jnext::dbg::RegisterValidity::Field::Core);
     uint16_t current_pc = dbg_->registers().PC;
     const BreakpointModel* bps = bp_model_.data();
     const auto sinfo = dbg_->mmu_slots();   // GH #360: the Mem column of the non-PC lines
@@ -357,15 +406,16 @@ void DisasmPanel::disassemble_from(uint16_t addr, int count)
     // GH #542 - where the PC instruction sends the PC; the operand route at the PC is the one
     // follow_data_reader() names. Computed even if the PC line is out of view: the destination
     // line is marked either way.
-    const disasm_hint::Transfer xfer = disasm_hint::pc_transfer(
-        dbg_->registers(), read_fn, follow_data_reader(dbg_, current_pc));
+    const disasm_hint::Transfer xfer = pc_known
+        ? disasm_hint::pc_transfer(dbg_->registers(), read_fn, follow_data_reader(dbg_, current_pc))
+        : disasm_hint::Transfer{};
 
     uint16_t cur = addr;
     for (int i = 0; i < count; ++i) {
         DisasmEntry entry;
         entry.line = disasm_one(cur, read_fn);
         entry.is_destination = xfer.taken && xfer.dir != disasm_hint::Transfer::Dir::Here && cur == xfer.target;
-        entry.is_current_pc = (cur == current_pc);
+        entry.is_current_pc = pc_known && (cur == current_pc);
         // GH #225 — two questions, not one: does a breakpoint EXIST here,
         // and can it fire? paintEvent draws a filled dot for the second and a
         // hollow ring for a breakpoint that is only the first.
@@ -486,6 +536,7 @@ void DisasmPanel::run_to_selected()
     // DebugState::run_to() here: DebuggerManager's handler carries the Task 60e
     // corruption gate and the four set_paused(false) calls, and a second
     // implementation of that would drift.
+    if (refuse_(jnext::dbggate::Surface::RunToCursor)) return;
     emit run_to_requested(selected_address());
 }
 
@@ -662,7 +713,7 @@ void DisasmPanel::paintEvent(QPaintEvent* /*event*/)
     int header_y = paint_y_offset_ - 4;
     // GH #448: Mem, Addr, BP column, [Label], mnemonic, bytes, [; comment].
     const int bp_x = breakpoint_x();
-    painter.drawText(LEFT_MARGIN, header_y, tr("Mem"));   // GH #360
+    painter.drawText(LEFT_MARGIN, header_y, mem_header());   // GH #360
     painter.drawText(LEFT_MARGIN + MEM_WIDTH, header_y, tr("Addr"));
     painter.drawText(bp_x + 2, header_y, "BP");
     const bool label_col = label_column_shown();   // GH #387
@@ -972,6 +1023,7 @@ void DisasmPanel::keyPressEvent(QKeyEvent* event)
     case Qt::Key_Return:
     case Qt::Key_Enter:
         if (selected_line_ >= 0 && selected_line_ < static_cast<int>(entries_.size())) {
+            if (refuse_(jnext::dbggate::Surface::RunToCursor)) { event->accept(); break; }
             emit run_to_requested(entries_[selected_line_].line.addr);
         }
         event->accept();
@@ -1082,11 +1134,22 @@ void DisasmPanel::contextMenuEvent(QContextMenuEvent* event)
     connect(toggle_bp, &QAction::triggered, this, [this, addr, line]() {
         toggle_breakpoint(addr, line);   // same as the gutter click
     });
+    menu.setToolTipsVisible(true);
+    // epic #486 R1.3: greyed when it would add a breakpoint the target cannot hold (removing is allowed)
+    if (const auto m = jnext::dbggate::first_missing(jnext::dbggate::Surface::ExecBp, caps_.caps);
+        m && !would_remove_(addr, line)) {
+        toggle_bp->setEnabled(false);
+        toggle_bp->setToolTip(jnext::dbggate::unavailable_tooltip(caps_, *m));
+    }
 
     auto* run_to = menu.addAction(tr("Run to Here"));
     connect(run_to, &QAction::triggered, this, [this, addr]() {
         emit run_to_requested(addr);
     });
+    if (const auto m = jnext::dbggate::first_missing(jnext::dbggate::Surface::RunToCursor, caps_.caps)) {
+        run_to->setEnabled(false);
+        run_to->setToolTip(jnext::dbggate::unavailable_tooltip(caps_, *m));
+    }
 
     // GH #366 - Follow: the line's branch target, or its memory operand in the Memory panel.
     {
@@ -1095,6 +1158,7 @@ void DisasmPanel::contextMenuEvent(QContextMenuEvent* event)
         menu.setToolTipsVisible(true);
         if (f.kind == disasm_hint::Follow::Kind::None) {
             follow_act->setEnabled(false);
+            if (follow_needs_registers_(line)) follow_act->setToolTip(jnext::dbggate::registers_unknown_tooltip(caps_));
         } else {
             const QString a = QString::asprintf("$%04X", f.addr);
             follow_act->setToolTip(f.kind == disasm_hint::Follow::Kind::Code ? a : tr("%1 in Memory").arg(a));
@@ -1147,9 +1211,9 @@ void DisasmPanel::contextMenuEvent(QContextMenuEvent* event)
         {"HL", "(HL)", regs.HL}, {"DE", "(DE)", regs.DE}, {"BC", "(BC)", regs.BC},
         {"IX", "(IX", regs.IX}, {"IY", "(IY", regs.IY}, {"SP", "(SP)", regs.SP}
     };
-    for (const auto& rp : reg_pairs)
-        if (std::strstr(mnem, rp.pattern)) ops.regs.push_back({rp.name, rp.val});
-    add_operand_actions(menu, this, ops, watch_panel_, bp_model_.data());
+    for (const auto& rp : reg_pairs)   // a register's value is only offered when the registers are known
+        if (registers_known_() && std::strstr(mnem, rp.pattern)) ops.regs.push_back({rp.name, rp.val});
+    add_operand_actions(menu, this, ops, watch_panel_, bp_model_.data(), caps_);
 
     menu.exec(event->globalPos());
 }
@@ -1273,4 +1337,11 @@ QSize DisasmPanel::sizeHint() const
 {
     return QSize(GUTTER_WIDTH + ADDR_WIDTH + BYTES_WIDTH + 200,
                  20 * LINE_HEIGHT + paint_y_offset_);
+}
+
+// Epic #486: the Mem column names the memory a line was fetched from, overlays included. A target that sends
+// the slot's page alone (no FetchOverlays) names the MMU mapping only, and the header says so.
+QString DisasmPanel::mem_header() const
+{
+    return caps_.missing(jnext::dbggate::Surface::FetchLabel) ? tr("MMU only") : tr("Mem");
 }

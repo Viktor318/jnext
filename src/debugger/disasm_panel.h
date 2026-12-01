@@ -16,6 +16,7 @@
 #include "debug/events.h"
 #include "debug/long_address.h"
 #include "debugger/breakpoint_glyph.h"
+#include "debugger/capability_gate.h"
 #include "debugger/nav_history.h"
 
 class QAction;
@@ -61,6 +62,36 @@ public:
     /// With no caret, selected_address() is the PC, so this runs a full lap —
     /// the same thing "Run to Here" on the current line has always done.
     void run_to_selected();
+
+    /// Epic #486 R1.3 - what the target can do: without ExecuteBreakpoints a click that would ADD a
+    /// breakpoint is refused with the reason (removing one stays allowed); without RunToCursor Enter,
+    /// Run to Here and run_to_selected() are refused the same way.
+    void set_capabilities(const jnext::dbggate::CapabilityView& view) {
+        // the PC line and its hint follow the Core validity: a change of it alone is not a new stop, so redraw here
+        const bool core_changed = caps_.valid(jnext::dbg::RegisterValidity::Field::Core) !=
+                                  view.valid(jnext::dbg::RegisterValidity::Field::Core);
+        caps_ = view;
+        if (core_changed && dbg_) refresh();
+        update();
+    }
+
+    /// Test seam: how many of the listed lines are marked as the PC line, as a transfer destination, or carry a hint.
+    struct Marks { int pc = 0; int destination = 0; int hint = 0; };
+    Marks marks_for_test() const {
+        Marks m;
+        for (const DisasmEntry& e : entries_) {
+            m.pc += e.is_current_pc ? 1 : 0;
+            m.destination += e.is_destination ? 1 : 0;
+            m.hint += (!e.hint.empty() || e.xfer.taken) ? 1 : 0;
+        }
+        return m;
+    }
+
+    /// The tooltip text of the last refusal (a click, Enter or Run to Here the target cannot do).
+    const QString& last_refusal() const { return last_refusal_; }
+
+    /// The Mem column header: "Mem", or "MMU only" when the target lacks FetchOverlays.
+    QString mem_header() const;
 
     /// GH #423 - centre the view on `addr` and select that line (the caret, so
     /// Run to Cursor and a copy act on it): the Source tab's "Show in Disassembly".
@@ -342,6 +373,17 @@ private:
     WatchPanel* watch_panel_ = nullptr;
 
     QPointer<BreakpointModel> bp_model_;
+
+    jnext::dbggate::CapabilityView caps_;
+    /// The Core registers are not known (registers() returns zeros): the register-dependent paths refuse, with the reason.
+    bool registers_known_() const { return caps_.valid(jnext::dbg::RegisterValidity::Field::Core); }
+    bool refuse_registers_();
+    bool follow_needs_registers_(int line) const;
+    QString last_refusal_;
+    /// True (after saying why, in a tooltip at the cursor) when `s` is missing on the target.
+    bool refuse_(jnext::dbggate::Surface s);
+    /// Would a toggle at `addr` / `line` remove a breakpoint (as against add one)?
+    bool would_remove_(uint16_t addr, int line) const;
 
     jnext::NavHistory<Loc> history_;   // GH #366
 };

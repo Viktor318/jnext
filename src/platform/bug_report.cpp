@@ -358,6 +358,7 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::StartupFastBootSeconds:
         case K::StartupFastBootHideScreen:
         case K::StartupLanguage:
+        case K::StartupCheckForUpdates:
         case K::AudioGainDb:
         case K::AudioGainBeeperDb:
         case K::AudioGainAy0Db:
@@ -389,6 +390,10 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::InputWindowsLayout:
         case K::InputAltDigitCapsShift:
         case K::SourceColourScheme:
+        case K::RemotePort:
+        case K::RemoteConnectTimeoutMs:
+        case K::RemoteResponseTimeoutMs:
+        case K::SdManagerStyle:
         case K::EspEnabled:
         case K::NextpiEnabled:
         case K::NextpiRelease:
@@ -411,6 +416,8 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::InputJoy1DeviceName:
         case K::InputJoy2DeviceName:
         case K::EspAllowedHosts:
+        case K::RemoteHost:         // names a machine
+        case K::RemoteProgram:      // a path
         case K::NextpiDir:
         case K::NextpiQemuBinary:
         case K::NextpiAudio:        // empty, a mode, or `wav:FILE`

@@ -60,6 +60,7 @@ is easy to get wrong and jnext did:
 | nextpi-sandbox — the QEMU `raspi0` set-up (kernel command line, USB audio) jnext's launcher follows | <https://github.com/vmorilla/nextpi-sandbox> |
 | Wireshark extcap — the named-pipe server (`CreateNamedPipe`, duplex, byte mode) a child opens with `fopen("wb")` on Windows; the precedent for the Pi audio pipe (GH #331) | <https://gitlab.com/wireshark/wireshark/-/blob/master/extcap.c> |
 | QEMU for Windows — builds `qemu-system-arm.exe` that the Windows NextPi launcher runs (install hint, GH #316) | <https://qemu.weilnetz.de/w64/> |
+| QEMU for Windows, the index with both installers: `w64` (Intel/AMD PCs) and `aarch64` (Windows on ARM PCs) (GH #593) | <https://qemu.weilnetz.de/> |
 | QEMU Raspberry Pi boards: the implemented and missing devices of `raspi0` (SPI controller implemented) | <https://www.qemu.org/docs/master/system/arm/raspi.html> |
 | QEMU's BCM2835 SPI0 model, `hw/ssi/bcm2835_spi.c`: polled and interrupt transfers; DMA and LoSSI unimplemented | <https://gitlab.com/qemu-project/qemu/-/blob/master/hw/ssi/bcm2835_spi.c> |
 | heise on QEMU 9.0: SPI and I2C controllers added for every Raspberry Pi model | <https://heise.de/-9697761> |
@@ -79,6 +80,17 @@ Cited by tool, version and file path in [SOURCE-LEVEL-DEBUGGING.md](design/SOURC
 | Ghidra - `Ghidra/Extensions/Jython/ghidra_scripts/ImportSymbolsScript.py`, the symbol import that the ghidra export targets | <https://github.com/NationalSecurityAgency/ghidra> |
 | SkoolKit 10.1 source distribution, the test-time reader of the control-file export (`skoolkit/ctlparser.py`, `sna2skool.py`, `skool2ctl.py`, `skool2asm.py`; sha256 `e71f0bac...2383`, pinned in `test/provision-skoolkit.sh`; GH #389) | <https://pypi.org/project/skoolkit/10.1/> |
 | Ghidra 12.2 release, the test-time reader of the symbol export (`ImportSymbolsScript.py` and `support/analyzeHeadlessREADME.html` of the release, run headless; `ChangeHistory.md` GP-6754: since 12.1 Jython is an extension; sha256 `2c2cd776...e67`, pinned in `test/provision-ghidra.sh`; GH #389) | <https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build> |
+
+## Remote debugging (DZRP)
+
+| Reference | URL |
+|-----------|-----|
+| DZRP specification, `design/DeZogProtocol.md` (DZRP 2.2.0) | <https://github.com/maziac/DeZog/blob/main/design/DeZogProtocol.md> |
+| DeZog's simple mode, `src/remotes/dzrptransport/dzrpsimplemode.ts` | <https://github.com/maziac/DeZog/blob/main/src/remotes/dzrptransport/dzrpsimplemode.ts> |
+| dezogif_ng (the Next-side stub, WiFi build) | <https://github.com/jorgegv/dezogif_ng> |
+| maziac's dezogif (its upstream) | <https://github.com/maziac/dezogif> |
+| DeZog's NEX upload (`loadBinNex` in `src/remotes/dzrp/dzrpremote.ts`): the sequence the program upload follows | <https://github.com/maziac/DeZog/blob/main/src/remotes/dzrp/dzrpremote.ts> |
+| dezogif_ng at commit `2b19ddbeeed5e29e658d3dcc45f89745a474805b` (build 00.27, MIT), the debug stub whose WiFi ROM is vendored as the test fixture `test/fixtures/dezogif_ng/` (GH #524) | <https://github.com/jorgegv/dezogif_ng/tree/2b19ddbeeed5e29e658d3dcc45f89745a474805b> |
 
 ## Emulators used as oracles / comparison
 
@@ -131,3 +143,6 @@ still has the fact if the page disappears.
 | Reference | URL |
 |---|---|
 | The JNext project site, the target of the "JNext" attribution link of the web player (GH #563) | <https://www.jnext.es> |
+| The online user guide, the target of Help > User Guide (GH #593) | <https://www.jnext.es/user-guide/> |
+| The JNext releases page, the target of the new-version dialog (GH #593) | <https://github.com/jorgegv/jnext/releases> |
+| GitHub's latest-release API, what the new-version check reads; it never returns a draft or a pre-release (GH #593) | <https://api.github.com/repos/jorgegv/jnext/releases/latest> |

@@ -49,6 +49,12 @@ void CallStackPanel::create_ui() {
     note_->setObjectName("callStackNote");
     note_->setWordWrap(true);
     note_->setVisible(false);
+    header_ = new QLabel(this);
+    header_->setObjectName("callStackCapability");
+    header_->setTextFormat(Qt::PlainText);
+    header_->setWordWrap(true);
+    header_->setVisible(false);
+    layout->addWidget(header_);
     layout->addWidget(note_);
     layout->addWidget(table_);
 
@@ -56,6 +62,26 @@ void CallStackPanel::create_ui() {
     connect(table_, &QTableWidget::currentCellChanged, this, [this](int row, int, int, int) {
         if (!programmatic_ && row >= 0) emit call_selected(row);
     });
+}
+
+void CallStackPanel::set_capabilities(const jnext::dbggate::CapabilityView& view) {
+    const auto miss = jnext::dbggate::first_missing(jnext::dbggate::Surface::CallStackView, view.caps);
+    // A target that cannot track calls but can be read (a remote one) gets the frames walked from its stack at each stop (R3.4):
+    // the table is shown, the header keeps the capability reason, and the note says the frames are rebuilt at this stop.
+    const bool walked = miss.has_value() && view.has(jnext::dbg::Capability::Memory);
+    // No SP or PC is known (the Core registers are invalid): the backend walks no frames, and the header says why.
+    const bool no_core = !view.valid(jnext::dbg::RegisterValidity::Field::Core);
+    if (no_core)    header_->setText(jnext::dbggate::registers_unknown_reason(view));
+    else if (miss)  header_->setText(jnext::dbggate::unavailable_text(view, *miss));
+    else            header_->clear();
+    header_->setVisible(miss.has_value() || no_core);
+    const bool core_changed = core_known_ != !no_core;
+    core_known_ = !no_core;
+    if (core_changed && dbg_) refresh();
+    note_->setText(walked ? tr("Frames marked * were rebuilt from the stack at this stop (call stack reconstructed on a remote target): interrupts are missing, and stale stack data "
+                               "can look like a call.")
+                          : tr("Frames marked * were rebuilt from the stack when call tracking started: "
+                               "interrupts are missing, and stale stack data can look like a call."));
 }
 
 void CallStackPanel::select_row(int row) {

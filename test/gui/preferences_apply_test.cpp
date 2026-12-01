@@ -53,8 +53,10 @@
 #include <functional>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QTabWidget>
 #include <QDialogButtonBox>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QDialog>
 #include <QTimer>
 #include <QMenu>
@@ -2050,6 +2052,174 @@ void test_apply_button_state()
           std::to_string(on1) + std::to_string(off1) + std::to_string(still) + std::to_string(on2) + std::to_string(off2));
 }
 
+// PA-41: GH #517 - the Remote target values ride through an untouched dialog (a persisted field with
+// no control would be wiped by collect(), in a build without the Debugger tab above all); where the
+// controls exist, the values they hold are the ones the dialog was given, and an edit comes back.
+// Oracle: the plan's PA-41; the dialog's own collect().
+void test_remote_target_passthrough()
+{
+    AppConfigData initial;
+    initial.remote_host = "::1";
+    initial.remote_port = 2222;   // off the spins' range minimums: a constructor that never fills them is seen
+    initial.remote_connect_timeout_ms = 3000;
+    initial.remote_response_timeout_ms = 60000;
+    initial.remote_program = QStringLiteral("/p/prog.nex");
+    PreferencesDialog dlg(initial);
+    AppConfigData got;
+    bool emitted = false;
+    QObject::connect(&dlg, &PreferencesDialog::apply_requested,
+                     [&](const AppConfigData& cfg) { emitted = true; got = cfg; });
+    auto* buttons = dlg.findChild<QDialogButtonBox*>();
+    auto* apply = buttons ? buttons->button(QDialogButtonBox::Apply) : nullptr;
+    if (buttons) buttons->button(QDialogButtonBox::Ok)->click();   // hungarian-ui: Apply is greyed here
+    const bool kept = emitted && got.remote_host == "::1" && got.remote_port == 2222 &&
+                      got.remote_connect_timeout_ms == 3000 && got.remote_response_timeout_ms == 60000 &&
+                      got.remote_program == QLatin1String("/p/prog.nex");
+
+    // With the controls (a debugger build): filled from the config, and an edit is collected.
+    bool edited = true;
+    if (auto* host = dlg.findChild<QLineEdit*>(QStringLiteral("remoteHostEdit"))) {
+        auto* port = dlg.findChild<QSpinBox*>(QStringLiteral("remotePortSpin"));
+        auto* ct = dlg.findChild<QSpinBox*>(QStringLiteral("remoteConnectTimeoutSpin"));
+        auto* rt = dlg.findChild<QSpinBox*>(QStringLiteral("remoteResponseTimeoutSpin"));
+        auto* prog = dlg.findChild<QLineEdit*>(QStringLiteral("remoteProgramEdit"));
+        edited = port && ct && rt && prog && prog->text() == QLatin1String("/p/prog.nex") && host->text() == QLatin1String("::1") && port->value() == 2222 &&
+                 ct->value() == 3000 && rt->value() == 60000;
+        if (edited) {
+            host->setText(QStringLiteral(" my-next.local "));
+            port->setValue(65535);
+            ct->setValue(60000);
+            rt->setValue(100);
+            prog->setText(QStringLiteral("/q/other.nex"));
+            emitted = false;
+            apply->click();
+            edited = emitted && got.remote_host == "my-next.local" && got.remote_port == 65535 &&
+                     got.remote_connect_timeout_ms == 60000 && got.remote_response_timeout_ms == 100 &&
+                     got.remote_program == QLatin1String("/q/other.nex");
+        }
+    }
+    check("PA-41", "an untouched Apply emits the four Remote target values it was given, and where the controls exist they hold "
+                   "them and an edit (host trimmed) is collected",
+          kept && edited,
+          "kept=" + std::to_string(kept) + " edited=" + std::to_string(edited) + " host=" + got.remote_host);
+}
+
+// PA-42: GH #517 - an invalid Remote target host is refused on OK and on Apply, with a message naming
+// the host and the reason; nothing is emitted and the dialog stays open. Where the control does not
+// exist (a build without the Debugger tab) there is nothing to refuse and the row holds trivially.
+// Oracle: remote::valid_link_host's grammar (RLK-URI-03); the modal is closed by a timer through
+// QApplication::activeModalWidget(), as PA-35 does for the Preferences dialog itself.
+void test_remote_host_refused()
+{
+    AppConfigData initial;
+    PreferencesDialog dlg(initial);
+    dlg.show();
+    auto* host = dlg.findChild<QLineEdit*>(QStringLiteral("remoteHostEdit"));
+    bool ok = true;
+    std::string why;
+    if (host) {
+        int emitted = 0;
+        QObject::connect(&dlg, &PreferencesDialog::apply_requested, [&](const AppConfigData&) { ++emitted; });
+        auto* buttons = dlg.findChild<QDialogButtonBox*>();
+        for (QDialogButtonBox::StandardButton b : {QDialogButtonBox::Apply, QDialogButtonBox::Ok}) {
+            host->setText(QStringLiteral("a b"));
+            QString text;
+            QTimer::singleShot(200, [&]() {
+                if (auto* m = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                    text = m->text();
+                    m->close();
+                }
+            });
+            buttons->button(b)->click();
+            if (emitted != 0 || !text.contains(QLatin1String("a b")) ||
+                !text.contains(QLatin1String("invalid character")) || !dlg.isVisible()) {
+                ok = false;
+                why += " refused-case" + std::to_string(static_cast<int>(b)) + " emitted=" +
+                       std::to_string(emitted) + " text=" + text.toStdString();
+            }
+        }
+        // A valid host goes through on Apply.
+        host->setText(QStringLiteral("my-next.local"));
+        buttons->button(QDialogButtonBox::Apply)->click();
+        if (emitted != 1) { ok = false; why += " valid-not-emitted"; }
+    }
+    check("PA-42", "an invalid Remote target host is refused on Apply and on OK with a message naming it and the reason, "
+                   "nothing is emitted and the dialog stays open; a valid host is emitted",
+          ok, why);
+}
+
+// PA-43: GH #586 - the User Interface tab's "SD card file manager style" combo offers exactly Dual pane and Single pane, starts
+// from the saved value, an untouched Apply carries it through, and the edit comes back.
+// Oracle: the owner's decision on the issue (two styles, saved between runs); the dialog's own collect().
+void test_sd_manager_style_control()
+{
+    AppConfigData initial;
+    initial.sdmanager_style = sdmanager::Style::Single;
+    PreferencesDialog dlg(initial);
+    auto* combo = dlg.findChild<QComboBox*>(QStringLiteral("sdManagerStyleCombo"));
+    auto* tabs = dlg.findChild<QTabWidget*>();
+    const bool on_ui_tab = combo && tabs && tabs->tabText(tabs->indexOf(combo->parentWidget())) == QStringLiteral("User Interface");
+    const bool items = on_ui_tab && combo->count() == 2 && combo->itemText(0) == QStringLiteral("Dual pane") &&
+                       combo->itemText(1) == QStringLiteral("Single pane");
+    const bool filled = combo && static_cast<sdmanager::Style>(combo->currentData().toInt()) == sdmanager::Style::Single;
+    bool kept = false, edited = false;
+    if (combo) {
+        AppConfigData got;
+        bool emitted = false;
+        QObject::connect(&dlg, &PreferencesDialog::apply_requested,
+                         [&](const AppConfigData& cfg) { emitted = true; got = cfg; });
+        auto* buttons = dlg.findChild<QDialogButtonBox*>();
+        auto* apply = buttons ? buttons->button(QDialogButtonBox::Apply) : nullptr;
+        if (apply) {
+            buttons->button(QDialogButtonBox::Ok)->click();   // hungarian-ui: Apply is greyed here
+            kept = emitted && got.sdmanager_style == sdmanager::Style::Single;
+            emitted = false;
+            combo->setCurrentIndex(combo->findData(static_cast<int>(sdmanager::Style::Dual)));
+            apply->click();
+            edited = emitted && got.sdmanager_style == sdmanager::Style::Dual;
+        }
+    }
+    check("PA-43", "the User Interface tab has the SD card file manager style combo with exactly Dual pane and Single pane, starting from the saved value (Single); an untouched Apply carries Single through and the edit (Dual) comes back",
+          items && filled && kept && edited,
+          std::string("combo=") + (combo ? "yes" : "no") + " items=" + std::to_string(items) + " filled=" + std::to_string(filled) +
+          " kept=" + std::to_string(kept) + " edited=" + std::to_string(edited));
+}
+
+// PA-44: GH #593 - the User Interface tab's "Check for new versions at start-up" check box starts from the saved value (false),
+// an untouched Apply carries false through, and ticking it comes back true.
+// Oracle: the owner's decision on the issue (a Preferences checkbox, on by default); the dialog's own collect().
+void test_check_for_updates_control()
+{
+    AppConfigData initial;
+    initial.check_for_updates = false;
+    PreferencesDialog dlg(initial);
+    auto* box = dlg.findChild<QCheckBox*>(QStringLiteral("checkForUpdatesCheck"));
+    auto* tabs = dlg.findChild<QTabWidget*>();
+    const bool on_ui_tab = box && tabs && tabs->tabText(tabs->indexOf(box->parentWidget())) == QStringLiteral("User Interface");
+    const bool filled = box && !box->isChecked() && box->text() == QStringLiteral("Check for new versions at start-up");
+    bool kept = false, ticked = false;
+    if (box) {
+        AppConfigData got;
+        bool emitted = false;
+        QObject::connect(&dlg, &PreferencesDialog::apply_requested,
+                         [&](const AppConfigData& cfg) { emitted = true; got = cfg; });
+        auto* buttons = dlg.findChild<QDialogButtonBox*>();
+        auto* apply = buttons ? buttons->button(QDialogButtonBox::Apply) : nullptr;
+        if (apply) {
+            buttons->button(QDialogButtonBox::Ok)->click();   // hungarian-ui: Apply is greyed here
+            kept = emitted && !got.check_for_updates;
+            emitted = false;
+            box->setChecked(true);
+            apply->click();
+            ticked = emitted && got.check_for_updates;
+        }
+    }
+    check("PA-44", "the User Interface tab has the Check for new versions at start-up check box, starting from the saved value (false); an untouched Apply carries false and ticking it comes back true",
+          on_ui_tab && filled && kept && ticked,
+          std::string("box=") + (box ? "yes" : "no") + " tab=" + std::to_string(on_ui_tab) + " filled=" + std::to_string(filled) +
+          " kept=" + std::to_string(kept) + " ticked=" + std::to_string(ticked));
+}
+
 int main(int argc, char** argv)
 {
     qputenv("QT_QPA_PLATFORM", "offscreen");
@@ -2090,6 +2260,10 @@ int main(int argc, char** argv)
     test_cpu_speed_only_when_changed();
     test_cpu_speed_saved_non_default();
     test_fast_boot_hide_control();
+    test_remote_target_passthrough();
+    test_remote_host_refused();
+    test_sd_manager_style_control();
+    test_check_for_updates_control();
 
     std::printf("Total: %4d  Passed: %4d  Failed: %4d  Skipped: %4d\n",
                 g_total, g_pass, g_fail, 0);

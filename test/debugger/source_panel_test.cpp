@@ -30,6 +30,7 @@
 // Run: ./build/test/debugger_source_panel_test
 // ===========================================================================
 
+#include "put_on_show.h"
 #include "core/emulator.h"
 #include "core/emulator_config.h"
 #include "core/saveable.h"
@@ -2224,6 +2225,7 @@ void test_source_map_lifetime() {
         fx.backend->pause(jnext::dbg::CLIENT_NONE);
         const auto rr = fx.backend->rewind_to_frame(jnext::dbg::CLIENT_NONE, before);
         CallStackPanel* cs = fx.dbg()->callstack_panel();
+        if (cs) put_on_show(fx.dbg(), cs);   // a tab that is not on show is not refreshed at a stop (GH #591)
         if (cs) cs->set_paused(true);
         fx.mgr->refresh_panels();
         check("QSRC-61", "a panel holding the symbol table shows no symbol of a program that has "
@@ -7060,6 +7062,31 @@ void test_source_sync() {
         check("QSRC-448", "a Source-linked Disassembly row is tinted left of the BP column and right of it, and the "
                           "BP column's own pixel on that row equals an unlinked row's (never tinted)",
               tinted && bare, "tinted=" + std::to_string(tinted) + " bare=" + std::to_string(bare));
+    }
+    for (int running = 0; running < 2; ++running) {   // QSRC-449 / QSRC-450: a program landing re-centres the Disassembly on a paused machine only
+        Fixture fx;
+        Z80Registers r = fx.emu.cpu().get_registers();
+        r.PC = 0x0000;
+        fx.emu.cpu().set_registers(r);
+        fx.enable();
+        DisasmPanel* dp = fx.dbg()->disasm_panel();
+        if (running) fx.mgr->on_run();
+        const uint16_t before = dp->view_address();
+        r.PC = 0x8000;   // the local load's order (qt_app.cpp pre_frames): the PC is set, then the sidecars are reported
+        fx.emu.cpu().set_registers(r);
+        fx.mgr->report_sidecars(jnext::dbg::Debugger::SidecarLoad{});
+        const uint16_t after = dp->view_address();
+        if (!running) {
+            dp->activate_follow_pc();
+            const uint16_t go_to_pc = dp->view_address();
+            check("QSRC-449", "a program landing (PC $0000 -> $8000, no pause edge) in a paused machine re-centres the Disassembly: its view equals Go to PC's "
+                              "and is not the old one",
+                  after == go_to_pc && after != before,
+                  "before=" + std::to_string(before) + " after=" + std::to_string(after) + " goto=" + std::to_string(go_to_pc));
+        } else {
+            check("QSRC-450", "the same landing while the machine runs leaves the Disassembly view where it was",
+                  after == before, "before=" + std::to_string(before) + " after=" + std::to_string(after));
+        }
     }
     {   // QSRC-179: a multi-line selection, and a line any of whose locations is the address
         Fixture fx;

@@ -11,6 +11,8 @@
 #include "core/nextpi_provisioner.h"
 #include "peripheral/esp_host_policy.h"
 #include "debug/source_search.h"   // GH #420
+#include "platform/config_keys.h"
+#include "remote/client_link.h"
 #include <QMessageBox>
 
 #include <QComboBox>
@@ -19,6 +21,7 @@
 #include <QCheckBox>
 #include <QLineEdit>
 #include <QPlainTextEdit>
+#include <QGroupBox>
 #include <QLabel>
 #include <QPushButton>
 #include <QFormLayout>
@@ -89,6 +92,8 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     : QDialog(parent), joy_devices_(joy_devices),
       source_dirs_saved_(current.source_dirs),
       source_scheme_(current.source_scheme),
+      remote_saved_{current.remote_host, current.remote_port, current.remote_connect_timeout_ms,
+                    current.remote_response_timeout_ms, current.remote_program},
       debug_keys_(current.debug_keys),
       recent_files_(current.recent_files),
       crt_filter_saved_(current.crt_filter),
@@ -113,6 +118,7 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     tabs->addTab(build_network_tab(), tr("Network"));
     tabs->addTab(build_nextpi_tab(), tr("NextPi"));
     tabs->addTab(build_paths_tab(), tr("Paths"));
+    tabs->addTab(build_user_interface_tab(), tr("User Interface"));
 #ifdef ENABLE_DEBUGGER
     tabs->addTab(build_debugger_tab(), tr("Debugger"));
     tabs->addTab(build_debug_keys_tab(key_issues), tr("Debugger Keys"));
@@ -185,11 +191,20 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     last_load_dir_edit_->setText(current.last_load_dir);
     sd_card_path_edit_->setText(current.sd_card_path);
     sd_card2_path_edit_->setText(current.sd_card2_path);
+    sd_manager_style_combo_->setCurrentIndex(sd_manager_style_combo_->findData(static_cast<int>(current.sdmanager_style)));
+    check_for_updates_check_->setChecked(current.check_for_updates);
     screenshot_dir_edit_->setText(current.screenshot_dir);
     if (source_dirs_edit_) source_dirs_edit_->setPlainText(current.source_dirs.join(QLatin1Char('\n')));
     if (source_scheme_combo_)
         source_scheme_combo_->setCurrentIndex(
             source_scheme_combo_->findData(static_cast<int>(current.source_scheme)));
+    if (remote_host_edit_) {
+        remote_host_edit_->setText(QString::fromStdString(current.remote_host));
+        remote_port_spin_->setValue(current.remote_port);
+        remote_connect_timeout_spin_->setValue(current.remote_connect_timeout_ms);
+        remote_response_timeout_spin_->setValue(current.remote_response_timeout_ms);
+        remote_program_edit_->setText(current.remote_program);
+    }
     quick_screenshot_dir_edit_->setText(current.quick_screenshot_dir);
     quick_screenshot_fmt_combo_->setCurrentIndex(
         quick_screenshot_fmt_combo_->findData(
@@ -199,14 +214,14 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     auto* buttons = new QDialogButtonBox(
         QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply, this);
     connect(buttons, &QDialogButtonBox::accepted, this, [this]() {
-        if (!source_dirs_ok()) return;
+        if (!source_dirs_ok() || !remote_host_ok()) return;
         emit apply_requested(collect());
         accept();
     });
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     apply_button_ = buttons->button(QDialogButtonBox::Apply);
     connect(apply_button_, &QPushButton::clicked, this, [this]() {
-        if (!source_dirs_ok()) return;
+        if (!source_dirs_ok() || !remote_host_ok()) return;
         const AppConfigData cfg = collect();
         emit apply_requested(cfg);
         audio_applied_ = cfg;
@@ -916,6 +931,42 @@ QWidget* PreferencesDialog::build_nextpi_tab() {
     return tab;
 }
 
+// GH #586 - User Interface: how the windows of the emulator are laid out.
+QWidget* PreferencesDialog::build_user_interface_tab() {
+    auto* tab = new QWidget(this);
+    auto* form = new QFormLayout(tab);
+    // GH #586 - the SD card file manager's layout; an open window follows Apply.
+    sd_manager_style_combo_ = new QComboBox(tab);
+    sd_manager_style_combo_->setObjectName(QStringLiteral("sdManagerStyleCombo"));
+    sd_manager_style_combo_->setToolTip(
+        tr("Dual pane shows the card beside a folder of your computer. Single pane shows only the card: "
+           "drag files to and from your file browser. --set sdcard_manager.style=dual|single sets it for one run."));
+    sd_manager_style_combo_->addItem(tr("Dual pane"), static_cast<int>(sdmanager::Style::Dual));
+    sd_manager_style_combo_->addItem(tr("Single pane"), static_cast<int>(sdmanager::Style::Single));
+    form->addRow(tr("SD card file manager style:"), sd_manager_style_combo_);
+    // GH #593 - the new-version check; read at the next start.
+    check_for_updates_check_ = new QCheckBox(tr("Check for new versions at start-up"), tab);
+    check_for_updates_check_->setObjectName(QStringLiteral("checkForUpdatesCheck"));
+    check_for_updates_check_->setToolTip(
+        tr("When JNEXT starts, ask GitHub for the newest release and say so if it is newer than this one. "
+           "Nothing is sent but the request itself. Takes effect at the next start. "
+           "--set startup.check_for_updates=true|false sets it for one run."));
+    form->addRow(QString(), check_for_updates_check_);
+#ifdef ENABLE_DEBUGGER
+    // The debugger window follows the emulator window (the debugger's own Window > Attach to emulator window).
+    sticky_debugger_check_ = new QCheckBox(tr("Sticky debugger window"), tab);
+    sticky_debugger_check_->setObjectName(QStringLiteral("stickyDebuggerCheck"));
+    sticky_debugger_check_->setChecked(true);
+    sticky_debugger_check_->setToolTip(
+        tr("The debugger window follows the emulator window when you move or resize it. "
+           "The same setting as the debugger's Window > Attach to Emulator Window. "
+           "--set debugger.attached=true|false sets it for one run. "
+           "No effect on Wayland, where an application cannot place its own windows."));
+    form->addRow(sticky_debugger_check_);
+#endif
+    return tab;
+}
+
 QWidget* PreferencesDialog::build_paths_tab() {
     auto* tab = new QWidget(this);
     auto* form = new QFormLayout(tab);
@@ -1111,6 +1162,19 @@ void PreferencesDialog::update_apply_button() {
     apply_button_->setEnabled(now.values != applied_.values || now.keys != applied_.keys);
 }
 
+// The host is the one Remote target field a typo can ruin: refused here with the reason, as
+// `--set remote.host` and the settings file refuse it (one grammar, remote::valid_link_host).
+bool PreferencesDialog::remote_host_ok() {
+    if (!remote_host_edit_) return true;
+    const std::string host = remote_host_edit_->text().trimmed().toStdString();
+    std::string why;
+    if (jnext::remote::valid_link_host(host, why)) return true;
+    QMessageBox::warning(this, tr("Remote target"),
+                         tr("The host \"%1\" is not valid: %2.").arg(QString::fromStdString(host),
+                                                                     QString::fromStdString(why)));
+    return false;
+}
+
 AppConfigData PreferencesDialog::collect() const {
     AppConfigData cfg;
     cfg.machine_type = static_cast<MachineType>(machine_combo_->currentData().toInt());
@@ -1207,6 +1271,8 @@ AppConfigData PreferencesDialog::collect() const {
     cfg.last_load_dir  = last_load_dir_edit_->text();
     cfg.sd_card_path   = sd_card_path_edit_->text();
     cfg.sd_card2_path  = sd_card2_path_edit_->text();
+    cfg.sdmanager_style = static_cast<sdmanager::Style>(sd_manager_style_combo_->currentData().toInt());
+    cfg.check_for_updates = check_for_updates_check_->isChecked();
     cfg.screenshot_dir = screenshot_dir_edit_->text();
     // GH #420 - trimmed, blank lines and exact duplicates dropped, order kept. No
     // existence check: a missing directory just finds nothing.
@@ -1221,6 +1287,14 @@ AppConfigData PreferencesDialog::collect() const {
     cfg.source_scheme = source_scheme_combo_
         ? static_cast<SourceScheme>(source_scheme_combo_->currentData().toInt())
         : source_scheme_;   // GH #422 stage 2 - no control: the value given
+    cfg.remote_host = remote_host_edit_ ? remote_host_edit_->text().trimmed().toStdString()
+                                        : remote_saved_.host;
+    cfg.remote_port = remote_port_spin_ ? remote_port_spin_->value() : remote_saved_.port;
+    cfg.remote_connect_timeout_ms = remote_connect_timeout_spin_ ? remote_connect_timeout_spin_->value()
+                                                                 : remote_saved_.connect_timeout_ms;
+    cfg.remote_response_timeout_ms = remote_response_timeout_spin_ ? remote_response_timeout_spin_->value()
+                                                                   : remote_saved_.response_timeout_ms;
+    cfg.remote_program = remote_program_edit_ ? remote_program_edit_->text() : remote_saved_.program;
     cfg.recent_files = recent_files_;   // GH #406 - kept by File > Recent Files, no control here
     cfg.debug_keys = debug_keys_;   // GH #1 — including the preserved unknowns
     cfg.quick_screenshot_dir = quick_screenshot_dir_edit_->text();
@@ -1249,7 +1323,52 @@ QWidget* PreferencesDialog::build_debugger_tab() {
     source_scheme_combo_->addItem(tr("Dark"), static_cast<int>(SourceScheme::Dark));
     source_scheme_combo_->addItem(tr("Borland C++ 3.1"), static_cast<int>(SourceScheme::Borland));
     form->addRow(tr("Source tab colours:"), source_scheme_combo_);
+
+    // The jnext the debugger connects to (Debug > Remote Target). Read at the next connect;
+    // nothing here changes a session that is already open.
+    auto* remote = new QGroupBox(tr("Remote target"), tab);
+    auto* remote_form = new QFormLayout(remote);
+    auto spin = [&](const char* object, config_keys::KeyId id, const QString& suffix, const QString& tip) {
+        auto* box = new QSpinBox(remote);
+        box->setObjectName(QString::fromLatin1(object));
+        box->setRange(static_cast<int>(config_keys::info(id).lo), static_cast<int>(config_keys::info(id).hi));
+        if (!suffix.isEmpty()) box->setSuffix(suffix);
+        box->setToolTip(tip + tr(" Read at the next connect. --set %1.%2=N sets it for one run.")
+                                  .arg(QString::fromLatin1(config_keys::section(id)),
+                                       QString::fromLatin1(config_keys::name(id))));
+        return box;
+    };
+    remote_host_edit_ = new QLineEdit(remote);
+    remote_host_edit_->setObjectName(QStringLiteral("remoteHostEdit"));
+    remote_host_edit_->setToolTip(
+        tr("A host name, an IPv4 address or an IPv6 address (without brackets). Read at the next "
+           "connect. --remote-target tcp:HOST:PORT or --set remote.host=HOST sets it for one run."));
+    remote_form->addRow(tr("Host:"), remote_host_edit_);
+    remote_port_spin_ = spin("remotePortSpin", config_keys::KeyId::RemotePort, QString(),
+                             tr("The remote jnext's DZRP port (its --dzrp-port)."));
+    remote_form->addRow(tr("Port:"), remote_port_spin_);
+    remote_connect_timeout_spin_ = spin("remoteConnectTimeoutSpin", config_keys::KeyId::RemoteConnectTimeoutMs,
+                                        tr(" ms"), tr("How long to wait for the connection."));
+    remote_form->addRow(tr("Connect timeout:"), remote_connect_timeout_spin_);
+    remote_response_timeout_spin_ = spin("remoteResponseTimeoutSpin", config_keys::KeyId::RemoteResponseTimeoutMs,
+                                         tr(" ms"), tr("How long to wait for each reply."));
+    remote_form->addRow(tr("Reply timeout:"), remote_response_timeout_spin_);
+    remote_program_edit_ = new QLineEdit(remote);
+    remote_program_edit_->setObjectName(QStringLiteral("remoteProgramEdit"));
+    remote_program_edit_->setToolTip(
+        tr("The program on the remote whose source map and symbols are loaded for it (empty = none). "
+           "Read at the next connect. --set remote.program=FILE sets it for one run."));
+    remote_form->addRow(tr("Program:"), remote_program_edit_);
+    form->addRow(remote);
     return tab;
+}
+
+void PreferencesDialog::set_sticky_debugger(bool on) {
+    if (sticky_debugger_check_) sticky_debugger_check_->setChecked(on);
+}
+
+bool PreferencesDialog::sticky_debugger() const {
+    return sticky_debugger_check_ && sticky_debugger_check_->isChecked();
 }
 
 // ---------------------------------------------------------------------------

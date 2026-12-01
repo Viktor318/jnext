@@ -17,9 +17,13 @@
 #include "platform/host_layout_keys.h"
 #include "gui/ui_language.h"
 #include "platform/pointer_capture.h"
+#include "platform/sdcard_manager.h"
 #include "platform/source_scheme.h"
 #include "core/screenshot.h"
 #include "gui/crt_shader_policy.h"
+#include "core/cli_options.h"
+#include "remote/dzrp/dzrp_client.h"
+#include "remote/tcp_link.h"
 
 /// Persisted GUI preferences (Task 66 — Configurability).
 ///
@@ -54,6 +58,7 @@ struct AppConfigData {
     int         fast_boot_seconds      = fast_boot::DEFAULT_SECONDS;
     // GH #544 - keep the window black while fast boot runs. A launch setting.
     bool        fast_boot_hide_screen  = false;
+    bool        check_for_updates      = false;  // GH #593: startup.check_for_updates (hungarian-ui: off, it watches the English releases)
 
     // The language of the window and the debugger (startup.language). A launch
     // setting: read before the first window exists (gui/ui_language.h).
@@ -117,6 +122,19 @@ struct AppConfigData {
     bool        esp_enabled            = false;
     std::vector<std::string> esp_allowed_hosts;   // empty = any host
 
+    // The Remote Target: the jnext the debugger connects to (`[remote]`; edited under Settings >
+    // Preferences > Debugger, set for one run with --remote-target / --set remote.*). The
+    // defaults are the ones the code that uses them has: the DZRP default port, the TcpLink
+    // connect timeout and the DzrpClient reply timeout. Present in EVERY build: a build without
+    // the debugger has no control for them, and collect() carries them through.
+    std::string remote_host = "127.0.0.1";
+    int         remote_port = cli::kDebuggerDefaultDzrpPort;
+    int         remote_connect_timeout_ms =
+        static_cast<int>(jnext::remote::TcpLinkOptions{}.connect_timeout.count());
+    int         remote_response_timeout_ms =
+        static_cast<int>(jnext::remote::dzrp::ClientConfig{}.response_timeout.count());
+    QString     remote_program;   // program whose sidecars (source map, symbols) load for the remote; "" = none
+
     // NextPi under QEMU on UART 1 (`--nextpi`, core/pi_qemu.h).
     // Off by default: enabling it downloads ~6 GB on first use. Persisted in
     // the `[nextpi]` section and edited under Settings > Preferences > NextPi
@@ -140,6 +158,8 @@ struct AppConfigData {
     QString sdmanager_card;
     QString sdmanager_card_dir;
     QString sdmanager_host_dir;
+    // GH #586 - the file manager's layout (`[sdcard_manager] style`); a Preferences control (User Interface tab).
+    sdmanager::Style sdmanager_style = sdmanager::Style::Dual;
     // GH #420 - the debugger's Source tab also looks for source files in these
     // directories. Saved as ONE string joined with source_search::kListSeparator
     // (the spelling `--set paths.source_dirs` takes). Carried through untouched by

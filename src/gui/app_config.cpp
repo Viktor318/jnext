@@ -62,6 +62,11 @@ static_assert(config_keys::word_at(config_keys::info(KeyId::SourceColourScheme).
               config_keys::word_at(config_keys::info(KeyId::SourceColourScheme).values,
                   static_cast<int>(SourceScheme::Borland)) == "borland",
               "config_keys source.colour_scheme words must follow the enum order");
+static_assert(config_keys::word_at(config_keys::info(KeyId::SdManagerStyle).values,
+                  static_cast<int>(sdmanager::Style::Dual)) == "dual" &&
+              config_keys::word_at(config_keys::info(KeyId::SdManagerStyle).values,
+                  static_cast<int>(sdmanager::Style::Single)) == "single",
+              "config_keys sdcard_manager.style words must follow the enum order");
 
 // A free-text value read from the INI. QSettings IniFormat reads an UNQUOTED value
 // containing a comma as a QStringList, and toString() of a multi-element list is "":
@@ -115,6 +120,13 @@ QString quick_screenshot_format_to_key(ScreenshotFormat f) {
 QString source_scheme_to_key(SourceScheme s) {
     const std::string_view w = config_keys::word_at(
         config_keys::info(KeyId::SourceColourScheme).values, static_cast<int>(s));
+    return QString::fromLatin1(w.data(), static_cast<qsizetype>(w.size()));
+}
+
+// GH #586 - on-disk spelling of the SD card file manager's layout.
+QString sdmanager_style_to_key(sdmanager::Style s) {
+    const std::string_view w = config_keys::word_at(
+        config_keys::info(KeyId::SdManagerStyle).values, static_cast<int>(s));
     return QString::fromLatin1(w.data(), static_cast<qsizetype>(w.size()));
 }
 
@@ -226,6 +238,7 @@ void merge_cli_assignments(AppConfigData& d, const std::vector<config_keys::Assi
         }
         case KeyId::StartupCrtFilter:       d.crt_filter = (a.text == "true"); break;
         case KeyId::StartupCrtShader:       d.crt_shader = (a.text == "true"); break;
+        case KeyId::StartupCheckForUpdates: d.check_for_updates = (a.text == "true"); break;
         case KeyId::StartupCrtShaderStyle:  d.crt_shader_style = crt_shader::style_from_int(text.toInt()); break;
         case KeyId::PathsLastLoadDir:       d.last_load_dir = text; break;
         case KeyId::PathsScreenshotDir:     d.screenshot_dir = text; break;
@@ -234,6 +247,11 @@ void merge_cli_assignments(AppConfigData& d, const std::vector<config_keys::Assi
         case KeyId::SdManagerHostDir:       d.sdmanager_host_dir = text; break;
         case KeyId::ScreenshotQuickDir:     d.quick_screenshot_dir = text; break;
         case KeyId::PathsSourceDirs:        d.source_dirs = source_dirs_from_text(text); break;
+        case KeyId::RemoteHost:             d.remote_host = a.text; break;
+        case KeyId::RemoteProgram:          d.remote_program = text; break;
+        case KeyId::RemotePort:             d.remote_port = text.toInt(); break;
+        case KeyId::RemoteConnectTimeoutMs: d.remote_connect_timeout_ms = text.toInt(); break;
+        case KeyId::RemoteResponseTimeoutMs: d.remote_response_timeout_ms = text.toInt(); break;
         case KeyId::ScreenshotQuickFormat: {
             const int i = config_keys::word_index(config_keys::info(KeyId::ScreenshotQuickFormat).values, a.text);
             if (i >= 0) d.quick_screenshot_format = static_cast<ScreenshotFormat>(i);
@@ -255,6 +273,11 @@ void merge_cli_assignments(AppConfigData& d, const std::vector<config_keys::Assi
             break;
         }
         case KeyId::InputAltDigitCapsShift: d.alt_digit_caps_shift = (a.text == "true"); break;
+        case KeyId::SdManagerStyle: {
+            const int i = config_keys::word_index(config_keys::info(KeyId::SdManagerStyle).values, a.text);
+            if (i >= 0) d.sdmanager_style = static_cast<sdmanager::Style>(i);
+            break;
+        }
         default: break;   // not a Qt-window-only key: main.cpp applied it elsewhere
         }
     }
@@ -362,6 +385,8 @@ void AppConfig::load() {
             data_.fast_boot_seconds = fast_boot_s;
         data_.fast_boot_hide_screen = settings_.value(
             N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen).toBool();
+        data_.check_for_updates = settings_.value(
+            N(KeyId::StartupCheckForUpdates), data_.check_for_updates).toBool();
 
         // startup.language: one of the table's words; anything else keeps Auto.
         {
@@ -446,6 +471,12 @@ void AppConfig::load() {
     data_.sdmanager_card     = ini_text(settings_.value(N(KeyId::SdManagerCard), data_.sdmanager_card));
     data_.sdmanager_card_dir = ini_text(settings_.value(N(KeyId::SdManagerCardDir), data_.sdmanager_card_dir));
     data_.sdmanager_host_dir = ini_text(settings_.value(N(KeyId::SdManagerHostDir), data_.sdmanager_host_dir));
+    {   // GH #586: an unknown or empty word keeps the default (a typo must not change the window's layout)
+        const QString word = settings_.value(N(KeyId::SdManagerStyle), sdmanager_style_to_key(data_.sdmanager_style))
+                                 .toString().trimmed().toLower();
+        const int idx = config_keys::word_index(config_keys::info(KeyId::SdManagerStyle).values, word.toStdString());
+        if (idx >= 0) data_.sdmanager_style = static_cast<sdmanager::Style>(idx);
+    }
     settings_.endGroup();
 
     // GH #406. Its own group; cleaned of blanks and cut to the cap, so a
@@ -567,6 +598,24 @@ void AppConfig::load() {
     }
     settings_.endGroup();
 
+    // The Remote Target: each value that fails the table's rule keeps its default alone.
+    settings_.beginGroup(S(KeyId::RemoteHost));
+    {
+        const std::string host = ini_text(settings_.value(N(KeyId::RemoteHost))).trimmed().toStdString();
+        std::string why;
+        if (jnext::remote::valid_link_host(host, why)) data_.remote_host = host;
+        auto number = [&](KeyId id, int& field) {
+            bool ok = false;
+            const int n = settings_.value(N(id)).toInt(&ok);
+            if (ok && n >= config_keys::info(id).lo && n <= config_keys::info(id).hi) field = n;
+        };
+        number(KeyId::RemotePort, data_.remote_port);
+        number(KeyId::RemoteConnectTimeoutMs, data_.remote_connect_timeout_ms);
+        number(KeyId::RemoteResponseTimeoutMs, data_.remote_response_timeout_ms);
+        data_.remote_program = ini_text(settings_.value(N(KeyId::RemoteProgram), data_.remote_program));
+    }
+    settings_.endGroup();
+
     settings_.beginGroup(S(KeyId::NextpiEnabled));
     data_.nextpi_enabled     = settings_.value(N(KeyId::NextpiEnabled), data_.nextpi_enabled).toBool();
     data_.nextpi_dir         = ini_text(settings_.value(N(KeyId::NextpiDir), data_.nextpi_dir)).trimmed();
@@ -593,6 +642,7 @@ void AppConfig::save() const {
     settings_.setValue(N(KeyId::StartupFastBootSeconds), data_.fast_boot_seconds);
     settings_.setValue(N(KeyId::StartupLanguage), ui_language_to_key(data_.ui_language));
     settings_.setValue(N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen);
+    settings_.setValue(N(KeyId::StartupCheckForUpdates), data_.check_for_updates);
     settings_.setValue(N(KeyId::StartupWindowScale), window_scale_to_key(data_.window_scale_x2));
     settings_.setValue(N(KeyId::StartupCrtFilter), data_.crt_filter);
     settings_.setValue(N(KeyId::StartupCrtShader), data_.crt_shader);
@@ -633,6 +683,7 @@ void AppConfig::save() const {
     settings_.setValue(N(KeyId::SdManagerCard), data_.sdmanager_card);
     settings_.setValue(N(KeyId::SdManagerCardDir), data_.sdmanager_card_dir);
     settings_.setValue(N(KeyId::SdManagerHostDir), data_.sdmanager_host_dir);
+    settings_.setValue(N(KeyId::SdManagerStyle), sdmanager_style_to_key(data_.sdmanager_style));
     settings_.endGroup();
 
     settings_.beginGroup(S(KeyId::RecentFiles));
@@ -698,6 +749,14 @@ void AppConfig::save() const {
         if (hosts.isEmpty()) settings_.setValue(N(KeyId::EspAllowedHosts), QString());
         else                 settings_.setValue(N(KeyId::EspAllowedHosts), hosts);
     }
+    settings_.endGroup();
+
+    settings_.beginGroup(S(KeyId::RemoteHost));
+    settings_.setValue(N(KeyId::RemoteHost), QString::fromStdString(data_.remote_host));
+    settings_.setValue(N(KeyId::RemotePort), data_.remote_port);
+    settings_.setValue(N(KeyId::RemoteConnectTimeoutMs), data_.remote_connect_timeout_ms);
+    settings_.setValue(N(KeyId::RemoteResponseTimeoutMs), data_.remote_response_timeout_ms);
+    settings_.setValue(N(KeyId::RemoteProgram), data_.remote_program);
     settings_.endGroup();
 
     settings_.beginGroup(S(KeyId::NextpiEnabled));

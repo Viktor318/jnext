@@ -6,6 +6,7 @@
 #include "debugger/memory_text.h"
 
 #include <QHBoxLayout>
+#include <QStandardItemModel>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPainter>
@@ -265,8 +266,24 @@ void MemoryPanel::navigate_to_address(uint16_t addr) {
     update();
 }
 
+void MemoryPanel::set_capabilities(const jnext::dbggate::CapabilityView& view) {
+    caps_ = view;
+    if (!page_selector_) return;
+    const auto miss = jnext::dbggate::first_missing(jnext::dbggate::Surface::PhysMem, caps_.caps);
+    const QString tip = miss ? jnext::dbggate::unavailable_tooltip(caps_, *miss) : QString();
+    auto* model = qobject_cast<QStandardItemModel*>(page_selector_->model());
+    for (int i = 1; i < page_selector_->count(); ++i) {   // item 0 is the CPU view
+        if (model) model->item(i)->setEnabled(!miss);
+        page_selector_->setItemData(i, tip, Qt::ToolTipRole);
+    }
+    if (miss && page_selector_->currentIndex() != 0) page_selector_->setCurrentIndex(0);
+    update_page_selector();
+}
+
 void MemoryPanel::update_page_selector() {
     if (!dbg_ || !page_selector_) return;
+    // a target that does not report the slots is not asked
+    if (caps_.missing(jnext::dbggate::Surface::MmuSlots)) return;
 
     const auto slot_info = dbg_->mmu_slots();   // INS-03
     for (int i = 0; i < 8; ++i) {
@@ -384,7 +401,9 @@ void MemoryPanel::paintEvent(QPaintEvent*) {
     const bool cpu_view  = mode_sel == 0;
     const int  mode_slot = (mode_sel >= 1 && mode_sel < PAGE_ITEM) ? mode_sel : 0;   // GH #360
     const auto sinfo     = dbg_->mmu_slots();                                        // GH #360
-    uint16_t sp = dbg_->registers().SP;
+    // no SP row while the Core registers are not known (registers() then returns zeros)
+    const bool sp_known = caps_.valid(jnext::dbg::RegisterValidity::Field::Core);
+    uint16_t sp = sp_known ? dbg_->registers().SP : 0;
     const bool cov_on = dbg_->mem_coverage_enabled();   // GH #388
 
     for (int vrow = 0; vrow < vis; ++vrow) {
@@ -401,7 +420,7 @@ void MemoryPanel::paintEvent(QPaintEvent*) {
             uint16_t row_end   = static_cast<uint16_t>(base_addr + BYTES_PER_ROW - 1);
 
             // SP row highlight
-            if (sp >= row_start && sp <= row_end) {
+            if (sp_known && sp >= row_start && sp <= row_end) {
                 bg = QColor(0xFF, 0xE0, 0xC0);  // light orange
             }
             // VRAM area (0x4000-0x57FF pixel data)

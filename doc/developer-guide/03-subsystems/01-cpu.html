@@ -202,7 +202,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.4.30</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.0</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -283,7 +283,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.4.30</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.0</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -2110,6 +2110,8 @@
       
         
       
+        
+      
     
     
     
@@ -2361,6 +2363,34 @@
     
   
     3.10.7 Extending the debug subsystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="10-8-remote-targets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.10.8 Remote targets (the debugger as a DZRP client)
   
 
     
@@ -3345,10 +3375,10 @@ machine, but the machine around the CPU keeps running).</p>
 (<code>strip_prefixes_()</code>): one <code>on_m1_cycle</code>, one contended 4 T fetch, R + 1, PC + 1
 per byte. What is left is the byte that decides the instruction: an ED goes
 through the ordinary ED branch (Z80N or FUSE), and a DD/FD followed by anything
-else is a one-hop instruction for FUSE. A slot walks at most 64 hops
-(<code>kMaxPrefixHops</code>, the size of the M1 fetch buffer), so every run of 64 hops or
-fewer is one slot, T-state for T-state what FUSE would charge.</p>
-<p>A longer run is cut right after a prefix M1. The slot ends there with
+else is a one-hop instruction for FUSE. A slot strips at most 64 prefixes
+(<code>kMaxPrefixHops</code>, the size of the M1 fetch buffer), so a run of up to 64 DD/FD bytes
+followed by the opcode is one slot, T-state for T-state what FUSE would charge.</p>
+<p>A run of 65 or more is cut right after a prefix M1 (the 65th). The slot ends there with
 <code>prefix_pending()</code> set to that DD or FD: the T80N's own state at that boundary
 (PC past the prefix, <code>XY_State</code> pending). The next slot resumes in the middle of
 the instruction: the pending prefix is index 0 of the M1 buffer at PC - 1 (not
@@ -3401,7 +3431,7 @@ that never happens. The vector comes from
 <code>on_int_ack()</code> when one is installed, and from <code>int_vector_</code> otherwise. NMI has
 a path of its own, including the Next's stackless mode (NR 0xC0 bit 3), which
 suppresses the stack writes and substitutes the live NR 0xC3:0xC2 pair on the
-matching RETN/RETI.</p>
+matching RETN (RETI pops the real stack and leaves the latch set).</p>
 <p>The core has no NMOS <code>LD A,I</code> / <code>LD A,R</code> race (an interrupt accepted straight after
 either instruction clearing P/V). The T80N writes P/V from IFF2 at T3 of the instruction
 (<code>t80n.vhd:1175</code>, <code>t80n.vhd:1193</code>, <code>t80n.vhd:1206</code>) and an accepted interrupt clears IFF2 only at the end
