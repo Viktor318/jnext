@@ -4292,16 +4292,8 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <translation>Az SD-kártya fájlkezelő nézete:</translation>
     </message>
     <message>
-        <source>Check for new versions at start-up</source>
-        <translation>Új verzió keresése induláskor</translation>
-    </message>
-    <message>
         <source>When JNEXT starts, ask GitHub for the newest release and say so if it is newer than this one. Nothing is sent but the request itself. Takes effect at the next start. --set startup.check_for_updates=true|false sets it for one run.</source>
         <translation>Induláskor a JNEXT megkérdezi a GitHubot a legújabb kiadásról, és szól, ha az újabb ennél. A kérésen kívül semmit nem küld. A következő indításkor lép életbe. A --set startup.check_for_updates=true|false egy futásra állítja be.</translation>
-    </message>
-    <message>
-        <source>Sticky debugger window</source>
-        <translation>Tapadó hibakereső-ablak</translation>
     </message>
     <message>
         <source>The debugger window follows the emulator window when you move or resize it. The same setting as the debugger&apos;s Window &gt; Attach to Emulator Window. --set debugger.attached=true|false sets it for one run. No effect on Wayland, where an application cannot place its own windows.</source>
@@ -4362,6 +4354,14 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
     <message>
         <source>Program:</source>
         <translation>Program:</translation>
+    </message>
+    <message>
+        <source>Check for new versions at start-up:</source>
+        <translation>Új verzió keresése induláskor:</translation>
+    </message>
+    <message>
+        <source>Sticky debugger window:</source>
+        <translation>Tapadó hibakereső-ablak:</translation>
     </message>
 </context>
 <context>
@@ -5378,6 +5378,14 @@ Visszaállítja az eredeti bájtokat? Minden bájt csak ott íródik vissza, aho
         <translation>
             <numerusform> és még %n</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>The drive the host pane shows</source>
+        <translation>A gazdagép oldali panelben látható meghajtó</translation>
+    </message>
+    <message>
+        <source>Drive %1 cannot be opened: it has no disk, or it is not ready.</source>
+        <translation>A(z) %1 meghajtó nem nyitható meg: nincs benne lemez, vagy nem áll készen.</translation>
     </message>
 </context>
 <context>

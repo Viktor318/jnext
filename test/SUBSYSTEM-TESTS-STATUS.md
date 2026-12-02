@@ -68,7 +68,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | SD live change lock wiring (GH #555) |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. |
 | sdcard_file_extract_test |       41 |       41 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_file_extract_test" to the label map in refresh-subsystem-status.sh. |
 | sdcard_card_ops_test  |       59 |       59 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_card_ops_test" to the label map in refresh-subsystem-status.sh. |
-| sdcard_manager_test   |       62 |       62 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_manager_test" to the label map in refresh-subsystem-status.sh. |
+| sdcard_manager_test   |       65 |       65 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_manager_test" to the label map in refresh-subsystem-status.sh. |
 | sdcard_forward_test   |       14 |       14 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_forward_test" to the label map in refresh-subsystem-status.sh. |
 | SD image lock (POSIX-only rows) |        2 |        2 |      0 |       0 |    100% | 🟢 All tests pass. |
 | sdcard_file_extract_posix_test |        1 |        1 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_file_extract_posix_test" to the label map in refresh-subsystem-status.sh. |
@@ -232,7 +232,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | ESP-01 status cell (GUI) |       15 |       15 |      0 |       0 |    100% | 🟢 All tests pass. |
 | --no-sdcard in the window (GH #540) |        4 |        4 |      0 |       0 |    100% | 🟢 All tests pass. |
 | File menu: SD card set actions (GH #555) |       27 |       27 |      0 |       0 |    100% | 🟢 All tests pass. |
-| sdcard_manager_window_test |       80 |       80 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_manager_window_test" to the label map in refresh-subsystem-status.sh. |
+| sdcard_manager_window_test |       83 |       83 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "sdcard_manager_window_test" to the label map in refresh-subsystem-status.sh. |
 | File > Save Bug Report... in the window (GH #492) |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. |
 | NEX V1.3 GUI warning dialog |        4 |        4 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Finder/desktop file open (GUI) |       14 |       14 |      0 |       0 |    100% | 🟢 All tests pass. |
@@ -257,7 +257,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | SD-card/NextPi download dialog (GH #358) |       20 |       20 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Quit runs closeEvent cleanup |       12 |       12 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Toolbar SVG icon set + icon lint |       28 |       28 |      0 |       0 |    100% | 🟢 All tests pass. |
-| GUI Preferences (Apply) |      113 |      113 |      0 |       0 |    100% | 🟢 All tests pass. |
+| GUI Preferences (Apply) |      114 |      114 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Video Panel  |      122 |      122 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Audio Panel  |       98 |       98 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Quit Gate    |       11 |       11 |      0 |       0 |    100% | 🟢 All tests pass. |
@@ -278,6 +278,6 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Debugger Verbs (GH #278) |      203 |      203 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Source panel |      301 |      301 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Variables panel |       55 |       55 |      0 |       0 |    100% | 🟢 All tests pass. |
-| **Total**             | **19865**| **19865**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
+| **Total**             | **19872**| **19872**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
 
 **SKIP:** A row its suite could not exercise on the host that ran it. A SKIP fails the run (owner, 2026-10-06). A planned row whose feature does not exist yet is PLANNED in its `*-TEST-PLAN-DESIGN.md`, not a SKIP.

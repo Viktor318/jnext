@@ -1,5 +1,13 @@
 # ChangeLog
 
+## Unreleased (2026-12-02)
+
+### User Features
+- Tidier SD card file manager Single pane and Preferences User Interface tab
+
+### Bug Fixes
+- Windows: the SD card file manager can browse every drive, not only the one it opened on
+
 ## v1.5.0 (2026-12-01)
 
 ### User Features
