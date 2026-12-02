@@ -1,9 +1,11 @@
 #pragma once
 
+#include <QPoint>
 #include <QSettings>
 #include <QStringList>
 #include <QString>
 
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -59,6 +61,9 @@ struct AppConfigData {
     // GH #544 - keep the window black while fast boot runs. A launch setting.
     bool        fast_boot_hide_screen  = false;
     bool        check_for_updates      = false;  // GH #593: startup.check_for_updates (hungarian-ui: off, it watches the English releases)
+    // hungarian-ui: startup.window_position, where the main window's frame was when JNEXT last
+    // closed ("X,Y" in the file); empty = the system places the window. Remembered, not a setting.
+    std::optional<QPoint> window_position;
 
     // The language of the window and the debugger (startup.language). A launch
     // setting: read before the first window exists (gui/ui_language.h).
@@ -298,3 +303,6 @@ private:
 /// steps, and back (-1 for a word that is not one of them).
 QString window_scale_to_key(int halves);
 int     window_scale_x2_from_key(const std::string& word);
+/// hungarian-ui: startup.window_position's value as QSettings reads it (a list of two whole
+/// numbers, "X,Y" in the file); anything else is no position.
+std::optional<QPoint> window_position_from_value(const QVariant& v);

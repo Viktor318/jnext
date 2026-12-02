@@ -387,6 +387,7 @@ void AppConfig::load() {
             N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen).toBool();
         data_.check_for_updates = settings_.value(
             N(KeyId::StartupCheckForUpdates), data_.check_for_updates).toBool();
+        data_.window_position = window_position_from_value(settings_.value(N(KeyId::StartupWindowPosition)));
 
         // startup.language: one of the table's words; anything else keeps Auto.
         {
@@ -644,6 +645,11 @@ void AppConfig::save() const {
     settings_.setValue(N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen);
     settings_.setValue(N(KeyId::StartupCheckForUpdates), data_.check_for_updates);
     settings_.setValue(N(KeyId::StartupWindowScale), window_scale_to_key(data_.window_scale_x2));
+    if (data_.window_position)
+        settings_.setValue(N(KeyId::StartupWindowPosition),
+                           QStringList{QString::number(data_.window_position->x()), QString::number(data_.window_position->y())});
+    else
+        settings_.remove(N(KeyId::StartupWindowPosition));
     settings_.setValue(N(KeyId::StartupCrtFilter), data_.crt_filter);
     settings_.setValue(N(KeyId::StartupCrtShader), data_.crt_shader);
     settings_.setValue(N(KeyId::StartupCrtShaderStyle), static_cast<int>(data_.crt_shader_style));
@@ -776,6 +782,19 @@ QString window_scale_to_key(int halves) {
     const std::string_view w = config_keys::word_at(
         config_keys::info(KeyId::StartupWindowScale).values, i);
     return QString::fromLatin1(w.data(), static_cast<qsizetype>(w.size()));
+}
+
+std::optional<QPoint> window_position_from_value(const QVariant& v) {
+    // QSettings reads "X,Y" (or "X, Y") as a two-item list; a lone word stays a string.
+    const QStringList parts = v.toStringList();
+    if (parts.size() != 2) return std::nullopt;
+    bool okx = false, oky = false;
+    const int x = parts[0].trimmed().toInt(&okx);
+    const int y = parts[1].trimmed().toInt(&oky);
+    // A desktop is never wider than this; a bigger number is a damaged file, not a place.
+    constexpr int kLimit = 100000;
+    if (!okx || !oky || x < -kLimit || x > kLimit || y < -kLimit || y > kLimit) return std::nullopt;
+    return QPoint(x, y);
 }
 
 int window_scale_x2_from_key(const std::string& word) {

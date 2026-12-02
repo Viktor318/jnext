@@ -353,6 +353,14 @@ public:
     void set_unattended(bool unattended) { unattended_ = unattended; }
     bool unattended() const { return unattended_; }
 
+    /// hungarian-ui - startup.window_position: before the first show, the window goes where it
+    /// was when JNEXT last closed, if that place is still on a screen (gui/window_place.h).
+    void restore_window_position();
+    /// hungarian-ui - at an interactive close: the window's position (not in full screen, where
+    /// the saved one is kept) and, if it changed during the run, the scale go into jnext.conf.
+    /// A scale only given on the command line (--scale) is not saved.
+    void remember_window_place();
+
     // The post-picker half of Tape > Open Tape File, split out for the same
     // reason (load_error_test drives it): attaches the tape in the mode the
     // Fast Load toggle shows, and reports a file the loader refuses.
@@ -765,6 +773,8 @@ private:
     bool is_fullscreen_ = false;
     bool applying_fullscreen_ = false;  // GH #404 — inside toggle_fullscreen()
     int current_scale_x2_ = 2;  ///< the scale in half steps (2 = 1x, 3 = 1.5x, 4 = 2x, 6 = 3x)
+    int startup_scale_x2_ = 2;  ///< hungarian-ui: the scale the run started with (remember_window_place())
+    bool startup_scale_known_ = false;   ///< set by the first apply_startup_config()
     int current_scale_ = 1;  ///< Default 1× scale (640×512 viewport — post-G104, was 2× / 1280×1024 pre-G104).
 
     // Status bar labels

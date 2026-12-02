@@ -38,6 +38,7 @@
 #include "core/sdcard_backup.h"
 #include "core/sdcard_provisioner.h"
 #include "gui/update_checker.h"          // GH #593
+#include "gui/window_place.h"            // hungarian-ui
 #include "core/sdcard_upgrade.h"
 #include "gui/sdcard_download_dialog.h"
 #include "gui/sdcard_manager_dialog.h"   // GH #558
@@ -58,6 +59,8 @@
 #include <QKeyEvent>
 #include <QFocusEvent>
 #include <QCloseEvent>
+#include <QGuiApplication>
+#include <QScreen>
 #include <QMouseEvent>
 #include <QWheelEvent>
 #include <QMenuBar>
@@ -3688,6 +3691,13 @@ void MainWindow::apply_startup_config(const AppConfigData& cfg, bool program_cpu
     alt_digit_on_ = cfg.alt_digit_caps_shift;
     if (layout_mode_callback_) layout_mode_callback_(layout_on_, alt_digit_on_);
     set_scale_x2(cfg.window_scale_x2);
+    // hungarian-ui - the first call is the start-up one: its scale (the file's, or --scale's) is
+    // what remember_window_place() compares against, so a scale only given on the command line is
+    // not written back.
+    if (!startup_scale_known_) {
+        startup_scale_x2_ = current_scale_x2_;
+        startup_scale_known_ = true;
+    }
     // One effect: resolve the exclusivity before touching the widget. The shader
     // (any style, Lite = Soft Scanlines) wins over the software Scanlines. In a build
     // without it a saved Soft Scanlines choice is the nearest thing it has: Scanlines.
@@ -3953,6 +3963,7 @@ void MainWindow::on_open_preferences() {
         // only as new as the moment it opened; a load can finish meanwhile.
         AppConfigData merged = cfg;
         merged.recent_files = app_config_.data().recent_files;
+        merged.window_position = app_config_.data().window_position;   // hungarian-ui: no control either
         app_config_.data() = merged;
         app_config_.save();
         apply_preferences(merged);
@@ -4719,7 +4730,40 @@ void MainWindow::closeEvent(QCloseEvent* event) {
             dbg_win->close();
     }
 #endif
+    remember_window_place();   // hungarian-ui
     QMainWindow::closeEvent(event);
+}
+
+// ---------------------------------------------------------------------------
+// hungarian-ui - the main window's place between runs (startup.window_position)
+// ---------------------------------------------------------------------------
+namespace {
+// Wayland does not let an application place its windows, nor tell it where they are.
+bool can_place_windows() {
+    return !QGuiApplication::platformName().startsWith(QLatin1String("wayland"));
+}
+} // namespace
+
+void MainWindow::restore_window_position() {
+    const std::optional<QPoint>& p = app_config_.data().window_position;
+    if (!p || !can_place_windows()) return;
+    QList<QRect> screens;
+    for (const QScreen* s : QGuiApplication::screens()) screens.append(s->availableGeometry());
+    if (!window_place::position_visible(*p, size(), screens)) {
+        Log::platform()->info("the saved window position {},{} is off every screen: the system places the window",
+                              p->x(), p->y());
+        return;
+    }
+    move(*p);
+}
+
+void MainWindow::remember_window_place() {
+    // An unattended run (--delayed-automatic-exit, a signal) leaves the user's saved place alone.
+    if (unattended_) return;
+    AppConfigData& d = app_config_.data();
+    if (!is_fullscreen_ && !isMinimized() && can_place_windows()) d.window_position = pos();
+    if (startup_scale_known_ && current_scale_x2_ != startup_scale_x2_) d.window_scale_x2 = current_scale_x2_;
+    app_config_.save();
 }
 
 // ---------------------------------------------------------------------------

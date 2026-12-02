@@ -57,7 +57,8 @@ Alap: upstream 1.5.1 (2026-12-02). Kész a `hungarian-ui`-n:
 - 4×-es túlmintavétel (`audio.oversample`, alapból ki; `doc/hu/jnext-hang-terv.md` vége);
 - a Beállítások Alkalmaz gombja csak változás után aktív (`1c2ad00`);
 - DAC-keverő (szóló, panoráma) és AY sztereó felülírása, élő hang a Beállítások > Hang lapon (`doc/hu/jnext-hang-terv.md` vége);
-- a frissítésfigyelés (GH #593) a magyar buildben alapból ki (Viktor, 2026-12-01).
+- a frissítésfigyelés (GH #593) a magyar buildben alapból ki (Viktor, 2026-12-01);
+- a főablak helye és a futás közben váltott nagyítás kilépéskor mentődik (`startup.window_position`, 2026-12-02).
 
 Következik: a **hangterv felülvizsgált sorrendje Viktor döntésére vár** (`doc/hu/jnext-hang-terv.md` vége: előbb mérés az ő gépén, aztán állítható hangpuffer – ez a párbeszédablakok alatti akadásra is –, „tévé” szűrő; a mérés és a jobb mintavételezés kész). Felmérésre vár: az átméretezhető ablak (7.), a virtuális billentyűzet (5.), az állapotmentés kilépéskor (6.). A blitter (3.03-as core) egyelőre nem kell (Viktor, 2026-11-21).
 

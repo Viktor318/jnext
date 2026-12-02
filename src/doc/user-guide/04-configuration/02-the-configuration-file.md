@@ -13,6 +13,13 @@ file: the debugger window's layout is stored in its `[debugger]` section (`size`
 as `W, H`, `position` as `X, Y` while the window is detached, `attached`, and
 `layout`, the arrangement of the debugger's panels as one line of plain text:
 deleting that line, or **Window ▸ Reset Layout**, restores the default one).
+In the Hungarian build the `[startup]` section also holds `window_position`
+(`X, Y`), where the main window was when JNEXT last closed: the next start opens
+it there, unless that place is off every screen (an unplugged monitor), or
+the system cannot place windows (Wayland). It is not saved when JNEXT closes in
+full screen or by itself (`--delayed-automatic-exit`). If the window scale was
+changed during the run (**View > Scale** or **F2**), that scale is saved as
+`window_scale` at the same time; a scale given only with `--scale` is not.
 A `~/.jnext/Debugger.conf` left by an older version is merged into that section
 the first time the new version starts, and removed. Section names are
 lowercase, and a value is plain text: no `@Invalid()` or `@ByteArray(...)`.
@@ -21,7 +28,8 @@ Every setting in the file can be set for a single run, without touching the file
 with `--set section.key=value` (for example `--set startup.window_scale=2`); the
 Recent Files history (`[recent] files`), the joystick controller names
 (`joy1_device_name`, `joy2_device_name`), `[config] version` and the debugger
-window's `size`, `position` and `layout` are not settings and are refused;
+window's `size`, `position` and `layout` (and, in the Hungarian build, the
+main window's `startup.window_position`) are not settings and are refused;
 see [what wins](03-what-wins-the-command-line.md).
 
 Deleting the file resets everything to defaults — that is the supported way to

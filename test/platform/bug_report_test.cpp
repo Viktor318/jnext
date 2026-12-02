@@ -1379,7 +1379,8 @@ int main() {
                 case ck::Type::Word:  v = std::string(ck::word_at(k.values, 0)); break;
                 default: break;
             }
-            if (k.id == ck::KeyId::DebuggerSize || k.id == ck::KeyId::DebuggerPosition) v = "800,600";
+            if (k.id == ck::KeyId::DebuggerSize || k.id == ck::KeyId::DebuggerPosition ||
+                k.id == ck::KeyId::StartupWindowPosition) v = "800,600";
             if (k.id == ck::KeyId::NextpiRelease) v = "v1.2.3";
             ok_in.config_file.push_back({ name_of(k), v });
         }
@@ -1397,7 +1398,7 @@ int main() {
             "startup.crt_filter", "startup.crt_shader", "startup.crt_shader_style", "startup.silent",
             "startup.tape_fast_load", "startup.tape_auto_play", "startup.when_slow_prefer",
             "startup.fast_boot_seconds", "startup.fast_boot_hide_screen", "startup.language",
-            "startup.check_for_updates",
+            "startup.check_for_updates", "startup.window_position",
             "audio.gain_db", "audio.gain_beeper_db", "audio.gain_ay0_db", "audio.gain_ay1_db",
             "audio.gain_ay2_db", "audio.gain_dac_db", "audio.oversample",
             "audio.dac_a_gain_db", "audio.dac_b_gain_db", "audio.dac_c_gain_db", "audio.dac_d_gain_db",

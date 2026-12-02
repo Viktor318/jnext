@@ -223,7 +223,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Breakpoint file codec (GH #376) |       48 |       48 |      0 |       0 |    100% | 🟢 All tests pass. |
 | ZRCP remote debugger adapter (GH #280) |      243 |      243 |      0 |       0 |    100% | 🟢 All tests pass. |
 | CRT display effect rules (pure) |       18 |       18 |      0 |       0 |    100% | 🟢 All tests pass. |
-| GUI Preferences (AppConfig) |      193 |      193 |      0 |       0 |    100% | 🟢 All tests pass. |
+| GUI Preferences (AppConfig) |      195 |      195 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Audio gain configuration |       28 |       28 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Audio gain Preferences |       25 |       25 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Mouse Release Gesture (GH #365) |       28 |       28 |      0 |       0 |    100% | 🟢 All tests pass. |
@@ -244,6 +244,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Host hotkeys on Alt (Ctrl to guest) |       73 |       73 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Main-window menu mnemonics |       10 |       10 |      0 |       0 |    100% | 🟢 All tests pass. |
 | update_check_ui_test  |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. ⚠ TODO: add "update_check_ui_test" to the label map in refresh-subsystem-status.sh. |
+| Main window position (hungarian-ui) |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. |
 | macOS host shortcuts on Command (GH #403) |       40 |       40 |      0 |       0 |    100% | 🟢 All tests pass. |
 | macOS host shortcuts, default args (GH #403) |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Main-window Pause (Alt+U, Pause key) |       20 |       20 |      0 |       0 |    100% | 🟢 All tests pass. |
@@ -278,6 +279,6 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Debugger Verbs (GH #278) |      203 |      203 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Source panel |      301 |      301 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Variables panel |       55 |       55 |      0 |       0 |    100% | 🟢 All tests pass. |
-| **Total**             | **19872**| **19872**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
+| **Total**             | **19880**| **19880**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
 
 **SKIP:** A row its suite could not exercise on the host that ran it. A SKIP fails the run (owner, 2026-10-06). A planned row whose feature does not exist yet is PLANNED in its `*-TEST-PLAN-DESIGN.md`, not a SKIP.

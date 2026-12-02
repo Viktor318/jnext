@@ -806,6 +806,7 @@ static int run_main(int argc, char* argv[]) {
         case KeyId::DebuggerSize:
         case KeyId::DebuggerPosition:
         case KeyId::DebuggerLayout:
+        case KeyId::StartupWindowPosition:   // hungarian-ui
         case KeyId::Count:
             break;
         }

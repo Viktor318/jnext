@@ -499,6 +499,7 @@ bool QtApp::init(int argc, char* argv[]) {
         },
         qapp_));
 
+    main_window_->restore_window_position();   // hungarian-ui: startup.window_position
     main_window_->show();
 
     // Re-apply scale after the window is mapped so devicePixelRatio is correct.

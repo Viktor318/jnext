@@ -5,7 +5,9 @@
 classic Spectrum pixel is already 2×2 there. 1.5x (960×768) makes it exactly
 3×3, so the classic screen stays sharp and the window fits a 1080-line
 display; only the Next's 640-pixel-wide modes are scaled by one and a half.
-1x, 2x and 3x are whole numbers for every mode.
+1x, 2x and 3x are whole numbers for every mode. In the Hungarian build the scale in use
+when you close JNEXT, and the window's place, are kept for the next start
+([4.2](../04-configuration/02-the-configuration-file.md)).
 
 **Picture only.** **View > Picture Only**, or **Shift+F11**, hides the menus,
 the toolbar and the status bar, so the window is just the picture at its

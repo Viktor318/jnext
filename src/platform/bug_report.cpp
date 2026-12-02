@@ -428,6 +428,7 @@ ValueRule config_value_rule(config_keys::KeyId id)
             return ValueRule::Combo;
         case K::DebuggerSize:
         case K::DebuggerPosition:
+        case K::StartupWindowPosition:   // hungarian-ui
             return ValueRule::Geometry;
         case K::Count:
             return ValueRule::Blank;

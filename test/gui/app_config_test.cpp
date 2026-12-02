@@ -1484,6 +1484,7 @@ static void test_config_keys(QTemporaryDir& dir) {
             AppConfig w(p);
             w.load();
             w.data().recent_files = QStringList{QStringLiteral("x")};
+            w.data().window_position = QPoint(1, 2);   // hungarian-ui: written only when there is one
             w.data().joy_device[0] = QStringLiteral("0123456789abcdef0123456789abcdef");
             w.data().joy_device_name[0] = QStringLiteral("Pad");
             for (int i = 0; i < jnext::dbgkeys::ACTION_COUNT; ++i)
@@ -2092,6 +2093,56 @@ static void test_check_for_updates(QTemporaryDir& dir) {
           parsed && !merged.check_for_updates && refused, why + " | " + why_bad);
 }
 
+
+// hungarian-ui: startup.window_position, the main window's remembered place (not a setting).
+// Oracle: the decision (Viktor, 2026-12-02): saved at close as "X,Y", read back the same; no key
+// = no position, and a value that is not two whole numbers is no position either.
+static void test_window_position(QTemporaryDir& dir) {
+    set_group("AC-WINPOS");
+    const QString none = fresh_ini_path(dir, "winpos-none");
+    AppConfig empty(none);
+    empty.load();
+    const QString pf = fresh_ini_path(dir, "winpos");
+    { AppConfig w(pf); w.load(); w.data().window_position = QPoint(-1280, 37); w.save(); }
+    bool present = false;
+    const std::string word = raw_text(pf, "startup/window_position", &present);
+    AppConfig back(pf);   // the restart
+    back.load();
+    { AppConfig w(pf); w.load(); w.data().window_position.reset(); w.save(); }
+    bool present_after = true;
+    (void)raw_text(pf, "startup/window_position", &present_after);
+    AppConfig gone(pf);
+    gone.load();
+    check("AC-HU-05", "startup.window_position: none in a fresh struct or a file without the key; QPoint(-1280,37) saves as [startup] "
+                      "window_position=-1280,37 and loads back the same in a new AppConfig; a cleared position removes the key",
+          !AppConfigData().window_position && !empty.data().window_position && present && word == "-1280,37" &&
+              back.data().window_position == std::optional<QPoint>(QPoint(-1280, 37)) && !present_after && !gone.data().window_position,
+          word);
+
+    std::string bad;
+    const std::pair<const char*, bool> cases[] = {
+        {"100,200", true}, {" 100 , 200 ", true}, {"-5,-7", true}, {"100000,-100000", true},
+        {"100", false}, {"100,200,300", false}, {"x,200", false}, {"100,", false}, {"1.5,2", false},
+        {"100001,0", false}, {"0,-100001", false}, {"", false},
+    };
+    int idx = 0;
+    for (const auto& [text, ok] : cases) {
+        const QString p = fresh_ini_path(dir, ("winpos-raw-" + std::to_string(++idx)).c_str());
+        // As a hand-edited file holds it: bare, no quotes (QSettings would quote a string with a comma).
+        {
+            QFile f(p);
+            if (f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+                f.write((std::string("[startup]\nwindow_position=") + text + "\n").c_str());
+        }
+        AppConfig c(p);
+        c.load();
+        if (c.data().window_position.has_value() != ok) bad += std::string("'") + text + "' ";
+    }
+    check("AC-HU-06", "a hand-edited startup.window_position is a position only as two whole numbers within +-100000 (blanks allowed); "
+                      "one number, three, a word, an empty half, a fraction, an out-of-range number or an empty value is no position",
+          bad.empty(), bad);
+}
+
 int main() {
     QTemporaryDir dir;
     if (!dir.isValid()) {
@@ -2131,6 +2182,7 @@ int main() {
     test_remote_keys(dir);
     test_sdmanager_style(dir);
     test_check_for_updates(dir);
+    test_window_position(dir);
 
     std::printf("\n");
     for (const auto& r : g_results) {

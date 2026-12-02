@@ -58,6 +58,7 @@ enum class KeyId : uint8_t {
     StartupCpuSpeed,
     StartupEmulatorSpeedPercent,
     StartupWindowScale,
+    StartupWindowPosition,   // hungarian-ui
     StartupCrtFilter,
     StartupCrtShader,
     StartupCrtShaderStyle,
@@ -169,6 +170,11 @@ inline constexpr Key KEYS[] = {
     { KeyId::StartupWindowScale, "startup", "window_scale", Type::Word, 0, 0,
       "1|1.5|2|3", "--scale", QT, false, Owner::AppConfig, nullptr,
       "Window scale factor; 1 = 640x512, 1.5 = 960x768" },
+    // hungarian-ui: where the main window was when JNEXT last closed. Remembered geometry like
+    // debugger.position, so not a setting; written "X,Y" (the frame's top-left on the desktop).
+    { KeyId::StartupWindowPosition, "startup", "window_position", Type::Text, 0, 0,
+      "", nullptr, QT, false, Owner::AppConfig,
+      "it is the remembered window geometry; no control sets it", "Main window position" },
     { KeyId::StartupCrtFilter, "startup", "crt_filter", Type::Bool, 0, 0,
       "true|false", "--crt", QT | WEB, false, Owner::AppConfig, nullptr,
       "CRT scanlines effect" },

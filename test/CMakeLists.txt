@@ -2504,6 +2504,13 @@ if(ENABLE_QT_UI)
     target_include_directories(update_check_ui_test PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/test)
     add_test(NAME update_check_ui_tests COMMAND update_check_ui_test)
 
+    # hungarian-ui - the main window's place between runs (startup.window_position)
+    # and the scale remembered at close, over a real MainWindow.
+    add_executable(window_position_test gui/window_position_test.cpp)
+    target_link_libraries(window_position_test PRIVATE jnext_gui)
+    target_include_directories(window_position_test PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/test)
+    add_test(NAME window_position_tests COMMAND window_position_test)
+
     # GH #403 - macOS host shortcuts on Command (Control = Symbol Shift). The
     # macOS branch is a parameter of the real code, so it runs on any OS. Reads
     # a few product sources (the wiring rows), hence the source-tree definition.
