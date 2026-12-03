@@ -18,8 +18,11 @@ In the Hungarian build the `[startup]` section also holds `window_position`
 it there, unless that place is off every screen (an unplugged monitor), or
 the system cannot place windows (Wayland). It is not saved when JNEXT closes in
 full screen or by itself (`--delayed-automatic-exit`). If the window scale was
-changed during the run (**View > Scale** or **F2**), that scale is saved as
-`window_scale` at the same time; a scale given only with `--scale` is not.
+changed during the run (**View > Scale**, **F2**, a dragged frame or **View >
+Custom Size**), that scale is saved as `window_scale` at the same time (`custom`
+for Custom Size); a scale given only with `--scale` is not. In Custom Size the
+window's size (`window_size`, `W, H`) and whether it was maximised
+(`window_maximized`) are saved too, and the next start opens it so.
 A `~/.jnext/Debugger.conf` left by an older version is merged into that section
 the first time the new version starts, and removed. Section names are
 lowercase, and a value is plain text: no `@Invalid()` or `@ByteArray(...)`.
@@ -29,7 +32,7 @@ with `--set section.key=value` (for example `--set startup.window_scale=2`); the
 Recent Files history (`[recent] files`), the joystick controller names
 (`joy1_device_name`, `joy2_device_name`), `[config] version` and the debugger
 window's `size`, `position` and `layout` (and, in the Hungarian build, the
-main window's `startup.window_position`) are not settings and are refused;
+main window's `startup.window_position`, `window_size` and `window_maximized`) are not settings and are refused;
 see [what wins](03-what-wins-the-command-line.md).
 
 Deleting the file resets everything to defaults — that is the supported way to

@@ -2272,6 +2272,13 @@ target_compile_definitions(crt_shader_policy_test PRIVATE
     JNEXT_CRTEMU_HEADER="${CMAKE_SOURCE_DIR}/third_party/crtemu/crtemu.h")
 add_test(NAME crt_shader_policy_tests COMMAND crt_shader_policy_test)
 
+# hungarian-ui - the main window's size and the Custom-size picture (gui/window_fit.h):
+# the step a dragged frame jumps to, the 640:512 fill rectangle and the "sharp
+# smoothing" resampler. No Qt, so it belongs to the SDL-only set too.
+add_executable(window_fit_test gui/window_fit_test.cpp)
+target_include_directories(window_fit_test PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/test)
+add_test(NAME window_fit_tests COMMAND window_fit_test)
+
 # Task 66 — AppConfig (GUI preferences: QSettings-backed load/save,
 # CLI-vs-saved-preference precedence). Needs jnext_gui (QSettings/QString
 # usage in src/gui/app_config.*), so it is gated on ENABLE_QT_UI like the

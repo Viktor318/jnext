@@ -807,6 +807,8 @@ static int run_main(int argc, char* argv[]) {
         case KeyId::DebuggerPosition:
         case KeyId::DebuggerLayout:
         case KeyId::StartupWindowPosition:   // hungarian-ui
+        case KeyId::StartupWindowSize:       // hungarian-ui
+        case KeyId::StartupWindowMaximized:  // hungarian-ui
         case KeyId::Count:
             break;
         }
@@ -1761,11 +1763,11 @@ static int run_main(int argc, char* argv[]) {
                 break;
             }
             case cli::OptId::Scale: {
-                // 1, 1.5, 2 or 3 (hungarian-ui added 1.5): the words of startup.window_scale.
+                // 1, 1.5, 2, 3 or custom (hungarian-ui added 1.5 and custom): the words of startup.window_scale.
                 const int si = config_keys::word_index(
                     config_keys::info(config_keys::KeyId::StartupWindowScale).values, v[0]);
                 if (si < 0) {
-                    startup_report::report("%s: N must be 1, 1.5, 2 or 3, not \"%s\".\n", arg.c_str(), v[0]);
+                    startup_report::report("%s: N must be 1, 1.5, 2, 3 or custom, not \"%s\".\n", arg.c_str(), v[0]);
                     return 1;
                 }
                 qt_assignments.push_back({ config_keys::KeyId::StartupWindowScale, {},

@@ -5,7 +5,10 @@
 #include <cstdint>
 
 #include "gui/crt_shader_policy.h"
+#include "gui/window_fit.h"
 #include "platform/tick_stats.h"
+
+#include <vector>
 
 class CrtGlOverlay;
 
@@ -182,6 +185,16 @@ public:
     void set_fullscreen_mode(bool fs);
     bool fullscreen_mode() const { return fullscreen_mode_; }
 
+    /// hungarian-ui - Custom size (View > Custom Size, doc/hu/jnext-atadas.md, wish list 7): the
+    /// widget takes whatever size the window gives it (no fixed size), and the picture fills it at
+    /// 640:512, centred, the rest black, drawn with "sharp smoothing" (gui/window_fit.h). Full
+    /// screen in this mode does the same instead of the largest integer scale. Off: the steps.
+    void set_fill_mode(bool fill);
+    bool fill_mode() const { return fill_mode_; }
+    /// The rectangle the picture takes in the widget, in logical pixels (the
+    /// whole widget for a step; the centred fill rectangle otherwise).
+    QRect picture_rect() const;
+
     /// Native framebuffer dimensions (640×256 in-memory, post-G104).
     static constexpr int NATIVE_W = 640;
     static constexpr int NATIVE_H = 256;
@@ -199,6 +212,9 @@ public:
     /// the default window 4× bigger than it used to be.
     static constexpr int MIN_SCALE = 1;
     static constexpr int MAX_SCALE = 3;
+    /// hungarian-ui: the smallest picture area in Custom size (half of 1x).
+    static constexpr int FILL_MIN_W = NATIVE_W / 2;
+    static constexpr int FILL_MIN_H = DISPLAY_H / 2;
 
 signals:
     /// Emitted once, on the first frame, after the widget re-applies its
@@ -217,7 +233,8 @@ protected:
 
 private:
     /// Put the overlay exactly over the picture (the whole widget, or the
-    /// integer-scaled centred rectangle in fullscreen).
+    /// integer-scaled centred rectangle in fullscreen, or the fill rectangle
+    /// in Custom size).
     void layout_crt_overlay();
     /// The overlay drew a frame: account for it as paintEvent() does.
     void note_overlay_presented();
@@ -237,9 +254,10 @@ public:
         int pw = -1, ph = -1, w = -1, h = -1;
         qreal dpr = 0;
         bool fullscreen = false;
+        bool fill = false;   ///< hungarian-ui: Custom size (set_fill_mode)
         bool operator==(const UploadTarget& o) const {
             return pw == o.pw && ph == o.ph && w == o.w && h == o.h &&
-                   dpr == o.dpr && fullscreen == o.fullscreen;
+                   dpr == o.dpr && fullscreen == o.fullscreen && fill == o.fill;
         }
     };
 private:
@@ -256,8 +274,11 @@ private:
     crt_shader::Style crt_style_ = crt_shader::STYLE_DEFAULT;
     CrtGlOverlay* crt_overlay_ = nullptr;         ///< non-null only while the shader runs
     bool fullscreen_mode_ = false;
+    bool fill_mode_ = false;                 ///< hungarian-ui: Custom size (set_fill_mode)
+    window_fit::AxisMap fill_map_x_, fill_map_y_;   ///< the sharp smoothing's taps, kept while the sizes stay
+    std::vector<uint32_t> fill_tmp_;         ///< its row pass
     bool dpr_valid_ = false;  ///< True once DPR has been verified on-screen.
-    QPoint fs_offset_;        ///< Top-left offset for centered image in fullscreen.
+    QPoint fs_offset_;        ///< Top-left offset for centered image in fullscreen (and in Custom size).
     bool frame_pending_ = false;   ///< Task 63 — a new frame awaits its first paint.
     uint64_t present_count_ = 0;   ///< Task 63 — frames actually presented.
     FlushStats flush_stats_;       ///< GH #155 — flush_pending_present() activity.

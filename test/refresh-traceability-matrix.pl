@@ -1139,6 +1139,7 @@ my %NO_MATRIX_SECTION = (
     'desktop_open_test'   => 'files the desktop (macOS Finder) opens with JNext (host GUI), no core counterpart',
     'update_check_test'   => 'the new-version check: version grammar, reply scanner, size bound, cancel (host software), no core counterpart',
     'window_position_test' => 'the main window\'s place between runs and the scale saved at close (hungarian-ui); host GUI, no VHDL counterpart',
+    'window_fit_test'     => 'the main window\'s steps, the Custom-size fill rectangle and its sharp smoothing (hungarian-ui); host GUI, no VHDL counterpart',
     'update_check_ui_test' => 'Help > User Guide, the new-version box and its worker thread (host GUI), no core counterpart',
 
     # ── POK trainer files ────────────────────────────────────────────

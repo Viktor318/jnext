@@ -536,9 +536,11 @@ On the other machines it holds.
 Works in the Qt window, the SDL\-only build and \f[B]\-\-headless\f[R].
 .TP
 \f[B]\-\-scale\f[R] \f[I]N\f[R]
-Window scale 1, 1.5, 2 or 3 for this run, over the saved
-\f[B]Preferences\f[R] value.
+Window scale 1, 1.5, 2, 3 or \f[CR]custom\f[R] for this run, over the
+saved \f[B]Preferences\f[R] value.
 1 is 640x512 pixels, 1.5 is 960x768.
+\f[CR]custom\f[R] is \f[B]View > Custom Size\f[R]: the window takes any
+size and the picture fills it.
 The same as \f[CR]\-\-set startup.window_scale\f[R].
 Qt window only: elsewhere \f[B]jnext\f[R] warns and ignores it.
 .TP
@@ -2039,8 +2041,9 @@ Where \f[B]\-\-speed\f[R] clamps a value outside the range,
 \f[B]\-\-set\f[R] refuses it.
 The Qt window and the SDL\-only build.
 .TP
-\f[CR]startup.window_scale\f[R] \f[I]1|1.5|2|3\f[R]
-The window scale; \f[B]\-\-scale\f[R].
+\f[CR]startup.window_scale\f[R] \f[I]1|1.5|2|3|custom\f[R]
+The window scale, or \f[CR]custom\f[R] for Custom size;
+\f[B]\-\-scale\f[R].
 The Qt window.
 .TP
 \f[CR]startup.crt_filter\f[R] \f[I]true|false\f[R]
@@ -3954,12 +3957,14 @@ Magic Breakpoint (toggle), Debugger (Alt+D \- the same entry as in
 \f[B]View\f[R]).
 .TP
 \f[B]View\f[R]
-Scale 1x / 1.5x / 2x / 3x, Fullscreen (F11, or Control+Command+F (⌃⌘F)
-on macOS; letterboxed), Picture Only (Shift+F11: the window without the
-menus, the toolbar and the status bar), the CRT effect (CRT Scanlines,
-CRT Soft Scanlines, CRT TV, CRT PC Monitor; one at a time, none checked
-= off; the last three only in builds with GPU support), Debugger
-(Alt+D).
+Scale 1x / 1.5x / 2x / 3x, Custom Size (any window size, the picture
+filling it; dragging the frame at a scale jumps to the nearest one that
+fits the screen, maximising switches to Custom Size), Fullscreen (F11,
+or Control+Command+F (⌃⌘F) on macOS; letterboxed), Picture Only
+(Shift+F11: the window without the menus, the toolbar and the status
+bar), the CRT effect (CRT Scanlines, CRT Soft Scanlines, CRT TV, CRT PC
+Monitor; one at a time, none checked = off; the last three only in
+builds with GPU support), Debugger (Alt+D).
 .TP
 \f[B]Settings\f[R]
 Preferences\&...

@@ -39,6 +39,7 @@
 #include "core/sdcard_provisioner.h"
 #include "gui/update_checker.h"          // GH #593
 #include "gui/window_place.h"            // hungarian-ui
+#include "gui/window_fit.h"              // hungarian-ui
 #include "core/sdcard_upgrade.h"
 #include "gui/sdcard_download_dialog.h"
 #include "gui/sdcard_manager_dialog.h"   // GH #558
@@ -60,6 +61,7 @@
 #include <QFocusEvent>
 #include <QCloseEvent>
 #include <QGuiApplication>
+#include <QResizeEvent>
 #include <QScreen>
 #include <QMouseEvent>
 #include <QWheelEvent>
@@ -326,6 +328,8 @@ MainWindow::MainWindow(QWidget* parent)
     // regression.sh).
     app_config_.load();
     prefs_cpu_speed_ = app_config_.data().cpu_speed;   // GH #489
+    prefs_scale_x2_ = app_config_.data().window_scale_x2;          // hungarian-ui, as GH #489
+    prefs_scale_custom_ = app_config_.data().window_scale_custom;
 #ifdef ENABLE_DEBUGGER
     // GH #312 \u2014 fold an older Debugger.conf into jnext.conf once, even if
     // the debugger is never opened this run.
@@ -421,6 +425,13 @@ MainWindow::MainWindow(QWidget* parent)
         if (!is_fullscreen_)
             apply_fixed_window_size();
     });
+
+    // hungarian-ui - a frame resized in a step mode settles on the nearest step
+    // a moment after the last resize (snap_to_step(); Windows drags jump live, WM_SIZING).
+    snap_timer_ = new QTimer(this);
+    snap_timer_->setSingleShot(true);
+    snap_timer_->setInterval(250);
+    connect(snap_timer_, &QTimer::timeout, this, &MainWindow::snap_to_step);
 
     // Apply default scale — the widget sizes itself, then we fix the window around it.
     set_scale_x2(current_scale_x2_);
@@ -783,7 +794,11 @@ void MainWindow::apply_fullscreen_state(bool enter, bool call_show) {
         for (QToolBar* tb : findChildren<QToolBar*>()) tb->setVisible(!picture_only_);
         statusBar()->setVisible(!picture_only_);
 
-        if (call_show) showNormal();
+        if (call_show) {
+            // hungarian-ui: a maximised Custom-size window goes back to maximised.
+            if (custom_scale_ && fs_was_maximized_) showMaximized();
+            else showNormal();
+        }
         is_fullscreen_ = false;
         emulator_widget_->set_fullscreen_mode(false);
         // GH #242 — give the viewport its fixed size back BEFORE the window is
@@ -796,7 +811,9 @@ void MainWindow::apply_fullscreen_state(bool enter, bool call_show) {
         // the layout had nothing to size itself from and the window collapsed
         // to the chrome's own minimum on every fullscreen exit, staying wrong
         // until the next scale change put the constraint back.
-        emulator_widget_->set_scale_x2(current_scale_x2_);
+        // hungarian-ui: in Custom size there is no fixed size; its constraints come back instead.
+        if (custom_scale_) emulator_widget_->set_fill_mode(true);
+        else emulator_widget_->set_scale_x2(current_scale_x2_);
         // Restore fixed windowed size.
         apply_fixed_window_size();
     } else {
@@ -805,12 +822,12 @@ void MainWindow::apply_fullscreen_state(bool enter, bool call_show) {
         for (QToolBar* tb : findChildren<QToolBar*>()) tb->hide();
         statusBar()->hide();
 
+        fs_was_maximized_ = isMaximized();   // hungarian-ui
         // Remove fixed-size constraint so the window can go fullscreen.
         setMinimumSize(0, 0);
         setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
         // Let the widget expand in fullscreen.
-        emulator_widget_->setFixedSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
-        emulator_widget_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        release_viewport_for_fullscreen();
         emulator_widget_->set_fullscreen_mode(true);
         if (call_show) showFullScreen();
         is_fullscreen_ = true;
@@ -828,12 +845,22 @@ void MainWindow::set_scale(int factor) {
 }
 
 void MainWindow::set_scale_x2(int halves) {
+    // hungarian-ui: a step leaves Custom size (and its maximised window).
+    if (custom_scale_) {
+        custom_scale_ = false;
+        if (isMaximized() && !is_fullscreen_) showNormal();
+        emulator_widget_->set_fill_mode(false);
+    }
     emulator_widget_->set_scale_x2(halves);
     current_scale_x2_ = emulator_widget_->scale_x2();   // the widget's step (it refuses 2.5x)
     current_scale_ = current_scale_x2_ / 2;
 
     if (!is_fullscreen_) {
         apply_fixed_window_size();
+    } else {
+        // hungarian-ui: in full screen the viewport keeps the whole screen; the
+        // step's fixed size applies when full screen is left.
+        release_viewport_for_fullscreen();
     }
 
     if (scale_group_) {
@@ -880,29 +907,83 @@ void MainWindow::apply_fixed_window_size() {
     // is right whichever way we got here. A window bigger than the screen is
     // then possible (3x on a 1440-tall display), but that is what picking 3x
     // means and is already what the menu path does.
+    //
+    // hungarian-ui (2026-12-03, doc/hu/jnext-atadas.md, wish list 7): the window is no longer
+    // locked to that size. It takes it, but its frame can be dragged: a Windows drag jumps live
+    // to the nearest step that fits (WM_SIZING, nativeEvent()), any other resize settles on one
+    // a moment later (snap_to_step()); maximising switches to Custom size. The minimum is the
+    // 1x picture plus the chrome. (macOS's GH #404 one-pixel slack is not needed: a resizable
+    // window's zoom button works.) In Custom size the window keeps whatever size it has.
+    if (custom_scale_) {
+        emulator_widget_->set_fill_mode(true);   // re-applies the viewport's constraints
+        setMinimumSize(0, 0);
+        setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+        return;
+    }
+    applying_size_ = true;
     emulator_widget_->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     setMinimumSize(0, 0);
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
     emulator_widget_->updateGeometry();
-#ifdef Q_OS_MACOS
-    // GH #404 — Qt's Cocoa plugin disables the title-bar zoom / full-screen
-    // button on a window whose minimum size equals its maximum
-    // (QCocoaWindow::isFixedSize) and re-checks on every constraint change, so
-    // a setFixedSize() window has a dead green button. One pixel of slack keeps
-    // it enabled; see gui/fullscreen_sync.h.
     const QSize hint = sizeHint();
-    const fullscreen_sync::SizeLock lock =
-        fullscreen_sync::size_lock(hint.width(), hint.height(), true);
-    setMinimumSize(lock.min_w, lock.min_h);
-    setMaximumSize(lock.max_w, lock.max_h);
+    window_chrome_ = hint - emulator_widget_->minimumSize();   // the viewport's fixed size
+    const qreal dpr = emulator_widget_->devicePixelRatioF();
+    const window_fit::Size one = window_fit::step_size(window_fit::kSteps[0]);
+    setMinimumSize(window_chrome_ + QSize(qRound(one.w / dpr), qRound(one.h / dpr)));
     resize(hint);
-#else
-    setFixedSize(sizeHint());
-#endif
+    last_snap_from_ = QSize();
+    applying_size_ = false;
+}
+
+void MainWindow::release_viewport_for_fullscreen() {
+    emulator_widget_->setFixedSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+    emulator_widget_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+}
+
+// hungarian-ui - View > Custom Size (see the header).
+void MainWindow::set_custom_scale(bool on) {
+    if (!on) {
+        if (custom_scale_) set_scale_x2(current_scale_x2_);
+        return;
+    }
+    custom_scale_ = true;
+    emulator_widget_->set_fill_mode(true);
+    if (is_fullscreen_) release_viewport_for_fullscreen();
+    else apply_fixed_window_size();
+    if (custom_scale_action_) custom_scale_action_->setChecked(true);
+}
+
+void MainWindow::snap_to_step() {
+    if (custom_scale_ || is_fullscreen_ || isMaximized() || isMinimized() || !isVisible()) return;
+    // Once per size: a window manager that forces its own size (a tiling one) is not fought.
+    if (size() == last_snap_from_) return;
+    last_snap_from_ = size();
+    const qreal dpr = emulator_widget_->devicePixelRatioF();
+    const QSize area = size() - window_chrome_;
+    QSize room(100000, 100000);
+    if (const QScreen* s = screen())
+        room = s->availableGeometry().size() - (frameGeometry().size() - size()) - window_chrome_;
+    const int step = window_fit::nearest_step(qRound(area.width() * dpr), qRound(area.height() * dpr),
+                                              window_fit::Edge::Both,
+                                              qRound(room.width() * dpr), qRound(room.height() * dpr));
+    if (step != current_scale_x2_ || size() != sizeHint()) set_scale_x2(step);
+}
+
+void MainWindow::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    // Only a size someone else gave the window: the one apply_fixed_window_size() set is the
+    // step's own (a 3x window taller than the screen stays 3x until its frame is dragged).
+    if (snap_timer_ && !applying_size_ && !custom_scale_ && !is_fullscreen_ && isVisible()
+        && !isMaximized() && !isMinimized() && size() != sizeHint())
+        snap_timer_->start();
 }
 
 void MainWindow::cycle_scale() {
     if (is_fullscreen_) return;
+    if (custom_scale_) {   // hungarian-ui: from Custom size, F2 goes to 1x
+        set_scale_x2(window_fit::kSteps[0]);
+        return;
+    }
     // 1x -> 1.5x -> 2x -> 3x -> 1x (half steps 2, 3, 4, 6).
     const int next = current_scale_x2_ == 2 ? 3 : current_scale_x2_ == 3 ? 4
                    : current_scale_x2_ == 4 ? 6 : 2;
@@ -1515,6 +1596,15 @@ void MainWindow::create_menus() {
         if (h == current_scale_x2_) a->setChecked(true);
         connect(a, &QAction::triggered, this, [this, h]() { on_scale(h); });
     }
+    // hungarian-ui - Custom size: any size, maximise too; the picture fills it with
+    // sharp smoothing (gui/window_fit.h, doc/hu/jnext-atadas.md, wish list 7).
+    custom_scale_action_ = view_menu->addAction(tr("Custom Size"));
+    custom_scale_action_->setObjectName(QStringLiteral("customScaleAction"));
+    custom_scale_action_->setCheckable(true);
+    custom_scale_action_->setData(0);
+    custom_scale_action_->setToolTip(tr("Any window size; the picture fills it, smoothed sharply"));
+    scale_group_->addAction(custom_scale_action_);
+    connect(custom_scale_action_, &QAction::triggered, this, [this]() { set_custom_scale(true); });
 
     view_menu->addSeparator();
 
@@ -3690,12 +3780,22 @@ void MainWindow::apply_startup_config(const AppConfigData& cfg, bool program_cpu
             == QLatin1String("hu"));
     alt_digit_on_ = cfg.alt_digit_caps_shift;
     if (layout_mode_callback_) layout_mode_callback_(layout_on_, alt_digit_on_);
-    set_scale_x2(cfg.window_scale_x2);
+    if (cfg.window_scale_custom) {
+        // hungarian-ui - Custom size: the step is only remembered (F2 and the menu leave to it);
+        // a window already in Custom size keeps its size and its maximised state.
+        emulator_widget_->set_scale_x2(cfg.window_scale_x2);
+        current_scale_x2_ = emulator_widget_->scale_x2();
+        current_scale_ = current_scale_x2_ / 2;
+        set_custom_scale(true);
+    } else {
+        set_scale_x2(cfg.window_scale_x2);
+    }
     // hungarian-ui - the first call is the start-up one: its scale (the file's, or --scale's) is
     // what remember_window_place() compares against, so a scale only given on the command line is
     // not written back.
     if (!startup_scale_known_) {
         startup_scale_x2_ = current_scale_x2_;
+        startup_custom_ = custom_scale_;
         startup_scale_known_ = true;
     }
     // One effect: resolve the exclusivity before touching the widget. The shader
@@ -3820,7 +3920,17 @@ void MainWindow::apply_preferences(const AppConfigData& cfg) {
     const bool cpu_speed_changed = cfg.cpu_speed != prefs_cpu_speed_ ||
                                    outcome == PreferencesApplyOutcome::RebootThenApplyLive;
     prefs_cpu_speed_ = cfg.cpu_speed;
-    apply_startup_config(cfg, cpu_speed_changed);
+    // hungarian-ui - the window scale, like the CPU speed above, only when its field changed: a
+    // step or Custom size picked from the View menu, F2 or a dragged frame survives an OK made
+    // for anything else (Custom size would otherwise jump back to the saved step).
+    AppConfigData applied = cfg;
+    if (cfg.window_scale_x2 == prefs_scale_x2_ && cfg.window_scale_custom == prefs_scale_custom_) {
+        applied.window_scale_x2 = current_scale_x2_;
+        applied.window_scale_custom = custom_scale_;
+    }
+    prefs_scale_x2_ = cfg.window_scale_x2;
+    prefs_scale_custom_ = cfg.window_scale_custom;
+    apply_startup_config(applied, cpu_speed_changed);
 
     // Task 79 / GH #311 — live-apply the per-connector input sources and the
     // assigned controllers. The dialog already enforces the one-cursor and
@@ -3964,6 +4074,8 @@ void MainWindow::on_open_preferences() {
         AppConfigData merged = cfg;
         merged.recent_files = app_config_.data().recent_files;
         merged.window_position = app_config_.data().window_position;   // hungarian-ui: no control either
+        merged.window_size = app_config_.data().window_size;           // hungarian-ui: nor these two
+        merged.window_maximized = app_config_.data().window_maximized;
         app_config_.data() = merged;
         app_config_.save();
         apply_preferences(merged);
@@ -4590,6 +4702,12 @@ void MainWindow::changeEvent(QEvent* event) {
         set_mouse_captured(false);
     }
     QMainWindow::changeEvent(event);
+    // hungarian-ui - maximising in a step mode switches to Custom size: a step
+    // cannot fill the screen, Custom size can (doc/hu/jnext-atadas.md, wish list 7).
+    if (event->type() == QEvent::WindowStateChange && windowState().testFlag(Qt::WindowMaximized)
+        && !windowState().testFlag(Qt::WindowFullScreen) && !custom_scale_ && !is_fullscreen_
+        && !applying_fullscreen_)
+        set_custom_scale(true);
 #ifdef Q_OS_MACOS
     // GH #404 — macOS enters / leaves full screen on its own (green button).
     // Follow it with the same work View > Fullscreen does.
@@ -4745,7 +4863,18 @@ bool can_place_windows() {
 } // namespace
 
 void MainWindow::restore_window_position() {
-    const std::optional<QPoint>& p = app_config_.data().window_position;
+    // hungarian-ui - Custom size: it runs before the first show (and before apply_startup_config(),
+    // which keeps it), so the window opens at the saved size, no bigger than the screen (the size
+    // decides whether the place shows), and maximised if it was.
+    const AppConfigData& d = app_config_.data();
+    if (d.window_scale_custom) set_custom_scale(true);
+    start_maximized_ = custom_scale_ && d.window_maximized;
+    if (custom_scale_ && d.window_size) {
+        QSize sz = d.window_size->expandedTo(minimumSize());
+        if (const QScreen* s = screen()) sz = sz.boundedTo(s->availableGeometry().size());
+        resize(sz);
+    }
+    const std::optional<QPoint>& p = d.window_position;
     if (!p || !can_place_windows()) return;
     QList<QRect> screens;
     for (const QScreen* s : QGuiApplication::screens()) screens.append(s->availableGeometry());
@@ -4761,8 +4890,18 @@ void MainWindow::remember_window_place() {
     // An unattended run (--delayed-automatic-exit, a signal) leaves the user's saved place alone.
     if (unattended_) return;
     AppConfigData& d = app_config_.data();
-    if (!is_fullscreen_ && !isMinimized() && can_place_windows()) d.window_position = pos();
-    if (startup_scale_known_ && current_scale_x2_ != startup_scale_x2_) d.window_scale_x2 = current_scale_x2_;
+    // A maximised window's place is the screen's; the place it had before is kept.
+    if (!is_fullscreen_ && !isMinimized() && !isMaximized() && can_place_windows()) d.window_position = pos();
+    if (startup_scale_known_ && (current_scale_x2_ != startup_scale_x2_ || custom_scale_ != startup_custom_)) {
+        d.window_scale_x2 = current_scale_x2_;
+        d.window_scale_custom = custom_scale_;
+    }
+    // Custom size: the window's size (the normal one when maximised) and whether it is maximised.
+    // Not from full screen, which keeps the ones saved before.
+    if (custom_scale_ && !is_fullscreen_ && !isMinimized()) {
+        d.window_maximized = isMaximized();
+        d.window_size = isMaximized() ? normalGeometry().size() : size();
+    }
     app_config_.save();
 }
 
@@ -4784,6 +4923,41 @@ bool MainWindow::nativeEvent(const QByteArray& type, void* message, qintptr* res
 bool MainWindow::nativeEvent(const QByteArray& type, void* message, long* result) {
 #endif
     const MSG* msg = static_cast<const MSG*>(message);
+    // hungarian-ui - dragging the frame in a step mode: the size jumps to the nearest step that
+    // fits on the monitor while the frame moves, the opposite side staying put (as Fuse and
+    // EightyOne do). Physical pixels throughout, as WM_SIZING gives them.
+    if (msg && msg->message == WM_SIZING && msg->lParam && !custom_scale_ && !is_fullscreen_ && emulator_widget_) {
+        RECT* r = reinterpret_cast<RECT*>(msg->lParam);
+        RECT wr;
+        MONITORINFO mi;
+        mi.cbSize = sizeof(mi);
+        if (GetWindowRect(msg->hwnd, &wr) &&
+            GetMonitorInfoW(MonitorFromWindow(msg->hwnd, MONITOR_DEFAULTTONEAREST), &mi)) {
+            const qreal dpr = emulator_widget_->devicePixelRatioF();
+            const int chrome_w = (wr.right - wr.left) - qRound(emulator_widget_->width() * dpr);
+            const int chrome_h = (wr.bottom - wr.top) - qRound(emulator_widget_->height() * dpr);
+            const unsigned side = static_cast<unsigned>(msg->wParam);
+            const int step = window_fit::nearest_step(
+                (r->right - r->left) - chrome_w, (r->bottom - r->top) - chrome_h,
+                window_fit::edge_from_wmsz(side),
+                (mi.rcWork.right - mi.rcWork.left) - chrome_w, (mi.rcWork.bottom - mi.rcWork.top) - chrome_h);
+            const window_fit::Size z = window_fit::step_size(step);
+            const int w = z.w + chrome_w;
+            const int h = z.h + chrome_h;
+            if (side == WMSZ_LEFT || side == WMSZ_TOPLEFT || side == WMSZ_BOTTOMLEFT) r->left = r->right - w;
+            else r->right = r->left + w;
+            if (side == WMSZ_TOP || side == WMSZ_TOPLEFT || side == WMSZ_TOPRIGHT) r->top = r->bottom - h;
+            else r->bottom = r->top + h;
+            if (step != current_scale_x2_) {
+                // The step's fixed viewport, once this message is done (the frame already has its size).
+                QMetaObject::invokeMethod(this, [this, step]() {
+                    if (!custom_scale_ && !is_fullscreen_) set_scale_x2(step);
+                }, Qt::QueuedConnection);
+            }
+            if (result) *result = TRUE;
+            return true;
+        }
+    }
     if (msg && window_stalls::nudge_caption_click(msg->message, static_cast<std::uintptr_t>(msg->wParam))) {
         // Windows now waits (up to ~0.5 s, dispatching nothing) to see whether
         // the click becomes a drag. A mouse move at the cursor ends that wait,

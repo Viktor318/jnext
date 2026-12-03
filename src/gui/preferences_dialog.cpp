@@ -145,7 +145,9 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     windows_layout_combo_->setCurrentIndex(
         windows_layout_combo_->findData(static_cast<int>(current.windows_layout)));
     alt_digit_check_->setChecked(current.alt_digit_caps_shift);
-    scale_combo_->setCurrentIndex(scale_combo_->findData(current.window_scale_x2));
+    // hungarian-ui: Custom size is the item whose data is 0.
+    scale_x2_under_custom_ = current.window_scale_x2;
+    scale_combo_->setCurrentIndex(scale_combo_->findData(current.window_scale_custom ? 0 : current.window_scale_x2));
     // Both set (a hand-edited file): the shader wins, as it does at start-up. The Lite
     // style is Soft Scanlines. Without the shader choices only Scanlines can show.
     int crt_choice = CRT_OFF;
@@ -338,6 +340,8 @@ QWidget* PreferencesDialog::build_startup_tab() {
                                   .arg(EmulatorWidget::NATIVE_W * h / 2)
                                   .arg(EmulatorWidget::DISPLAY_H * h / 2), h);
     }
+    // hungarian-ui - Custom size (View > Custom Size): any window size, the picture fills it.
+    scale_combo_->addItem(tr("Custom size"), 0);
     form->addRow(tr("Window scale:"), scale_combo_);
 
     // One CRT effect at a time, as a pop-up: Off, Scanlines (the software overlay), or one of the three
@@ -1201,7 +1205,14 @@ AppConfigData PreferencesDialog::collect() const {
     cfg.ui_language = static_cast<ui_language::Choice>(language_combo_->currentData().toInt());
     cfg.when_slow_prefer = static_cast<audio_pacing::WhenSlowPrefer>(
         when_slow_combo_->currentData().toInt());
-    cfg.window_scale_x2 = scale_combo_->currentData().toInt();
+    // hungarian-ui: Custom size keeps the step it leaves to (the dialog's starting one).
+    if (scale_combo_->currentData().toInt() == 0) {
+        cfg.window_scale_x2 = scale_x2_under_custom_;
+        cfg.window_scale_custom = true;
+    } else {
+        cfg.window_scale_x2 = scale_combo_->currentData().toInt();
+        cfg.window_scale_custom = false;
+    }
     cfg.mouse_release = static_cast<pointer_capture::ReleaseMethod>(
         mouse_release_combo_->currentData().toInt());
     cfg.windows_layout = static_cast<host_layout::Mode>(windows_layout_combo_->currentData().toInt());

@@ -47,10 +47,12 @@ namespace program_archive { class ProgramArchive; }
 /// Main emulator window — QMainWindow shell with emulator viewport, menu bar,
 /// toolbar, and status bar.  Keyboard events are dispatched to a configurable callback.
 ///
-/// The window is non-resizable; scale is changed via the View menu (2x/3x/4x)
-/// or F2 key. The EmulatorWidget is always an exact integer multiple of
-/// 640×512 (in-memory 640×256 framebuffer with vertical 2× scaling — square
-/// pixels for 4:3 CRT-faithful geometry, G104 Phase 7).
+/// The scale is changed via the View menu (1x/1.5x/2x/3x) or F2 key. The
+/// EmulatorWidget is then an exact multiple of 640×512 (in-memory 640×256
+/// framebuffer with vertical 2× scaling — square pixels for 4:3 CRT-faithful
+/// geometry, G104 Phase 7). hungarian-ui: the frame can be dragged, and the
+/// size jumps to the nearest step that fits; View > Custom Size gives any size
+/// (maximise too), the picture filling it (gui/window_fit.h).
 namespace jnext { namespace script { class ScriptHost; } }
 
 class MainWindow : public QMainWindow {
@@ -182,9 +184,20 @@ public:
     /// The same in half steps (EmulatorWidget::set_scale_x2): 3 = 1.5x.
     void set_scale_x2(int halves);
 
-    /// Cycle through the scales 1x -> 1.5x -> 2x -> 3x -> 1x.
+    /// Cycle through the scales 1x -> 1.5x -> 2x -> 3x -> 1x (from Custom size: 1x).
     /// Only effective in windowed mode.
     void cycle_scale();
+
+    /// hungarian-ui - View > Custom Size (doc/hu/jnext-atadas.md, wish list 7): the window takes
+    /// any size and can be maximised; the picture fills it at 640:512 with sharp smoothing, in
+    /// full screen too. Any step (menu, F2, set_scale_x2) leaves it.
+    void set_custom_scale(bool on);
+    bool custom_scale() const { return custom_scale_; }
+    /// hungarian-ui - in a step mode, after the frame was resized by something other than a
+    /// Windows drag (which jumps live, WM_SIZING): go to the step nearest to the size the picture
+    /// was given that fits on the screen, at its exact size. Run by a short timer after the last
+    /// resize; public for the suite.
+    void snap_to_step();
 
     void set_crt_filter(bool enabled);
     bool crt_filter() const;
@@ -356,9 +369,14 @@ public:
     /// hungarian-ui - startup.window_position: before the first show, the window goes where it
     /// was when JNEXT last closed, if that place is still on a screen (gui/window_place.h).
     void restore_window_position();
+    /// hungarian-ui - Custom size saved maximised (startup.window_maximized): QtApp shows the
+    /// window maximised instead of plain show().
+    bool start_maximized() const { return start_maximized_; }
     /// hungarian-ui - at an interactive close: the window's position (not in full screen, where
     /// the saved one is kept) and, if it changed during the run, the scale go into jnext.conf.
-    /// A scale only given on the command line (--scale) is not saved.
+    /// A scale only given on the command line (--scale) is not saved. In Custom size the
+    /// window's size and whether it is maximised are saved too (startup.window_size,
+    /// startup.window_maximized).
     void remember_window_place();
 
     // The post-picker half of Tape > Open Tape File, split out for the same
@@ -556,6 +574,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent* event) override;
     void wheelEvent(QWheelEvent* event) override;
     void changeEvent(QEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;   // hungarian-ui: snap_to_step()
     void closeEvent(QCloseEvent* event) override;
     void dragEnterEvent(QDragEnterEvent* event) override;
     void dragMoveEvent(QDragMoveEvent* event) override;
@@ -790,6 +809,20 @@ private:
 
     // Scale action group
     QActionGroup* scale_group_ = nullptr;
+    // hungarian-ui - View > Custom Size and the resizable window (gui/window_fit.h)
+    QAction* custom_scale_action_ = nullptr;
+    bool custom_scale_ = false;
+    bool startup_custom_ = false;     ///< the run started in Custom size (remember_window_place())
+    bool start_maximized_ = false;    ///< restore_window_position(): show maximised
+    bool applying_size_ = false;      ///< inside apply_fixed_window_size(): no snapping
+    QSize window_chrome_;             ///< the window's size less the picture's (menu, toolbar, status bar)
+    QSize last_snap_from_;            ///< snap_to_step() acts once per size (a window manager that forces one)
+    QTimer* snap_timer_ = nullptr;
+    bool fs_was_maximized_ = false;   ///< full screen entered from a maximised Custom-size window
+    int prefs_scale_x2_ = 2;          ///< the Preferences' scale field as last saved (apply_preferences())
+    bool prefs_scale_custom_ = false;
+    /// The viewport takes the whole screen in full screen (no fixed size).
+    void release_viewport_for_fullscreen();
 
     // Fullscreen action
     QAction* fullscreen_action_ = nullptr;

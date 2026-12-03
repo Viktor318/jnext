@@ -500,13 +500,16 @@ bool QtApp::init(int argc, char* argv[]) {
         qapp_));
 
     main_window_->restore_window_position();   // hungarian-ui: startup.window_position
-    main_window_->show();
+    if (main_window_->start_maximized()) main_window_->showMaximized();   // hungarian-ui: Custom size
+    else main_window_->show();
 
     // Re-apply scale after the window is mapped so devicePixelRatio is correct.
     // The 100ms delay ensures the window manager has finished placing the window
     // and the real DPR is available (critical on Wayland/Hi-DPI).
     QTimer::singleShot(100, main_window_, [this]() {
-        main_window_->set_scale_x2(main_window_->current_scale_x2());
+        // hungarian-ui: Custom size has no step to re-apply; its constraints are re-applied instead.
+        if (main_window_->custom_scale()) main_window_->set_custom_scale(true);
+        else main_window_->set_scale_x2(main_window_->current_scale_x2());
     });
 
     // Drive emulator frames from a single-shot timer paced by the fractional

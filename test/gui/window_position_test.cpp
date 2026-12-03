@@ -234,6 +234,83 @@ int main(int argc, char** argv)
               std::string("full=") + (full ? "1" : "0") + " pos=" + pt(got));
     }
 
+    {   // WPOS-07 - Custom size (Viktor, 2026-12-03): the scale word, the size and the maximised state
+        fresh_file();
+        QSize at_close;
+        std::string scale, size, maxim;
+        {
+            MainWindow w;
+            AppConfigData session;
+            w.apply_startup_config(session);
+            w.show();
+            QApplication::processEvents();
+            w.set_custom_scale(true);
+            w.resize(700, 560);
+            QApplication::processEvents();
+            at_close = w.size();
+            w.close();
+            scale = raw("startup/window_scale");
+            size = raw("startup/window_size");
+            maxim = raw("startup/window_maximized");
+        }
+        bool custom = false, maximised = true;
+        QSize restored;
+        {
+            MainWindow w;   // the next start
+            w.restore_window_position();
+            custom = w.custom_scale();
+            maximised = w.start_maximized();
+            restored = w.size();
+        }
+        check("WPOS-07", "closed in Custom size at 700x560 the file holds window_scale=custom, window_size=700,560 and "
+                         "window_maximized=false; the next start opens in Custom size at 700x560, not maximised",
+              at_close == QSize(700, 560) && scale == "custom" && size == "700,560" && maxim == "false" &&
+                  custom && restored == at_close && !maximised,
+              scale + " " + size + " " + maxim + " restored=" + std::to_string(restored.width()) + "x" +
+                  std::to_string(restored.height()));
+    }
+
+    {   // WPOS-08 - a saved maximised Custom size, and a saved size without Custom size
+        fresh_file();
+        {
+            AppConfig c;
+            c.load();
+            c.data().window_scale_custom = true;
+            c.data().window_size = QSize(5000, 4000);   // bigger than the 800x600 screen
+            c.data().window_maximized = true;
+            c.save();
+        }
+        bool maximised = false;
+        QSize bounded;
+        {
+            MainWindow w;
+            w.restore_window_position();
+            maximised = w.start_maximized();
+            bounded = w.size();
+        }
+        {
+            AppConfig c;
+            c.load();
+            c.data().window_scale_custom = false;
+            c.save();
+        }
+        bool step_max = true, step_custom = true;
+        QSize step_size;
+        {
+            MainWindow w;
+            const QSize before = w.size();
+            w.restore_window_position();
+            step_max = w.start_maximized();
+            step_custom = w.custom_scale();
+            step_size = w.size() == before ? QSize() : w.size();
+        }
+        check("WPOS-08", "a Custom size saved maximised starts maximised, its 5000x4000 size bounded to the 800x600 "
+                         "screen; with a step saved the remembered size and maximised state are not used",
+              maximised && bounded.width() <= 800 && bounded.height() <= 600 && !step_max && !step_custom &&
+                  !step_size.isValid(),
+              "bounded=" + std::to_string(bounded.width()) + "x" + std::to_string(bounded.height()));
+    }
+
     std::printf("\n==============================================\n");
     std::printf("Total: %4d  Passed: %4d  Failed: %4d  Skipped: %4d\n", g_total, g_pass, g_fail, 0);
     return g_fail == 0 ? 0 : 1;

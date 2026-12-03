@@ -140,6 +140,7 @@ private:
     QCheckBox* fast_boot_hide_check_ = nullptr;   // GH #544
     QCheckBox* check_for_updates_check_ = nullptr;   // GH #593
     QComboBox* scale_combo_      = nullptr;
+    int scale_x2_under_custom_   = 2;         // hungarian-ui: the step Custom size keeps (as opened)
     // The CRT effect is ONE choice, a pop-up: off, scanlines, or a shader look (Soft scanlines, TV, PC).
     enum { CRT_OFF = 0, CRT_SCANLINES = 1, CRT_TV = 2, CRT_PC = 3, CRT_SOFT = 4 };
     QComboBox* crt_combo_ = nullptr;

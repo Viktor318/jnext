@@ -1485,6 +1485,7 @@ static void test_config_keys(QTemporaryDir& dir) {
             w.load();
             w.data().recent_files = QStringList{QStringLiteral("x")};
             w.data().window_position = QPoint(1, 2);   // hungarian-ui: written only when there is one
+            w.data().window_size = QSize(900, 700);    // hungarian-ui: likewise (with window_maximized)
             w.data().joy_device[0] = QStringLiteral("0123456789abcdef0123456789abcdef");
             w.data().joy_device_name[0] = QStringLiteral("Pad");
             for (int i = 0; i < jnext::dbgkeys::ACTION_COUNT; ++i)
@@ -2141,6 +2142,76 @@ static void test_window_position(QTemporaryDir& dir) {
     check("AC-HU-06", "a hand-edited startup.window_position is a position only as two whole numbers within +-100000 (blanks allowed); "
                       "one number, three, a word, an empty half, a fraction, an out-of-range number or an empty value is no position",
           bad.empty(), bad);
+
+    // AC-HU-07 - Custom size (Viktor, 2026-12-03: View > Custom Size, startup.window_scale=custom) and its
+    // remembered window (startup.window_size "W,H", startup.window_maximized), saved only once there is one.
+    {
+        const QString pc = fresh_ini_path(dir, "custom");
+        { AppConfig w(pc); w.load(); w.data().window_scale_custom = true;
+          w.data().window_size = QSize(1234, 987); w.data().window_maximized = true; w.save(); }
+        bool p_scale = false, p_size = false, p_max = false;
+        const std::string scale = raw_text(pc, "startup/window_scale", &p_scale);
+        const std::string size = raw_text(pc, "startup/window_size", &p_size);
+        const std::string max = raw_text(pc, "startup/window_maximized", &p_max);
+        AppConfig back(pc);
+        back.load();
+        { AppConfig w(pc); w.load(); w.data().window_scale_custom = false; w.data().window_scale_x2 = 3;
+          w.data().window_size.reset(); w.save(); }
+        bool p_size2 = true, p_max2 = true;
+        const std::string step = raw_text(pc, "startup/window_scale");
+        (void)raw_text(pc, "startup/window_size", &p_size2);
+        (void)raw_text(pc, "startup/window_maximized", &p_max2);
+        check("AC-HU-07", "Custom size: off in a fresh struct and a file without it; saved as [startup] window_scale=custom with "
+                          "window_size=1234,987 and window_maximized=true, and loaded back so; a step (1.5) leaves it, and a "
+                          "cleared size removes window_size and window_maximized",
+              !AppConfigData().window_scale_custom && !empty.data().window_scale_custom && !empty.data().window_size &&
+                  p_scale && scale == "custom" && p_size && size == "1234,987" && p_max && max == "true" &&
+                  back.data().window_scale_custom && back.data().window_size == std::optional<QSize>(QSize(1234, 987)) &&
+                  back.data().window_maximized && step == "1.5" && !p_size2 && !p_max2,
+              scale + " " + size + " " + max + " -> " + step);
+    }
+
+    // AC-HU-08 - --set / --scale custom, and what a hand-edited window_size may be.
+    {
+        config_keys::Assignment a, b;
+        std::string why_a, why_b;
+        const bool parsed = config_keys::parse_assignment("startup.window_scale=custom", a, why_a) &&
+                            a.id == config_keys::KeyId::StartupWindowScale && a.text == "custom" &&
+                            config_keys::parse_assignment("startup.window_scale=2", b, why_b);
+        AppConfigData m1;
+        m1.window_scale_x2 = 3;
+        merge_cli_assignments(m1, {a});
+        AppConfigData m2;
+        m2.window_scale_custom = true;
+        merge_cli_assignments(m2, {b});
+        config_keys::Assignment s;
+        std::string why_s;
+        const bool size_refused = !config_keys::parse_assignment("startup.window_size=800,600", s, why_s);
+        std::string bad8;
+        const std::pair<const char*, bool> sizes[] = {
+            {"800,600", true}, {" 800 , 600 ", true}, {"1,1", true}, {"100000,100000", true},
+            {"0,600", false}, {"800,-1", false}, {"800", false}, {"800,600,1", false}, {"x,600", false},
+            {"100001,600", false}, {"", false},
+        };
+        int i8 = 0;
+        for (const auto& [text, ok] : sizes) {
+            const QString p = fresh_ini_path(dir, ("winsize-raw-" + std::to_string(++i8)).c_str());
+            {
+                QFile f(p);
+                if (f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+                    f.write((std::string("[startup]\nwindow_size=") + text + "\n").c_str());
+            }
+            AppConfig c(p);
+            c.load();
+            if (c.data().window_size.has_value() != ok) bad8 += std::string("'") + text + "' ";
+        }
+        check("AC-HU-08", "--set startup.window_scale=custom sets Custom size over the saved 1.5x step and keeps the step; "
+                          "=2 leaves Custom size for 2x; startup.window_size is not a setting (--set refuses it); a "
+                          "hand-edited size is two whole numbers from 1 to 100000, anything else is no size",
+              parsed && m1.window_scale_custom && m1.window_scale_x2 == 3 && !m2.window_scale_custom &&
+                  m2.window_scale_x2 == 4 && size_refused && bad8.empty(),
+              why_a + " | " + why_b + " | " + bad8);
+    }
 }
 
 int main() {

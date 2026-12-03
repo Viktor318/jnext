@@ -59,6 +59,8 @@ enum class KeyId : uint8_t {
     StartupEmulatorSpeedPercent,
     StartupWindowScale,
     StartupWindowPosition,   // hungarian-ui
+    StartupWindowSize,       // hungarian-ui
+    StartupWindowMaximized,  // hungarian-ui
     StartupCrtFilter,
     StartupCrtShader,
     StartupCrtShaderStyle,
@@ -167,14 +169,23 @@ inline constexpr Key KEYS[] = {
     { KeyId::StartupEmulatorSpeedPercent, "startup", "emulator_speed_percent", Type::Int, 10, 1000,
       "10..1000", "--speed", QT | SDL, false, Owner::AppConfig, nullptr,
       "Emulation speed as a percentage of real time" },
+    // hungarian-ui: custom = Custom size (any window size, the picture fills it; gui/window_fit.h).
     { KeyId::StartupWindowScale, "startup", "window_scale", Type::Word, 0, 0,
-      "1|1.5|2|3", "--scale", QT, false, Owner::AppConfig, nullptr,
-      "Window scale factor; 1 = 640x512, 1.5 = 960x768" },
+      "1|1.5|2|3|custom", "--scale", QT, false, Owner::AppConfig, nullptr,
+      "Window scale factor; 1 = 640x512, 1.5 = 960x768; custom = any window size, the picture fills it" },
     // hungarian-ui: where the main window was when JNEXT last closed. Remembered geometry like
     // debugger.position, so not a setting; written "X,Y" (the frame's top-left on the desktop).
     { KeyId::StartupWindowPosition, "startup", "window_position", Type::Text, 0, 0,
       "", nullptr, QT, false, Owner::AppConfig,
       "it is the remembered window geometry; no control sets it", "Main window position" },
+    // hungarian-ui: the main window's size and maximised state in Custom size when JNEXT last
+    // closed. Remembered geometry like startup.window_position; the size written "W,H".
+    { KeyId::StartupWindowSize, "startup", "window_size", Type::Text, 0, 0,
+      "", nullptr, QT, false, Owner::AppConfig,
+      "it is the remembered window geometry; no control sets it", "Main window size in Custom size" },
+    { KeyId::StartupWindowMaximized, "startup", "window_maximized", Type::Bool, 0, 0,
+      "true|false", nullptr, QT, false, Owner::AppConfig,
+      "it is the remembered window geometry; no control sets it", "Main window maximised in Custom size" },
     { KeyId::StartupCrtFilter, "startup", "crt_filter", Type::Bool, 0, 0,
       "true|false", "--crt", QT | WEB, false, Owner::AppConfig, nullptr,
       "CRT scanlines effect" },

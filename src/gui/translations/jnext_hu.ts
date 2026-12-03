@@ -3260,6 +3260,14 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
         <source>Close</source>
         <translation>Bezárás</translation>
     </message>
+    <message>
+        <source>Custom Size</source>
+        <translation>Egyéni méret</translation>
+    </message>
+    <message>
+        <source>Any window size; the picture fills it, smoothed sharply</source>
+        <translation>Bármilyen ablakméret; a kép kitölti, éles simítással</translation>
+    </message>
 </context>
 <context>
     <name>MemoryPanel</name>
@@ -4362,6 +4370,10 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
     <message>
         <source>Sticky debugger window:</source>
         <translation>Tapadó hibakereső-ablak:</translation>
+    </message>
+    <message>
+        <source>Custom size</source>
+        <translation>Egyéni méret</translation>
     </message>
 </context>
 <context>

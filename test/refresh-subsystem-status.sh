@@ -174,6 +174,7 @@ BEGIN {
     M["host_key_latch_test"]           = "Host key minimum-hold latch"
     M["host_layout_keys_test"]         = "Host layout keys (hungarian-ui)"
     M["window_position_test"]          = "Main window position (hungarian-ui)"
+    M["window_fit_test"]               = "Window steps and Custom-size picture (hungarian-ui)"
     M["sdl_window_title_test"]         = "SDL window title (version)"
     M["sdl_app_tick_test"]             = "SdlApp tick (frame loop)"
     M["browser_policy_test"]           = "Browser frame gate and refusals"

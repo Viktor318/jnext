@@ -58,6 +58,7 @@ void EmulatorWidget::update_frame(const uint32_t* framebuffer, int w, int h,
         target.h = h;
         target.dpr = dpr;
         target.fullscreen = fullscreen_mode_;
+        target.fill = fill_mode_;
         const bool target_changed = !(target == last_target_);
         const bool unknown = (generation == NO_GENERATION);
         if (!unknown &&
@@ -74,7 +75,7 @@ void EmulatorWidget::update_frame(const uint32_t* framebuffer, int w, int h,
         // native_ is not touched: the overlay holds the newest frame, and
         // drop_crt_overlay() rebuilds native_ from it when the software path resumes.
         crt_overlay_->submit(framebuffer, w, h);
-        if (fullscreen_mode_) layout_crt_overlay();   // prescale() re-derives this every frame too
+        if (fullscreen_mode_ || fill_mode_) layout_crt_overlay();   // prescale() re-derives this every frame too
         if (new_content) frame_pending_ = true;
         return;
     }
@@ -136,10 +137,14 @@ void EmulatorWidget::set_scale_x2(int halves) {
     // gives the vertical 2× scaling that turns the 640×256 in-memory
     // framebuffer into a square-pixel 640×512 viewport (G104 Phase 7).
     // The factor is halves / 2 (1.5x: 960×768).
-    const qreal dpr = devicePixelRatioF();
-    const int lw = qRound(NATIVE_W * halves / 2.0 / dpr);
-    const int lh = qRound(DISPLAY_H * halves / 2.0 / dpr);
-    setFixedSize(lw, lh);
+    // hungarian-ui: in Custom size the window decides the size; the step is
+    // only remembered (it is the one F2 and the menu leave Custom size from).
+    if (!fill_mode_) {
+        const qreal dpr = devicePixelRatioF();
+        const int lw = qRound(NATIVE_W * halves / 2.0 / dpr);
+        const int lh = qRound(DISPLAY_H * halves / 2.0 / dpr);
+        setFixedSize(lw, lh);
+    }
 
     // Re-scale the cached image for the new factor.
     if (!native_.isNull()) {
@@ -158,6 +163,45 @@ void EmulatorWidget::set_fullscreen_mode(bool fs) {
     fullscreen_mode_ = fs;
     fs_offset_ = QPoint(0, 0);
     layout_crt_overlay();
+}
+
+// hungarian-ui - Custom size (see the header). Called again with the same value
+// it re-applies the size constraints (the window's full-screen exit clears them).
+void EmulatorWidget::set_fill_mode(bool fill) {
+    const bool changed = fill_mode_ != fill;
+    fill_mode_ = fill;
+    if (fill) {
+        // Any size the window gives it; the minimum still shows a picture (half of 1x).
+        setMinimumSize(FILL_MIN_W, FILL_MIN_H);
+        setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        set_scale_x2(scale_x2_);   // the step's fixed size back
+    }
+    if (!changed) return;
+    fs_offset_ = QPoint(0, 0);
+    layout_crt_overlay();
+    if (!native_.isNull() && !crt_overlay_) prescale();
+    update();
+}
+
+QRect EmulatorWidget::picture_rect() const {
+    const qreal dpr = devicePixelRatioF();
+    const int pw = qRound(width() * dpr);
+    const int ph = qRound(height() * dpr);
+    if (fill_mode_) {
+        const window_fit::Rect r = window_fit::fill_rect(pw, ph);
+        return QRect(qRound(r.x / dpr), qRound(r.y / dpr), qRound(r.w / dpr), qRound(r.h / dpr));
+    }
+    if (fullscreen_mode_) {
+        const int s = crt_shader::fullscreen_scale(pw, ph, NATIVE_W, DISPLAY_H);
+        const int tw = NATIVE_W * s;
+        const int th = DISPLAY_H * s;
+        return QRect(qRound((pw - tw) / (2.0 * dpr)), qRound((ph - th) / (2.0 * dpr)),
+                     qRound(tw / dpr), qRound(th / dpr));
+    }
+    return rect();
 }
 
 bool EmulatorWidget::set_crt_shader(bool enabled) {
@@ -281,19 +325,9 @@ void EmulatorWidget::note_overlay_presented() {
 void EmulatorWidget::layout_crt_overlay() {
 #ifdef JNEXT_HAVE_CRT_GL
     if (!crt_overlay_) return;
-    if (!fullscreen_mode_) {
-        crt_overlay_->setGeometry(rect());
-        return;
-    }
-    // Same rectangle prescale() gives the software picture in fullscreen.
-    const qreal dpr = devicePixelRatioF();
-    const int pw = qRound(width() * dpr);
-    const int ph = qRound(height() * dpr);
-    const int s = crt_shader::fullscreen_scale(pw, ph, NATIVE_W, DISPLAY_H);
-    const int tw = NATIVE_W * s;
-    const int th = DISPLAY_H * s;
-    crt_overlay_->setGeometry(qRound((pw - tw) / (2.0 * dpr)), qRound((ph - th) / (2.0 * dpr)),
-                              qRound(tw / dpr), qRound(th / dpr));
+    // Same rectangle prescale() gives the software picture: the whole widget,
+    // the integer-scaled centred one in fullscreen, the fill one in Custom size.
+    crt_overlay_->setGeometry(picture_rect());
 #endif
 }
 
@@ -311,7 +345,14 @@ void EmulatorWidget::prescale() {
 
     int target_w, target_h;
 
-    if (fullscreen_mode_) {
+    if (fill_mode_) {
+        // hungarian-ui - Custom size (window or full screen): the largest 640:512
+        // rectangle, centred; drawn with sharp smoothing below.
+        const window_fit::Rect r = window_fit::fill_rect(pw, ph);
+        target_w = r.w;
+        target_h = r.h;
+        fs_offset_ = QPoint(qRound(r.x / dpr), qRound(r.y / dpr));
+    } else if (fullscreen_mode_) {
         // Square-pixel CRT geometry: use NATIVE_W (640) for the horizontal
         // step and DISPLAY_H (NATIVE_H × 2 = 512) for the vertical step so
         // the integer fullscreen scale lands on a 4:3-correct grid (G104
@@ -346,6 +387,18 @@ void EmulatorWidget::prescale() {
     // target_h = 2 * nh: rows 0,1 of the destination both sample src row 0,
     // rows 2,3 sample src row 1, etc. Horizontal scaling is unchanged.
     if (target_w <= 0 || target_h <= 0 || nw <= 0 || nh <= 0) return;
+    if (fill_mode_) {
+        // Sharp smoothing (gui/window_fit.h): integer nearest-neighbour enlargement,
+        // then an area-averaging reduction; the taps are kept while the sizes stay.
+        if (fill_map_x_.n != nw || fill_map_x_.t != target_w) fill_map_x_ = window_fit::sharp_axis(nw, target_w);
+        if (fill_map_y_.n != nh || fill_map_y_.t != target_h) fill_map_y_ = window_fit::sharp_axis(nh, target_h);
+        window_fit::sharp_scale(reinterpret_cast<const uint32_t*>(native_.constBits()), nw, nh,
+                                static_cast<int>(native_.bytesPerLine() / 4),
+                                reinterpret_cast<uint32_t*>(scaled_.bits()),
+                                static_cast<int>(scaled_.bytesPerLine() / 4),
+                                fill_map_x_, fill_map_y_, fill_tmp_);
+        return;
+    }
     for (int dy = 0; dy < target_h; ++dy) {
         const auto* src = reinterpret_cast<const uint32_t*>(
             native_.scanLine(dy * nh / target_h));

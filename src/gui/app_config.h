@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QPoint>
+#include <QSize>
 #include <QSettings>
 #include <QStringList>
 #include <QString>
@@ -41,6 +42,9 @@ struct AppConfigData {
     // The window scale in HALF steps (hungarian-ui): 2 = 1x, 3 = 1.5x, 4 = 2x,
     // 6 = 3x; the file and --set spell it 1|1.5|2|3 (startup.window_scale).
     int         window_scale_x2        = 2;     // 1x, MainWindow's default (G104)
+    // hungarian-ui: Custom size (startup.window_scale=custom): any window size, the picture fills
+    // it (gui/window_fit.h). window_scale_x2 is then the step F2 and the menu leave it to.
+    bool        window_scale_custom    = false;
     bool        crt_filter             = false;
     // The OpenGL CRT shader (doc/design/CRT-GL-FILTER.md). Off by default: a
     // machine with no config file behaves, and costs, exactly as before.
@@ -64,6 +68,10 @@ struct AppConfigData {
     // hungarian-ui: startup.window_position, where the main window's frame was when JNEXT last
     // closed ("X,Y" in the file); empty = the system places the window. Remembered, not a setting.
     std::optional<QPoint> window_position;
+    // hungarian-ui: startup.window_size ("W,H") and startup.window_maximized, the window in Custom
+    // size when JNEXT last closed. Remembered, not settings; used only in Custom size.
+    std::optional<QSize> window_size;
+    bool        window_maximized       = false;
 
     // The language of the window and the debugger (startup.language). A launch
     // setting: read before the first window exists (gui/ui_language.h).
@@ -300,9 +308,15 @@ private:
 };
 
 /// startup.window_scale's word ("1", "1.5", "2", "3") for a scale in half
-/// steps, and back (-1 for a word that is not one of them).
+/// steps, and back (-1 for a word that is not one of them, "custom" included).
 QString window_scale_to_key(int halves);
 int     window_scale_x2_from_key(const std::string& word);
+/// hungarian-ui: the word "custom" (Custom size), and the word written for a config's scale.
+bool    window_scale_is_custom_key(const std::string& word);
+QString window_scale_key_of(const AppConfigData& d);
+/// hungarian-ui: startup.window_size's value as QSettings reads it ("W,H", whole numbers from
+/// 1 up); anything else is no size.
+std::optional<QSize> window_size_from_value(const QVariant& v);
 /// hungarian-ui: startup.window_position's value as QSettings reads it (a list of two whole
 /// numbers, "X,Y" in the file); anything else is no position.
 std::optional<QPoint> window_position_from_value(const QVariant& v);

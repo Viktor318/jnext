@@ -9,13 +9,25 @@ display; only the Next's 640-pixel-wide modes are scaled by one and a half.
 when you close JNEXT, and the window's place, are kept for the next start
 ([4.2](../04-configuration/02-the-configuration-file.md)).
 
+**Resizing the window (Hungarian build).** At a scale you can drag the window's
+frame: the size jumps to the nearest of 1x, 1.5x, 2x and 3x that fits on the
+screen, and the scale in the menu follows. **View > Custom Size**
+(`--scale custom`) lets the window take any size, and maximise: the picture
+fills it, keeping its shape, with black bars beside it on the longer side.
+It is drawn with *sharp smoothing*: enlarged by a whole number first, then
+smoothed down to the size, so every pixel is the same size and the edges stay
+almost sharp. Maximising a window at a scale switches to Custom Size, and
+choosing a scale (or **F2**, which goes to 1x) leaves it. Custom Size, the
+window's size and whether it was maximised are kept for the next start.
+
 **Picture only.** **View > Picture Only**, or **Shift+F11**, hides the menus,
 the toolbar and the status bar, so the window is just the picture at its
 scale; Shift+F11 again brings them back. The menu shortcuts keep working while
 they are hidden. It lasts until jnext is closed.
 
 **Fullscreen.** **F11**, or **View > Fullscreen**. The image is centred with
-black bars, keeping the correct shape. F11 again returns. (Esc will not: it is
+black bars, keeping the correct shape: at the largest whole scale that fits,
+or, in Custom Size, filling the screen with sharp smoothing. F11 again returns. (Esc will not: it is
 the Break key.) On a Mac, macOS takes F11 for Show Desktop: use **Control+Command+F (⌃⌘F)**, the green
 button in the title bar, or **View > Fullscreen**.
 

@@ -359,6 +359,7 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::StartupFastBootHideScreen:
         case K::StartupLanguage:
         case K::StartupCheckForUpdates:
+        case K::StartupWindowMaximized:   // hungarian-ui
         case K::AudioGainDb:
         case K::AudioGainBeeperDb:
         case K::AudioGainAy0Db:
@@ -429,6 +430,7 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::DebuggerSize:
         case K::DebuggerPosition:
         case K::StartupWindowPosition:   // hungarian-ui
+        case K::StartupWindowSize:       // hungarian-ui
             return ValueRule::Geometry;
         case K::Count:
             return ValueRule::Blank;

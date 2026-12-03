@@ -103,6 +103,8 @@
 #include "gui/app_config.h"
 #include "gui/emulator_widget.h"
 #include "gui/main_window.h"
+#include "gui/window_fit.h"
+#include <QAction>
 #include <QWindow>
 
 #include <QApplication>
@@ -408,11 +410,14 @@ int main(int argc, char** argv)
               fmt("before %d entered %d left %d", before, entered, left));
     }
 
-    // ── GH404-02 — the windowed size lock is exact ──────────────────────
-    // Off macOS the windowed window is fixed (min == max == size). macOS alone
-    // gets one pixel of slack, to keep the zoom button enabled (GH #404); that
-    // must not leak to other platforms. Checked after a scale change and after
-    // a fullscreen round trip, the two paths that re-apply the lock.
+    // ── GH404-02 — the windowed size is exact ───────────────────────────
+    // Upstream: off macOS the windowed window is fixed (min == max == size), and
+    // macOS alone gets one pixel of slack to keep the zoom button enabled.
+    // hungarian-ui (2026-12-03, wish list 7): the frame can be dragged now, so
+    // the lock is gone on every platform: the window has EXACTLY its step's
+    // size (sizeHint), its minimum is the 1x picture plus the chrome, and it has
+    // no maximum. Checked after a scale change and after a fullscreen round
+    // trip, the two paths that re-apply it.
     {
         bool ok = true;
         std::string detail;
@@ -428,15 +433,20 @@ int main(int argc, char** argv)
                 w.toggle_fullscreen();
             }
             pump(w, fb);
-            if (w.minimumSize() != w.maximumSize() || w.minimumSize() != w.size()) {
+            const QSize chrome = w.size() - w.emulator_widget()->size();
+            const QSize min_want = chrome + QSize(EmulatorWidget::NATIVE_W, EmulatorWidget::DISPLAY_H);
+            if (w.size() != w.sizeHint() || w.minimumSize() != min_want ||
+                w.maximumSize() != QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX)) {
                 ok = false;
-                detail += fmt("step %d: min %dx%d max %dx%d size %dx%d; ", step,
+                detail += fmt("step %d: min %dx%d (want %dx%d) max %dx%d size %dx%d hint %dx%d; ", step,
                               w.minimumSize().width(), w.minimumSize().height(),
+                              min_want.width(), min_want.height(),
                               w.maximumSize().width(), w.maximumSize().height(),
-                              w.width(), w.height());
+                              w.width(), w.height(), w.sizeHint().width(), w.sizeHint().height());
             }
         }
-        check("GH404-02", "windowed main window has minimumSize == maximumSize == size",
+        check("GH404-02", "windowed main window has exactly its step's size, a 1x-plus-chrome minimum and no maximum "
+                          "(hungarian-ui: a draggable frame; upstream pinned minimumSize == maximumSize == size)",
               ok, ok ? "exact at set_scale and after a fullscreen round trip" : detail);
     }
 
@@ -509,6 +519,108 @@ int main(int argc, char** argv)
               fmt("hidden=%d (%dx%d) lent=%d back=%d (%dx%d, full %dx%d)", hidden ? 1 : 0,
                   small.width(), small.height(), lent ? 1 : 0, back ? 1 : 0,
                   w.width(), w.height(), full.width(), full.height()));
+    }
+
+    // ── WS-HU-03 (hungarian-ui) — Custom size ─────────────────────────────
+    // Oracle: the decision (Viktor, 2026-12-03, doc/hu/jnext-atadas.md, wish
+    // list 7): View > Custom Size makes the window any size; the picture takes
+    // the largest 640:512 rectangle of the viewport, centred, black bars beside
+    // it; F2 goes back to 1x at its exact size.
+    {
+        MainWindow w;
+        w.show();
+        pump(w, fb);
+        QAction* custom = w.findChild<QAction*>(QStringLiteral("customScaleAction"));
+        if (custom) custom->trigger();
+        pump(w, fb);
+        const bool on = custom && custom->isChecked() && w.custom_scale();
+        w.resize(1000, 800);
+        pump(w, fb);
+        EmulatorWidget* e = w.emulator_widget();
+        const QRect pr = e->picture_rect();
+        const window_fit::Rect want = window_fit::fill_rect(e->width(), e->height());   // dpr 1 here
+        const QImage shot = e->grab().toImage();
+        const QPoint mid = pr.center();
+        const bool picture = shot.pixel(mid) == 0xFF102030u && shot.pixel(1, mid.y()) == 0xFF000000u;
+        const bool fills = w.size() == QSize(1000, 800) && e->width() == 1000 &&
+                           pr == QRect(want.x, want.y, want.w, want.h) && pr.width() > EmulatorWidget::NATIVE_W &&
+                           pr.x() > 0 && pr.y() == 0;
+        w.cycle_scale();
+        pump(w, fb);
+        const bool back = !w.custom_scale() && w.current_scale_x2() == 2 &&
+                          e->size() == QSize(EmulatorWidget::NATIVE_W, EmulatorWidget::DISPLAY_H) &&
+                          w.size() == w.sizeHint() && !custom->isChecked();
+        check("WS-HU-03", "View > Custom Size: the window takes 1000x800, the picture the centred 640:512 rectangle of "
+                          "the viewport (its colour in the middle, black beside it); F2 goes back to 1x at its exact size",
+              on && fills && picture && back,
+              fmt("on=%d fills=%d picture=%d back=%d pr=%d,%d %dx%d vp=%dx%d", on, fills, picture, back,
+                  pr.x(), pr.y(), pr.width(), pr.height(), e->width(), e->height()));
+    }
+
+    // ── WS-HU-04 (hungarian-ui) — a resized frame settles on a step ──────
+    // Oracle: the same decision: in a step mode the size goes to the nearest
+    // step that fits the screen (1280x1024 here: 2x and 3x do not fit with the
+    // chrome), at its exact size.
+    {
+        MainWindow w;
+        w.show();
+        pump(w, fb);
+        const QSize chrome = w.size() - w.emulator_widget()->size();
+        auto settle = [&](QSize picture) {
+            w.resize(picture + chrome);
+            pump(w, fb);
+            w.snap_to_step();
+            pump(w, fb);
+            return w.current_scale_x2();
+        };
+        const int near15 = settle(QSize(940, 750));
+        const bool exact = w.size() == w.sizeHint() && w.emulator_widget()->size() == QSize(960, 768);
+        const int near2 = settle(QSize(1250, 1000));
+        const int small = settle(QSize(500, 400));
+        check("WS-HU-04", "a frame resized to 940x750 settles on 1.5x at its exact 960x768; 1250x1000 also on 1.5x (2x "
+                          "with the chrome does not fit the 1280x1024 screen); 500x400 on 1x",
+              near15 == 3 && exact && near2 == 3 && small == 2,
+              fmt("%d exact=%d %d %d", near15, exact, near2, small));
+    }
+
+    // ── WS-HU-05 (hungarian-ui) — maximising goes to Custom size ─────────
+    {
+        MainWindow w;
+        w.show();
+        pump(w, fb);
+        w.set_scale_x2(3);
+        pump(w, fb);
+        w.setWindowState(Qt::WindowMaximized);
+        pump(w, fb);
+        const bool custom = w.custom_scale();
+        w.set_scale_x2(4);
+        pump(w, fb);
+        const bool step = !w.custom_scale() && !w.isMaximized() && w.current_scale_x2() == 4 &&
+                          w.emulator_widget()->size() == QSize(1280, 1024);
+        check("WS-HU-05", "maximising a window at a step switches to Custom size (a step cannot fill the screen); a step "
+                          "picked then leaves it, un-maximised, at its exact size",
+              custom && step, fmt("custom=%d step=%d", custom, step));
+    }
+
+    // ── WS-HU-06 (hungarian-ui) — full screen in Custom size ─────────────
+    // On a 1920x1080 area full screen keeps the largest whole step (2x,
+    // 1280x1024, at 320,28); in Custom size it fills it: 1350x1080 at 285,0.
+    {
+        EmulatorWidget e;
+        e.set_fill_mode(true);
+        e.resize(1920, 1080);
+        e.set_fullscreen_mode(true);
+        const QRect fill = e.picture_rect();
+        e.set_fill_mode(false);
+        e.setFixedSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+        e.setMinimumSize(0, 0);
+        e.resize(1920, 1080);
+        const QRect step = e.picture_rect();
+        check("WS-HU-06", "full screen on 1920x1080: the integer 2x picture (1280x1024 at 320,28) at a step, the filled "
+                          "1350x1080 at 285,0 in Custom size",
+              fill == QRect(285, 0, 1350, 1080) && step == QRect(320, 28, 1280, 1024),
+              fmt("fill %d,%d %dx%d step %d,%d %dx%d", fill.x(), fill.y(), fill.width(), fill.height(),
+                  step.x(), step.y(), step.width(), step.height()));
     }
 
     std::printf("\n=========================================================================\n");

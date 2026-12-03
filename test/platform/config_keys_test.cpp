@@ -111,8 +111,9 @@ int main() {
         for (const Key& k : KEYS) if (k.not_setting) got.insert(full_name(k));
         const std::set<std::string> want = {"config.version", "recent.files", "input.joy1_device_name",
                                             "input.joy2_device_name", "debugger.size", "debugger.position",
-                                            "debugger.layout", "startup.window_position"};
-        check("SETK-03", "exactly eight keys are not settings: config.version, recent.files, the two controller names, debugger.size, debugger.position, debugger.layout and startup.window_position (hungarian-ui)",
+                                            "debugger.layout", "startup.window_position", "startup.window_size",
+                                            "startup.window_maximized"};
+        check("SETK-03", "exactly ten keys are not settings: config.version, recent.files, the two controller names, debugger.size, debugger.position, debugger.layout, and startup.window_position, window_size and window_maximized (hungarian-ui)",
               got == want);
     }
 
