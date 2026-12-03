@@ -440,7 +440,8 @@ ValueRule config_value_rule(config_keys::KeyId id)
 
 /// A Plain key's value: kept only in the canonical form config_keys' own validator writes (the one
 /// `--set` and the settings file share), never as whatever short token the file holds. A key that is
-/// not a setting (config.version) is kept only as a short number; nextpi.release only as empty,
+/// not a setting (config.version) is kept only as a short number, an on/off one (startup.window_maximized,
+/// hungarian-ui) only as true or false; nextpi.release only as empty,
 /// `latest` or a release tag (digits and dots, an optional leading `v`).
 bool plain_value_for_report(const config_keys::Key& k, const std::string& value, std::string& out)
 {
@@ -450,6 +451,11 @@ bool plain_value_for_report(const config_keys::Key& k, const std::string& value,
         return true;
     };
     if (k.not_setting) {
+        // hungarian-ui: a remembered on/off (startup.window_maximized) is kept as true or false.
+        if (k.type == config_keys::Type::Bool && (value == "true" || value == "false")) {
+            out = value;
+            return true;
+        }
         if (!digits(value, 4)) return false;
         out = value;
         return true;

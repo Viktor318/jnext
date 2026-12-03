@@ -5,7 +5,7 @@
 // the window's position is saved (not in full screen), and the scale too when it changed during the
 // run; a scale only given on the command line (--scale) is not saved; the next start puts the window
 // back where it was, unless that place is off every screen. The offscreen platform's one screen is
-// 800x600 at 0,0.
+// 800x800 at 0,0 (QOffscreenScreen); the rows read it from the screen, not from this comment.
 //
 // Run: ./build/test/window_position_test
 
@@ -145,7 +145,7 @@ int main(int argc, char** argv)
             w.restore_window_position();
             off_after = w.pos();
         }
-        check("WPOS-03", "the next start puts the window back at the saved 123,45 before it is shown; a saved 5000,4000, off the 800x600 "
+        check("WPOS-03", "the next start puts the window back at the saved 123,45 before it is shown; a saved 5000,4000, off the offscreen "
                          "screen, leaves the window where the system puts it",
               restored == QPoint(123, 45) && off_after == off_before && off_after != QPoint(5000, 4000),
               "restored=" + pt(restored) + " off=" + pt(off_before) + "->" + pt(off_after));
@@ -276,12 +276,13 @@ int main(int argc, char** argv)
             AppConfig c;
             c.load();
             c.data().window_scale_custom = true;
-            c.data().window_size = QSize(5000, 4000);   // bigger than the 800x600 screen
+            c.data().window_size = QSize(5000, 4000);   // bigger than the screen
             c.data().window_maximized = true;
             c.save();
         }
         bool maximised = false;
         QSize bounded;
+        const QSize avail = QGuiApplication::primaryScreen()->availableGeometry().size();
         {
             MainWindow w;
             w.restore_window_position();
@@ -304,11 +305,13 @@ int main(int argc, char** argv)
             step_custom = w.custom_scale();
             step_size = w.size() == before ? QSize() : w.size();
         }
-        check("WPOS-08", "a Custom size saved maximised starts maximised, its 5000x4000 size bounded to the 800x600 "
+        check("WPOS-08", "a Custom size saved maximised starts maximised, its 5000x4000 size bounded to the screen's available area "
                          "screen; with a step saved the remembered size and maximised state are not used",
-              maximised && bounded.width() <= 800 && bounded.height() <= 600 && !step_max && !step_custom &&
+              maximised && bounded.width() <= avail.width() && bounded.height() <= avail.height() &&
+                  bounded != QSize(5000, 4000) && !step_max && !step_custom &&
                   !step_size.isValid(),
-              "bounded=" + std::to_string(bounded.width()) + "x" + std::to_string(bounded.height()));
+              "bounded=" + std::to_string(bounded.width()) + "x" + std::to_string(bounded.height()) + " screen=" +
+                  std::to_string(avail.width()) + "x" + std::to_string(avail.height()));
     }
 
     std::printf("\n==============================================\n");

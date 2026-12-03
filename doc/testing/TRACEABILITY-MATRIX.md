@@ -73,7 +73,7 @@ mentions them, so a test can no longer be absent from this document.
 | Companion: nextpi_test                     |   103 |  103 |    0 |    0 |       0 |          0 |
 | **Total**                                  |  6806 | 6806 |    0 |    0 |       0 |          0 |
 
-Rows the sections above carry: **6806**. Distinct row IDs recorded anywhere in this document (every table, including "Extra coverage"): **6265**. Rows the 273 suites declared in `test/unit-tests.conf` run live: **19880**.
+Rows the sections above carry: **6806**. Distinct row IDs recorded anywhere in this document (every table, including "Extra coverage"): **6265**. Rows the 274 suites declared in `test/unit-tests.conf` run live: **19898**.
 
 The `Rows` column counts rows that publish a **`Status`**, so it equals pass+fail+skip+missing by construction. A further **0** rows live in the 4-column "Extra coverage (not in plan)" tables, which have no `Status` column: their `VHDL file:line` and `Test file:line` ARE recomputed on every run (they were not, for two years — GH #192), and a row asserted nowhere reads `missing` in the location column exactly as it would in a main table. A further **0** rows sit in **0** tables that carry neither column and are therefore not refreshed at all; each says so above itself.
 
@@ -85,7 +85,7 @@ The `Rows` column counts rows that publish a **`Status`**, so it equals pass+fai
 
 Every suite `test/unit-tests.conf` declares is accounted for: it is either traced by a section above or listed below with the authority it is actually written against. **Anything else is a hard failure** — `test/refresh-traceability-matrix.pl` refuses to run (exit 2) and rewrites nothing, in the manner of `test/run-unit-tests.sh` refusing when its manifest and CMake disagree. That refusal is the anti-drift mechanism: the traced-suite count sat at 28 for the whole v0.98 series while the manifest grew 49 → 80, because each of the ~31 additions arrived as one more name on a warning line that already listed fifty.
 
-These 220 suites (13699 live rows) have no VHDL-derived plan row to map, so they have no section here. They are still declared, counted and run; their runtime view is `test/SUBSYSTEM-TESTS-STATUS.md`.
+These 221 suites (13717 live rows) have no VHDL-derived plan row to map, so they have no section here. They are still declared, counted and run; their runtime view is `test/SUBSYSTEM-TESTS-STATUS.md`.
 
 | Suite | Rows | Authority it is written against |
 |-------|-----:|---------------------------------|
@@ -253,7 +253,8 @@ These 220 suites (13699 live rows) have no VHDL-derived plan row to map, so they
 | `bp_script_test` | 48 | Breakpoints panel breakpoint file, .jds codec (GH #376, jnext-internal); the T80N core has no debugger |
 | `zrcp_adapter_test` | 243 | ZRCP remote-debugger adapter (GH #280; ZEsarUX 12.0 transcripts, jnext-internal); the T80N core has no debugger |
 | `crt_shader_policy_test` | 18 | OpenGL CRT shader decision rules: style numbers, fullscreen placement, ARGB-to-GL byte order (host GUI) |
-| `app_config_test` | 195 | jnext.conf schema/precedence (host settings file) |
+| `window_fit_test` | 10 | the main window's steps, the Custom-size fill rectangle and its sharp smoothing (hungarian-ui); host GUI, no VHDL counterpart |
+| `app_config_test` | 197 | jnext.conf schema/precedence (host settings file) |
 | `audio_gain_config_test` | 28 | gain settings persistence (host settings file) |
 | `audio_gain_preferences_test` | 25 | gain controls in the Preferences dialog (host GUI) |
 | `mouse_release_test` | 28 | captured-mouse release gesture in the Qt window (host UI, GH #365) |
@@ -274,13 +275,13 @@ These 220 suites (13699 live rows) have no VHDL-derived plan row to map, so they
 | `host_hotkey_test` | 73 | host hotkey bindings (Alt vs the guest Symbol Shift) |
 | `main_window_accel_test` | 10 | main-window menu mnemonics (host GUI) |
 | `update_check_ui_test` | 6 | Help > User Guide, the new-version box and its worker thread (host GUI), no core counterpart |
-| `window_position_test` | 6 | the main window's place between runs and the scale saved at close (hungarian-ui); host GUI, no VHDL counterpart |
+| `window_position_test` | 8 | the main window's place between runs and the scale saved at close (hungarian-ui); host GUI, no VHDL counterpart |
 | `host_shortcuts_test` | 40 | macOS host shortcuts on Command (host GUI) |
 | `host_shortcuts_mac_test` | 6 | macOS host shortcuts, default arguments (host GUI) |
 | `main_window_pause_test` | 20 | main-window Pause: Machine > Pause, Alt+U, Pause key (host GUI) |
 | `joystick_menu_test` | 14 | joystick controller picker: Input menu, Preferences (host GUI) |
 | `shifted_keys_test` | 22 | host shifted-scancode translation; guest matrix is `## Input` |
-| `window_scale_test` | 14 | main-window scale/fullscreen geometry (host GUI) |
+| `window_scale_test` | 18 | main-window scale/fullscreen geometry (host GUI) |
 | `crt_shader_widget_test` | 43 | OpenGL CRT shader widget, settings and menu (host GUI) |
 | `window_title_test` | 6 | main-window title carries the version (host GUI) |
 | `color_scheme_test` | 28 | GUI light/dark scheme from the desktop portal (host GUI, GH #363) |
