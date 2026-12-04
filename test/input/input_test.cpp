@@ -3057,6 +3057,96 @@ static void test_mouse() {
               ((after >> 4) & 0x0F) == 0x00,     // wheel zeroed
               DETAIL("after=0x%02X (want low 3 bits set, hi nibble 0)", after));
     }
+
+    // ── MOUSE-HU-01..04 (hungarian-ui, 2026-12-04): NR 0x0A's mouse fields at
+    // the host adapter, where MOUSE-09/11 put them. Oracle: the Next's PS/2
+    // adapter, cores/zxnext/src/input/ps2_mouse.v (FPGA master): mbutton swaps
+    // left and right when control_i(2) (NR 0x0A bit 3) is set, the middle
+    // button staying; xydelta scales each delta by NR 0x0A bits 1:0:
+    // 00 = <<1, 01 = as is, 10 = >>1, 11 = >>2. jnext carries the scaled
+    // remainder instead of dropping it per event (host deltas are far smaller
+    // than PS/2 packets): the factor is exact on average and even both ways.
+    {
+        KempstonMouse m;
+        MouseDispatcher d(m);
+        d.handle_button(SDL_BUTTON_LEFT, true);
+        const uint8_t plain = m.read_port_fadf();        // L: bit 1 low
+        d.handle_button(SDL_BUTTON_LEFT, false);
+        m.set_button_reverse(true);
+        d.handle_button(SDL_BUTTON_LEFT, true);
+        const uint8_t l_rev = m.read_port_fadf();        // reported as R: bit 0 low
+        d.handle_button(SDL_BUTTON_LEFT, false);
+        d.handle_button(SDL_BUTTON_RIGHT, true);
+        const uint8_t r_rev = m.read_port_fadf();        // reported as L: bit 1 low
+        d.handle_button(SDL_BUTTON_RIGHT, false);
+        d.handle_button(SDL_BUTTON_MIDDLE, true);
+        const uint8_t m_rev = m.read_port_fadf();        // the middle stays: bit 2 low
+        check("MOUSE-HU-01",
+              "NR 0x0A bit 3 swaps left and right at the host adapter, the "
+              "middle button stays (ps2_mouse.v mbutton; hungarian-ui)",
+              plain == 0x0D && l_rev == 0x0E && r_rev == 0x0D && m_rev == 0x0B,
+              DETAIL("plain L=0x%02X (0x0D) rev L=0x%02X (0x0E) rev R=0x%02X (0x0D) "
+                     "rev M=0x%02X (0x0B)", plain, l_rev, r_rev, m_rev));
+    }
+    {
+        // Turning the swap on while a button is held must not leave a button
+        // latched: the release clears the host's button, whatever it maps to.
+        KempstonMouse m;
+        MouseDispatcher d(m);
+        d.handle_button(SDL_BUTTON_LEFT, true);
+        m.set_button_reverse(true);                      // NR 0x0A written meanwhile
+        d.handle_button(SDL_BUTTON_LEFT, false);
+        const uint8_t after = m.read_port_fadf();
+        check("MOUSE-HU-02",
+              "a button held while NR 0x0A bit 3 changes is released cleanly "
+              "(no button latched; hungarian-ui)",
+              (after & 0x07) == 0x07 && d.button_mask() == 0,
+              DETAIL("after=0x%02X mask=0x%02X", after, d.button_mask()));
+    }
+    {
+        // dx = +10, dy = +6 (down) at each DPI code, from a fresh mouse.
+        uint8_t xs[4], ys[4];
+        for (int code = 0; code < 4; ++code) {
+            KempstonMouse m;
+            MouseDispatcher d(m);
+            m.set_dpi(static_cast<uint8_t>(code));
+            d.handle_motion(10, 6);
+            xs[code] = m.read_port_fbdf();
+            ys[code] = m.read_port_ffdf();
+        }
+        // 00: x2 -> 20, -12; 01: 10, -6; 10: /2 -> 5, -3; 11: /4 -> 2 (2.5), -1 (1.5)
+        check("MOUSE-HU-03",
+              "NR 0x0A bits 1:0 scale host motion at the adapter: 00 = x2, "
+              "01 = x1, 10 = /2, 11 = /4 (ps2_mouse.v xydelta; hungarian-ui)",
+              xs[0] == 20 && ys[0] == 0xF4 && xs[1] == 10 && ys[1] == 0xFA &&
+              xs[2] == 5 && ys[2] == 0xFD && xs[3] == 2 && ys[3] == 0xFF,
+              DETAIL("x=%u,%u,%u,%u (20,10,5,2) y=0x%02X,0x%02X,0x%02X,0x%02X "
+                     "(F4,FA,FD,FF)", xs[0], xs[1], xs[2], xs[3], ys[0], ys[1], ys[2], ys[3]));
+    }
+    {
+        KempstonMouse m;
+        MouseDispatcher d(m);
+        m.set_dpi(3);                                    // /4
+        for (int i = 0; i < 8; ++i) d.handle_motion(1, 0);
+        const uint8_t right = m.read_port_fbdf();         // 8 / 4 = 2
+        for (int i = 0; i < 8; ++i) d.handle_motion(-1, 0);
+        const uint8_t back = m.read_port_fbdf();          // even both ways: 0 again
+        d.handle_motion(3, 0);                            // 3/4: nothing yet
+        d.reset();                                        // the remainder goes too
+        d.handle_motion(1, 0);
+        const uint8_t after_reset = m.read_port_fbdf();   // 1/4: still 0
+        KempstonMouse m1;
+        MouseDispatcher d1(m1);                           // 01: every step passes
+        for (int i = 0; i < 3; ++i) d1.handle_motion(1, -1);
+        check("MOUSE-HU-04",
+              "slow motion keeps its remainder: 8 steps of +1 at /4 move 2, 8 of "
+              "-1 bring it back to 0 (no drift), reset() drops a remainder; at 01 "
+              "every single step passes unchanged (hungarian-ui)",
+              right == 2 && back == 0 && after_reset == 0 &&
+              m1.read_port_fbdf() == 3 && m1.read_port_ffdf() == 3,
+              DETAIL("right=%u back=%u after_reset=%u dpi01 x=%u y=%u", right, back,
+                     after_reset, m1.read_port_fbdf(), m1.read_port_ffdf()));
+    }
 }
 
 // ══════════════════════════════════════════════════════════════════════════

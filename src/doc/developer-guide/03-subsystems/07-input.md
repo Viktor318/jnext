@@ -217,9 +217,12 @@ ports decode on **twelve** address lines only — A15:A12 are don't-care — so
 
 Two details sit deliberately outside this class. The NR `0x83` bit 5 gate is
 enforced one layer up, in the emulator's port handler. And NR `0x0A`
-button-reverse and DPI are stored but **not applied**, because neither has an
-in-core VHDL consumer — both are concerns of the host adapter rather than of
-the machine.
+button-reverse and DPI are stored but **not applied** here, because neither has
+an in-core VHDL consumer — both are concerns of the host adapter rather than of
+the machine. In the Hungarian build `MouseDispatcher` applies them, as the
+Next's PS/2 adapter does (`cores/zxnext/src/input/ps2_mouse.v`): bit 3 swaps
+left and right, bits 1:0 scale the motion ×2 / ×1 / ÷2 / ÷4, with the scaled
+remainder carried between host events (rows MOUSE-HU-01..04).
 
 ## The host-side layer
 

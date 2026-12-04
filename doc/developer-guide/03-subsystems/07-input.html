@@ -3375,9 +3375,12 @@ ports decode on <strong>twelve</strong> address lines only — A15:A12 are don't
 <code>IN A,(0x2ADF)</code> reaches the mouse exactly as it would on hardware.</p>
 <p>Two details sit deliberately outside this class. The NR <code>0x83</code> bit 5 gate is
 enforced one layer up, in the emulator's port handler. And NR <code>0x0A</code>
-button-reverse and DPI are stored but <strong>not applied</strong>, because neither has an
-in-core VHDL consumer — both are concerns of the host adapter rather than of
-the machine.</p>
+button-reverse and DPI are stored but <strong>not applied</strong> here, because neither has
+an in-core VHDL consumer — both are concerns of the host adapter rather than of
+the machine. In the Hungarian build <code>MouseDispatcher</code> applies them, as the
+Next's PS/2 adapter does (<code>cores/zxnext/src/input/ps2_mouse.v</code>): bit 3 swaps
+left and right, bits 1:0 scale the motion ×2 / ×1 / ÷2 / ÷4, with the scaled
+remainder carried between host events (rows MOUSE-HU-01..04).</p>
 <h2 id="the-host-side-layer">The host-side layer<a class="headerlink" href="#the-host-side-layer" title="Permanent link">&para;</a></h2>
 <p>Nothing below has a VHDL oracle. Each is judged instead by the shape it lands
 in the machine-side class, plus a stated policy.</p>

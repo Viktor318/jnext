@@ -29,6 +29,18 @@ class KempstonMouse;
 /// bit 2 = M (mouse.h:33). The dispatcher tracks pressed buttons internally
 /// as an active-high mask and re-emits set_buttons() on every change.
 ///
+/// hungarian-ui (2026-12-04): NR 0x0A's two mouse fields, which the core only
+/// latches (MOUSE-09/11: no in-core consumer), are applied here, where the
+/// Next's own PS/2 adapter applies them (cores/zxnext/src/input/ps2_mouse.v,
+/// "controls to adjust dpi and mouse button swap (operate on returned
+/// result)"): bit 3 swaps the left and right buttons (the middle one stays),
+/// bits 1:0 scale the motion: 00 = x2, 01 = x1 (reset), 10 = /2, 11 = /4.
+/// The adapter shifts each PS/2 packet's delta and drops the low bits; host
+/// motion arrives in steps of one or two pixels, which that would swallow (and
+/// skew towards the negative), so the scaled remainder is carried to the next
+/// event instead: the same factor on average, even in both directions. At 01
+/// every delta passes unchanged, as before.
+///
 /// Wheel mapping (SDL → Kempston): SDL_EVENT_MOUSE_WHEEL.y is a signed step count
 /// (positive = wheel rolled away from user). The Kempston wheel is a 4-bit
 /// unsigned counter (zxnext.vhd:3560 high nibble) — we accumulate signed
@@ -58,14 +70,15 @@ public:
     /// SDL_EVENT_MOUSE_MOTION → inject relative delta into KempstonMouse counters.
     /// dx>0 = right, dy>0 = down (matches SDL's screen-space convention,
     /// which also matches the Kempston Y-counter polarity — both grow
-    /// downward).
+    /// downward). hungarian-ui: scaled by NR 0x0A bits 1:0 (see above).
     void handle_motion(int dx, int dy);
 
     /// SDL_MOUSEBUTTON{DOWN,UP} → update the 3-bit button mask. `sdl_button`
     /// is one of SDL_BUTTON_LEFT (1), SDL_BUTTON_MIDDLE (2),
     /// SDL_BUTTON_RIGHT (3); other values are ignored. `pressed` selects
     /// down vs. up. The aggregated mask is re-emitted to KempstonMouse on
-    /// every change.
+    /// every change. hungarian-ui: with NR 0x0A bit 3 set the whole mask
+    /// goes out with left and right swapped (as ps2_mouse.v's mbutton).
     void handle_button(uint8_t sdl_button, bool pressed);
 
     /// SDL_EVENT_MOUSE_WHEEL → accumulate signed Y-axis step into the 4-bit
@@ -93,7 +106,8 @@ public:
     // ── Test introspection ──────────────────────────────────────────────
 
     /// Current aggregated active-high button mask (bit 0=R, 1=L, 2=M).
-    /// Mirrors what was last forwarded to KempstonMouse::set_buttons().
+    /// Mirrors what was last forwarded to KempstonMouse::set_buttons()
+    /// (after the NR 0x0A bit 3 swap; the host's own buttons are host_mask_).
     uint8_t button_mask() const { return button_mask_; }
 
     /// Current accumulated 4-bit wheel counter (mirrors what was last
@@ -103,6 +117,9 @@ public:
 private:
     KempstonMouse& mouse_;
     uint8_t        button_mask_  = 0;  // bit 0=R, 1=L, 2=M (matches mouse.h:33)
+    uint8_t        host_mask_    = 0;  // hungarian-ui: the host's buttons, before the NR 0x0A swap
+    int            motion_quarter_x_ = 0;  // hungarian-ui: the DPI-scaled remainder, in quarter counts
+    int            motion_quarter_y_ = 0;
     uint8_t        wheel_nibble_ = 0;  // 4-bit unsigned, zxnext.vhd:3560 high nibble
 
     // Sub-pixel motion carried over between SDL events (GH #57). SDL2

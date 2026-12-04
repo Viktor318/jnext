@@ -175,4 +175,13 @@ Capture is off until you ask for it, so the pointer stays yours and you can
 always reach the menus. While captured, the status bar reminds you how to get
 out. The click that captures is not passed through to the program.
 
+**Mouse speed and swapped buttons (Hungarian build).** The Next's own mouse
+settings work as on the real machine: **Mouse speed** (`mousedpi`: 0 = twice
+as fast, 1 = normal, 2 = half, 3 = a quarter) and **Mouse buttons**
+(`buttonswap`: left and right swapped, the middle button unchanged). Set them
+on the firmware's Settings page (press **Space** on the Next's boot screen,
+then **Space** again, *Machine-wide settings*), where they are saved in the
+card's `config.ini`; the buttons can also be swapped from NextZXOS's NMI menu
+(**F9**). Programs can set both through NextREG 0x0A (bit 3 and bits 1:0).
+
 ---

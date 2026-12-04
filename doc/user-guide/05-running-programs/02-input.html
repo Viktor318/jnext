@@ -4938,6 +4938,14 @@ otherwise it hits the edge of your screen and the emulated pointer stops.</p>
 <p>Capture is off until you ask for it, so the pointer stays yours and you can
 always reach the menus. While captured, the status bar reminds you how to get
 out. The click that captures is not passed through to the program.</p>
+<p><strong>Mouse speed and swapped buttons (Hungarian build).</strong> The Next's own mouse
+settings work as on the real machine: <strong>Mouse speed</strong> (<code>mousedpi</code>: 0 = twice
+as fast, 1 = normal, 2 = half, 3 = a quarter) and <strong>Mouse buttons</strong>
+(<code>buttonswap</code>: left and right swapped, the middle button unchanged). Set them
+on the firmware's Settings page (press <strong>Space</strong> on the Next's boot screen,
+then <strong>Space</strong> again, <em>Machine-wide settings</em>), where they are saved in the
+card's <code>config.ini</code>; the buttons can also be swapped from NextZXOS's NMI menu
+(<strong>F9</strong>). Programs can set both through NextREG 0x0A (bit 3 and bits 1:0).</p>
 <hr />
 
 

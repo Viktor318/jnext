@@ -724,6 +724,10 @@ Coverage of `zxnext.vhd` 2668-2670 and 3543-3561.
 | MOUSE-09 | NR 0x0A bit 3 = 1 (reverse) | host swaps L/R | verify reversal happens at the adapter, not the VHDL port | 5197 |
 | MOUSE-10 | `port_mouse_io_en=1` | `i_MOUSE_WHEEL = 0xF` (max), then 0x0 (wrap) | 0xFADF | bits 7..4 track `i_MOUSE_WHEEL` directly; VHDL at 3560 does no sign extension, so wrap is a pure 4-bit unsigned roll-over and any "signed wheel delta" semantics live in the host adapter | 104, 3560 |
 | MOUSE-11 | `port_mouse_io_en=1`, `nr_0a_mouse_dpi = "00"` vs `"11"` | same physical motion | no visible change in `i_MOUSE_X/Y` at the VHDL port — DPI scaling is applied in the host mouse adapter before it drives `i_MOUSE_X/Y`, not inside `zxnext.vhd`. Open question §6.6. | 1128, 5198 |
+| MOUSE-HU-01 | NR 0x0A bit 3 = 1 (hungarian-ui) | host left, right, middle button | 0xFADF | left reads as right, right as left, the middle stays (the Next's PS/2 adapter, `cores/zxnext/src/input/ps2_mouse.v` `mbutton`) | 5197 |
+| MOUSE-HU-02 | a host button held, then NR 0x0A bit 3 set (hungarian-ui) | release it | 0xFADF | no button latched | 5197 |
+| MOUSE-HU-03 | NR 0x0A bits 1:0 = 00 / 01 / 10 / 11 (hungarian-ui) | host motion +10, +6 | 0xFBDF/0xFFDF | x2 / x1 / /2 / /4 (`ps2_mouse.v` `xydelta`) | 5198 |
+| MOUSE-HU-04 | NR 0x0A bits 1:0 = 11, then 01 (hungarian-ui) | single-pixel host steps | 0xFBDF/0xFFDF | the scaled remainder carries over (8 x +1 = 2, 8 x -1 back to 0), `reset()` drops it; at 01 every step passes unchanged | 5198 |
 | MOUSE-12 | `port_dac_mono_AD_df_io_en=1` AND `port_mouse_io_en=0` AND joy0=001 (Kempston1) → read 0xDF returns Kempston joy byte (alias path), NOT 0x00 | `zxnext.vhd:2674` enables port_1f path also via port_df_lsb when port_dac_mono_AD_df_io_en=1 AND port_mouse_io_en=0; `emulator.cpp:1563-1567` returns 0x00 unconditionally. skip — alias path missing; triple-gate (DAC=1 AND mouse=0 AND Kempston1 mode) (see G130) | 2674 |
 
 GH #262 — MOUSE-12's three negative cases (mouse enabled; NR 0x84 b7 = 0;
