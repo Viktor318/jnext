@@ -85,7 +85,12 @@ namespace warm_start {
 /// **6 - GH #587 (2026-11-29).** `Mmu::describe_state` appends `sram_a_dat`
 /// (1 byte), the SRAM port-A data latch a floating read returns. The length
 /// check alone would catch it; the bump is made for the same reason as 3's.
-constexpr uint32_t kFormatVersion = 6;
+///
+/// **7 - GH #635 (2026-12-19).** `SpiMaster::describe_state` appends `rx_prev`
+/// and `since_begin` (2 bytes), the previous `miso_dat` and the age of the last
+/// begin. The length check alone would catch it; the bump is made for the same
+/// reason as 3's.
+constexpr uint32_t kFormatVersion = 7;
 
 /// Recording-procedure version: what the recorder DOES to reach the state it
 /// captures, which neither the stream's shape nor the card's key can show.
@@ -150,6 +155,13 @@ struct Identity {
     /// on, which is the failure mode with no symptom.
     uint8_t machine_type = 0;
 
+    /// `--experimental-core-30303` (GH #630): the recording is of a core 3.03.03
+    /// machine, whose state stream is longer and whose firmware sees another
+    /// core. It selects the cache FILE (`cache_path(const Identity&)`) and is not
+    /// in the on-disk header, so a default run and an option run each keep their
+    /// own recording instead of overwriting one another's.
+    bool experimental_core_30303 = false;
+
     /// `kFormatVersion` at the time of recording.
     uint32_t format_version = kFormatVersion;
 
@@ -193,6 +205,11 @@ std::string cache_dir();
 /// invalidates, so a changed SD image REPLACES the recording instead of
 /// leaving an orphan beside it.
 std::string cache_path(uint8_t machine_type);
+
+/// The cache file of an identity: `cache_path(machine_type)`, or, for an
+/// experimental-core-30303 recording, `warm-start-m<N>-x30303.jwss`. The ONE place
+/// that picks the file name; load(), store() and the log lines go through it.
+std::string cache_path(const Identity& id);
 
 /// Read the cached state for `want`, inflating the payload. Returns false —
 /// with a one-line human reason in `why` — when the file is absent,

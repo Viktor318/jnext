@@ -2039,6 +2039,7 @@ private:
     /// One-shot latches: endpoint fault, and traffic lost to a closed NR 0xA0.
     bool pi_uart_fault_reported_ = false;
     bool pi_uart_gate_reported_  = false;
+    bool pi_uart_line_reported_  = false;
     /// feed_pi_audio: the PiAudio::underruns() count already seen, so each
     /// tape-mode underrun is logged once.
     uint64_t pi_audio_underruns_seen_ = 0;
@@ -2283,7 +2284,6 @@ private:
     // GH #89 — set around dma_.execute_burst(), only while capturing, so a
     // port 0xFE write made by the DMA is timed by its place in the burst.
     bool            in_dma_burst_ = false;
-    uint16_t        dma_counter_base_ = 0;
     // Becoming live takes the current level as the baseline: the capture
     // samples only where the level can change (port 0xFE writes, a playing
     // tape), so a change made while it was off must not read as an edge.
@@ -3083,6 +3083,9 @@ private:
     bool     tap_sync_valid_  = false;
     uint64_t tap_sync_serial_ = 0;
     uint32_t tap_sync_ts_     = 0;
+    /// Advance the real-time TAP deck over a slot of `slot_tstates` CPU T-states, minus what a port 0xFE read
+    /// inside the slot already advanced it by, and refresh the EAR level. One body for the CPU and the DMA slots.
+    void tap_tick_realtime_(uint32_t slot_tstates);
 
     // GH #395 - automatic tape play/stop. Host deck state: not serialised,
     // reset on every state load (tape position is excluded from rewind and
@@ -3293,8 +3296,21 @@ private:
     /// that clock (Z80Cpu::io_clock_into_instruction()). clock_ only advances
     /// when an instruction completes, so without this every read would see
     /// the position at the instruction's START. Outside an instruction (test
-    /// harness, debugger, DMA) it is clock_.get().
+    /// harness, debugger) it is clock_.get(); a DMA port read samples at its read cycle's latch edge
+    /// (dma.vhd:163-181).
     uint64_t io_read_sample_cycle(unsigned io_clock) const;
+
+    /// GH #635 - the CLK_CPU edge of the current slot at which the SPI master sees a CPU strobe on port
+    /// 0xEB: the start of the I/O cycle's third clock (t80na.vhd:151-154, :334-352), clock stops excluded;
+    /// 0 outside an instruction.
+    int32_t spi_cpu_edge_() const;
+    /// GH #635 - true when a strobe on port 0xEB reaches the SPI master: the port is enabled (NR 0x83 bit 3)
+    /// and no host stream (a jnext facility) answers instead.
+    bool spi_strobe_reaches_master_() const;
+
+    /// A port read that is a bus cycle of the machine: the CPU's `IN` (inside execute()) or a DMA I/O source read
+    /// (inside Dma::read_io). The readers that synchronise devices and tape to the read's own edge test this.
+    bool io_read_in_bus_cycle_() const { return cpu_.executing() || dma_.in_io_read(); }
 
     /// GH #265 — the CPU rising edge at which the bus request of the
     /// instruction now executing asserts: IORQ and WR of a port write

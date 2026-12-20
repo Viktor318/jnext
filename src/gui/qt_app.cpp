@@ -257,6 +257,9 @@ bool QtApp::init(int argc, char* argv[]) {
     // joysticks (and hides physical ones) so the regression suite can drive
     // the real binary without hardware. Inert when the variable is unset.
     GamepadHost::attach_test_devices_from_env();
+    // GH #626 - the user's controller mappings, before the first enumerate.
+    if (config_set_ && !config_.gamepad_mappings.empty())
+        GamepadHost::load_mappings(config_.gamepad_mappings);
 
     // Create QApplication (must exist before any QWidget).
     // Note: Hi-DPI scaling is left enabled (Qt6 default on Wayland).
@@ -459,6 +462,13 @@ bool QtApp::init(int argc, char* argv[]) {
             set_when_slow_prefer(prefer);
         });
 
+    // GH #626 - Preferences > Input > Gamepad mappings file. Apply always forwards
+    // the path; only a changed path or an edited file re-loads (a reload re-opens
+    // the pads and releases held buttons).
+    main_window_->set_gamepad_mappings_callback([this](const std::string& path) {
+        if (gamepad_host_) gamepad_host_->reload_mappings_if_changed(path);
+    });
+
     // Task 70 — route menu file-loads through a full cold boot (reconstruct +
     // init as if launched with --load <file>). The bool is GH #228: the
     // user's Proceed on the experimental NEX V1.3 warning, granted per load.
@@ -556,6 +566,7 @@ int QtApp::run() {
     const auto stop_failed = [this](const std::string& why) {
         Log::platform()->error("{}", why);
         exit_code_ = 1;
+        run_end_.set(run_end::startup_error());
         if (main_window_) main_window_->set_unattended(true);
         // Queued: quit() before exec() starts is lost, and run() has not started it.
         QMetaObject::invokeMethod(qapp_, "quit", Qt::QueuedConnection);
@@ -564,7 +575,10 @@ int QtApp::run() {
         const int coming = (load_countdown_ >= 0 ? 1 : 0) + (inject_countdown_ >= 0 ? 1 : 0) +
                            (rzx_play_file_.empty() ? 0 : 1);
         std::string why;
-        if (!startup_stop_.start(*debugger_, emulator_, config_, coming, kHasDebuggerWindow, why))
+        if (!startup_stop_.start(*debugger_, emulator_, config_, coming,
+                                  kHasDebuggerWindow ? std::vector<std::string>{}
+                                                     : debug_servers_.socket_endpoints(),
+                                  why))
             stop_failed(why);
     }
     const bool rzx_ok = emulator_start_rzx(emulator_, rzx_play_file_, "");
@@ -603,11 +617,14 @@ void QtApp::shutdown() {
         // this exit bound (flush_captures() → NoFrame), so it cannot land after
         // the verdict.
         if (screenshot_queued_ && debugger_) debugger_->flush_captures(jnext::dbg::CLIENT_NONE);
-        Log::platform()->error(
-            "--delayed-screenshot: NO screenshot was written to '{}' (layers: {}). "
-            "The capture came due while the debugger was paused, so no frame was "
-            "ever rendered for it, and the emulator exited first. Exiting non-zero.",
-            screenshot_file_, Renderer::layer_mask_to_string(screenshot_layers_));
+        // The Qt run only ends on a quit() some site recorded; the one route
+        // that records nothing is the user closing the window (File > Quit).
+        Log::platform()->error("{}", missed_capture_message(
+            "--delayed-screenshot: NO screenshot was written to '" + screenshot_file_ +
+                "' (layers: " + Renderer::layer_mask_to_string(screenshot_layers_) + ")",
+            run_end_.cause_or(run_end::window_closed()),
+            screenshot_countdown_.frames_left(emulator_.video_timing().refresh_60hz()),
+            "capture"));
         exit_code_ = 1;
     }
 
@@ -767,6 +784,7 @@ bool QtApp::TickEffects::pre_frames() {
         if (std::string why; !a.startup_stop_.program_landed(a.inject_file_, injected, true, why)) {
             Log::platform()->error("{}", why);
             a.exit_code_ = 1;
+            a.run_end_.set(run_end::startup_error());
             if (a.main_window_) a.main_window_->set_unattended(true);
             a.qapp_->quit();
             return false;   // abandon the tick: not one frame of the program runs
@@ -819,6 +837,7 @@ bool QtApp::TickEffects::pre_frames() {
         if (std::string why; !a.startup_stop_.program_landed(a.load_file_, loaded, false, why)) {
             Log::platform()->error("{}", why);
             a.exit_code_ = 1;
+            a.run_end_.set(run_end::startup_error());
             if (a.main_window_) a.main_window_->set_unattended(true);
             a.qapp_->quit();
             a.load_countdown_ = -1;   // the load is done: the abandoned tick must not repeat it
@@ -1040,6 +1059,7 @@ void QtApp::TickEffects::post_frames(int frames_rendered) {
     if (const int sig = quit_signal::pending(); sig != 0 && !a.quit_signal_handled_) {
         a.quit_signal_handled_ = true;
         Log::platform()->info("{} received: quitting", quit_signal::name(sig));
+        a.run_end_.set(run_end::signal(quit_signal::name(sig)));
         a.main_window_->set_unattended(true);
         emulator_finish_rzx(a.emulator_, a.rzx_record_file_);
         a.qapp_->quit();
@@ -1048,6 +1068,7 @@ void QtApp::TickEffects::post_frames(int frames_rendered) {
     // Delayed automatic exit.
     if (a.exit_countdown_.due()) {
         Log::platform()->info("automatic exit triggered");
+        a.run_end_.set(run_end::auto_exit());
         // Deferred command-line work it cuts off fails the run
         // (platform/auto_exit.h).
         if (!auto_exit_finds_no_deferred_work(a.emulator_, {

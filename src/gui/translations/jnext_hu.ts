@@ -4375,6 +4375,26 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <source>Custom size</source>
         <translation>Egyéni méret</translation>
     </message>
+    <message>
+        <source>none (SDL&apos;s own mappings)</source>
+        <translation>nincs (az SDL saját leképezései)</translation>
+    </message>
+    <message>
+        <source>A file of SDL controller mappings (gamecontrollerdb.txt format) to correct a controller&apos;s buttons or directions. Applies at once; the log says what it applied.</source>
+        <translation>SDL-kontrollerleképezések fájlja (gamecontrollerdb.txt formátum), amely egy kontroller gombjait vagy irányait javítja. Azonnal érvényes; a napló megmondja, mit alkalmazott.</translation>
+    </message>
+    <message>
+        <source>Gamepad mappings file:</source>
+        <translation>Kontrollerleképezések fájlja:</translation>
+    </message>
+    <message>
+        <source>Select Gamepad Mappings File</source>
+        <translation>Kontrollerleképezések fájljának kiválasztása</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All Files (*)</source>
+        <translation>Szövegfájlok (*.txt);;Minden fájl (*)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

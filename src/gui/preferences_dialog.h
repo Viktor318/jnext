@@ -126,6 +126,7 @@ private:
     bool remote_host_ok();   // refuses a Remote target host the link grammar refuses
     void browse_directory(QLineEdit* target);
     void browse_sd_image(QLineEdit* target);
+    void browse_gamepad_mappings(QLineEdit* target);   // GH #626
 
     QPushButton*    apply_button_ = nullptr;
     QList<QWidget*> control_list_;
@@ -153,6 +154,7 @@ private:
     QComboBox* mouse_release_combo_ = nullptr;   // GH #365
     QComboBox* windows_layout_combo_ = nullptr;  // input.windows_layout (hungarian-ui)
     QCheckBox* alt_digit_check_ = nullptr;       // input.alt_digit_caps_shift
+    QLineEdit* gamepad_mappings_edit_ = nullptr; // GH #626
     // GH #311 — the choices come from joy_choices(), the same builder the Input
     // menu uses. The dialog edits copies of these, so a controller that is not
     // plugged in right now keeps its (id, name) through OK.

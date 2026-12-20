@@ -117,6 +117,7 @@ enum class KeyId : uint8_t {
     InputMouseRelease,
     InputWindowsLayout,       // hungarian-ui
     InputAltDigitCapsShift,   // hungarian-ui
+    InputGamepadMappings,
     DebuggerKey,            // the family `debugger_keys.<action id>`
     SourceColourScheme,
     RemoteHost,
@@ -358,6 +359,9 @@ inline constexpr Key KEYS[] = {
     { KeyId::InputAltDigitCapsShift, "input", "alt_digit_caps_shift", Type::Bool, 0, 0,
       "true|false", nullptr, QT, false, Owner::AppConfig, nullptr,
       "Left Alt + digit types Caps Shift + the digit" },
+    { KeyId::InputGamepadMappings, "input", "gamepad_mappings", Type::Path, 0, 0,
+      "FILE", "--gamepad-mappings", QT | SDL, false, Owner::AppConfig, nullptr,
+      "Controller mappings file in SDL gamecontrollerdb.txt format (empty = SDL's own only)" },
     { KeyId::DebuggerKey, "debugger_keys", "ACTION", Type::Combo, 0, 0,
       "COMBO", nullptr, QT, true, Owner::AppConfig, nullptr,
       "Key combination of a debugger action (run, pause, step_into, step_over, step_out, "

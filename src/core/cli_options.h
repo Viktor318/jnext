@@ -49,6 +49,7 @@ enum class OptId {
     Load,
     NexArgs,
     ExperimentalNexV13,
+    ExperimentalCore30303,
     Sdcard,
     SdcardDownloadConfirm,
     SdcardDownloadForce,
@@ -149,6 +150,7 @@ enum class OptId {
     Joy2Source,
     Joy1Device,
     Joy2Device,
+    GamepadMappings,
     MouseRelease,
     TouchKeyboard,
     JoyUartRx,
@@ -294,6 +296,15 @@ inline constexpr Option OPTIONS[] = {
       "Allow loading NEX V1.3 files. V1.3 is an experimental\n"
       "format and is NOT supported in any way; without this flag\n"
       "a NEX above V1.2 is refused. V1.0-V1.2 are unaffected." },
+    // GH #629 -- experimental core 3.03.03 mode; without it jnext behaves as
+    // the 3.02.03 core it models.
+    { "--experimental-core-30303", 0, Doc::Documented, OptId::ExperimentalCore30303,
+      "",
+      "Experimental core 3.03.03 mode: 28 MHz zero wait states and the\n"
+      "zxnDDMA (2D, fill, transparent, X,Y), the NEXTREG A,n read\n"
+      "instruction; NextReg 0x01 = 3.03.03.\n"
+      "Unsupported and based on release notes, not the VHDL.\n"
+      "Without it jnext behaves as core 3.02.03." },
     { "--sdcard", 1, Doc::Documented, OptId::Sdcard,
       "FILE",
       "Mount SD card image FILE (.img or .mmc). If omitted, jnext falls\n"
@@ -528,6 +539,11 @@ inline constexpr Option OPTIONS[] = {
       "ID",
       "Physical controller for Joy 2 (port 0x37); same form\n"
       "as --joy1-device" },
+    { "--gamepad-mappings", 1, Doc::Documented, OptId::GamepadMappings,
+      "FILE",
+      "Controller mappings in SDL's gamecontrollerdb.txt\n"
+      "format, applied on top of SDL's own (fixes a pad whose\n"
+      "buttons or directions come out wrong). Empty = SDL's own only" },
     { "--mouse-release", 1, Doc::Documented, OptId::MouseRelease,
       "METHOD",
       "How a captured mouse is released: 'ctrl-alt' (default;\n"

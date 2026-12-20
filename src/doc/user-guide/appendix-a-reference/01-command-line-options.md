@@ -125,6 +125,22 @@ with status 1.
     selecting such a file shows a warning dialog instead, with Cancel as
     the default. `V1.0`-`V1.2` files are unaffected either way.
 
+**--experimental-core-30303**
+:   Experimental core **3.03.03** mode. Implemented so far: **28 MHz
+    zero wait states** (at 28 MHz, memory reads take no wait state, for
+    the CPU and the DMA), and the **zxnDDMA**: the zxnDMA gains extended
+    addressing to 22-bit physical addresses (2 MB on the emulated board,
+    higher addresses wrap), 2D transfers, a fill mode, a transparent
+    byte and a Layer 2 X,Y destination, through new commands on port
+    0x6B (not 0x0B), and the **NEXTREG A,n** read instruction
+    (`ED C7 n`: A = NextReg n). NextReg 0x01 and 0x0E then report
+    3.03.03, and the warm-start cache and the NEX core check follow. The
+    behaviour is unsupported and follows the 3.03.03 release notes, the
+    card’s zxnDDMA guide and measurements published on real hardware,
+    not the VHDL (none is published). Without this option jnext behaves
+    as core 3.02.03 and ignores those commands and runs `ED C7 n` as a
+    NOP. The option is not saved in preferences.
+
 **--sdcard** *FILE*
 :   Mount SD-card image *FILE* (`.img` or `.mmc`). Optional; see [Why
     JNEXT needs an SD-card
@@ -541,6 +557,21 @@ with status 1.
     name the same controller. Interactive (SDL/Qt) frontends only; inert
     under **--headless**.
 
+**--gamepad-mappings** *FILE*
+:   Controller mappings in SDL’s `gamecontrollerdb.txt` format, applied
+    on top of SDL’s own, to fix a pad whose buttons or directions come
+    out wrong. One controller per line: its id, a name, then the
+    mapping; copy the text after `SDL mapping:` in the
+    `Joystick N connected:` log line and correct it. Lines starting with
+    `#` are comments; a line whose `platform:` names another system is
+    skipped, one with no `platform:` applies. A file that cannot be read
+    is logged and ignored; empty means SDL’s own mappings only. The
+    `SDL_GAMECONTROLLERCONFIG` environment variable wins over the file.
+    Wins over the saved preference for this run. Interactive (SDL/Qt)
+    frontends only; inert under **--headless**. The GUI equivalent is
+    *Gamepad mappings file* under **Settings \> Preferences \> Input**,
+    which applies live.
+
 **--mouse-release** *METHOD*
 :   How a captured mouse is released: `ctrl-alt` (default; Alt+Cmd in
     the Qt GUI on macOS), `middle-click` or `esc`. The methods are
@@ -701,11 +732,15 @@ with status 1.
     they talk to it. Until then the Pi’s bytes are lost on the wire and
     the guest’s never reach it, as on the real machine; the first such
     loss is logged once. While NR 0x0B gives UART 1 to the joystick
-    connector, the Pi cannot be heard either. Host bytes are paced at
-    UART 1’s current baud; a rewind or an RZX playback holds the link
-    inert, and nothing about it is saved in a snapshot. A soft or hard
-    reset leaves the Pi running. A Pi asked for with this option that
-    cannot start (no QEMU, a failed download) is an error; declining the
+    connector, the Pi cannot be heard either. Bytes cross only while
+    UART 1 is set to the Pi console’s 115200 baud, 8 data bits, no
+    parity, 1 stop bit (within a UART’s tolerance); at any other setting
+    they are lost both ways, as on a real Next, and the first such loss
+    is logged once. The Pi’s bytes arrive at its own 115200 whatever
+    UART 1 is set to. A rewind or an RZX playback holds the link inert,
+    and nothing about it is saved in a snapshot. A soft or hard reset
+    leaves the Pi running. A Pi asked for with this option that cannot
+    start (no QEMU, a failed download) is an error; declining the
     download is not — jnext then starts without the Pi. On Linux and
     macOS the link is a pair of FIFOs; on Windows (QEMU for Windows, its
     folder on `PATH` or set in Preferences) it is a loopback TCP socket
@@ -1165,8 +1200,8 @@ with status 1.
     so if it comes due while the machine is paused - by the debugger, or
     by a **--magic-breakpoint** - it waits until the machine runs again;
     it is never written from the frame that was on screen before the
-    pause. One still waiting when the exit comes is an error (see
-    **--delayed-automatic-exit**).
+    pause. One still waiting when the run ends is an error, and the log
+    names what ended it (see **--delayed-automatic-exit**).
 
 **--delayed-screenshot-time** *N*
 :   Delay in emulated seconds (default 10; see *Emulated seconds* under
@@ -1889,6 +1924,10 @@ use the key: the Qt window, the SDL-only build (both interactive) or
     optionally `#N`); empty is Automatic, which **--joy1-device** and
     **--joy2-device** also take as an empty ID. The Qt window and the
     SDL-only build.
+
+`input.gamepad_mappings` *FILE*
+:   The controller mappings file; **--gamepad-mappings**. Empty means
+    SDL’s own only. The Qt window and the SDL-only build.
 
 `input.mouse_release` *ctrl-alt\|middle-click\|esc*
 :   How a captured mouse is released; **--mouse-release**. The Qt window
