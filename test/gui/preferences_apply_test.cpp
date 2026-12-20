@@ -2332,7 +2332,7 @@ void test_gamepad_mappings_control()
         auto* buttons = dlg.findChild<QDialogButtonBox*>();
         auto* apply = buttons ? buttons->button(QDialogButtonBox::Apply) : nullptr;
         if (apply) {
-            apply->click();
+            buttons->button(QDialogButtonBox::Ok)->click();   // hungarian-ui: Apply is greyed here
             kept = emitted && got.gamepad_mappings == initial.gamepad_mappings;
             emitted = false;
             edit->setText(QStringLiteral("/tmp/other.txt"));
