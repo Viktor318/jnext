@@ -3388,13 +3388,13 @@ slot). An engaged Layer 2 mapping decides alone: it waits on an active page and
 does not on an inactive one, whatever the slot holds. A boot-ROM read waits as
 the access beneath it would.</p>
 <p>The speed test is one predicate, <code>ContentionModel::sram_wait28_armed()</code>, used at
-four sites (<code>sram_wait28_read_tick</code>, <code>record_m1_wait28</code>, the in-buffer arm of
-<code>contend_read</code>, and the DMA's <code>phys_read_wait_tstates</code> hook). Under
+the CPU's three sites (<code>sram_wait28_read_tick</code>, <code>record_m1_wait28</code> and the in-buffer
+arm of <code>contend_read</code>). Under
 <code>--experimental-core-30303</code> (core 3.03.03, "zero wait state 28MHz") it is false:
-the generator is off for CPU reads, bank 5, the boot ROM and the zxnDDMA's physical
-reads, while <code>Mmu::sram_read_wait28()</code> stays pure routing. The DMA's
-<code>read_mem_wait_tstates</code> hook asks <code>dma_read_wait28_armed()</code>, the speed alone: in
-this fork (hungarian-ui) those reads keep their wait, as measured on a KS3. No 3.03 VHDL is published; the CPU
+the generator is off for CPU reads, bank 5 and the boot ROM included, while
+<code>Mmu::sram_read_wait28()</code> stays pure routing. The DMA's <code>read_mem_wait_tstates</code> and
+<code>phys_read_wait_tstates</code> hooks ask <code>dma_read_wait28_armed()</code>, the speed alone: in
+this fork (hungarian-ui) the DMA's reads keep their wait, as measured on a KS3. No 3.03 VHDL is published; the CPU
 part rests on the timings measured on real hardware in the SD card's
 <code>zxnddma_compare.asm</code>, the rest on the assumption that the one generator goes as a
 whole. The mode is <code>EmulatorConfig</code> configuration, re-seeded by <code>Emulator::init()</code>

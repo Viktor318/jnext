@@ -1282,7 +1282,7 @@ int Dma::execute_burst_ddma_(int max_bytes) {
             const uint32_t pa = (static_cast<uint32_t>(src_ext_ & 0x3F) << 16) | src_;   // DDMA-P-01
             data = read_phys ? read_phys(pa) : 0xFF;
             // A physical read is always an SRAM read (OP-15); the callback's gate is
-            // ContentionModel::sram_wait28_armed() (GH #631): off with the experimental core.
+            // ContentionModel::dma_read_wait28_armed(), as for the memory read.
             if (rc == 2 && phys_read_wait_tstates)
                 w = phys_read_wait_tstates();
         } else {

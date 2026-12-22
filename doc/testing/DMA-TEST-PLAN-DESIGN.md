@@ -671,7 +671,7 @@ S6-DMA-DEFAULTS-01/02 the save-state default gate. Row 6.9 (section 6) is the WR
 | ZDD-56 | a physical write to 0x000000 is what the CPU reads at 0x0000: no write protection |
 | ZDD-57 | a physical 2D write of 6 bytes into a Layer 2 bank adds 6 entries to the SRAM beam log |
 | ZDD-58 | NR 0x12 = 9, NR 0x70 = 0x10, X=1 Y=2: the byte lands at 0x064102 |
-| ZDD-59 | 8-byte 2-cycle physical copy: 32 T at 28 MHz and at 14 MHz (the option has no read wait) |
+| ZDD-59 | 8-byte 2-cycle physical copy: 40 T at 28 MHz (the read wait stays; hungarian-ui), 32 T at 14 MHz |
 | ZDD-60 | the DMA is a zxnDDMA only with experimental_core_30303 |
 | ZDD-61 | 48K: a physical write to 0x054000 is the first ULA screen byte; below 0x40000 reads 0xFF |
 | ZDD-62 | state saved mid-sequence and mid-2D resumes identically; option off writes 43 bytes, on 74 |

@@ -1002,8 +1002,8 @@ assumptions, to be reconciled with the VHDL in GH #632:
   3.02.03 wait.
 - A2: bank 5 BRAM and the boot ROM lose the wait too (the same generator, `zxnext.vhd:3171-3181`).
 - A3: DMA reads lose it too (the same generator feeds `dma_wait_n`, `:1839,1844`). **hungarian-ui: refuted by a
-  KS3 measurement on core 3.03.03** (`doc/hu/jnext-dma-meres.md`): the zxnDMA keeps its wait
-  (`ContentionModel::dma_read_wait28_armed()`); only the zxnDDMA's physical reads still follow A3.
+  KS3 measurement on core 3.03.03** (`doc/hu/jnext-dma-meres.md`): the DMA keeps its wait
+  (`ContentionModel::dma_read_wait28_armed()`), the zxnDDMA's physical reads included.
 - A4: nothing else changes (no enable bit; writes, I/O, other speeds and ULA contention as today).
 
 Oracle: the base Z80/T80N timing, i.e. the CT-SW28 rows minus their waits. The mode is

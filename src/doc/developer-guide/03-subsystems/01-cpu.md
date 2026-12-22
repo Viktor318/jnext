@@ -230,13 +230,13 @@ does not on an inactive one, whatever the slot holds. A boot-ROM read waits as
 the access beneath it would.
 
 The speed test is one predicate, `ContentionModel::sram_wait28_armed()`, used at
-four sites (`sram_wait28_read_tick`, `record_m1_wait28`, the in-buffer arm of
-`contend_read`, and the DMA's `phys_read_wait_tstates` hook). Under
+the CPU's three sites (`sram_wait28_read_tick`, `record_m1_wait28` and the in-buffer
+arm of `contend_read`). Under
 `--experimental-core-30303` (core 3.03.03, "zero wait state 28MHz") it is false:
-the generator is off for CPU reads, bank 5, the boot ROM and the zxnDDMA's physical
-reads, while `Mmu::sram_read_wait28()` stays pure routing. The DMA's
-`read_mem_wait_tstates` hook asks `dma_read_wait28_armed()`, the speed alone: in
-this fork (hungarian-ui) those reads keep their wait, as measured on a KS3. No 3.03 VHDL is published; the CPU
+the generator is off for CPU reads, bank 5 and the boot ROM included, while
+`Mmu::sram_read_wait28()` stays pure routing. The DMA's `read_mem_wait_tstates` and
+`phys_read_wait_tstates` hooks ask `dma_read_wait28_armed()`, the speed alone: in
+this fork (hungarian-ui) the DMA's reads keep their wait, as measured on a KS3. No 3.03 VHDL is published; the CPU
 part rests on the timings measured on real hardware in the SD card's
 `zxnddma_compare.asm`, the rest on the assumption that the one generator goes as a
 whole. The mode is `EmulatorConfig` configuration, re-seeded by `Emulator::init()`

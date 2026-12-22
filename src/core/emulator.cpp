@@ -7086,10 +7086,10 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     dma_.write_phys = [this](uint32_t phys, uint8_t val) { mmu_.phys_write(phys, val); };
     // A physical read is always an SRAM read (OP-15): it takes the 28 MHz wait
     // state of any SRAM read, under the same gate as the memory read above
-    // (ContentionModel::sram_wait28_armed(), false under --experimental-core-30303,
-    // GH #631). Dma applies it to 2-cycle reads only.
+    // (ContentionModel::dma_read_wait28_armed(), on under --experimental-core-30303
+    // too: hungarian-ui). Dma applies it to 2-cycle reads only.
     dma_.phys_read_wait_tstates = [this]() -> uint8_t {
-        return contention_.sram_wait28_armed() ? 1 : 0;
+        return contention_.dma_read_wait28_armed() ? 1 : 0;
     };
     dma_.layer2_xy_info = [this]() -> Dma::Layer2XyInfo {
         Dma::Layer2XyInfo i;

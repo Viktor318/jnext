@@ -5607,9 +5607,10 @@ void group26_zxnddma() {
               ok, det + "  DDMA-X-01");
     }
 
-    // ZDD-59 — OP-15 under #631: with the option a physical read takes no 28 MHz wait either
-    // (ContentionModel::sram_wait28_armed() is false), even on a 2-cycle read, the only kind the wait
-    // can stretch: 8 x (2 + 2) = 32 T at 28 MHz and at 14 MHz.
+    // ZDD-59 — OP-15; hungarian-ui: a physical read is an SRAM read and keeps the 28 MHz wait under the
+    // option, as the other DMA reads do (23.9): 8 x (2 + 1 + 2) = 40 T at 28 MHz, 8 x (2 + 2) = 32 T at
+    // 14 MHz. The card's zxnddma_compare.asm (measured on an issue 5) says 2-cycle timing is "about 12%
+    // faster" than 3-cycle, which fits 5 clocks a byte against 6, not 4.
     {
         auto copy_t = [](uint8_t speed) -> int {
             Emulator emu;
@@ -5621,8 +5622,8 @@ void group26_zxnddma() {
             return emu.execute_single_instruction();
         };
         const int t28 = copy_t(3), t14 = copy_t(2);
-        check("ZDD-59", "8-byte 2-cycle physical copy: 32 T at 28 MHz and at 14 MHz (the option has no read wait)",
-              t28 == 32 && t14 == 32, fmt("t28=%d t14=%d  OP-15, GH #631", t28, t14));
+        check("ZDD-59", "8-byte 2-cycle physical copy: 40 T at 28 MHz (one clock of read wait a byte), 32 T at 14 MHz",
+              t28 == 40 && t14 == 32, fmt("t28=%d t14=%d  OP-15, GH #631", t28, t14));
     }
 
     // ZDD-60 — the option reaches the DMA.
