@@ -94,3 +94,16 @@ Kész: `6809ec69` (hungarian-ui) – a fenti modell; a ZEsarUX a KS3-hoz 1–3%-
 - A GH #634 ULA-várakoztatást ad a DMA ciklusaira (48K/128K/+3 időzítés), és a buszt tartó, bájtot nem mozgató lépést 1 üresjárati órajelnek veszi; a GH #635 az SPI-port ütemezését. Ezek a B8/C8/D2 értékeit elmozdíthatják: beolvasztás után a `dmatest`-et a fenti KS3-értékekkel újra össze kell vetni (28 MHz-en `--experimental-core-30303`-mal is). Részletek: `jnext-atadas.md`, 6c.
 - **Beolvasztva (2026-12-20, Viktor jóváhagyásával):** a `charged_tstates_per_byte()` és a `last_burst_resume_tstates()` megszűnt (a fenti 46. és 68. sor szerinti megoldás helyett): a bájt ára az upstream `last_burst_tstates()`-e, a visszatérési órajelek a READ_1 előtt ehhez adódnak, a `uncounted_clocks_` változatlanul kihagyja őket a következő ablakból. Hátra van: DMA-HU-01..06 a WSL-ben, Viktor `dmatest`-je a KS3 értékeivel.
 - **WSL-es teszt (2026-12-20):** `dma_test` 403/403; a DMA-HU-01..06 a beolvasztás után változatlanul a KS3 szerint mér: HU-04 (folyamatos, előosztó 8, 3,5 MHz) bájtkezdetek 0, 32, 67, 102 (32/35/35 órajel), HU-05 (löketes, NOP-ok) 0, 34, 72, 110 (34/38/38), HU-06 (löketes, 19 órajeles utasítás) 0, 44, 73, 121 (44/29/48). Hátra van Viktor `dmatest`-je (3,5 és 28 MHz, utóbbi `--experimental-core-30303`-mal is).
+- **Viktor `dmatest`-je az 1.5.21-gyel (2026-12-22, Windows-build `21c1a53`, 50 Hz):**
+
+| (3,5 MHz / 28 MHz, sor; zárójelben körök) | JNEXT, szokásos mód | KS3 3.02.04 (60 Hz; D2 és E 50 Hz-re átszámolva) | JNEXT, `--experimental-core-30303` | KS3 3.03.03, 50 Hz |
+|---|---|---|---|---|
+| A2 | 73 / 45 | 73 / 45 | 73 / **36** | 73 / 45 |
+| A3 | 109 / 54 | 109 / 54 | 109 / 54 | 109 / 54 |
+| A4 | 145 / 72 | 145 / 72 | 145 / 72 | 145 / 72 |
+| B8 | 80 / 72 | 80 / 73 | 80 / 72 | 80 / 72 |
+| C8 | 90 (342) / 73 (2386) | 90 (342) / 73 (2386) | 90 (342) / 73 (2940) | 90 (342) / 74 (2940) |
+| D2 | 280 (513) / 159 (4608) | 280 (513) / 161 (4608) | 280 (513) / 158 (5632) | 280 (513) / 160 (5632) |
+| E (képkocka) | 52 | 52 | 52 | 52 |
+
+  A beolvasztás semmit nem mozdított el: a szokásos mód értékei azonosak az `e5b2fef`-ével. A kísérleti módban a processzor körszámai (2940, 5632) pontosan a KS3-é, tehát a CPU-oldali 0 várakozás jó. **Egy eltérés: az A2 28 MHz-en 36 sor a KS3 45 sora helyett.** Az upstream a `ContentionModel::sram_wait28_armed()`-del a DMA olvasási várakozását is kikapcsolja (GH #631, a kódban feltételezésként jelölve: „ASSUMPTION … to be reconciled in GH #632”); a KS3 szerint a 3.03.03-ban a zxnDMA 2 ciklusos olvasása továbbra is 3 órajel. Javítás (Viktor döntésére vár): a `read_mem_wait_tstates` kapuja csak a processzorsebesség legyen; érintett sorok: `dma_test` 23.9 biztosan, 23.10/23.11 és ZDD-W18 átnézendő. Nem mért: a BRAM-forrás (5-ös, 7-es bank) és a zxnDDMA fizikai olvasása (`phys_read_wait_tstates`).
