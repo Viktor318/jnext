@@ -108,7 +108,9 @@ A felület Viktorral rajzról rajzra készült (hat vázlat); a döntései: csat
   Viktor kérésére a +1 karakter kikerült (nem volt szép): a szélesség most pontosan az, amennyit a címke a leghosszabb értékhez maga kér (Windowson ez a szövegnél egy hajszállal több; a Segoe UI számjegyei egyformák, így a „+10 dB” és a „+24 dB” egyforma, a „+” szélesebb a „-”-nál). Rögzített marad. Az SGP-HU-14 külön mérőcímkével méri (a rögzített címke kért mérete a rögzített szélesség, ezért önmagával mérve a teszt nem fogta volna meg a +1 karaktert).
   A csúszka és az érték közti rés a stílus alapértéke (Windowson kb. 6 képpont) helyett fél karakter (`value_gap()`), a hangerőknél és a panorámánál is (Viktor kérése). Teszt: SGP-HU-15, mutációval ellenőrizve.
 
-## A hátralévő lépések részletes terve (2026-12-22, Viktor kérésére; kód még nincs, Viktor döntésére vár)
+## A hátralévő lépések részletes terve (2026-12-22, Viktor kérésére)
+
+**Viktor döntése (2026-12-22): az állítható hangpuffer mehet, a lenti három fokozattal, alapból Kicsi.** Kód még nincs; szünet után ezzel folytatjuk (a kód a felhőben, a fordítás és a teszt a WSL-ben). A „tévé” szűrő az újrahallgatás utánra marad.
 
 **Javasolt sorrend:** 1. állítható hangpuffer; 2. újrahallgatás, és csak ha még hiányzik, a „tévé” szűrő.
 
