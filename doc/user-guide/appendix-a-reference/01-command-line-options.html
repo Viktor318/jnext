@@ -200,7 +200,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.21</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.33</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -281,7 +281,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.21</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.33</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -4852,13 +4852,17 @@ addressing to 22-bit physical addresses (2 MB on the emulated board,
 higher addresses wrap), 2D transfers, a fill mode, a transparent
 byte and a Layer 2 X,Y destination, through new commands on port
 0x6B (not 0x0B), and the <strong>NEXTREG A,n</strong> read instruction
-(<code>ED C7 n</code>: A = NextReg n). NextReg 0x01 and 0x0E then report
-3.03.03, and the warm-start cache and the NEX core check follow. The
-behaviour is unsupported and follows the 3.03.03 release notes, the
-card’s zxnDDMA guide and measurements published on real hardware,
-not the VHDL (none is published). Without this option jnext behaves
-as core 3.02.03 and ignores those commands and runs <code>ED C7 n</code> as a
-NOP. The option is not saved in preferences.</dd>
+(<code>ED C7 n</code>: A = NextReg n), and the <strong>turbo</strong> bit of NextReg 0x07
+(bit 2): at 28 MHz the instructions whose shorter timings are
+published run faster (an interim description from measurements; the
+I/O block instructions and the DD/FD forms of their own (INC IX, ADD
+IX,rr and the like) keep their timings). NextReg 0x01 and 0x0E then
+report 3.03.03, and the warm-start cache and the NEX core check
+follow. The behaviour is unsupported and follows the 3.03.03 release
+notes, the card’s zxnDDMA guide and measurements published on real
+hardware, not the VHDL (none is published). Without this option
+jnext behaves as core 3.02.03 and ignores those commands and runs
+<code>ED C7 n</code> as a NOP. The option is not saved in preferences.</dd>
 <dt><strong>--sdcard</strong> <em>FILE</em></dt>
 <dd>Mount SD-card image <em>FILE</em> (<code>.img</code> or <code>.mmc</code>). Optional; see <a href="../03-first-run/01-why-jnext-needs-an-sd-card-image.html">Why
 JNEXT needs an SD-card
@@ -5034,6 +5038,19 @@ written; the writes file keeps its contents (as for any run given
 it, it may be compacted). With <strong>--sdcard2</strong> it reads the second
 card (and <strong>--sdcard2-writes</strong>), never both cards. See <strong>GETTING
 YOUR FILES OUT</strong>.</dd>
+<dt><strong>--sdcard-create</strong> <em>FILE</em> <em>SIZE</em></dt>
+<dd>Create <em>FILE</em>, a new <strong>empty</strong> SD card image of <em>SIZE</em>, and <strong>exit
+without starting emulation</strong>. <em>SIZE</em> is a whole number and a unit,
+<code>M</code> or <code>G</code> (also <code>MB</code>, <code>MiB</code>, <code>GB</code>, <code>GiB</code>; binary multiples), from
+<code>64M</code> to <code>32G</code>. The card has the distribution’s partition table and
+one empty FAT32 volume, and is stored <strong>sparse</strong> where the host
+filesystem has holes (Linux, macOS and Windows with NTFS): a 2G card
+with 100 MB of files on it uses about 100 MB of disk. An existing
+<em>FILE</em> is refused and left as it is. No card is resolved, downloaded
+or mounted. Exits 0 when done, 1 on a usage error (given twice, with
+another SD card command, <strong>--load</strong> or <strong>--inject</strong>), 3 for a size
+or a path that cannot be used or a failure, 4 when <em>FILE</em> exists.
+See <strong>A NEW EMPTY CARD</strong>.</dd>
 <dt><strong>--sdcard-writes-flatten</strong> <em>OUT</em></dt>
 <dd>Write <em>OUT</em>, a plain image of the card with the <strong>--sdcard-writes</strong>
 <em>FILE</em> laid over it (the card as the machine sees it), and <strong>exit
@@ -5158,6 +5175,15 @@ Works in the Qt window, the SDL-only build and <strong>--headless</strong>.</dd>
 is <strong>View &gt; Custom Size</strong>: the window takes any size and the
 picture fills it. The same as <code>--set startup.window_scale</code>. Qt
 window only: elsewhere <strong>jnext</strong> warns and ignores it.</dd>
+<dt><strong>--full-border</strong></dt>
+<dd>Show the Next’s whole HDMI picture: the 640x256 screen plus the
+border the HDMI output carries around it (360x288 pixels of the 7
+MHz grid at 50 Hz, so 720x288 in the 640 grid, 720x576 in a
+screenshot; 60 Hz crops 8 rows top and bottom). The border follows
+the colour the hardware would draw there, row by row. The same as
+<code>--set startup.full_border=true</code>. Screenshots follow it; a video
+recording stays 640x512. The Qt window, the SDL-only build and
+<strong>--headless</strong>.</dd>
 <dt><strong>--crt</strong> <em>EFFECT</em></dt>
 <dd>CRT effect for this run: <code>off</code>, <code>scanlines</code>, <code>soft</code>, <code>tv</code> or <code>pc</code>,
 the choices of the <strong>Preferences</strong> CRT effect pop-up. The same as
@@ -6336,6 +6362,14 @@ The Qt window and the SDL-only build.</dd>
 <dt><code>startup.window_scale</code> <em>1|1.5|2|3|custom</em></dt>
 <dd>The window scale, or <code>custom</code> for Custom size; <strong>--scale</strong>. The Qt
 window.</dd>
+<dt><code>startup.full_border</code> <em>true|false</em></dt>
+<dd>Show the whole HDMI picture, border included; <strong>--full-border</strong>.
+View &gt; Full Border switches it while running. The Qt window, the
+SDL-only build and <strong>--headless</strong>.</dd>
+<dt><code>startup.fullscreen_fit</code> <em>true|false</em></dt>
+<dd>Fullscreen fills the screen on one axis at the picture’s own aspect
+ratio instead of the largest whole-number scale (square pixels,
+black bars). Default <code>false</code>. The Qt window.</dd>
 <dt><code>startup.crt_filter</code> <em>true|false</em></dt>
 <dd>The software scanlines effect; <strong>--crt scanlines</strong>. The Qt window
 and the browser build.</dd>
@@ -6367,6 +6401,10 @@ at start-up. The Qt window.</dd>
 say so in a dialog with a link to the releases page; silent when
 offline. Default false in the Hungarian build (hungarian-ui), which
 would otherwise point to the English releases. The Qt window only.</dd>
+<dt><code>startup.reload_on_change</code> <em>true|false</em></dt>
+<dd>Reload the last loaded file (the newest File &gt; Recent Files entry:
+a program, snapshot, tape, recording or archive) when it changes on
+disk, as Reload Last File does. Default false. The Qt window only.</dd>
 <dt><code>startup.when_slow_prefer</code> <em>audio|video</em></dt>
 <dd>What a host too slow for real time sacrifices;
 <strong>--when-slow-prefer</strong>. The Qt window and the SDL-only build.</dd>

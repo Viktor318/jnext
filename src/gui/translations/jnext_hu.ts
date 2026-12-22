@@ -2653,14 +2653,6 @@ A fájl nem írható, vagy már létezik, és nem ilyen formátumú kazetta.</tr
         <translation>A mentés befejezése ide: %1</translation>
     </message>
     <message>
-        <source>Tape: %1</source>
-        <translation>Kazetta: %1</translation>
-    </message>
-    <message>
-        <source>Tape: %1 [%2/%3]</source>
-        <translation>Kazetta: %1 [%2/%3]</translation>
-    </message>
-    <message>
         <source>ESP: on (any host)</source>
         <translation>ESP: be (bármely gép)</translation>
     </message>
@@ -3267,6 +3259,58 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
     <message>
         <source>Any window size; the picture fills it, smoothed sharply</source>
         <translation>Bármilyen ablakméret; a kép kitölti, éles simítással</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>Le&amp;játszás</translation>
+    </message>
+    <message>
+        <source>&amp;Browse Tape...</source>
+        <translation>Kazetta &amp;tartalma…</translation>
+    </message>
+    <message>
+        <source>Full Border</source>
+        <translation>Teljes keret</translation>
+    </message>
+    <message>
+        <source>Show the whole picture the Next&apos;s HDMI output carries, the border around the 320x256 area</source>
+        <translation>A Next HDMI-kimenetének teljes képe, a 320x256-os terület körüli kerettel együtt</translation>
+    </message>
+    <message>
+        <source>%1 changed on disk: reloading it</source>
+        <translation>%1 megváltozott a lemezen: újratöltés</translation>
+    </message>
+    <message>
+        <source>playing</source>
+        <translation>lejátszás</translation>
+    </message>
+    <message>
+        <source>waiting</source>
+        <translation>várakozik</translation>
+    </message>
+    <message>
+        <source>fast</source>
+        <translation>gyors</translation>
+    </message>
+    <message>
+        <source>stopped</source>
+        <translation>leállítva</translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>vége</translation>
+    </message>
+    <message>
+        <source>Tape: %1 (%2) [%3/%4]</source>
+        <translation>Kazetta: %1 (%2) [%3/%4]</translation>
+    </message>
+    <message>
+        <source>Tape: %1 (%2)</source>
+        <translation>Kazetta: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>S&amp;top</source>
+        <translation>Leállítá&amp;s</translation>
     </message>
 </context>
 <context>
@@ -4395,6 +4439,30 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <source>Text files (*.txt);;All Files (*)</source>
         <translation>Szövegfájlok (*.txt);;Minden fájl (*)</translation>
     </message>
+    <message>
+        <source>Full border (the Next&apos;s HDMI picture)</source>
+        <translation>Teljes keret (a Next HDMI-képe)</translation>
+    </message>
+    <message>
+        <source>Show the whole picture the Next&apos;s HDMI output carries: the border around the 320x256 area (720x288 at 50 Hz, 720x240 at 60 Hz, where HDMI crops 8 lines at the top and bottom). Screenshots follow it. --full-border sets it for one run.</source>
+        <translation>A Next HDMI-kimenetének teljes képe: a 320x256-os terület körüli kerettel együtt (50 Hz-en 720x288, 60 Hz-en 720x240, ahol a HDMI felül és alul 8 sort levág). A képernyőképek is ezt követik. A --full-border egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Fullscreen fills the screen (not whole-number scaling)</source>
+        <translation>Teljes képernyőn a kép kitölti a képernyőt (nem egész számú nagyítás)</translation>
+    </message>
+    <message>
+        <source>Fullscreen scales the picture to fill the screen at its aspect ratio, instead of the largest whole-number scale with black bars. --set startup.fullscreen_fit=true sets it for one run.</source>
+        <translation>Teljes képernyőn a kép a képarányát megtartva kitölti a képernyőt, a legnagyobb egész számú nagyítás és a fekete sávok helyett. A --set startup.fullscreen_fit=true egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Reload the last file when it changes on disk</source>
+        <translation>Az utolsó fájl újratöltése, ha megváltozik a lemezen</translation>
+    </message>
+    <message>
+        <source>Watches the newest file of File &gt; Recent Files (a program, snapshot, tape, recording or archive) and, a moment after it changes, reloads it as File &gt; Reload Last File does. --set startup.reload_on_change=true|false sets it for one run.</source>
+        <translation>Figyeli a Fájl &gt; Legutóbbi fájlok legújabb elemét (program, pillanatkép, kazetta, felvétel vagy archívum), és kevéssel a változása után újratölti, ahogy a Fájl &gt; Utolsó fájl újratöltése. A --set startup.reload_on_change=true|false egy futásra állítja be.</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5419,6 +5487,38 @@ Visszaállítja az eredeti bájtokat? Minden bájt csak ott íródik vissza, aho
         <source>Drive %1 cannot be opened: it has no disk, or it is not ready.</source>
         <translation>A(z) %1 meghajtó nem nyitható meg: nincs benne lemez, vagy nem áll készen.</translation>
     </message>
+    <message>
+        <source>New Card Image...</source>
+        <translation>Új kártyakép…</translation>
+    </message>
+    <message>
+        <source>New Card Image</source>
+        <translation>Új kártyakép</translation>
+    </message>
+    <message>
+        <source>Size of the new card:</source>
+        <translation>Az új kártya mérete:</translation>
+    </message>
+    <message>
+        <source>New SD Card Image</source>
+        <translation>Új SD-kártyakép</translation>
+    </message>
+    <message>
+        <source>SD card images (*.img *.mmc);;All files (*)</source>
+        <translation>SD-kártyaképek (*.img *.mmc);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Cannot make the card image: %1</source>
+        <translation>A kártyakép nem készíthető el: %1</translation>
+    </message>
+    <message>
+        <source>Made %1 (%2): an empty FAT32 card with no NextZXOS on it.
+
+To use it, choose File &gt; Insert Second SD Card Image..., or copy files onto it.</source>
+        <translation>Elkészült: %1 (%2), üres FAT32-kártya, NextZXOS nélkül.
+
+Használatához válaszd a Fájl &gt; Második SD-kártyakép behelyezése… menüpontot, vagy másolj rá fájlokat.</translation>
+    </message>
 </context>
 <context>
     <name>ShortcutCaptureButton</name>
@@ -5780,6 +5880,29 @@ A forrástérkép még nincs ellenőrizve: akkor ellenőrzi, amikor a program el
     <message>
         <source>Show in Memory</source>
         <translation>Megjelenítés a memóriában</translation>
+    </message>
+</context>
+<context>
+    <name>TapeBrowserDialog</name>
+    <message>
+        <source>Tape Browser</source>
+        <translation>Kazettaböngésző</translation>
+    </message>
+    <message>
+        <source>Go to Block</source>
+        <translation>Ugrás a blokkra</translation>
+    </message>
+    <message>
+        <source>No tape</source>
+        <translation>Nincs kazetta</translation>
+    </message>
+    <message>
+        <source>Only the first %1 blocks are listed</source>
+        <translation>Csak az első %1 blokk látszik</translation>
+    </message>
+    <message>
+        <source>A WAV tape has no blocks</source>
+        <translation>A WAV-kazettának nincsenek blokkjai</translation>
     </message>
 </context>
 <context>

@@ -208,6 +208,19 @@ change — and `advance_fuse_tstates_()` moves it with the clock when the clock
 advances with no CPU instruction (DMA holding the bus, a parked CPU, a tape
 trap's synthetic cycles).
 
+The equation has a remainder when the boundary is off the CPU clock's own edge
+grid. At 3.5, 7 and 14 MHz CLK_CPU is `CLK_3M5_CONT`, `CLK_7` or `CLK_14`
+(`zxnext_top_issue4.vhd:994-1029`), so its edges are multiples of the divisor from
+the frame start; a program that drops from 28 MHz after a stretch of code whose
+length is not a multiple of 8 master cycles would otherwise run its whole
+3.5 MHz life a few master cycles off that grid, the counter floored and the
+clock not (an NR 0x1F read then samples the wrong half of a T-state).
+`Emulator::align_cpu_clock_to_edge_()` therefore idles the clock to the new
+clock's next edge when a speed change commits, and on a soft reset (NR 0x07 goes
+back to 3.5 MHz). The pad joins the slot that committed the change, so the
+Copper, CTC, UART and audio see those master cycles once. Which edge the clock
+multiplexer switches on is not in the VHDL; the next one is taken.
+
 A separate stretch is the 28 MHz SRAM read wait (`zxnext.vhd:3171-3181`): at CPU
 speed 3, a memory *read* cycle costs one extra T-state when it raises the SRAM
 request or schedules a bank-5 read. `Mmu::sram_read_wait28()` decides this in the
@@ -226,6 +239,17 @@ part rests on the timings measured on real hardware in the SD card's
 `zxnddma_compare.asm`, the rest on the assumption that the one generator goes as a
 whole. The mode is `EmulatorConfig` configuration, re-seeded by `Emulator::init()`
 (`ContentionModel::build()` clears it), and is not part of a saved state.
+
+Under the same option NR 0x07 bit 2 is the **turbo** bit (reserved in 3.02.03). It is stored and read back at every
+speed, and it commits with the speed at the bus-idle latch (`ContentionModel::set_pending_turbo()`,
+`commit_pending_cpu_speed_on_bus_idle()`); the state load re-derives it from the NextReg cache. The one predicate is
+`ContentionModel::turbo_armed()` (bit set and a committed 28 MHz). `Z80Cpu::execute()` samples it once per slot into
+the C flag `jnext_z80_turbo`, which the FUSE opcode bodies read through `contend_read_no_mreq_nt` /
+`contend_write_no_mreq_nt`: in turbo those no-MREQ cycles are skipped, which gives the interim table (a NextDAAD
+measurement table plus siblings of the same microcode arm; the I/O block instructions, `cpir`/`cpdr` and the DD/FD forms
+keep Zilog timing). Which internal cycles go is not published; the trailing ones do, by assumption. The assumptions
+T1-T6 and the row table are in the contention test plan; no 3.03 VHDL is published, so the table is to be reconciled
+when it is.
 
 A DMA read waits only when it is a 2-cycle read: the DMA checks the wait
 through a falling-edge copy in its last read state, and the pulse is gone by

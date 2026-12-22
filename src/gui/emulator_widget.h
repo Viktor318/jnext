@@ -55,7 +55,7 @@ public:
     /// repaint, or the overlay's submit) since the last take.
     uint64_t take_upload_count() { const uint64_t n = upload_count_; upload_count_ = 0; return n; }
 
-    /// Set the integer scale factor (2-4).  Resizes the widget to NATIVE_W*s x DISPLAY_H*s.
+    /// Set the integer scale factor (2-4).  Resizes the widget to the frame's width*s x 2*height*s (640x512*s by default).
     void set_scale(int factor);
     int scale() const { return scale_; }
     /// The scale in HALF steps (hungarian-ui): 2 = 1x, 3 = 1.5x, 4 = 2x, 6 = 3x.
@@ -179,6 +179,20 @@ public:
         return s;
     }
 
+    /// GH #594 -- the size of the frames the widget is about to be given
+    /// (640x256, or the full-border picture): the window and the fullscreen
+    /// geometry follow it. Emits scale_changed() when it changes, so the main
+    /// window re-fits around it. Call before update_frame().
+    void set_frame_size(int w, int h);
+    /// hungarian-ui - the picture at 1x (640x512, or the full-border one): what the
+    /// steps multiply and the shape Custom size keeps.
+    QSize picture_base() const { return QSize(frame_w_, frame_h_ * 2); }
+
+    /// GH #594 -- fullscreen fills the screen at the picture's aspect ratio
+    /// (startup.fullscreen_fit) instead of the largest whole-number scale.
+    void set_fullscreen_fit(bool fit);
+    bool fullscreen_fit() const { return fullscreen_fit_; }
+
     /// Set fullscreen mode.  In fullscreen the widget fills the screen but
     /// the framebuffer is rendered at the largest integer scale that fits,
     /// centered with black bars (letterboxing).
@@ -277,6 +291,11 @@ private:
     bool fill_mode_ = false;                 ///< hungarian-ui: Custom size (set_fill_mode)
     window_fit::AxisMap fill_map_x_, fill_map_y_;   ///< the sharp smoothing's taps, kept while the sizes stay
     std::vector<uint32_t> fill_tmp_;         ///< its row pass
+    bool fullscreen_fit_  = false;   ///< GH #594
+    /// GH #594 -- the size of the frame update_frame() was last given. 640x256
+    /// unless the full border is on; the window and fullscreen geometry follow it.
+    int  frame_w_ = NATIVE_W;
+    int  frame_h_ = NATIVE_H;
     bool dpr_valid_ = false;  ///< True once DPR has been verified on-screen.
     QPoint fs_offset_;        ///< Top-left offset for centered image in fullscreen (and in Custom size).
     bool frame_pending_ = false;   ///< Task 63 — a new frame awaits its first paint.

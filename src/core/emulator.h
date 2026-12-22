@@ -30,6 +30,7 @@ namespace jnext { namespace zip { class Reader; } namespace jns { struct Manifes
 #include "video/renderer.h"
 #include "video/palette.h"
 #include "video/timing.h"
+#include "video/full_border.h"
 #include "video/layer2.h"
 #include "video/sprites.h"
 #include "video/tilemap.h"
@@ -744,6 +745,46 @@ public:
     TapLoader& tape() { return tape_; }
     const TapLoader& tape() const { return tape_; }
 
+    /// GH #617: the blocks of the attached TAP or TZX tape (a WAV has none:
+    /// 0 blocks, empty info). `tape_current_block()` is the block the deck plays or
+    /// serves next (the count at the end).
+    size_t tape_block_count() const;
+    TapeBlockInfo tape_block_info(size_t i) const;
+    size_t tape_current_block() const;
+    /// Position the tape at block `i` (false when `i` is not a block of an
+    /// attached TAP or TZX). A fast deck serves that block to the next load. A
+    /// real-time deck waits there for auto play to resume it, or, with auto play
+    /// off, plays it at once. The tape poll run is not reset: a load already
+    /// listening resumes the deck at once.
+    bool tape_select_block(size_t i);
+    /// Tape > Rewind: block 0 of a TAP or TZX (tape_select_block(0)); a WAV plays
+    /// again from its start.
+    void tape_rewind();
+
+    /// GH #619: Tape > Play/Stop. Stop freezes the loaded deck where it is (TAP, TZX
+    /// or WAV; real time or fast: a stopped fast deck makes the ROM loader wait) and
+    /// Play continues from there; a deck at rest or held by auto play starts its
+    /// next block. Positioning (select block, Rewind, a Fast Load toggle, an RZX
+    /// recording starting, a `.jns` restore) leaves a stopped deck stopped at its
+    /// new place. No-ops with no tape.
+    void tape_stop();
+    void tape_play();
+    bool tape_stopped() const;
+    void tape_toggle_play();
+    /// What the status bar and the Play/Stop action show, first match wins:
+    /// None (no tape); Stopped (the Stop key is down); Playing; Waiting (held by
+    /// auto play); Fast (a fast deck with blocks left) or End (at the end);
+    /// End (a real-time TAP or TZX played out, a WAV past its last edge); else
+    /// Stopped (a deck at rest, e.g. after a stop block with auto play off).
+    enum class TapeDeckState { None, Playing, Waiting, Fast, Stopped, End };
+    TapeDeckState tape_deck_state() const;
+
+    /// GH #619: Tape > Fast Load toggled with a tape in. A deck mid-tape continues
+    /// from the right block in the new mode (to fast: at the next gap boundary;
+    /// to real time: held or playing the next block, per auto play); an RZX
+    /// recording forces real time. With no tape loaded: the setting only.
+    void set_tape_fast_load(bool fast);
+
     /// Access the tape saver (G33 Phase 1 — trap-based SAVE→TAP).
     TapSaver& tap_saver() { return tap_saver_; }
     const TapSaver& tap_saver() const { return tap_saver_; }
@@ -839,6 +880,19 @@ public:
     /// counter at 0; emulator_cold_boot() calls this after init() with the
     /// old machine's value, so the new generation exceeds every earlier one.
     void carry_framebuffer_generation(uint64_t prior) { framebuffer_generation_ += prior; }
+
+    /// GH #594 -- the picture to SHOW: the 640x256 framebuffer, or with
+    /// full_border() on, the HDMI picture around it (full_border::out_width x
+    /// out_height, 720x288 at 50 Hz, 720x240 at 60 Hz). Sets @p w / @p h.
+    /// Valid until the next call or the next render. Everything that is
+    /// SHOWN or screenshotted goes through it; the recorder, .SCR and
+    /// get_framebuffer() stay on the 640x256 framebuffer.
+    const uint32_t* display_frame(int& w, int& h);
+
+    /// GH #594 -- the full-border display setting (EmulatorConfig::full_border).
+    /// Changing it advances framebuffer_generation(), so frontends re-upload.
+    bool full_border() const { return config_.full_border; }
+    void set_full_border(bool on);
 
     /// Framebuffer width in pixels (canonical 640 post-G104).
     int get_framebuffer_width()  const { return FRAMEBUFFER_WIDTH; }
@@ -2695,6 +2749,23 @@ private:
     /// ARGB8888 framebuffer (canonical 640 × 256 pixels post-G104).
     std::vector<uint32_t> framebuffer_;
 
+    /// GH #594 -- the border colour of each raw line of the HDMI window, as it
+    /// stands at the END of the line (the instant the per-line render
+    /// snapshots are taken). Indexed by raw vc; not serialised: refilled from
+    /// the live registers at every frame start, init and load_state().
+    std::array<uint32_t, 320> outer_work_{};
+    /// The colours published with the last render (one per HDMI row, ymin..ymax)
+    /// and the window they belong to; display_frame() composes from these.
+    std::vector<uint32_t> outer_frame_;
+    /// GH #642 -- the border splits that fall in the strip, as the frame builds
+    /// them and as published (output row, framebuffer column, ARGB).
+    std::vector<full_border::Segment> outer_segs_work_, outer_segs_;
+    HdmiWindow            outer_geom_{16, 24, 16, 16, 16, 303};
+    std::vector<uint32_t> display_buf_;
+    uint64_t              display_buf_gen_ = ~uint64_t{0};
+    void refill_outer_border_();
+    void publish_outer_border_();
+
     /// Master cycle counter at which the current frame started.
     uint64_t frame_cycle_ = 0;
 
@@ -2791,6 +2862,16 @@ private:
     /// CPU, a NEX boot hold, a tape trap's synthetic cycles).
     void rebase_fuse_tstates_();
     void advance_fuse_tstates_(uint64_t master_cycles);
+    /// The CPU clock runs on its own edge grid (GH #636). At 3.5 / 7 / 14 MHz CLK_CPU
+    /// is CLK_3M5_CONT / CLK_7 / CLK_14 (zxnext_top_issue4.vhd:994-1029;
+    /// issue 2 :1104-1131), whose edges sit at multiples of the divisor from
+    /// the frame start (a frame is a whole number of 8 master cycles). After a
+    /// speed change, or a soft reset back to 3.5 MHz, an instruction boundary
+    /// can sit off that grid (a 28 MHz prelude of 27 master cycles): the clock
+    /// then idles to the next edge. Ticks `clock_` by that pad and returns it
+    /// (master cycles, < divisor, 0 when already aligned); the caller feeds it
+    /// to the devices that run on `clock_` and re-bases the counter.
+    uint64_t align_cpu_clock_to_edge_();
     /// A tape ROM trap's synthetic cycles: clock, FUSE counter, scheduler.
     void skip_trap_cycles_(uint64_t master_cycles);
 

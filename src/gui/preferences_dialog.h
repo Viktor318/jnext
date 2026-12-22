@@ -140,6 +140,8 @@ private:
     QComboBox* language_combo_   = nullptr;   // startup.language (hungarian-ui)
     QCheckBox* fast_boot_hide_check_ = nullptr;   // GH #544
     QCheckBox* check_for_updates_check_ = nullptr;   // GH #593
+    QCheckBox* full_border_check_ = nullptr;          // GH #594
+    QCheckBox* fullscreen_fit_check_ = nullptr;       // GH #594
     QComboBox* scale_combo_      = nullptr;
     int scale_x2_under_custom_   = 2;         // hungarian-ui: the step Custom size keeps (as opened)
     // The CRT effect is ONE choice, a pop-up: off, scanlines, or a shader look (Soft scanlines, TV, PC).
@@ -148,6 +150,7 @@ private:
     QCheckBox* silent_check_     = nullptr;
     QCheckBox* tape_fast_check_  = nullptr;
     QCheckBox* tape_auto_check_  = nullptr;
+    QCheckBox* reload_on_change_check_ = nullptr;   // GH #616
 
     QComboBox* joy1_source_combo_ = nullptr;   // Task 79
     QComboBox* joy2_source_combo_ = nullptr;

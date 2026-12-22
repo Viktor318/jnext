@@ -19,7 +19,9 @@
 
 namespace window_fit {
 
-/// The picture at 1x: 640x512 (EmulatorWidget::NATIVE_W x DISPLAY_H).
+/// The picture at 1x: 640x512 (EmulatorWidget::NATIVE_W x DISPLAY_H). With the
+/// full border (GH #594) it is 720x576 or 720x480: the functions below take
+/// that as `base` (EmulatorWidget::picture_base()).
 inline constexpr int kBaseW = 640;
 inline constexpr int kBaseH = 512;
 
@@ -30,7 +32,10 @@ struct Size { int w = 0, h = 0; };
 struct Rect { int x = 0, y = 0, w = 0, h = 0; };
 
 /// The picture's size at a step (in pixels): 2 = 640x512, 3 = 960x768, 4 = 1280x1024, 6 = 1920x1536.
-constexpr Size step_size(int halves) { return {kBaseW * halves / 2, kBaseH * halves / 2}; }
+constexpr Size step_size(int halves, Size base = {kBaseW, kBaseH})
+{
+    return {base.w * halves / 2, base.h * halves / 2};
+}
 
 /// Which side of the frame is being dragged: a left or right side decides by
 /// the width, a top or bottom one by the height, a corner by both.
@@ -51,15 +56,15 @@ constexpr Edge edge_from_wmsz(unsigned wmsz)
 /// window's frame, menu, toolbar and status bar); the smallest step, 1x, when
 /// none of them fits. Nearest is measured in steps: by the width, the height,
 /// or for a corner the mean of the two.
-inline int nearest_step(int w, int h, Edge edge, int max_w, int max_h)
+inline int nearest_step(int w, int h, Edge edge, int max_w, int max_h, Size base = {kBaseW, kBaseH})
 {
-    const double by_w = 2.0 * w / kBaseW;
-    const double by_h = 2.0 * h / kBaseH;
+    const double by_w = 2.0 * w / base.w;
+    const double by_h = 2.0 * h / base.h;
     const double want = edge == Edge::Width ? by_w : edge == Edge::Height ? by_h : (by_w + by_h) / 2.0;
     int best = kSteps[0];
     double best_d = -1.0;
     for (int s : kSteps) {
-        const Size z = step_size(s);
+        const Size z = step_size(s, base);
         if (s != kSteps[0] && (z.w > max_w || z.h > max_h)) continue;
         const double d = want > s ? want - s : s - want;
         if (best_d < 0 || d < best_d) { best = s; best_d = d; }
@@ -67,18 +72,18 @@ inline int nearest_step(int w, int h, Edge edge, int max_w, int max_h)
     return best;
 }
 
-/// The largest 640:512 rectangle inside `pw` x `ph`, centred (the rest is the
+/// The largest rectangle of the picture's shape (`base`, 640:512) inside `pw` x `ph`, centred (the rest is the
 /// black bars). Empty for an empty area.
-inline Rect fill_rect(int pw, int ph)
+inline Rect fill_rect(int pw, int ph, Size base = {kBaseW, kBaseH})
 {
-    if (pw <= 0 || ph <= 0) return {};
+    if (pw <= 0 || ph <= 0 || base.w <= 0 || base.h <= 0) return {};
     Rect r;
-    if (static_cast<int64_t>(pw) * kBaseH <= static_cast<int64_t>(ph) * kBaseW) {
+    if (static_cast<int64_t>(pw) * base.h <= static_cast<int64_t>(ph) * base.w) {
         r.w = pw;   // the width limits it
-        r.h = static_cast<int>((static_cast<int64_t>(pw) * kBaseH + kBaseW / 2) / kBaseW);
+        r.h = static_cast<int>((static_cast<int64_t>(pw) * base.h + base.w / 2) / base.w);
     } else {
         r.h = ph;   // the height limits it
-        r.w = static_cast<int>((static_cast<int64_t>(ph) * kBaseW + kBaseH / 2) / kBaseH);
+        r.w = static_cast<int>((static_cast<int64_t>(ph) * base.w + base.h / 2) / base.h);
     }
     if (r.w < 1) r.w = 1;
     if (r.h < 1) r.h = 1;

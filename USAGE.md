@@ -25,6 +25,7 @@ the two can never disagree. For building jnext from source, see
   - [Settings for --set](#settings-for---set)
 - [MACHINES](#machines)
 - [SD CARD AND ROMS](#sd-card-and-roms)
+  - [A NEW EMPTY CARD](#a-new-empty-card)
   - [A SECOND SD CARD](#a-second-sd-card)
   - [CHANGING THE CARD WHILE RUNNING](#changing-the-card-while-running)
   - [PUTTING A FILE ON THE CARD](#putting-a-file-on-the-card)
@@ -226,13 +227,17 @@ and the DMA), and the **zxnDDMA**: the zxnDMA gains extended addressing
 to 22-bit physical addresses (2 MB on the emulated board, higher
 addresses wrap), 2D transfers, a fill mode, a transparent byte and a
 Layer 2 X,Y destination, through new commands on port 0x6B (not 0x0B),
-and the **NEXTREG A,n** read instruction (`ED C7 n`: A = NextReg n).
-NextReg 0x01 and 0x0E then report 3.03.03, and the warm-start cache and
-the NEX core check follow. The behaviour is unsupported and follows the
-3.03.03 release notes, the card’s zxnDDMA guide and measurements
-published on real hardware, not the VHDL (none is published). Without
-this option jnext behaves as core 3.02.03 and ignores those commands and
-runs `ED C7 n` as a NOP. The option is not saved in preferences.
+and the **NEXTREG A,n** read instruction (`ED C7 n`: A = NextReg n), and
+the **turbo** bit of NextReg 0x07 (bit 2): at 28 MHz the instructions
+whose shorter timings are published run faster (an interim description
+from measurements; the I/O block instructions and the DD/FD forms of
+their own (INC IX, ADD IX,rr and the like) keep their timings). NextReg
+0x01 and 0x0E then report 3.03.03, and the warm-start cache and the NEX
+core check follow. The behaviour is unsupported and follows the 3.03.03
+release notes, the card’s zxnDDMA guide and measurements published on
+real hardware, not the VHDL (none is published). Without this option
+jnext behaves as core 3.02.03 and ignores those commands and runs
+`ED C7 n` as a NOP. The option is not saved in preferences.
 
 **--sdcard** *FILE*  
 Mount SD-card image *FILE* (`.img` or `.mmc`). Optional; see **SD CARD
@@ -412,6 +417,19 @@ file). The image is never written; the writes file keeps its contents
 reads the second card (and **--sdcard2-writes**), never both cards. See
 **GETTING YOUR FILES OUT**.
 
+**--sdcard-create** *FILE* *SIZE*  
+Create *FILE*, a new **empty** SD card image of *SIZE*, and **exit
+without starting emulation**. *SIZE* is a whole number and a unit, `M`
+or `G` (also `MB`, `MiB`, `GB`, `GiB`; binary multiples), from `64M` to
+`32G`. The card has the distribution’s partition table and one empty
+FAT32 volume, and is stored **sparse** where the host filesystem has
+holes (Linux, macOS and Windows with NTFS): a 2G card with 100 MB of
+files on it uses about 100 MB of disk. An existing *FILE* is refused and
+left as it is. No card is resolved, downloaded or mounted. Exits 0 when
+done, 1 on a usage error (given twice, with another SD card command,
+**--load** or **--inject**), 3 for a size or a path that cannot be used
+or a failure, 4 when *FILE* exists. See **A NEW EMPTY CARD**.
+
 **--sdcard-writes-flatten** *OUT*  
 Write *OUT*, a plain image of the card with the **--sdcard-writes**
 *FILE* laid over it (the card as the machine sees it), and **exit
@@ -541,6 +559,15 @@ Window scale 1, 1.5, 2, 3 or `custom` for this run, over the saved
 **View \> Custom Size**: the window takes any size and the picture fills
 it. The same as `--set startup.window_scale`. Qt window only: elsewhere
 **jnext** warns and ignores it.
+
+**--full-border**  
+Show the Next’s whole HDMI picture: the 640x256 screen plus the border
+the HDMI output carries around it (360x288 pixels of the 7 MHz grid at
+50 Hz, so 720x288 in the 640 grid, 720x576 in a screenshot; 60 Hz crops
+8 rows top and bottom). The border follows the colour the hardware would
+draw there, row by row. The same as `--set startup.full_border=true`.
+Screenshots follow it; a video recording stays 640x512. The Qt window,
+the SDL-only build and **--headless**.
 
 **--crt** *EFFECT*  
 CRT effect for this run: `off`, `scanlines`, `soft`, `tv` or `pc`, the
@@ -1774,6 +1801,16 @@ Qt window and the SDL-only build.
 The window scale, or `custom` for Custom size; **--scale**. The Qt
 window.
 
+`startup.full_border` *true\|false*  
+Show the whole HDMI picture, border included; **--full-border**. View \>
+Full Border switches it while running. The Qt window, the SDL-only build
+and **--headless**.
+
+`startup.fullscreen_fit` *true\|false*  
+Fullscreen fills the screen on one axis at the picture’s own aspect
+ratio instead of the largest whole-number scale (square pixels, black
+bars). Default `false`. The Qt window.
+
 `startup.crt_filter` *true\|false*  
 The software scanlines effect; **--crt scanlines**. The Qt window and
 the browser build.
@@ -1814,6 +1851,11 @@ Look for a newer JNEXT release on GitHub when the window opens, and say
 so in a dialog with a link to the releases page; silent when offline.
 Default false in the Hungarian build (hungarian-ui), which would
 otherwise point to the English releases. The Qt window only.
+
+`startup.reload_on_change` *true\|false*  
+Reload the last loaded file (the newest File \> Recent Files entry: a
+program, snapshot, tape, recording or archive) when it changes on disk,
+as Reload Last File does. Default false. The Qt window only.
 
 `startup.when_slow_prefer` *audio\|video*  
 What a host too slow for real time sacrifices; **--when-slow-prefer**.
@@ -2115,6 +2157,25 @@ over it on every run.
 
 The mounted image is also the SD card the emulated machine sees at
 runtime, through the SPI/DivMMC path: NextZXOS reads its files from it.
+
+### A NEW EMPTY CARD
+
+    jnext --sdcard-create data.img 2G
+
+makes `data.img`, an empty 2 GiB card. It has no NextZXOS on it, so it
+is not a card to boot from by itself: use it as the second card
+(**--sdcard2** `data.img`, which NextZXOS sees as the next drive), or
+copy files onto it with **--sdcard-file-add** **--sdcard** `data.img`,
+or with the SD card file manager. To make it boot, copy a NextZXOS
+system onto it yourself, from your own distribution download or your own
+card. The cluster size is chosen from the size (512 bytes at 64M, 32 KiB
+from 4G); every size has the more than 65525 clusters the Next’s
+firmware requires. The file is created exclusively: a path that is
+already there, a symbolic link included, is never opened. Because the
+card is sparse, the disk space it takes grows as files are written to
+it, and a host disk that is full can make a write to a sparse card fail
+where a fully allocated one would not; a host filesystem without holes
+(FAT32, exFAT) stores the whole size at once.
 
 ### A SECOND SD CARD
 
@@ -3331,9 +3392,11 @@ freely (by default Ctrl+Alt releases it, Alt+Cmd on macOS; see
 **--mouse-release**).
 
 **Tape**  
-Open Tape File (Alt+T), Eject Tape, Rewind, Fast Load (toggle), Auto
-Play/Stop (toggle); Start Saving…, which saves to a TAP, TZX or WAV file
-as **--tape-save** does, and Stop Saving.
+Open Tape File (Alt+T), Eject Tape, Play/Stop (Alt+Y; Command+Y on
+macOS: pause and resume the tape where it is), Rewind, Browse Tape… (the
+blocks of a TAP or TZX tape: choose the one the next load reads), Fast
+Load (toggle), Auto Play/Stop (toggle); Start Saving…, which saves to a
+TAP, TZX or WAV file as **--tape-save** does, and Stop Saving.
 
 **Debug**  
 Magic Breakpoint (toggle), Debugger (Alt+D - the same entry as in
@@ -3347,7 +3410,8 @@ or Control+Command+F (⌃⌘F) on macOS; letterboxed), Picture Only
 (Shift+F11: the window without the menus, the toolbar and the status
 bar), the CRT effect (CRT Scanlines, CRT Soft Scanlines, CRT TV, CRT PC
 Monitor; one at a time, none checked = off; the last three only in
-builds with GPU support), Debugger (Alt+D).
+builds with GPU support), Full Border (the whole HDMI picture, border
+included), Debugger (Alt+D).
 
 **Settings**  
 Preferences… (Alt+P), which opens the settings dialog (Startup, Input,
@@ -3445,6 +3509,10 @@ keyboards, use Alt+U (Command+U on macOS). On a real Next that key only
 resets the PS/2 keyboard interface, so no Spectrum key is lost. The
 SDL-only build has no pause.
 
+Alt+Y (Command+Y on macOS) is Tape \> Play/Stop: it pauses the tape
+where it is and resumes it there. The SDL-only build has the key too,
+and the chord’s Y never reaches the guest.
+
 Ctrl is left alone for the guest. No Ctrl+letter chord of any kind is a
 jnext shortcut, so the Symbol Shift sequences NextBASIC needs
 constantly - Ctrl+O `;`, Ctrl+D `STEP`, Ctrl+R `<`, Ctrl+T `>`, Ctrl+Q
@@ -3472,8 +3540,8 @@ Command+F4 (quit); Option+F1 and Option+F4 do nothing in either
 frontend.
 
 Alt is the opposite: it is a host modifier, never a Spectrum key. jnext
-claims Alt + Q/O/L/S/K/R/T/D/P/U, Alt+F4, Alt+Shift+S, Alt+Shift+F5 and
-Alt+Shift+F9 (menu shortcuts), Alt + F/M/I/A/B/V/N/H (menu bar) and
+claims Alt + Q/O/L/S/K/R/T/D/P/U/Y, Alt+F4, Alt+Shift+S, Alt+Shift+F5
+and Alt+Shift+F9 (menu shortcuts), Alt + F/M/I/A/B/V/N/H (menu bar) and
 Alt + 1 to Alt + 8 (the script host keys), which leaves the guest only
 Alt + E/G/C (EDIT, GRAPH, CAPS LOCK) and Alt + the key left of `1` (INV
 VIDEO). Alt + 1 to Alt + 8 no longer type their digit into the program

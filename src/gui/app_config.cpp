@@ -239,9 +239,11 @@ void merge_cli_assignments(AppConfigData& d, const std::vector<config_keys::Assi
             if (h > 0) { d.window_scale_x2 = h; d.window_scale_custom = false; }
             break;
         }
+        case KeyId::StartupFullscreenFit:   d.fullscreen_fit = (a.text == "true"); break;
         case KeyId::StartupCrtFilter:       d.crt_filter = (a.text == "true"); break;
         case KeyId::StartupCrtShader:       d.crt_shader = (a.text == "true"); break;
         case KeyId::StartupCheckForUpdates: d.check_for_updates = (a.text == "true"); break;
+        case KeyId::StartupReloadOnChange:  d.reload_on_change = (a.text == "true"); break;
         case KeyId::StartupCrtShaderStyle:  d.crt_shader_style = crt_shader::style_from_int(text.toInt()); break;
         case KeyId::PathsLastLoadDir:       d.last_load_dir = text; break;
         case KeyId::PathsScreenshotDir:     d.screenshot_dir = text; break;
@@ -393,6 +395,12 @@ void AppConfig::load() {
         data_.window_position = window_position_from_value(settings_.value(N(KeyId::StartupWindowPosition)));
         data_.window_size = window_size_from_value(settings_.value(N(KeyId::StartupWindowSize)));   // hungarian-ui
         data_.window_maximized = settings_.value(N(KeyId::StartupWindowMaximized), false).toBool();
+        data_.full_border = settings_.value(
+            N(KeyId::StartupFullBorder), data_.full_border).toBool();
+        data_.fullscreen_fit = settings_.value(
+            N(KeyId::StartupFullscreenFit), data_.fullscreen_fit).toBool();
+        data_.reload_on_change = settings_.value(
+            N(KeyId::StartupReloadOnChange), data_.reload_on_change).toBool();
 
         // startup.language: one of the table's words; anything else keeps Auto.
         {
@@ -669,6 +677,9 @@ void AppConfig::save() const {
         settings_.remove(N(KeyId::StartupWindowSize));
         settings_.remove(N(KeyId::StartupWindowMaximized));
     }
+    settings_.setValue(N(KeyId::StartupReloadOnChange), data_.reload_on_change);
+    settings_.setValue(N(KeyId::StartupFullBorder), data_.full_border);
+    settings_.setValue(N(KeyId::StartupFullscreenFit), data_.fullscreen_fit);
     settings_.setValue(N(KeyId::StartupCrtFilter), data_.crt_filter);
     settings_.setValue(N(KeyId::StartupCrtShader), data_.crt_shader);
     settings_.setValue(N(KeyId::StartupCrtShaderStyle), static_cast<int>(data_.crt_shader_style));

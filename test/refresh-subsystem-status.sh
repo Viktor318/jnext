@@ -176,6 +176,7 @@ BEGIN {
     M["window_position_test"]          = "Main window position (hungarian-ui)"
     M["window_fit_test"]               = "Window steps and Custom-size picture (hungarian-ui)"
     M["sdl_window_title_test"]         = "SDL window title (version)"
+    M["sdl_display_resize_test"]       = "SDL window follows the picture size"
     M["sdl_app_tick_test"]             = "SdlApp tick (frame loop)"
     M["browser_policy_test"]           = "Browser frame gate and refusals"
     M["web_api_test"]                  = "Browser JavaScript API"

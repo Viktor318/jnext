@@ -23,25 +23,25 @@ mentions them, so a test can no longer be absent from this document.
 | Section                                    |  Rows | pass | fail | skip | missing | unrecorded |
 |--------------------------------------------|------:|-----:|-----:|-----:|--------:|-----------:|
 | Memory/MMU                                 |   355 |  355 |    0 |    0 |       0 |          0 |
-| ULA Video                                  |   167 |  167 |    0 |    0 |       0 |          0 |
+| ULA Video                                  |   177 |  177 |    0 |    0 |       0 |          0 |
 | Layer2                                     |   241 |  241 |    0 |    0 |       0 |          0 |
 | Sprites                                    |   217 |  217 |    0 |    0 |       0 |          0 |
 | Tilemap                                    |   123 |  123 |    0 |    0 |       0 |          0 |
 | Copper                                     |   115 |  115 |    0 |    0 |       0 |          0 |
 | Compositor                                 |   300 |  300 |    0 |    0 |       0 |          0 |
-| Audio                                      |   674 |  674 |    0 |    0 |       0 |          0 |
-| DMA                                        |   403 |  403 |    0 |    0 |       0 |          0 |
+| Audio                                      |   649 |  649 |    0 |    0 |       0 |          0 |
+| DMA                                        |   397 |  397 |    0 |    0 |       0 |          0 |
 | DivMMC+SPI                                 |   179 |  179 |    0 |    0 |       0 |          0 |
 | Multiface                                  |    58 |   58 |    0 |    0 |       0 |          0 |
-| CTC+Interrupts                             |   218 |  218 |    0 |    0 |       0 |          0 |
+| CTC+Interrupts                             |   215 |  215 |    0 |    0 |       0 |          0 |
 | UART+I2C/RTC                               |   278 |  278 |    0 |    0 |       0 |          0 |
 | NextREG                                    |    97 |   97 |    0 |    0 |       0 |          0 |
 | IO Port Dispatch                           |   133 |  133 |    0 |    0 |       0 |          0 |
-| Input                                      |   432 |  432 |    0 |    0 |       0 |          0 |
-| Rewind                                     |   376 |  376 |    0 |    0 |       0 |          0 |
+| Input                                      |   428 |  428 |    0 |    0 |       0 |          0 |
+| Rewind                                     |   380 |  380 |    0 |    0 |       0 |          0 |
 | Floating Bus                               |    59 |   59 |    0 |    0 |       0 |          0 |
-| VideoTiming                                |   113 |  113 |    0 |    0 |       0 |          0 |
-| Contention                                 |   206 |  206 |    0 |    0 |       0 |          0 |
+| VideoTiming                                |   133 |  133 |    0 |    0 |       0 |          0 |
+| Contention                                 |   323 |  323 |    0 |    0 |       0 |          0 |
 | LoRes                                      |   101 |  101 |    0 |    0 |       0 |          0 |
 | SD Card                                    |   105 |  105 |    0 |    0 |       0 |          0 |
 | Companion: sdcard_posix_test               |    10 |   10 |    0 |    0 |       0 |          0 |
@@ -57,13 +57,14 @@ mentions them, so a test can no longer be absent from this document.
 | ESP-01 jnext UART adapter                  |    30 |   30 |    0 |    0 |       0 |          0 |
 | Companion: mmu_integration_test            |   148 |  148 |    0 |    0 |       0 |          0 |
 | Companion: ula_integration_test            |    20 |   20 |    0 |    0 |       0 |          0 |
-| Companion: compositor_integration_test     |    51 |   51 |    0 |    0 |       0 |          0 |
+| Companion: compositor_integration_test     |    77 |   77 |    0 |    0 |       0 |          0 |
+| Companion: full_border_test                |     7 |    7 |    0 |    0 |       0 |          0 |
 | Companion: copper_integration_test         |    32 |   32 |    0 |    0 |       0 |          0 |
 | Companion: tilemap_fetch_split_test        |    12 |   12 |    0 |    0 |       0 |          0 |
 | Companion: lores_integration_test          |     2 |    2 |    0 |    0 |       0 |          0 |
 | Companion: divmmc_integration_test         |    18 |   18 |    0 |    0 |       0 |          0 |
-| Companion: ctc_interrupts_test             |    94 |   94 |    0 |    0 |       0 |          0 |
-| Companion: nextreg_integration_test        |   396 |  396 |    0 |    0 |       0 |          0 |
+| Companion: ctc_interrupts_test             |    93 |   93 |    0 |    0 |       0 |          0 |
+| Companion: nextreg_integration_test        |   399 |  399 |    0 |    0 |       0 |          0 |
 | Companion: nmi_integration_test            |    10 |   10 |    0 |    0 |       0 |          0 |
 | Companion: input_integration_test          |    72 |   72 |    0 |    0 |       0 |          0 |
 | Companion: input_integration_native_test   |    19 |   19 |    0 |    0 |       0 |          0 |
@@ -71,9 +72,9 @@ mentions them, so a test can no longer be absent from this document.
 | Companion: uart_integration_native_test    |     4 |    4 |    0 |    0 |       0 |          0 |
 | Companion: uart_posix_test                 |    58 |   58 |    0 |    0 |       0 |          0 |
 | Companion: nextpi_test                     |   104 |  104 |    0 |    0 |       0 |          0 |
-| **Total**                                  |  7128 | 7128 |    0 |    0 |       0 |          0 |
+| **Total**                                  |  7276 | 7276 |    0 |    0 |       0 |          0 |
 
-Rows the sections above carry: **7128**. Distinct row IDs recorded anywhere in this document (every table, including "Extra coverage"): **6576**. Rows the 275 suites declared in `test/unit-tests.conf` run live: **20265**.
+Rows the sections above carry: **7276**. Distinct row IDs recorded anywhere in this document (every table, including "Extra coverage"): **6725**. Rows the 277 suites declared in `test/unit-tests.conf` run live: **20471**.
 
 The `Rows` column counts rows that publish a **`Status`**, so it equals pass+fail+skip+missing by construction. A further **0** rows live in the 4-column "Extra coverage (not in plan)" tables, which have no `Status` column: their `VHDL file:line` and `Test file:line` ARE recomputed on every run (they were not, for two years — GH #192), and a row asserted nowhere reads `missing` in the location column exactly as it would in a main table. A further **0** rows sit in **0** tables that carry neither column and are therefore not refreshed at all; each says so above itself.
 
@@ -85,7 +86,7 @@ The `Rows` column counts rows that publish a **`Status`**, so it equals pass+fai
 
 Every suite `test/unit-tests.conf` declares is accounted for: it is either traced by a section above or listed below with the authority it is actually written against. **Anything else is a hard failure** — `test/refresh-traceability-matrix.pl` refuses to run (exit 2) and rewrites nothing, in the manner of `test/run-unit-tests.sh` refusing when its manifest and CMake disagree. That refusal is the anti-drift mechanism: the traced-suite count sat at 28 for the whole v0.98 series while the manifest grew 49 → 80, because each of the ~31 additions arrived as one more name on a warning line that already listed fifty.
 
-These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they have no section here. They are still declared, counted and run; their runtime view is `test/SUBSYSTEM-TESTS-STATUS.md`.
+These 223 suites (13830 live rows) have no VHDL-derived plan row to map, so they have no section here. They are still declared, counted and run; their runtime view is `test/SUBSYSTEM-TESTS-STATUS.md`.
 
 | Suite | Rows | Authority it is written against |
 |-------|-----:|---------------------------------|
@@ -120,7 +121,9 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `sdcard_swap_lock_test` | 6 | the live SD card change takes and drops the image lock (GH #555): the design in the issue as oracle (host feature, no core counterpart) |
 | `sdcard_file_extract_test` | 41 | FatFs R0.15b and the FAT specification as oracle, with the issue and its plan (GH #557): host copy OUT of an SD card image, a host feature with no core counterpart; the core never reads a filesystem, only SPI blocks, which `## SD Card` traces |
 | `sdcard_card_ops_test` | 59 | FatFs R0.15b and the FAT specification as oracle, with the issue and its plan (GH #558): host-side file operations on an SD card image for the SD card file manager, a host feature with no core counterpart; the core never reads a filesystem, only SPI blocks, which `## SD Card` traces |
-| `sdcard_manager_test` | 65 | the issue and its decision comments (GH #558) and the guest's SPI view of the card and the FAT32 layout (SD Physical Layer spec, fatgen103) as oracle: the SD card file manager's host-side logic (the copy, move and delete runs, the listed-identity check, what the window opens on, the machine seeing the manager's changes and the manager the machine's), a host feature with no core counterpart |
+| `sdcard_create_test` | 23 | FatFs R0.15b (the f_mkfs cluster-size table, the FAT32 cluster minimum), the distribution image's MBR and the issue and its plan (GH #640): a new empty SD card image and its sparse copy, a host feature with no core counterpart; the core never reads a filesystem, only SPI blocks, which `## SD Card` traces |
+| `sdcard_create_posix_test` | 6 | The rows of sdcard_create_test that need POSIX (st_blocks allocation, symbolic links, RLIMIT_FSIZE, a UTF-8 file name through the narrow API, GH #640); same oracle |
+| `sdcard_manager_test` | 69 | the issue and its decision comments (GH #558) and the guest's SPI view of the card and the FAT32 layout (SD Physical Layer spec, fatgen103) as oracle: the SD card file manager's host-side logic (the copy, move and delete runs, the listed-identity check, what the window opens on, the machine seeing the manager's changes and the manager the machine's), a host feature with no core counterpart |
 | `sdcard_forward_test` | 14 | the issue and its decision comments (GH #568) and the lock-file format of core/image_lock.h as oracle: jnext --sdcard-file-add forwarded to the running jnext that holds the card (the client, hostile servers, the endpoint DebugServers publishes in the card locks), a host feature with no core counterpart |
 | `image_lock_posix_test` | 2 | SD card image lock, symlink and hard-link rows (POSIX, GH #555); same oracle (host feature, no core counterpart) |
 | `sdcard_file_extract_posix_test` | 1 | SDFX-P01 moved out of sdcard_file_extract_test (a symbolic link needs POSIX, GH #557); same oracle |
@@ -140,7 +143,7 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `audio_fill_test` | 39 | host SDL device-boundary fill/hold policy (GH #208), downstream of the mixer |
 | `audio_capture_test` | 22 | host WAV capture of the mixer output |
 | `audio_gain_test` | 11 | host output-gain control (a user setting, not a core register) |
-| `subsystem_gain_test` | 29 | host per-subsystem gain control (a user setting) |
+| `subsystem_gain_test` | 26 | host per-subsystem gain control (a user setting) |
 | `present_cadence_test` | 34 | host present cadence policy (wall-clock, not core timing) |
 | `render_policy_test` | 14 | host render/skip policy (wall-clock, not core timing) |
 | `run_end_test` | 11 | the missed-capture error names what ended the run (host messages), no core counterpart |
@@ -151,7 +154,7 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `emulator_boot_native_test` | 4 | host cold-boot of a live emulated ESP-01 (threaded; split out of emulator_boot_test, GH #460; no VHDL oracle) |
 | `preferences_apply_policy_test` | 20 | Preferences apply/revert policy (host GUI) |
 | `fullscreen_sync_test` | 11 | macOS full-screen state sync and window size lock (GH #404, host GUI, no VHDL oracle) |
-| `recent_files_test` | 17 | File > Recent Files list logic and load-dialog seed (GH #406, host GUI, no VHDL oracle) |
+| `recent_files_test` | 26 | File > Recent Files list logic and load-dialog seed (GH #406, host GUI, no VHDL oracle) |
 | `recent_files_posix_test` | 8 | File > Recent Files symlink dedup (GH #406, POSIX-only, host GUI, no VHDL oracle) |
 | `window_attach_test` | 32 | host window-attach geometry (GH #39 contract, no VHDL oracle) |
 | `tstate_counter_test` | 11 | debugger CPU panel T-state counter start point and accumulate policy (host GUI, no VHDL oracle) |
@@ -165,27 +168,27 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `tick_stats_test` | 32 | host tick accounting for the status bar |
 | `output_files_test` | 4 | GH #553 hook that reports the files a run writes to the browser page; host feature, no VHDL oracle |
 | `speed_report_test` | 36 | host speed-percentage reporting |
-| `host_key_latch_test` | 182 | host key latch/debounce compensation; guest matrix is `## Input` |
-| `host_layout_keys_test` | 54 | typing by the host keyboard layout's character (hungarian-ui); host input translation, no VHDL counterpart |
+| `host_key_latch_test` | 185 | host key latch/debounce compensation; guest matrix is `## Input` |
 | `sdl_app_tick_test` | 18 | SdlApp::tick() host frame-loop iteration (host UI, GH #462) |
 | `browser_policy_test` | 30 | browser page rAF callback gate and refusals (host UI, GH #463) |
 | `web_api_test` | 41 | browser JavaScript API: options table, argv, man page, load hook (host UI, GH #465) |
 | `sdl_pointer_release_test` | 11 | SDL pointer-release route (host UI, GH #365) |
 | `sdcard_upgrade_box_test` | 6 | SDL message box offering a newer NextZXOS image (host UI, GH #476) |
 | `sdl_window_title_test` | 3 | SDL window title carries the version (host GUI) |
+| `sdl_display_resize_test` | 2 | SDL window follows the picture size, full border (host UI, GH #594) |
 | `quit_signal_test` | 14 | SIGINT/SIGTERM as a quit request (host process behaviour; GH #364) |
 | `log_test` | 22 | jnext logging façade (spdlog wiring) |
 | `log_gate_test` | 27 | jnext log-level gating |
 | `cli_options_test` | 55 | CLI flag table vs the man page (see `make cli-check`) |
 | `update_check_test` | 15 | the new-version check: version grammar, reply scanner, size bound, cancel (host software), no core counterpart |
 | `cli_options_native_test` | 35 | CLI rows that run the built jnext binary (split out of cli_options_test, GH #460; see `make cli-check`) |
-| `config_keys_test` | 35 | the table of jnext.conf keys and its --set setter (GH #417, host settings file, no VHDL oracle) |
+| `config_keys_test` | 34 | the table of jnext.conf keys and its --set setter (GH #417, host settings file, no VHDL oracle) |
 | `video_recorder_cmd_test` | 46 | FFmpeg command-line construction (host encoder) |
 | `video_recorder_cmd_native_test` | 9 | FFmpeg recording through a stand-in child process (host encoder, split out of video_recorder_cmd_test, GH #460) |
 | `nex_loader_test` | 179 | NEX file-format spec (host loader), no core counterpart |
 | `nex_v13_test` | 118 | NEX V1.3 file-format spec + nexload2.asm (host loader), no core counterpart |
 | `extended_nex_test` | 64 | narrative section, ID ranges not per-row IDs |
-| `tap_loader_test` | 68 | TAP container format, libspectrum TAP reader as oracle (host loader), no core counterpart |
+| `tap_loader_test` | 106 | TAP container format, libspectrum TAP reader as oracle (host loader), no core counterpart |
 | `tap_loader_autoplay_test` | 16 | TAP automatic play/stop (host deck feature), the design in GH #395 as oracle, no core counterpart |
 | `program_archive_test` | 114 | ZIP archive container (GH #392): PKWARE APPNOTE.TXT as oracle, Info-ZIP and CPython zipfile as foreign writers (host reader), no core counterpart |
 | `halt_batch_equiv_test` | 23 | cycle-batching equivalence (GH #452): the oracle is the unbatched path of the same emulator, held to the VHDL by the other suites; each row cites the hardware behaviour a batch span must not move in its own source (jnext-internal) |
@@ -212,7 +215,7 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `halt_batch_corpus_6_test` | 6 | cycle-batching equivalence over every kept NEX program (GH #452): batching off vs on, per frame, video + audio + full state; the oracle is the unbatched path of the same emulator (jnext-internal) |
 | `halt_batch_corpus_7_test` | 5 | cycle-batching equivalence over every kept NEX program (GH #452): batching off vs on, per frame, video + audio + full state; the oracle is the unbatched path of the same emulator (jnext-internal) |
 | `halt_batch_corpus_8_test` | 5 | cycle-batching equivalence over every kept NEX program (GH #452): batching off vs on, per frame, video + audio + full state; the oracle is the unbatched path of the same emulator (jnext-internal) |
-| `tzx_loader_test` | 163 | TZX container format: libspectrum TZX reader + the TZX specification as oracles (host loader), no core counterpart |
+| `tzx_loader_test` | 198 | TZX container format: libspectrum TZX reader + the TZX specification as oracles (host loader), no core counterpart |
 | `tape_save_test` | 61 | TZX / WAV writer (GH #89): the TZX 1.20 and RIFF/WAVE layouts, with FUSE/libspectrum as the foreign reader (host saver); its hardware rows, the tape-out signal (TSAVE-30, TSAVE-43), cite zxnext.vhd:6503 in their own source |
 | `snapshot_im_test` | 4 | snapshot loaders seeding the NR 0xC0 IM latch (host loaders; nextreg.txt NR 0xC0) |
 | `snapshot_machine_test` | 26 | which machine a .sna/.szx/.z80 loads as (libspectrum header tables, GH #323; host loaders) and the +3 / AY / NTSC state they restore; its hardware rows (SNM-27, 30, 31, 33) cite zxnext.vhd, zxula_timing.vhd and ports.txt in their own source |
@@ -232,7 +235,7 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `c_value_test` | 125 | C value formatting, type lookup, paths, visible locals (pure; jnext-internal); the T80N core has no debugger |
 | `source_debug_test` | 539 | debugger source-level stepping and source map store (CAP-SRC, jnext-internal); the T80N core has no debugger |
 | `source_debug_posix_test` | 11 | source-map sidecars that are POSIX file types (jnext-internal); the T80N core has no debugger |
-| `debugger_backend_test` | 1618 | debugger backend facade (GH #276, jnext-internal); the T80N core has no debugger |
+| `debugger_backend_test` | 1620 | debugger backend facade (GH #276, jnext-internal); the T80N core has no debugger |
 | `debug_target_test` | 176 | debugger target seam (epic #486, jnext-internal); the T80N core has no debugger |
 | `startup_stop_test` | 49 | the --debugger / --break-at startup stop (host side): its stop points are the file formats' own entry PCs and the Breakpoints panel's address rules |
 | `startup_report_test` | 13 | start-up error box policy (GH #555): stderr bytes kept, when a box shows, its text; the design in the issue as oracle (host UI policy, no core counterpart) |
@@ -253,44 +256,43 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `script_record_test` | 35 | debugger session recorder (GH #20 / #26 WP6, jnext-internal); the T80N core has no debugger |
 | `bp_script_test` | 48 | Breakpoints panel breakpoint file, .jds codec (GH #376, jnext-internal); the T80N core has no debugger |
 | `zrcp_adapter_test` | 253 | ZRCP remote-debugger adapter (GH #280; ZEsarUX 12.0 transcripts, jnext-internal); the T80N core has no debugger |
-| `crt_shader_policy_test` | 18 | OpenGL CRT shader decision rules: style numbers, fullscreen placement, ARGB-to-GL byte order (host GUI) |
-| `window_fit_test` | 10 | the main window's steps, the Custom-size fill rectangle and its sharp smoothing (hungarian-ui); host GUI, no VHDL counterpart |
-| `app_config_test` | 199 | jnext.conf schema/precedence (host settings file) |
-| `audio_gain_config_test` | 28 | gain settings persistence (host settings file) |
-| `audio_gain_preferences_test` | 25 | gain controls in the Preferences dialog (host GUI) |
-| `mouse_release_test` | 28 | captured-mouse release gesture in the Qt window (host UI, GH #365) |
+| `crt_shader_policy_test` | 22 | OpenGL CRT shader decision rules: style numbers, fullscreen placement, ARGB-to-GL byte order (host GUI) |
+| `app_config_test` | 195 | jnext.conf schema/precedence (host settings file) |
+| `audio_gain_config_test` | 22 | gain settings persistence (host settings file) |
+| `audio_gain_preferences_test` | 10 | gain controls in the Preferences dialog (host GUI) |
+| `mouse_release_test` | 23 | captured-mouse release gesture in the Qt window (host UI, GH #365) |
 | `present_count_test` | 27 | host present accounting (wall-clock, not core timing) |
 | `frame_timer_test` | 6 | host GUI frame-timer contract (Qt timer, not core timing) |
 | `esp_status_test` | 15 | host status-bar ESP indicator (GUI), no core counterpart |
 | `no_sdcard_ui_test` | 4 | --no-sdcard in the window: Insert / Eject SD Card disabled, "SD: none" (host GUI, GH #540) |
 | `sdcard_menu_test` | 27 | File menu card-set actions and their enablement (GH #555): the design in the issue as oracle (host UI, no core counterpart) |
-| `sdcard_manager_window_test` | 83 | the issue and its decision comments (GH #558) as oracle: the SD card file manager window (two panes, read-only forcing, copy, move, rename, delete, New Folder, drops, what it opens on, the card pane following the card, the window staying modeless and inert during a card operation and the emulator winning), a host GUI feature with no core counterpart |
+| `sdcard_manager_window_test` | 96 | the issue and its decision comments (GH #558) as oracle: the SD card file manager window (two panes, read-only forcing, copy, move, rename, delete, New Folder, drops, what it opens on, the card pane following the card, the window staying modeless and inert during a card operation and the emulator winning), a host GUI feature with no core counterpart |
 | `bug_report_ui_test` | 6 | File > Save Bug Report... in the Qt window (host GUI, GH #492): the menu, the real dialog, the report written |
 | `nex_v13_dialog_test` | 4 | experimental NEX V1.3 warning dialog (GUI), no core counterpart |
 | `desktop_open_test` | 14 | files the desktop (macOS Finder) opens with JNext (host GUI), no core counterpart |
 | `pok_dialog_test` | 17 | POK trainers dialog (GUI), no core counterpart |
+| `tape_browser_dialog_test` | 10 | Tape browser dialog (GUI), no core counterpart |
 | `rzx_menu_test` | 16 | RZX File-menu error dialogs (GUI), no core counterpart |
-| `load_error_test` | 53 | GUI load-failure reporting, the Tape menu, and the file-dialog FILTERS (GUI), no core counterpart |
-| `recent_files_menu_test` | 38 | File > Recent Files menu wiring (GH #406, host GUI, no VHDL oracle) |
+| `load_error_test` | 60 | GUI load-failure reporting, the Tape menu, and the file-dialog FILTERS (GUI), no core counterpart |
+| `recent_files_menu_test` | 58 | File > Recent Files menu wiring (GH #406, host GUI, no VHDL oracle) |
 | `esc_break_test` | 6 | host ESC->BREAK binding; guest matrix is `## Input` |
-| `host_hotkey_test` | 73 | host hotkey bindings (Alt vs the guest Symbol Shift) |
-| `main_window_accel_test` | 10 | main-window menu mnemonics (host GUI) |
+| `host_hotkey_test` | 74 | host hotkey bindings (Alt vs the guest Symbol Shift) |
+| `main_window_accel_test` | 5 | main-window menu mnemonics (host GUI) |
 | `update_check_ui_test` | 6 | Help > User Guide, the new-version box and its worker thread (host GUI), no core counterpart |
-| `window_position_test` | 8 | the main window's place between runs and the scale saved at close (hungarian-ui); host GUI, no VHDL counterpart |
 | `host_shortcuts_test` | 40 | macOS host shortcuts on Command (host GUI) |
 | `host_shortcuts_mac_test` | 6 | macOS host shortcuts, default arguments (host GUI) |
-| `main_window_pause_test` | 20 | main-window Pause: Machine > Pause, Alt+U, Pause key (host GUI) |
+| `main_window_pause_test` | 19 | main-window Pause: Machine > Pause, Alt+U, Pause key (host GUI) |
 | `joystick_menu_test` | 14 | joystick controller picker: Input menu, Preferences (host GUI) |
 | `shifted_keys_test` | 22 | host shifted-scancode translation; guest matrix is `## Input` |
-| `window_scale_test` | 18 | main-window scale/fullscreen geometry (host GUI) |
-| `crt_shader_widget_test` | 43 | OpenGL CRT shader widget, settings and menu (host GUI) |
+| `window_scale_test` | 12 | main-window scale/fullscreen geometry (host GUI) |
+| `crt_shader_widget_test` | 50 | OpenGL CRT shader widget, settings and menu (host GUI) |
 | `window_title_test` | 6 | main-window title carries the version (host GUI) |
 | `color_scheme_test` | 28 | GUI light/dark scheme from the desktop portal (host GUI, GH #363) |
 | `color_scheme_linux_test` | 2 | GH #414: the private dbus-daemon of color_scheme_test dies with a SIGKILLed or normally exiting suite; Linux-only test infrastructure (guard process, /proc), the FPGA core has no counterpart |
 | `sdcard_dialog_test` | 20 | SD-card/NextPi download dialog through a dropped network (host GUI, GH #358) |
 | `quit_cleanup_test` | 12 | host shutdown ordering (GUI lifecycle) |
 | `toolbar_icons_test` | 28 | toolbar icon set: SVG loader, Main/Debug toolbars, icon-file lint (host GUI, doc/design/ICONSET-DESIGN.md) |
-| `preferences_apply_test` | 115 | Preferences dialog wiring (host GUI) |
+| `preferences_apply_test` | 113 | Preferences dialog wiring (host GUI) |
 | `debugger_video_panel_test` | 122 | debugger panel RENDERING; the hardware it displays is traced in `## Compositor`/`## Layer2`/`## ULA Video` (GUI-gated build) |
 | `debugger_audio_panel_test` | 98 | debugger panel RENDERING; the hardware it displays is traced in `## Audio` (GUI-gated build) |
 | `debugger_quit_gate_test` | 11 | debugger quit gating (host GUI lifecycle) |
@@ -301,9 +303,9 @@ These 222 suites (13773 live rows) have no VHDL-derived plan row to map, so they
 | `debugger_window_size_test` | 42 | debugger window geometry (host GUI) |
 | `debugger_window_grow_test` | 14 | debugger window geometry (host GUI) |
 | `debugger_dock_test` | 26 | debugger dockable panels, saved layout, Window > Panels and Reset Layout (host GUI) |
-| `debugger_accel_test` | 13 | debugger keyboard accelerators (host GUI) |
-| `debugger_keymap_test` | 49 | user-redefinable debugger key bindings (host GUI + jnext.conf, GH #1); the commands they invoke are traced by the suites of the hardware each one drives |
-| `debugger_menu_test` | 84 | debugger menu reachability (host GUI) |
+| `debugger_accel_test` | 8 | debugger keyboard accelerators (host GUI) |
+| `debugger_keymap_test` | 48 | user-redefinable debugger key bindings (host GUI + jnext.conf, GH #1); the commands they invoke are traced by the suites of the hardware each one drives |
+| `debugger_menu_test` | 83 | debugger menu reachability (host GUI) |
 | `debugger_capabilities_test` | 130 | debugger capability greying and window retargeting (epic #486, host GUI, jnext-internal); the T80N core has no debugger |
 | `remote_target_dialog_test` | 42 | the Remote Target dialog and the debugger manager's connect machinery (epic #486 GH #517, host GUI, jnext-internal); the T80N core has no debugger |
 | `debugger_disasm_copy_test` | 44 | disassembly-panel selection and clipboard text (host GUI, GH #21); the disassembler it copies is traced in `## Z80N` |
@@ -872,6 +874,16 @@ Notes and rationale: [ULA-VIDEO-TEST-PLAN-DESIGN.md](ULA-VIDEO-TEST-PLAN-DESIGN.
 | S15.01 | zxnext.vhd:4453 — primary render reads bank 5 (page 10) VRAM | zxnext.vhd:4453 | pass | test/ula/ula_test.cpp:3870 |
 | S15.02 | zxnext.vhd:4453 — i_ula_shadow_en selects bank 7 (page 14) VRAM | zxnext.vhd:4453 | pass | test/ula/ula_test.cpp:3889 |
 | S16.01 | zxnext.vhd:6957-6958/4919 — NR 0xFF poke at (bank=NR0x43b6, idx=bf3b[5:0]) commits RRRGGGBBB(B0=B1\|B0) | zxnext.vhd:6957-6958/4919 | pass | test/ula/ula_test.cpp:3976 |
+| BRAS-20 | zxula.vhd:368-380,421-431,543-553 - a write at (row 40, x 16): row 39 old, row 40 old to col 15 then new in both strips, paper untouched, row 41 new | zxula.vhd:368-380,421-431,543-553 | pass | test/ula/ula_test.cpp:4923 |
+| BRAS-21 | zxula.vhd:368-380 - a write at the row's first column starts it; one past its last column starts the next row; neither is a split | zxula.vhd:368-380 | pass | test/ula/ula_test.cpp:4936 |
+| BRAS-22 | zxula.vhd:368-380 - two writes in one cell: attr_reg takes the colour at the sample, so the later one only | zxula.vhd:368-380 | pass | test/ula/ula_test.cpp:4954 |
+| BRAS-23 | zxula.vhd:368-380,543-553 - a border row with splits at 16, 320 and 624 shows four colour runs exactly there | zxula.vhd:368-380,543-553 | pass | test/ula/ula_test.cpp:4968 |
+| BRAS-24 | zxula.vhd:419,426-427 - in hi-res attr_reg loads border_clr_tmx, so a port 0xFE split paints the same pixels | zxula.vhd:419,426-427 | pass | test/ula/ula_test.cpp:4989 |
+| BRAS-25 | zxula.vhd:494-504,535-540 - ULAnext border pixel 0x80\|c, ULA+ slot 0x08\|c: the split colour goes through the same encoder as the row's start | zxula.vhd:494-504,535-540 | pass | test/ula/ula_test.cpp:5006 |
+| BRAS-26 | zxula.vhd:443-448 - sampled per CLK_14 edge on Pentagon: column 36 old, 37 new | zxula.vhd:443-448 | pass | test/ula/ula_test.cpp:5018 |
+| BRAS-27 | zxnext.vhd:3587-3593 - an untimed setter shows from the current row on, rows already fixed keep their colour | zxnext.vhd:3587-3593 | pass | test/ula/ula_test.cpp:5030 |
+| BRAS-28 | zxula_timing.vhd:203-204 - a write that keeps the colour is not logged; writes in vblank move only the start colour | zxula_timing.vhd:203-204 | pass | test/ula/ula_test.cpp:5045 |
+| BRAS-29 | zxnext.vhd:6987-6991 - ULAnext format 0xFF routes the border to the NR $4A fallback colour: the part of the row after a split shows it too, not the palette entry | zxnext.vhd:6987-6991 | pass | test/ula/ula_test.cpp:5062 |
 
 ## Layer2 — `test/layer2/layer2_test.cpp`
 
@@ -1569,12 +1581,12 @@ Notes and rationale: [COPPER-TEST-PLAN-DESIGN.md](COPPER-TEST-PLAN-DESIGN.md).
 | GH181-HCULA-01 | Emulator::init(ZXN_ISSUE2) failed | copper.vhd:94, zxula_timing.vhd:423-436, zxnext.vhd:3949,6737 | pass | test/copper/copper_integration_test.cpp:587 |
 | GH181-HCULA-02 | hpos step of 50 == 400 raw PIXELS between two WAITs on one cvc line (7 MHz hc_ula), not 400 master cycles = 100 pixels [copper.vhd:94; zxnext.vhd:3949 + :6737] | copper.vhd:94, zxula_timing.vhd:427-438 | pass | test/copper/copper_integration_test.cpp:605 |
 | GH181-HCULA-03 | show512 WAIT(vpos=95,hpos=52) MOVE lands on raw line 160 (fb row 128) at raw hc 97, not raw line 159 (fb row 127) [copper.vhd:94; zxula_timing.vhd:423-436, :457-470] | copper.vhd:94, zxula_timing.vhd:423-436,457-470 | pass | test/copper/copper_integration_test.cpp:628 |
-| VT-GH181-01 | 48K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:261,423-436,344) | zxula_timing.vhd:261,423-436,344 | pass | test/videotiming/videotiming_test.cpp:214 |
-| VT-GH181-02 | 128K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:223 |
-| VT-GH181-03 | +3 timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:232 |
-| VT-GH181-04 | Pentagon timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:159,423-436,344) | zxula_timing.vhd:159,423-436,344 | pass | test/videotiming/videotiming_test.cpp:241 |
-| VT-GH181-05 | Next (ZXN_ISSUE2, 128K-class slot): hc_ula==0 at raw hc = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:251 |
-| VT-GH181-06 | the registered reset puts hc_ula==0 exactly ONE pixel after the armed origin (VHDL zxula_timing.vhd:424 vs :427-436) | zxula_timing.vhd:424 | pass | test/videotiming/videotiming_test.cpp:263 |
+| VT-GH181-01 | 48K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:261,423-436,344) | zxula_timing.vhd:261,423-436,344 | pass | test/videotiming/videotiming_test.cpp:215 |
+| VT-GH181-02 | 128K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:224 |
+| VT-GH181-03 | +3 timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:233 |
+| VT-GH181-04 | Pentagon timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:159,423-436,344) | zxula_timing.vhd:159,423-436,344 | pass | test/videotiming/videotiming_test.cpp:242 |
+| VT-GH181-05 | Next (ZXN_ISSUE2, 128K-class slot): hc_ula==0 at raw hc = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:252 |
+| VT-GH181-06 | the registered reset puts hc_ula==0 exactly ONE pixel after the armed origin (VHDL zxula_timing.vhd:424 vs :427-436) | zxula_timing.vhd:424 | pass | test/videotiming/videotiming_test.cpp:264 |
 | COP-GH290-01 | WAIT(v=150) after a mid-frame NR 0x64 = 20 write compares the cvc reloaded at ula_min_vactive (offset 0, raw line 214), not the register (raw 194) (zxnext.vhd:3950; zxula_timing.vhd:457-466) | zxnext.vhd:3950, zxula_timing.vhd:457-466 | pass | test/copper/copper_integration_test.cpp:1640 |
 | COP-GH290-02 | …and from the next frame's reload on it counts from the new offset: the WAIT lands on raw line 194 (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/copper/copper_integration_test.cpp:1661 |
 | COP-GH290-03 | a Copper MOVE NR 0x64 <- 20 on the cycle before the cvc reload is loaded by it: line 100 reads 56 (zxula_timing.vhd:457-462; copper.vhd:94) | zxula_timing.vhd:457-462, copper.vhd:94 | pass | test/copper/copper_integration_test.cpp:1709 |
@@ -1620,7 +1632,7 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 | TR-19 | NR0x14 compares exactly colour bits 8:1 (ULA): 512 matching colours transparent, 4096 with one compared bit flipped opaque (VHDL zxnext.vhd:7100) | zxnext.vhd:7100 | pass | test/compositor/compositor_test.cpp:328 |
 | TR-26 | NR0x14=0x02, text-mode TM colour 9-bit 0x005 (blue 101) is transparent; the ULA shows (VHDL zxnext.vhd:7109, 7116) | zxnext.vhd:7109,7116 | pass | test/compositor/compositor_test.cpp:602 |
 | TR-27 | text-mode TM compares exactly colour bits 8:1: 512 matching colours transparent, 4096 with one compared bit flipped opaque (VHDL zxnext.vhd:7109) | zxnext.vhd:7109 | pass | test/compositor/compositor_test.cpp:641 |
-| TRB-01 | NR 0x14=0x02 with ULA paper and text-mode tile both palette colour 0x02 (9-bit 0x005): both transparent, Layer 2 white shows (zxnext.vhd:7100,7109,7121) | zxnext.vhd:7100,7109,7121 | pass | test/compositor/compositor_integration_test.cpp:1996 |
+| TRB-01 | NR 0x14=0x02 with ULA paper and text-mode tile both palette colour 0x02 (9-bit 0x005): both transparent, Layer 2 white shows (zxnext.vhd:7100,7109,7121) | zxnext.vhd:7100,7109,7121 | pass | test/compositor/compositor_integration_test.cpp:1998 |
 | TR-31 | L2 pixel_en=0 => layer2_transparent (VHDL zxnext.vhd:7121) | zxnext.vhd:7121 | pass | test/compositor/compositor_test.cpp:695 |
 | TR-32 | L2 opaque; priority bit propagation checked in L2P (VHDL 7123) | zxnext.vhd:7123 | pass | test/compositor/compositor_test.cpp:713 |
 | TR-33 | layer2_transparent=1 suppresses priority bit (VHDL 7123) | zxnext.vhd:7123 | pass | test/compositor/compositor_test.cpp:728 |
@@ -1678,9 +1690,9 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 | L2P-17 | mode 110 + L2 priority bit => blend output shown (VHDL zxnext.vhd:7300) | zxnext.vhd:7300 | pass | test/compositor/compositor_test.cpp:1447 |
 | L2P-18 | mode 111 + L2 priority bit => subtracted blend shown (VHDL zxnext.vhd:7342) | zxnext.vhd:7342 | pass | test/compositor/compositor_test.cpp:1462 |
 | L2P-19 | Native 640: layer2_priority_[] honours both even and odd columns; L2 promotion fires at every native pixel (VHDL 7039-7050; renderer.cpp:194-201) | zxnext.vhd:7039-7050 | pass | test/compositor/compositor_test.cpp:1519 |
-| PFF-G108-01 | NR 0x69 b5:0 fans into port_ff_reg(5:0); bits 7:6 unchanged (zxnext.vhd:3617-3618) | zxnext.vhd:3617-3618 | pass | test/compositor/compositor_integration_test.cpp:541 |
-| PFF-G108-02 | NR 0x22 b2 fans into port_ff_reg(6) (zxnext.vhd:3619-3620) | zxnext.vhd:3619-3620 | pass | test/compositor/compositor_integration_test.cpp:560 |
-| PFF-G108-03 | NR 0xC4 b0 fans into port_ff_reg(6) with inverted polarity (zxnext.vhd:3621-3622) | zxnext.vhd:3621-3622 | pass | test/compositor/compositor_integration_test.cpp:598 |
+| PFF-G108-01 | NR 0x69 b5:0 fans into port_ff_reg(5:0); bits 7:6 unchanged (zxnext.vhd:3617-3618) | zxnext.vhd:3617-3618 | pass | test/compositor/compositor_integration_test.cpp:543 |
+| PFF-G108-02 | NR 0x22 b2 fans into port_ff_reg(6) (zxnext.vhd:3619-3620) | zxnext.vhd:3619-3620 | pass | test/compositor/compositor_integration_test.cpp:562 |
+| PFF-G108-03 | NR 0xC4 b0 fans into port_ff_reg(6) with inverted polarity (zxnext.vhd:3621-3622) | zxnext.vhd:3621-3622 | pass | test/compositor/compositor_integration_test.cpp:600 |
 | BL-10 | mode 110 add no clamp: (3,2,1)+(3,2,1)=(6,4,2) (VHDL zxnext.vhd:7201-7203,7286) | zxnext.vhd:7201-7203,7286 | pass | test/compositor/compositor_test.cpp:1579 |
 | BL-11 | mode 110 add clamp to 7 (VHDL zxnext.vhd:7288-7298) | zxnext.vhd:7288-7298 | pass | test/compositor/compositor_test.cpp:1592 |
 | BL-12 | mode 110 add 0+0=0 (VHDL zxnext.vhd:7201-7203) | zxnext.vhd:7201-7203 | pass | test/compositor/compositor_test.cpp:1605 |
@@ -1722,8 +1734,8 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 | STEN-17 | stencil bit=0 => non-stencil path: TM replaces ULA (VHDL 7130) | — | pass | test/compositor/compositor_test.cpp:2463 |
 | STEN-20 | NR 0x68 b0 write mid-frame does not retroactively affect a row whose per-line snapshot already ran — row still shows the pre-write non-stencil merge (VHDL 5445,6810,6897-6898,7064) | — | pass | test/compositor/compositor_test.cpp:2578 |
 | STEN-21 | After the deferred snapshot lands, the SAME row selects the stencil AND-branch (VHDL 7112-7113,7130) | — | pass | test/compositor/compositor_test.cpp:2594 |
-| UDIS-01 | NR 0x68 bit 7 toggles ULA transparency → display pixel switches between ULA ink and NR 0x4A fallback (zxnext.vhd:7103; emulator.cpp:816-825; renderer.cpp:83-85) | zxnext.vhd:5445 | pass | test/compositor/compositor_integration_test.cpp:279 |
-| UDIS-02 | Copper mid-frame MOVE NR 0x68,0x80 flips ULA-enable at line 100 → pre-rows show ULA, post-rows show NR 0x4A fallback (zxnext.vhd:7103,6809; copper.cpp:75-154; emulator.cpp:2609-2616) | zxnext.vhd:5445 | pass | test/compositor/compositor_integration_test.cpp:398 |
+| UDIS-01 | NR 0x68 bit 7 toggles ULA transparency → display pixel switches between ULA ink and NR 0x4A fallback (zxnext.vhd:7103; emulator.cpp:816-825; renderer.cpp:83-85) | zxnext.vhd:5445 | pass | test/compositor/compositor_integration_test.cpp:281 |
+| UDIS-02 | Copper mid-frame MOVE NR 0x68,0x80 flips ULA-enable at line 100 → pre-rows show ULA, post-rows show NR 0x4A fallback (zxnext.vhd:7103,6809; copper.cpp:75-154; emulator.cpp:2609-2616) | zxnext.vhd:5445 | pass | test/compositor/compositor_integration_test.cpp:400 |
 | UDIS-03 | NR 0x68 bits 6:5 decode → Renderer::blend_mode (VHDL 7141-7178, emulator.cpp:816-825) | zxnext.vhd:7141-7178 | pass | test/compositor/compositor_test.cpp:2646 |
 | SOB-10 | Opaque sprite beats border-ULA in mode 000 (VHDL 7118,7222) | sprites.vhd | pass | test/compositor/compositor_test.cpp:2672 |
 | LINE-10 | NR0x15 mid-line write -> current line keeps old mode (VHDL 6799) | zxnext.vhd:6799 | pass | test/compositor/compositor_test.cpp:2703 |
@@ -1732,7 +1744,7 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 | LINE-13 | Copper write at hblank: next line has new mode (VHDL 6799) | — | pass | test/compositor/compositor_test.cpp:2747 |
 | LINE-14 | Two mid-line writes: only last visible next line (VHDL 6799) | — | pass | test/compositor/compositor_test.cpp:2757 |
 | PSCAN-G04-01 | NR 0x14 transparent RGB per-scanline snapshot/replay captures distinct mid-frame writes (G04) | zxnext.vhd:1137,5226 | pass | test/compositor/compositor_test.cpp:3566 |
-| PSCAN-G04-02 | Copper MOVE NR 0x4B mid-frame: the sprite appears from the split row, not the whole frame (sprites.vhd:971-972; zxnext.vhd:4339) | sprites.vhd:971-972, zxnext.vhd:4339 | pass | test/compositor/compositor_integration_test.cpp:763 |
+| PSCAN-G04-02 | Copper MOVE NR 0x4B mid-frame: the sprite appears from the split row, not the whole frame (sprites.vhd:971-972; zxnext.vhd:4339) | sprites.vhd:971-972, zxnext.vhd:4339 | pass | test/compositor/compositor_integration_test.cpp:765 |
 | PSCAN-G11-01 | NR 0x68 b0 (stencil_mode) per-scanline snapshot captures mid-frame flip (G11) | zxnext.vhd:5445,7142-7176 | pass | test/compositor/compositor_test.cpp:3629 |
 | PSCAN-G11-02 | NR 0x68 b6:5 (blend_mode) per-scanline snapshot captures mid-frame mode flip (G11) | zxnext.vhd:5445,7142-7176 | pass | test/compositor/compositor_test.cpp:3657 |
 | PSCAN-G11-03 | NR 0x68 b3 (ulap_en) per-scanline snapshot on Ula captures mid-frame enable flip (G11) | zxnext.vhd:5445 | pass | test/compositor/compositor_test.cpp:3690 |
@@ -1746,47 +1758,47 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 | PSCAN-G10-03 | mid-frame NR 0x43 b2 flip also moves the Layer 2 palette PRIORITY bit lookup to the new bank: sprite wins above the flip line, promoted Layer 2 wins below it (VHDL 5392, 6827, 7050, 7220) | — | pass | test/compositor/compositor_test.cpp:4354 |
 | PSCAN-G10-04 | mid-frame NR 0x43 b3 flip (line 98) switches the SPRITE palette bank from that row on; rows above keep bank 0 (VHDL 5391, 6828) | — | pass | test/compositor/compositor_test.cpp:4426 |
 | PSCAN-G10-05 | mid-frame NR 0x6B b4 flip (line 100) switches the TILEMAP palette bank from that row on; rows above keep bank 0 (VHDL 5462, 6826, 6981) | zxnext.vhd:5462, zxnext.vhd:6826, zxnext.vhd:6921-6922, zxnext.vhd:6981 | pass | test/compositor/compositor_test.cpp:4541 |
-| PLRS-SPR-01 | Copper re-clip via NR 0x19 mid-frame clips the sprite from the split row only (sprites.vhd:1037-1067; zxnext.vhd:4366-4369) | sprites.vhd:1037-1067, zxnext.vhd:4366-4369 | pass | test/compositor/compositor_integration_test.cpp:780 |
-| PLRS-SPR-02 | Copper clears NR 0x15 b1 mid-frame: the border sprite is clipped from the split row only (sprites.vhd:1043-1067; zxnext.vhd:4336) | sprites.vhd:1043-1067, zxnext.vhd:4336 | pass | test/compositor/compositor_integration_test.cpp:796 |
-| PLRS-SPR-03 | Copper sets NR 0x15 b5 mid-frame: the clip window applies from the split row only (sprites.vhd:1043-1050; zxnext.vhd:4335) | sprites.vhd:1043-1050, zxnext.vhd:4335 | pass | test/compositor/compositor_integration_test.cpp:817 |
-| PLRS-SPR-04 | Copper sets NR 0x15 b6 mid-frame: sprite 0 goes on top from the split row only (sprites.vhd:972; zxnext.vhd:4334) | sprites.vhd:972, zxnext.vhd:4334 | pass | test/compositor/compositor_integration_test.cpp:836 |
-| PLRS-ULA-01 | Copper sets NR 0x43 b0 mid-frame: ULAnext colours apply from the split row only (zxnext.vhd:6804-6815; zxula.vhd:485-529) | zxnext.vhd:6804-6815, zxula.vhd:485-529 | pass | test/compositor/compositor_integration_test.cpp:854 |
-| PLRS-ULA-02 | Copper changes NR 0x42 mid-frame: the new ULAnext format applies from the split row only (zxnext.vhd:6814; zxula.vhd:506-529) | zxnext.vhd:6814, zxula.vhd:506-529 | pass | test/compositor/compositor_integration_test.cpp:873 |
-| PLRS-ULA-03 | Copper sets NR 0x68 b3 mid-frame: ULA+ colours apply from the split row only (zxnext.vhd:4550-4551,6815; zxula.vhd:531-541) | zxnext.vhd:4550-4551,6815, zxula.vhd:531-541 | pass | test/compositor/compositor_integration_test.cpp:892 |
-| PLRS-ULA-04 | Copper sets NR 0x69 b6 mid-frame: the ULA shows bank 7 from the split row only (zxnext.vhd:3660,3768,6647-6658; zxula.vhd:191) | zxnext.vhd:3660,3768,6647-6658, zxula.vhd:191 | pass | test/compositor/compositor_integration_test.cpp:914 |
-| PLRS-ULA-05 | LoRes Radastan follows the row's ULA+ and ULAnext enables, not the frame's last (zxnext.vhd:4246; lores.vhd:107) | zxnext.vhd:4246, lores.vhd:107 | pass | test/compositor/compositor_integration_test.cpp:944 |
-| PLRS-CMP-01 | Copper clears NR 0x6B b7 mid-frame: the stencil AND holds until the split row (zxnext.vhd:6820,6909-6910,7069,7130) | zxnext.vhd:6820,6909-6910,7069,7130 | pass | test/compositor/compositor_integration_test.cpp:974 |
-| PLRS-PAL-01 | NR 0xFF palette pokes made during a frame reach the screen, each from its own row (zxnext.vhd:4906,4919,6957-6958) | zxnext.vhd:4906,4919,6957-6958 | pass | test/compositor/compositor_integration_test.cpp:1017 |
-| EOF255-01 | NR 0x4A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6823; zxula_timing.vhd:195-204) | zxnext.vhd:6823, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1095 |
-| EOF255-02 | NR 0x68 b7 cleared below the display at 50 Hz: row 255 still shows the ULA border (zxnext.vhd:6809,7103; zxula_timing.vhd:195-204) | zxnext.vhd:6809,7103, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1117 |
-| EOF255-03 | NR 0x68 b0 (stencil) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6810; zxula_timing.vhd:195-204) | zxnext.vhd:6810, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1133 |
-| EOF255-04 | NR 0x68 b6:5 (blend) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6811; zxula_timing.vhd:195-204) | zxnext.vhd:6811, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1148 |
-| EOF255-05 | NR 0x6B b7 written below the display at 50 Hz does not reach row 255's stencil gate (zxnext.vhd:6820; zxula_timing.vhd:195-204) | zxnext.vhd:6820, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1163 |
-| EOF255-06 | NR 0x14 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6822; zxula_timing.vhd:195-204) | zxnext.vhd:6822, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1179 |
-| EOF255-07 | NR 0x1A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6775-6783; zxula_timing.vhd:195-204) | zxnext.vhd:6775-6783, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1197 |
-| EOF255-08 | NR 0x32 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6772; zxula_timing.vhd:195-204) | zxnext.vhd:6772, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1216 |
-| EOF255-09 | Port 0xFE written below the display at 50 Hz does not recolour row 255's border (zxnext.vhd:3587-3605; zxula_timing.vhd:195-204) | zxnext.vhd:3587-3605, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1237 |
-| EOF255-10 | NR 0x15 b1 cleared below the display at 50 Hz: row 255 still shows the border sprite (sprites.vhd:1043-1067; zxnext.vhd:4336; zxula_timing.vhd:195-204) | sprites.vhd:1043-1067, zxnext.vhd:4336, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1258 |
-| EOF255-11 | NR 0x43 b0 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6813; zxula_timing.vhd:195-204) | zxnext.vhd:6813, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1274 |
-| EOF255-12 | 60 Hz: row 255 (raw line 263, the frame's last) carries every lane's value written higher up the frame (zxula_timing.vhd:229-238; zxnext.vhd:6767-6830) | zxula_timing.vhd:229-238, zxnext.vhd:6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1318 |
-| SRST-01 | L2 palette entry written in the frame survives a soft reset in the same frame: the restarted program reads it back, and it holds after the render (zxnext.vhd:6370,7013-7024; dpram2.vhd:41-46) | zxnext.vhd:6370,7013-7024, dpram2.vhd:41-46 | pass | test/compositor/compositor_integration_test.cpp:1446 |
-| SRST-02 | A soft reset keeps all eight palette RAMs and the L2 priority bit, and resets the palette flip-flops (zxnext.vhd:4946,4999-5018,6960-6965,7013-7024) | zxnext.vhd:4946,4999-5018,6960-6965,7013-7024 | pass | test/compositor/compositor_integration_test.cpp:1502 |
-| SRST-03 | Layer 2 shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:3906-3913,6370) | zxnext.vhd:3906-3913,6370 | pass | test/compositor/compositor_integration_test.cpp:1526 |
-| SRST-04 | A sprite shows on the rows drawn before a mid-frame soft reset and not from the reset row (zxnext.vhd:4948-4953,6370; sprites.vhd:327-449) | zxnext.vhd:4948-4953,6370, sprites.vhd:327-449 | pass | test/compositor/compositor_integration_test.cpp:1548 |
-| SRST-05 | Sprite attribute and pattern RAM survive a soft reset (sprites.vhd:327-449,561-572 — no reset port) | sprites.vhd:327-449,561-572 | pass | test/compositor/compositor_integration_test.cpp:1575 |
-| SRST-06 | The tilemap shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:5036-5045,6370) | zxnext.vhd:5036-5045,6370 | pass | test/compositor/compositor_integration_test.cpp:1605 |
-| SRST-07 | Port 0xFF's alternate display file shows above a mid-frame soft reset and the primary one from the reset row (zxnext.vhd:3613-3614,6370; zxula.vhd:191,218) | zxnext.vhd:3613-3614,6370, zxula.vhd:191,218 | pass | test/compositor/compositor_integration_test.cpp:1626 |
-| SRST-08 | The ULA X scroll holds on the rows drawn before a mid-frame soft reset and is 0 from the reset row (zxnext.vhd:4987,6370; zxula.vhd:199) | zxnext.vhd:4987,6370, zxula.vhd:199 | pass | test/compositor/compositor_integration_test.cpp:1649 |
-| SRST-09 | The NR 0x43 ULA palette select holds on the rows drawn before a mid-frame soft reset and reverts from the reset row (zxnext.vhd:5008,6825,6370) | zxnext.vhd:5008,6825,6370 | pass | test/compositor/compositor_integration_test.cpp:1666 |
-| SRST-10 | The border colour of the rows drawn before a mid-frame soft reset survives it; from the reset row the border is black, port_fe_reg's reset value (zxnext.vhd:3587-3605,6370) | zxnext.vhd:3587-3605,6370 | pass | test/compositor/compositor_integration_test.cpp:1695 |
-| SRST-11 | NR 0x4A / NR 0x68 b7 hold on the rows drawn before a mid-frame soft reset and take their reset values from the reset row (zxnext.vhd:5014,5026,6809,6823,6370) | zxnext.vhd:5014,5026,6809,6823,6370 | pass | test/compositor/compositor_integration_test.cpp:1716 |
-| SRST-12 | The NR 0x15 layer priority holds on the rows drawn before a mid-frame soft reset, and reads back its reset value after the frame (zxnext.vhd:4948-4953,6799,6370) | zxnext.vhd:4948-4953,6799,6370 | pass | test/compositor/compositor_integration_test.cpp:1742 |
-| SRST-13 | Every per-line lane keeps its pre-reset value on the rows drawn before a mid-frame soft reset and its reset value from the reset row (zxnext.vhd:4946-5034,6767-6830) | zxnext.vhd:4946-5034,6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1779 |
-| SRST-14 | Pausing right after a mid-frame soft reset and resuming does not restart the frame: the rows above the reset keep their history (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1810 |
-| SRST-15 | A mid-frame soft reset at 60 Hz keeps the 60 Hz geometry: the split lands on the reset row and the frame stays 264 lines (zxnext.vhd:6696-6703; zxula_timing.vhd:229-238) | zxnext.vhd:6696-6703, zxula_timing.vhd:229-238 | pass | test/compositor/compositor_integration_test.cpp:1833 |
-| SRST-16 | Attribute writes made after a mid-frame soft reset land on the rows drawn after them, not on rows drawn before the reset (zxula.vhd:218-263; zxnext.vhd:6370) | zxula.vhd:218-263, zxnext.vhd:6370 | pass | test/compositor/compositor_integration_test.cpp:1869 |
-| SRST-17 | A soft reset leaves the FLASH phase running: frames 20..30 after a reset at frame 20 stay swapped, frame 31 is not (zxula.vhd:470,474-480 — no reset) | zxula.vhd:470,474-480 | pass | test/compositor/compositor_integration_test.cpp:1901 |
-| SRST-18 | A soft reset does not blank the picture: after a guest reset the debugger stops on, and after F4 while paused, the screen still shows the last frame drawn (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1944 |
+| PLRS-SPR-01 | Copper re-clip via NR 0x19 mid-frame clips the sprite from the split row only (sprites.vhd:1037-1067; zxnext.vhd:4366-4369) | sprites.vhd:1037-1067, zxnext.vhd:4366-4369 | pass | test/compositor/compositor_integration_test.cpp:782 |
+| PLRS-SPR-02 | Copper clears NR 0x15 b1 mid-frame: the border sprite is clipped from the split row only (sprites.vhd:1043-1067; zxnext.vhd:4336) | sprites.vhd:1043-1067, zxnext.vhd:4336 | pass | test/compositor/compositor_integration_test.cpp:798 |
+| PLRS-SPR-03 | Copper sets NR 0x15 b5 mid-frame: the clip window applies from the split row only (sprites.vhd:1043-1050; zxnext.vhd:4335) | sprites.vhd:1043-1050, zxnext.vhd:4335 | pass | test/compositor/compositor_integration_test.cpp:819 |
+| PLRS-SPR-04 | Copper sets NR 0x15 b6 mid-frame: sprite 0 goes on top from the split row only (sprites.vhd:972; zxnext.vhd:4334) | sprites.vhd:972, zxnext.vhd:4334 | pass | test/compositor/compositor_integration_test.cpp:838 |
+| PLRS-ULA-01 | Copper sets NR 0x43 b0 mid-frame: ULAnext colours apply from the split row only (zxnext.vhd:6804-6815; zxula.vhd:485-529) | zxnext.vhd:6804-6815, zxula.vhd:485-529 | pass | test/compositor/compositor_integration_test.cpp:856 |
+| PLRS-ULA-02 | Copper changes NR 0x42 mid-frame: the new ULAnext format applies from the split row only (zxnext.vhd:6814; zxula.vhd:506-529) | zxnext.vhd:6814, zxula.vhd:506-529 | pass | test/compositor/compositor_integration_test.cpp:875 |
+| PLRS-ULA-03 | Copper sets NR 0x68 b3 mid-frame: ULA+ colours apply from the split row only (zxnext.vhd:4550-4551,6815; zxula.vhd:531-541) | zxnext.vhd:4550-4551,6815, zxula.vhd:531-541 | pass | test/compositor/compositor_integration_test.cpp:894 |
+| PLRS-ULA-04 | Copper sets NR 0x69 b6 mid-frame: the ULA shows bank 7 from the split row only (zxnext.vhd:3660,3768,6647-6658; zxula.vhd:191) | zxnext.vhd:3660,3768,6647-6658, zxula.vhd:191 | pass | test/compositor/compositor_integration_test.cpp:916 |
+| PLRS-ULA-05 | LoRes Radastan follows the row's ULA+ and ULAnext enables, not the frame's last (zxnext.vhd:4246; lores.vhd:107) | zxnext.vhd:4246, lores.vhd:107 | pass | test/compositor/compositor_integration_test.cpp:946 |
+| PLRS-CMP-01 | Copper clears NR 0x6B b7 mid-frame: the stencil AND holds until the split row (zxnext.vhd:6820,6909-6910,7069,7130) | zxnext.vhd:6820,6909-6910,7069,7130 | pass | test/compositor/compositor_integration_test.cpp:976 |
+| PLRS-PAL-01 | NR 0xFF palette pokes made during a frame reach the screen, each from its own row (zxnext.vhd:4906,4919,6957-6958) | zxnext.vhd:4906,4919,6957-6958 | pass | test/compositor/compositor_integration_test.cpp:1019 |
+| EOF255-01 | NR 0x4A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6823; zxula_timing.vhd:195-204) | zxnext.vhd:6823, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1097 |
+| EOF255-02 | NR 0x68 b7 cleared below the display at 50 Hz: row 255 still shows the ULA border (zxnext.vhd:6809,7103; zxula_timing.vhd:195-204) | zxnext.vhd:6809,7103, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1119 |
+| EOF255-03 | NR 0x68 b0 (stencil) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6810; zxula_timing.vhd:195-204) | zxnext.vhd:6810, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1135 |
+| EOF255-04 | NR 0x68 b6:5 (blend) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6811; zxula_timing.vhd:195-204) | zxnext.vhd:6811, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1150 |
+| EOF255-05 | NR 0x6B b7 written below the display at 50 Hz does not reach row 255's stencil gate (zxnext.vhd:6820; zxula_timing.vhd:195-204) | zxnext.vhd:6820, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1165 |
+| EOF255-06 | NR 0x14 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6822; zxula_timing.vhd:195-204) | zxnext.vhd:6822, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1181 |
+| EOF255-07 | NR 0x1A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6775-6783; zxula_timing.vhd:195-204) | zxnext.vhd:6775-6783, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1199 |
+| EOF255-08 | NR 0x32 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6772; zxula_timing.vhd:195-204) | zxnext.vhd:6772, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1218 |
+| EOF255-09 | Port 0xFE written below the display at 50 Hz does not recolour row 255's border (zxnext.vhd:3587-3605; zxula_timing.vhd:195-204) | zxnext.vhd:3587-3605, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1239 |
+| EOF255-10 | NR 0x15 b1 cleared below the display at 50 Hz: row 255 still shows the border sprite (sprites.vhd:1043-1067; zxnext.vhd:4336; zxula_timing.vhd:195-204) | sprites.vhd:1043-1067, zxnext.vhd:4336, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1260 |
+| EOF255-11 | NR 0x43 b0 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6813; zxula_timing.vhd:195-204) | zxnext.vhd:6813, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1276 |
+| EOF255-12 | 60 Hz: row 255 (raw line 263, the frame's last) carries every lane's value written higher up the frame (zxula_timing.vhd:229-238; zxnext.vhd:6767-6830) | zxula_timing.vhd:229-238, zxnext.vhd:6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1320 |
+| SRST-01 | L2 palette entry written in the frame survives a soft reset in the same frame: the restarted program reads it back, and it holds after the render (zxnext.vhd:6370,7013-7024; dpram2.vhd:41-46) | zxnext.vhd:6370,7013-7024, dpram2.vhd:41-46 | pass | test/compositor/compositor_integration_test.cpp:1448 |
+| SRST-02 | A soft reset keeps all eight palette RAMs and the L2 priority bit, and resets the palette flip-flops (zxnext.vhd:4946,4999-5018,6960-6965,7013-7024) | zxnext.vhd:4946,4999-5018,6960-6965,7013-7024 | pass | test/compositor/compositor_integration_test.cpp:1504 |
+| SRST-03 | Layer 2 shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:3906-3913,6370) | zxnext.vhd:3906-3913,6370 | pass | test/compositor/compositor_integration_test.cpp:1528 |
+| SRST-04 | A sprite shows on the rows drawn before a mid-frame soft reset and not from the reset row (zxnext.vhd:4948-4953,6370; sprites.vhd:327-449) | zxnext.vhd:4948-4953,6370, sprites.vhd:327-449 | pass | test/compositor/compositor_integration_test.cpp:1550 |
+| SRST-05 | Sprite attribute and pattern RAM survive a soft reset (sprites.vhd:327-449,561-572 — no reset port) | sprites.vhd:327-449,561-572 | pass | test/compositor/compositor_integration_test.cpp:1577 |
+| SRST-06 | The tilemap shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:5036-5045,6370) | zxnext.vhd:5036-5045,6370 | pass | test/compositor/compositor_integration_test.cpp:1607 |
+| SRST-07 | Port 0xFF's alternate display file shows above a mid-frame soft reset and the primary one from the reset row (zxnext.vhd:3613-3614,6370; zxula.vhd:191,218) | zxnext.vhd:3613-3614,6370, zxula.vhd:191,218 | pass | test/compositor/compositor_integration_test.cpp:1628 |
+| SRST-08 | The ULA X scroll holds on the rows drawn before a mid-frame soft reset and is 0 from the reset row (zxnext.vhd:4987,6370; zxula.vhd:199) | zxnext.vhd:4987,6370, zxula.vhd:199 | pass | test/compositor/compositor_integration_test.cpp:1651 |
+| SRST-09 | The NR 0x43 ULA palette select holds on the rows drawn before a mid-frame soft reset and reverts from the reset row (zxnext.vhd:5008,6825,6370) | zxnext.vhd:5008,6825,6370 | pass | test/compositor/compositor_integration_test.cpp:1668 |
+| SRST-10 | The border colour of the rows drawn before a mid-frame soft reset survives it; from the reset row the border is black, port_fe_reg's reset value (zxnext.vhd:3587-3605,6370) | zxnext.vhd:3587-3605,6370 | pass | test/compositor/compositor_integration_test.cpp:1697 |
+| SRST-11 | NR 0x4A / NR 0x68 b7 hold on the rows drawn before a mid-frame soft reset and take their reset values from the reset row (zxnext.vhd:5014,5026,6809,6823,6370) | zxnext.vhd:5014,5026,6809,6823,6370 | pass | test/compositor/compositor_integration_test.cpp:1718 |
+| SRST-12 | The NR 0x15 layer priority holds on the rows drawn before a mid-frame soft reset, and reads back its reset value after the frame (zxnext.vhd:4948-4953,6799,6370) | zxnext.vhd:4948-4953,6799,6370 | pass | test/compositor/compositor_integration_test.cpp:1744 |
+| SRST-13 | Every per-line lane keeps its pre-reset value on the rows drawn before a mid-frame soft reset and its reset value from the reset row (zxnext.vhd:4946-5034,6767-6830) | zxnext.vhd:4946-5034,6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1781 |
+| SRST-14 | Pausing right after a mid-frame soft reset and resuming does not restart the frame: the rows above the reset keep their history (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1812 |
+| SRST-15 | A mid-frame soft reset at 60 Hz keeps the 60 Hz geometry: the split lands on the reset row and the frame stays 264 lines (zxnext.vhd:6696-6703; zxula_timing.vhd:229-238) | zxnext.vhd:6696-6703, zxula_timing.vhd:229-238 | pass | test/compositor/compositor_integration_test.cpp:1835 |
+| SRST-16 | Attribute writes made after a mid-frame soft reset land on the rows drawn after them, not on rows drawn before the reset (zxula.vhd:218-263; zxnext.vhd:6370) | zxula.vhd:218-263, zxnext.vhd:6370 | pass | test/compositor/compositor_integration_test.cpp:1871 |
+| SRST-17 | A soft reset leaves the FLASH phase running: frames 20..30 after a reset at frame 20 stay swapped, frame 31 is not (zxula.vhd:470,474-480 — no reset) | zxula.vhd:470,474-480 | pass | test/compositor/compositor_integration_test.cpp:1903 |
+| SRST-18 | A soft reset does not blank the picture: after a guest reset the debugger stops on, and after F4 while paused, the screen still shows the last frame drawn (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1946 |
 | UCLIP-01 | mid-frame NR 0x1A write does not retroactively re-mask a row whose per-line snapshot already ran — col 200 survives under the stale window A (VHDL zxnext.vhd:988-991, 6779-6783) | zxnext.vhd:988-991,6779-6783 | pass | test/compositor/compositor_test.cpp:4621 |
 | UCLIP-02 | …and display col 100 is clipped per the SNAPSHOTTED window A (x1=128>100) - proves the snapshot is captured, not the reset default (zxula.vhd:562; zxnext.vhd:6779-6783) | zxula.vhd:562, zxnext.vhd:6779-6783 | pass | test/compositor/compositor_test.cpp:4632 |
 | UCLIP-03 | after the deferred snapshot lands, the SAME row selects window B: col 200 clipped, col 100 kept (zxula.vhd:562; zxnext.vhd:6779-6783) | zxula.vhd:562, zxnext.vhd:6779-6783 | pass | test/compositor/compositor_test.cpp:4650 |
@@ -1910,152 +1922,152 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 
 | Test ID | Description | VHDL file:line | Status | Test file:line |
 |---------|-------------|----------------|--------|----------------|
-| AY-01 | addr latches bits[4:0] of data bus | ym2149.vhd:172-173 | pass | test/audio/audio_test.cpp:118 |
-| AY-02 | addr unchanged by write_data (busctrl_addr=0) | ym2149.vhd:172 | pass | test/audio/audio_test.cpp:129 |
-| AY-03 | reset clears addr to 00000 | ym2149.vhd:170-171 | pass | test/audio/audio_test.cpp:139 |
-| AY-04 | write to all 16 registers (0..15) | ym2149.vhd:189-207 | pass | test/audio/audio_test.cpp:173 |
-| AY-05 | write with addr(4)=1 is a no-op | ym2149.vhd:188 | pass | test/audio/audio_test.cpp:184 |
-| AY-06 | reset: all regs 0 except R7=0xFF | ym2149.vhd:184-186 | pass | test/audio/audio_test.cpp:202 |
-| AY-07 | R13 write pulses env_reset (shape 0D `/‾‾‾` settles to the top rail YM[31]=0xFF) | ym2149.vhd:209-211,392-401 | pass | test/audio/audio_test.cpp:221 |
-| AY-10 | R0 AY-mode full 8 bits | ym2149.vhd:226 | pass | test/audio/audio_test.cpp:242 |
-| AY-11 | R1 AY mode: bits[7:4] masked to 0 | ym2149.vhd:227 | pass | test/audio/audio_test.cpp:253 |
-| AY-12 | R1 YM mode: full 8 bits | ym2149.vhd:227 | pass | test/audio/audio_test.cpp:264 |
-| AY-13 | R3/R5 AY->{0x05,0x0A}, YM->{0xF5,0xFA} | ym2149.vhd:229,231 | pass | test/audio/audio_test.cpp:282 |
-| AY-14 | R6 AY mode: bits[7:5]=0 | ym2149.vhd:232 | pass | test/audio/audio_test.cpp:294 |
-| AY-15 | R6 YM mode: full 8 bits | ym2149.vhd:232 | pass | test/audio/audio_test.cpp:305 |
-| AY-16 | R7 full 8 bits in both modes | ym2149.vhd:233 | pass | test/audio/audio_test.cpp:318 |
-| AY-17 | R8/R9/R10 AY mode: 0x1F | ym2149.vhd:234-236 | pass | test/audio/audio_test.cpp:333 |
-| AY-18 | R8/R9/R10 YM mode: 0xFF | ym2149.vhd:234-236 | pass | test/audio/audio_test.cpp:349 |
-| AY-19 | R13 AY mode: bits[7:4]=0 | ym2149.vhd:239 | pass | test/audio/audio_test.cpp:361 |
-| AY-20 | R13 YM mode: full 8 bits | ym2149.vhd:239 | pass | test/audio/audio_test.cpp:372 |
-| AY-21 | R11/R12 full 8 bits in both modes | ym2149.vhd:237-238 | pass | test/audio/audio_test.cpp:388 |
-| AY-22 | YM mode addr>=16 returns 0xFF | ym2149.vhd:222-223 | pass | test/audio/audio_test.cpp:399 |
-| AY-23 | AY mode addr>=16 aliases low 4 bits (R0) | ym2149.vhd:222 | pass | test/audio/audio_test.cpp:411 |
-| AY-24 | I_REG=1 returns AY_ID<<6 \| addr | ym2149.vhd:220-221 | pass | test/audio/audio_test.cpp:421 |
-| AY-25 | AY_ID per chip: 3/2/1 | turbosound.vhd:158,213,268 | pass | test/audio/audio_test.cpp:433 |
-| AY-30 | R14 with R7 bit 6 = 0 (port A input) reads port_a_i, not the latched byte | ym2149.vhd:240-242 | pass | test/audio/audio_test.cpp:470 |
-| AY-31 | R14 with R7 bit 6 = 1 (port A output) reads reg(14) AND port_a_i | ym2149.vhd:240-244 | pass | test/audio/audio_test.cpp:485 |
-| AY-32 | R15 with R7 bit 7 = 0 (port B input) reads port_b_i, not the latched byte | ym2149.vhd:245-247 | pass | test/audio/audio_test.cpp:498 |
-| AY-33 | R15 with R7 bit 7 = 1 (port B output) reads reg(15) AND port_b_i | ym2149.vhd:245-249 | pass | test/audio/audio_test.cpp:512 |
-| AY-34 | port_a_i / port_b_i are tied all-ones: an input-mode read of a 0x00 latch is 0xFF, an output-mode read of it is 0x00 | ym2149.vhd:240-249, turbosound.vhd:174-176 | pass | test/audio/audio_test.cpp:533 |
-| AY-40 | /8 divider pulses ena_div (period-0 tone flips) | ym2149.vhd:260-279 | pass | test/audio/audio_test.cpp:568 |
-| AY-42 | ena_div clocks tone gens (forced-high => vol max) | ym2149.vhd:264-268 | pass | test/audio/audio_test.cpp:591 |
-| AY-43 | ena_div_noise is half ena_div and lags it by one ena_div period: tone edges on an 8-tick grid, noise edges on a 16-tick grid, offset 8 | ym2149.vhd:266-272,283,309,470-471 | pass | test/audio/audio_test.cpp:664 |
-| AY-44 | I_SEL_L=1 /8 divider: period 2 yields >=3 flips in 64 ticks | turbosound.vhd:164, ym2149.vhd:267 | pass | test/audio/audio_test.cpp:695 |
-| AY-50 | Tone period 0 or 1 produces constant high output | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:713 |
-| AY-51 | tone period 2 -> comp=1 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:727 |
-| AY-52 | tone period 0xFFF -> comp=0xFFE | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:737 |
-| AY-53 | Ch A period = {R1[3:0],R0} = 0x234 | ym2149.vhd:306 | pass | test/audio/audio_test.cpp:747 |
-| AY-54 | Ch B period = {R3[3:0],R2} = 0x756 | ym2149.vhd:307 | pass | test/audio/audio_test.cpp:757 |
-| AY-55 | Ch C period = {R5[3:0],R4} = 0xFFF | ym2149.vhd:308 | pass | test/audio/audio_test.cpp:767 |
-| AY-56 | tone output toggles multiple times (not a pulse) | ym2149.vhd:321-322 | pass | test/audio/audio_test.cpp:787 |
-| AY-60 | noise period from R6[4:0]=0x15 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:804 |
-| AY-61 | Noise period 0 or 1 => comparator 0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:813 |
-| AY-62 | LFSR with zero-detect injection yields non-constant noise | ym2149.vhd:284,293 | pass | test/audio/audio_test.cpp:836 |
-| AY-63 | Noise output is poly17 bit 0 | ym2149.vhd:111,284,293,302 | pass | test/audio/audio_test.cpp:884 |
-| AY-64 | noise shifts once per (comp+1) ena_div_noise pulses: the output-edge grid is 16*(comp+1) ticks for R6 = 0 / 3 / 5 | ym2149.vhd:283,290-296 | pass | test/audio/audio_test.cpp:973 |
-| AY-70 | R7[0]=0: tone A enabled -> output oscillates | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1002 |
-| AY-71 | R7[0]=1 forces Ch A high (vol max) | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1014 |
-| AY-72 | R7[3]=0: noise on Ch A -> output varies | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1031 |
-| AY-73 | R7[3]=1 forces Ch A noise branch high | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1043 |
-| AY-74 | Ch B force-high yields vol max | ym2149.vhd:470 | pass | test/audio/audio_test.cpp:1056 |
-| AY-75 | Ch C force-high yields vol max | ym2149.vhd:471 | pass | test/audio/audio_test.cpp:1059 |
-| AY-76 | both tone&noise disabled => constant high, all chans | ym2149.vhd:469-471 | pass | test/audio/audio_test.cpp:1073 |
-| AY-77 | tone+noise AND: both 0 and non-0 observed | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1093 |
-| AY-78 | mixed=0 during tone low-phase -> output 0 | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1111 |
-| AY-80 | R8[4]=0 fixed vol -> YM[31]=0xFF | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1131 |
-| AY-81 | R8[4]=1 envelope path (shape 0 -> hold 0) | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1146 |
-| AY-82 | fixed vol 0 -> 5-bit index 0 -> YM[0]=0 | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1158 |
-| AY-83 | fixed vol 1->YM[3]=0x02, vol 15->YM[31]=0xFF | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1177 |
-| AY-84 | R9/R10 fixed volume path identical to R8 | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1190 |
-| AY-90 | YM 32-entry endpoints: YM[0]=0, YM[31]=0xFF | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1218 |
-| AY-91 | AY mode bits[4:1] index -> ay_table[15]=0xFF | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1230 |
-| AY-92 | YM[0]=0x00 and YM[31]=0xFF | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1250 |
-| AY-93 | AY[0]=0x00 and AY[15]=0xFF | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1271 |
-| AY-94 | YM vol table probes {0,3,7,15,23,31} match literals | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1297 |
-| AY-95 | AY vol table 0..15 matches ym2149.vhd:150-155 literals | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1321 |
-| AY-96 | reset zeroes all three audio outputs | ym2149.vhd:184-186 | pass | test/audio/audio_test.cpp:1333 |
-| AY-100 | env period = {R12,R11} = 0x1234 | ym2149.vhd:334 | pass | test/audio/audio_test.cpp:1352 |
-| AY-101 | Envelope period 0 or 1 => comparator 0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1362 |
-| AY-102 | R13 re-write resets env counter (shape 0 -> hold 0) | ym2149.vhd:340-342 | pass | test/audio/audio_test.cpp:1384 |
-| AY-103 | R13 write reloads the envelope from the Attack bit mid-ramp: At=1 jumps to the bottom and ascends, At=0 jumps back to the top | ym2149.vhd:209-211,340-342,392-402 | pass | test/audio/audio_test.cpp:1871 |
-| AY-110 | shape 0 (\___): hold at 0 (YM=0x00) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1403 |
-| AY-111 | shape 4 (/___): rises, wraps and holds at 0 (YM=0x00) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1423 |
-| AY-112 | shape 8 (saw-down continuous): cycles, never locks | ym2149.vhd:411 | pass | test/audio/audio_test.cpp:1443 |
-| AY-113 | shape 9 `\___` H=1 Alt=0 down: holds at the bottom rail YM[0]=0x00 | ym2149.vhd:428-431 | pass | test/audio/audio_test.cpp:1465 |
-| AY-114 | shape 10 triangle: reaches BOTH rails and turns round (bottom rail visited more than once) | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1496 |
-| AY-115 | shape 11 `\‾‾‾`: decays then holds at the top rail YM[31]=0xFF | ym2149.vhd:424-427 | pass | test/audio/audio_test.cpp:1517 |
-| AY-116 | shape 12 (saw-up continuous): cycles, never locks | ym2149.vhd:411 | pass | test/audio/audio_test.cpp:1538 |
-| AY-117 | shape 13 `/‾‾‾` H=1 Alt=0 up: holds at the top rail YM[31]=0xFF | ym2149.vhd:438-441 | pass | test/audio/audio_test.cpp:1557 |
-| AY-118 | shape 14 `/\/\` triangle: reaches BOTH rails and turns round (top rail visited more than once) | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1587 |
-| AY-119 | shape 15 `/___`: rises then holds at the bottom rail YM[0]=0x00 | ym2149.vhd:434-437 | pass | test/audio/audio_test.cpp:1606 |
-| AY-120 | Attack=0 loads env_vol=31 counting down: the ramp starts at the top of the range, never rises, and reaches the bottom 29 samples after the first one (the forced step and the first regular step are already in it) | ym2149.vhd:340-342,393-396 | pass | test/audio/audio_test.cpp:1764 |
-| AY-121 | Attack=1 loads env_vol=0 counting up: the ramp starts at the bottom of the range, never falls, and reaches the top 29 samples after the first one | ym2149.vhd:340-342,397-399 | pass | test/audio/audio_test.cpp:1786 |
-| AY-122 | C=0 always single-ramp (shape 2 -> 0) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1627 |
-| AY-123 | H=1 Alt=0: `\___` holds YM[0]=0x00, `/‾‾‾` holds YM[31]=0xFF (ym2149.vhd:377-378, :385-386) | ym2149.vhd:377-378,385-386, ym2149.vhd:422-443 | pass | test/audio/audio_test.cpp:1645 |
-| AY-124 | H=1 Alt=1: `\‾‾‾` holds YM[31]=0xFF, `/___` holds YM[0]=0x00 (ym2149.vhd:379-381, :389-390) | ym2149.vhd:379-381,389-390, ym2149.vhd:422-443 | pass | test/audio/audio_test.cpp:1665 |
-| AY-125 | C=1 H=0 Al=1 is a triangle: the direction REVERSES at the bottom (next level is volTableYm[1], not the top) and the ramp keeps running to the top again | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1810 |
-| AY-126 | C=1 H=0 Al=0 is a sawtooth: the counter WRAPS at the bottom straight back to the top with no dwell and no direction change | ym2149.vhd:411-462,403-410 | pass | test/audio/audio_test.cpp:1829 |
-| AY-127 | envelope walks all 32 levels, one step apart (shape 8 anchored at the top emits volTableYm[31..0]) | ym2149.vhd:403-410,157-162 | pass | test/audio/audio_test.cpp:1739 |
-| AY-128 | R13 write resets the envelope PERIOD counter: the first step after a mid-period re-arm is a FULL period away, not the remainder of the one that was in flight | ym2149.vhd:340-342 | pass | test/audio/audio_test.cpp:1930 |
-| AY-129 | reset keeps the divider and tone generators running | ym2149.vhd:258-278,314-330 | pass | test/audio/audio_test.cpp:2573 |
-| AY-130 | reset keeps the noise LFSR and the envelope running | ym2149.vhd:286-300,338-462 | pass | test/audio/audio_test.cpp:2599 |
-| AY-131 | a reset between an R13 write and the next tick keeps the envelope load | ym2149.vhd:180-207,340-341,393-401 | pass | test/audio/audio_test.cpp:2622 |
-| AY-132 | power_on() restores the declared initial values and keeps the AY/YM input | ym2149.vhd:105-125 | pass | test/audio/audio_test.cpp:2646 |
-| AY-133 | an R13 write takes the first envelope step with it: 0xE0 after one tick, 0xC0 one envelope period later | ym2149.vhd:340-342,344-349,393-409 | pass | test/audio/audio_test.cpp:2671 |
-| TS-01 | reset selects PSG0 (id=11) | turbosound.vhd:123 | pass | test/audio/audio_test.cpp:1952 |
-| TS-02 | bits[1:0]=11 selects PSG0 (id=11) | turbosound.vhd:134 | pass | test/audio/audio_test.cpp:1979 |
-| TS-03 | bits[1:0]=10 selects PSG1 (id=10) | turbosound.vhd:132 | pass | test/audio/audio_test.cpp:1965 |
-| TS-04 | bits[1:0]=01 selects PSG2 (id=01) | turbosound.vhd:133 | pass | test/audio/audio_test.cpp:1972 |
-| TS-05 | selection ignored when turbosound disabled | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:1991 |
-| TS-06 | select requires psg_reg_addr=1 (reg_write skipped) | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2004 |
-| TS-07 | bit7=0 does not trigger select | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2016 |
-| TS-08 | bits[4:2]!=111 does not trigger select | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2028 |
-| TS-09 | pan bits[6:5]=10 at select time -> PSG0 L only | turbosound.vhd:132-134,323-327 | pass | test/audio/audio_test.cpp:2050 |
-| TS-10 | default pan=11 -> both L and R non-zero | turbosound.vhd:123-127,186-192 | pass | test/audio/audio_test.cpp:2071 |
-| TS-15 | reg addr bits[7:5]=000 reaches active PSG | turbosound.vhd:141 | pass | test/audio/audio_test.cpp:2089 |
-| TS-16 | reg write routed only to selected PSG | turbosound.vhd:143-150 | pass | test/audio/audio_test.cpp:2104 |
-| TS-17 | psgN_we follows ay_select alone: each PSG keeps its own register contents and its own address latch across selection changes; a write never leaks into an unselected PSG | turbosound.vhd:141,143-150 | pass | test/audio/audio_test.cpp:2156 |
-| TS-18 | psg_d_o muxes on ay_select | turbosound.vhd:321 | pass | test/audio/audio_test.cpp:2179 |
-| TS-20 | ABC: A=max -> L>0, R=0 | turbosound.vhd:186-190 | pass | test/audio/audio_test.cpp:2211 |
-| TS-21 | ACB: A=0 B=max C=0 -> L=0, R>0 | turbosound.vhd:186-190 | pass | test/audio/audio_test.cpp:2239 |
-| TS-22 | PSG0 mono_mode=1 -> L==R>0 | turbosound.vhd:189-192 | pass | test/audio/audio_test.cpp:2267 |
-| TS-23 | mono_mode[1]=1 leaves PSG0 stereo (L>0, R=0) | turbosound.vhd:189-192 | pass | test/audio/audio_test.cpp:2297 |
-| TS-24 | global stereo_mode flips L_mux on all 3 PSGs | turbosound.vhd:186,241,296 | pass | test/audio/audio_test.cpp:2362 |
-| TS-30 | ts disabled + PSG0 selected -> non-zero | turbosound.vhd:197-203 | pass | test/audio/audio_test.cpp:2820 |
-| TS-31 | ts enabled: all three PSGs contribute (L > 0xFF) | turbosound.vhd:197,252,307 | pass | test/audio/audio_test.cpp:2841 |
-| TS-32 | PSG0 silenced: aggregate L drops by PSG0's 0xFF | turbosound.vhd:197 | pass | test/audio/audio_test.cpp:2896 |
-| TS-33 | PSG1 silenced: aggregate L drops by PSG1's 0x41 | turbosound.vhd:252 | pass | test/audio/audio_test.cpp:2909 |
-| TS-34 | PSG2 silenced: aggregate L drops by PSG2's 0x0F | turbosound.vhd:307 | pass | test/audio/audio_test.cpp:2922 |
-| TS-35 | TurboSound off: unselected AY#1 stays in lockstep with AY#0, mix gated | turbosound.vhd:162,217,252,334, zxnext.vhd:6385 | pass | test/audio/audio_test.cpp:2443 |
-| TS-36 | TurboSound off: unselected AY#2 stays in lockstep with AY#0, mix gated | turbosound.vhd:162,272,307,334, zxnext.vhd:6385 | pass | test/audio/audio_test.cpp:2448 |
-| TS-37 | TurboSound off, AY#1 selected: all chips run, only AY#1 reaches the mix | turbosound.vhd:129,162,197,217,252,272,307 | pass | test/audio/audio_test.cpp:2473 |
-| TS-38 | TurboSound off: noise and envelope of unselected chips run in lockstep | ym2149.vhd:281-300,334-462, turbosound.vhd:217,272 | pass | test/audio/audio_test.cpp:2516 |
-| TS-62 | TurboSound::reset() keeps all three chips' generators running | turbosound.vhd:162/217/272, ym2149.vhd:258-519 | pass | test/audio/audio_test.cpp:2697 |
-| TS-63 | TurboSound::power_on() equals a freshly constructed TurboSound | ym2149.vhd:105-125, turbosound.vhd:123-127 | pass | test/audio/audio_test.cpp:2722 |
-| TS-64 | held in reset: register select and register writes are ignored | ym2149.vhd:170,184,216-250 | pass | test/audio/audio_test.cpp:2732 |
-| TS-65 | held in reset: the select/pan command is ignored, ay_select stays 11 | turbosound.vhd:121-135 | pass | test/audio/audio_test.cpp:2755 |
-| TS-66 | held in reset: outputs stay 0 and the generators keep running | ym2149.vhd:258-330,525-528, zxnext.vhd:6379 | pass | test/audio/audio_test.cpp:2789 |
-| TS-67 | release: reset values stand and register writes land again | ym2149.vhd:184-188 | pass | test/audio/audio_test.cpp:2802 |
-| TS-60 | reset_ay_only preserves NR-driven enabled/stereo/mono AND clears ay_select+pan | turbosound.vhd:118-138 | pass | test/audio/audio_test.cpp:2954 |
-| TS-61 | reset_ay_only preserves NR 0x09 mono_mode (per-PSG triplet) | turbosound.vhd:118-138 | pass | test/audio/audio_test.cpp:2983 |
-| TS-40 | pan "11" opens both pan gates: L and R both carry the PSG (and pan "00" had silenced both) | turbosound.vhd:129-134,323,327 | pass | test/audio/audio_test.cpp:3026 |
-| TS-41 | pan=10 -> L>0 and R=0 | turbosound.vhd:323-327 | pass | test/audio/audio_test.cpp:3051 |
-| TS-42 | pan=01 -> L=0 and R>0 | turbosound.vhd:186-192,323-329 | pass | test/audio/audio_test.cpp:3074 |
-| TS-43 | pan=00 -> L=0 and R=0 | turbosound.vhd:323-329 | pass | test/audio/audio_test.cpp:3092 |
-| TS-44 | L = sum of L contributions (PSG0 pan=10, PSG2 pan=11) | turbosound.vhd:331-336 | pass | test/audio/audio_test.cpp:3120 |
-| TS-45 | R = sum of R contributions (PSG1 pan=01, PSG2 pan=11) | turbosound.vhd:331-336 | pass | test/audio/audio_test.cpp:3123 |
-| TS-50 | PSG0 AY_ID = 11 | turbosound.vhd:158 | pass | test/audio/audio_test.cpp:3137 |
-| TS-51 | PSG1 AY_ID = 10 | turbosound.vhd:213 | pass | test/audio/audio_test.cpp:3143 |
-| TS-52 | PSG2 AY_ID = 01 | turbosound.vhd:268 | pass | test/audio/audio_test.cpp:3149 |
-| SD-01 | reset: all channels 0x80 (L=R=0x100) | soundrive.vhd:72-78 | pass | test/audio/audio_test.cpp:3164 |
-| AUD-SD-02 | write channel A latches value | soundrive.vhd:81-82 | pass | test/audio/audio_test.cpp:3174 |
-| SD-03 | write channel B latches value | soundrive.vhd:87-88 | pass | test/audio/audio_test.cpp:3183 |
-| SD-04 | write channel C latches value | soundrive.vhd:93-94 | pass | test/audio/audio_test.cpp:3192 |
-| SD-05 | write channel D latches value | soundrive.vhd:99-100 | pass | test/audio/audio_test.cpp:3201 |
-| SD-06 | nr_mono writes chA and chD | soundrive.vhd:83-85,101-103 | pass | test/audio/audio_test.cpp:3210 |
-| SD-07 | nr_left writes chB only | soundrive.vhd:89-91 | pass | test/audio/audio_test.cpp:3220 |
-| SD-08 | nr_right writes chC only | soundrive.vhd:95-97 | pass | test/audio/audio_test.cpp:3230 |
+| AY-01 | addr latches bits[4:0] of data bus | ym2149.vhd:172-173 | pass | test/audio/audio_test.cpp:116 |
+| AY-02 | addr unchanged by write_data (busctrl_addr=0) | ym2149.vhd:172 | pass | test/audio/audio_test.cpp:127 |
+| AY-03 | reset clears addr to 00000 | ym2149.vhd:170-171 | pass | test/audio/audio_test.cpp:137 |
+| AY-04 | write to all 16 registers (0..15) | ym2149.vhd:189-207 | pass | test/audio/audio_test.cpp:171 |
+| AY-05 | write with addr(4)=1 is a no-op | ym2149.vhd:188 | pass | test/audio/audio_test.cpp:182 |
+| AY-06 | reset: all regs 0 except R7=0xFF | ym2149.vhd:184-186 | pass | test/audio/audio_test.cpp:200 |
+| AY-07 | R13 write pulses env_reset (shape 0D `/‾‾‾` settles to the top rail YM[31]=0xFF) | ym2149.vhd:209-211,392-401 | pass | test/audio/audio_test.cpp:219 |
+| AY-10 | R0 AY-mode full 8 bits | ym2149.vhd:226 | pass | test/audio/audio_test.cpp:240 |
+| AY-11 | R1 AY mode: bits[7:4] masked to 0 | ym2149.vhd:227 | pass | test/audio/audio_test.cpp:251 |
+| AY-12 | R1 YM mode: full 8 bits | ym2149.vhd:227 | pass | test/audio/audio_test.cpp:262 |
+| AY-13 | R3/R5 AY->{0x05,0x0A}, YM->{0xF5,0xFA} | ym2149.vhd:229,231 | pass | test/audio/audio_test.cpp:280 |
+| AY-14 | R6 AY mode: bits[7:5]=0 | ym2149.vhd:232 | pass | test/audio/audio_test.cpp:292 |
+| AY-15 | R6 YM mode: full 8 bits | ym2149.vhd:232 | pass | test/audio/audio_test.cpp:303 |
+| AY-16 | R7 full 8 bits in both modes | ym2149.vhd:233 | pass | test/audio/audio_test.cpp:316 |
+| AY-17 | R8/R9/R10 AY mode: 0x1F | ym2149.vhd:234-236 | pass | test/audio/audio_test.cpp:331 |
+| AY-18 | R8/R9/R10 YM mode: 0xFF | ym2149.vhd:234-236 | pass | test/audio/audio_test.cpp:347 |
+| AY-19 | R13 AY mode: bits[7:4]=0 | ym2149.vhd:239 | pass | test/audio/audio_test.cpp:359 |
+| AY-20 | R13 YM mode: full 8 bits | ym2149.vhd:239 | pass | test/audio/audio_test.cpp:370 |
+| AY-21 | R11/R12 full 8 bits in both modes | ym2149.vhd:237-238 | pass | test/audio/audio_test.cpp:386 |
+| AY-22 | YM mode addr>=16 returns 0xFF | ym2149.vhd:222-223 | pass | test/audio/audio_test.cpp:397 |
+| AY-23 | AY mode addr>=16 aliases low 4 bits (R0) | ym2149.vhd:222 | pass | test/audio/audio_test.cpp:409 |
+| AY-24 | I_REG=1 returns AY_ID<<6 \| addr | ym2149.vhd:220-221 | pass | test/audio/audio_test.cpp:419 |
+| AY-25 | AY_ID per chip: 3/2/1 | turbosound.vhd:158,213,268 | pass | test/audio/audio_test.cpp:431 |
+| AY-30 | R14 with R7 bit 6 = 0 (port A input) reads port_a_i, not the latched byte | ym2149.vhd:240-242 | pass | test/audio/audio_test.cpp:468 |
+| AY-31 | R14 with R7 bit 6 = 1 (port A output) reads reg(14) AND port_a_i | ym2149.vhd:240-244 | pass | test/audio/audio_test.cpp:483 |
+| AY-32 | R15 with R7 bit 7 = 0 (port B input) reads port_b_i, not the latched byte | ym2149.vhd:245-247 | pass | test/audio/audio_test.cpp:496 |
+| AY-33 | R15 with R7 bit 7 = 1 (port B output) reads reg(15) AND port_b_i | ym2149.vhd:245-249 | pass | test/audio/audio_test.cpp:510 |
+| AY-34 | port_a_i / port_b_i are tied all-ones: an input-mode read of a 0x00 latch is 0xFF, an output-mode read of it is 0x00 | ym2149.vhd:240-249, turbosound.vhd:174-176 | pass | test/audio/audio_test.cpp:531 |
+| AY-40 | /8 divider pulses ena_div (period-0 tone flips) | ym2149.vhd:260-279 | pass | test/audio/audio_test.cpp:566 |
+| AY-42 | ena_div clocks tone gens (forced-high => vol max) | ym2149.vhd:264-268 | pass | test/audio/audio_test.cpp:589 |
+| AY-43 | ena_div_noise is half ena_div and lags it by one ena_div period: tone edges on an 8-tick grid, noise edges on a 16-tick grid, offset 8 | ym2149.vhd:266-272,283,309,470-471 | pass | test/audio/audio_test.cpp:662 |
+| AY-44 | I_SEL_L=1 /8 divider: period 2 yields >=3 flips in 64 ticks | turbosound.vhd:164, ym2149.vhd:267 | pass | test/audio/audio_test.cpp:693 |
+| AY-50 | Tone period 0 or 1 produces constant high output | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:711 |
+| AY-51 | tone period 2 -> comp=1 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:725 |
+| AY-52 | tone period 0xFFF -> comp=0xFFE | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:735 |
+| AY-53 | Ch A period = {R1[3:0],R0} = 0x234 | ym2149.vhd:306 | pass | test/audio/audio_test.cpp:745 |
+| AY-54 | Ch B period = {R3[3:0],R2} = 0x756 | ym2149.vhd:307 | pass | test/audio/audio_test.cpp:755 |
+| AY-55 | Ch C period = {R5[3:0],R4} = 0xFFF | ym2149.vhd:308 | pass | test/audio/audio_test.cpp:765 |
+| AY-56 | tone output toggles multiple times (not a pulse) | ym2149.vhd:321-322 | pass | test/audio/audio_test.cpp:785 |
+| AY-60 | noise period from R6[4:0]=0x15 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:802 |
+| AY-61 | Noise period 0 or 1 => comparator 0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:811 |
+| AY-62 | LFSR with zero-detect injection yields non-constant noise | ym2149.vhd:284,293 | pass | test/audio/audio_test.cpp:834 |
+| AY-63 | Noise output is poly17 bit 0 | ym2149.vhd:111,284,293,302 | pass | test/audio/audio_test.cpp:882 |
+| AY-64 | noise shifts once per (comp+1) ena_div_noise pulses: the output-edge grid is 16*(comp+1) ticks for R6 = 0 / 3 / 5 | ym2149.vhd:283,290-296 | pass | test/audio/audio_test.cpp:971 |
+| AY-70 | R7[0]=0: tone A enabled -> output oscillates | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1000 |
+| AY-71 | R7[0]=1 forces Ch A high (vol max) | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1012 |
+| AY-72 | R7[3]=0: noise on Ch A -> output varies | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1029 |
+| AY-73 | R7[3]=1 forces Ch A noise branch high | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1041 |
+| AY-74 | Ch B force-high yields vol max | ym2149.vhd:470 | pass | test/audio/audio_test.cpp:1054 |
+| AY-75 | Ch C force-high yields vol max | ym2149.vhd:471 | pass | test/audio/audio_test.cpp:1057 |
+| AY-76 | both tone&noise disabled => constant high, all chans | ym2149.vhd:469-471 | pass | test/audio/audio_test.cpp:1071 |
+| AY-77 | tone+noise AND: both 0 and non-0 observed | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1091 |
+| AY-78 | mixed=0 during tone low-phase -> output 0 | ym2149.vhd:469 | pass | test/audio/audio_test.cpp:1109 |
+| AY-80 | R8[4]=0 fixed vol -> YM[31]=0xFF | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1129 |
+| AY-81 | R8[4]=1 envelope path (shape 0 -> hold 0) | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1144 |
+| AY-82 | fixed vol 0 -> 5-bit index 0 -> YM[0]=0 | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1156 |
+| AY-83 | fixed vol 1->YM[3]=0x02, vol 15->YM[31]=0xFF | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1175 |
+| AY-84 | R9/R10 fixed volume path identical to R8 | ym2149.vhd:472-520 | pass | test/audio/audio_test.cpp:1188 |
+| AY-90 | YM 32-entry endpoints: YM[0]=0, YM[31]=0xFF | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1216 |
+| AY-91 | AY mode bits[4:1] index -> ay_table[15]=0xFF | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1228 |
+| AY-92 | YM[0]=0x00 and YM[31]=0xFF | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1248 |
+| AY-93 | AY[0]=0x00 and AY[15]=0xFF | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1269 |
+| AY-94 | YM vol table probes {0,3,7,15,23,31} match literals | ym2149.vhd:157-162 | pass | test/audio/audio_test.cpp:1295 |
+| AY-95 | AY vol table 0..15 matches ym2149.vhd:150-155 literals | ym2149.vhd:150-155 | pass | test/audio/audio_test.cpp:1319 |
+| AY-96 | reset zeroes all three audio outputs | ym2149.vhd:184-186 | pass | test/audio/audio_test.cpp:1331 |
+| AY-100 | env period = {R12,R11} = 0x1234 | ym2149.vhd:334 | pass | test/audio/audio_test.cpp:1350 |
+| AY-101 | Envelope period 0 or 1 => comparator 0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1360 |
+| AY-102 | R13 re-write resets env counter (shape 0 -> hold 0) | ym2149.vhd:340-342 | pass | test/audio/audio_test.cpp:1382 |
+| AY-103 | R13 write reloads the envelope from the Attack bit mid-ramp: At=1 jumps to the bottom and ascends, At=0 jumps back to the top | ym2149.vhd:209-211,340-342,392-402 | pass | test/audio/audio_test.cpp:1869 |
+| AY-110 | shape 0 (\___): hold at 0 (YM=0x00) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1401 |
+| AY-111 | shape 4 (/___): rises, wraps and holds at 0 (YM=0x00) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1421 |
+| AY-112 | shape 8 (saw-down continuous): cycles, never locks | ym2149.vhd:411 | pass | test/audio/audio_test.cpp:1441 |
+| AY-113 | shape 9 `\___` H=1 Alt=0 down: holds at the bottom rail YM[0]=0x00 | ym2149.vhd:428-431 | pass | test/audio/audio_test.cpp:1463 |
+| AY-114 | shape 10 triangle: reaches BOTH rails and turns round (bottom rail visited more than once) | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1494 |
+| AY-115 | shape 11 `\‾‾‾`: decays then holds at the top rail YM[31]=0xFF | ym2149.vhd:424-427 | pass | test/audio/audio_test.cpp:1515 |
+| AY-116 | shape 12 (saw-up continuous): cycles, never locks | ym2149.vhd:411 | pass | test/audio/audio_test.cpp:1536 |
+| AY-117 | shape 13 `/‾‾‾` H=1 Alt=0 up: holds at the top rail YM[31]=0xFF | ym2149.vhd:438-441 | pass | test/audio/audio_test.cpp:1555 |
+| AY-118 | shape 14 `/\/\` triangle: reaches BOTH rails and turns round (top rail visited more than once) | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1585 |
+| AY-119 | shape 15 `/___`: rises then holds at the bottom rail YM[0]=0x00 | ym2149.vhd:434-437 | pass | test/audio/audio_test.cpp:1604 |
+| AY-120 | Attack=0 loads env_vol=31 counting down: the ramp starts at the top of the range, never rises, and reaches the bottom 29 samples after the first one (the forced step and the first regular step are already in it) | ym2149.vhd:340-342,393-396 | pass | test/audio/audio_test.cpp:1762 |
+| AY-121 | Attack=1 loads env_vol=0 counting up: the ramp starts at the bottom of the range, never falls, and reaches the top 29 samples after the first one | ym2149.vhd:340-342,397-399 | pass | test/audio/audio_test.cpp:1784 |
+| AY-122 | C=0 always single-ramp (shape 2 -> 0) | ym2149.vhd:412-421 | pass | test/audio/audio_test.cpp:1625 |
+| AY-123 | H=1 Alt=0: `\___` holds YM[0]=0x00, `/‾‾‾` holds YM[31]=0xFF (ym2149.vhd:377-378, :385-386) | ym2149.vhd:377-378,385-386, ym2149.vhd:422-443 | pass | test/audio/audio_test.cpp:1643 |
+| AY-124 | H=1 Alt=1: `\‾‾‾` holds YM[31]=0xFF, `/___` holds YM[0]=0x00 (ym2149.vhd:379-381, :389-390) | ym2149.vhd:379-381,389-390, ym2149.vhd:422-443 | pass | test/audio/audio_test.cpp:1663 |
+| AY-125 | C=1 H=0 Al=1 is a triangle: the direction REVERSES at the bottom (next level is volTableYm[1], not the top) and the ramp keeps running to the top again | ym2149.vhd:444-461 | pass | test/audio/audio_test.cpp:1808 |
+| AY-126 | C=1 H=0 Al=0 is a sawtooth: the counter WRAPS at the bottom straight back to the top with no dwell and no direction change | ym2149.vhd:411-462,403-410 | pass | test/audio/audio_test.cpp:1827 |
+| AY-127 | envelope walks all 32 levels, one step apart (shape 8 anchored at the top emits volTableYm[31..0]) | ym2149.vhd:403-410,157-162 | pass | test/audio/audio_test.cpp:1737 |
+| AY-128 | R13 write resets the envelope PERIOD counter: the first step after a mid-period re-arm is a FULL period away, not the remainder of the one that was in flight | ym2149.vhd:340-342 | pass | test/audio/audio_test.cpp:1928 |
+| AY-129 | reset keeps the divider and tone generators running | ym2149.vhd:258-278,314-330 | pass | test/audio/audio_test.cpp:2571 |
+| AY-130 | reset keeps the noise LFSR and the envelope running | ym2149.vhd:286-300,338-462 | pass | test/audio/audio_test.cpp:2597 |
+| AY-131 | a reset between an R13 write and the next tick keeps the envelope load | ym2149.vhd:180-207,340-341,393-401 | pass | test/audio/audio_test.cpp:2620 |
+| AY-132 | power_on() restores the declared initial values and keeps the AY/YM input | ym2149.vhd:105-125 | pass | test/audio/audio_test.cpp:2644 |
+| AY-133 | an R13 write takes the first envelope step with it: 0xE0 after one tick, 0xC0 one envelope period later | ym2149.vhd:340-342,344-349,393-409 | pass | test/audio/audio_test.cpp:2669 |
+| TS-01 | reset selects PSG0 (id=11) | turbosound.vhd:123 | pass | test/audio/audio_test.cpp:1950 |
+| TS-02 | bits[1:0]=11 selects PSG0 (id=11) | turbosound.vhd:134 | pass | test/audio/audio_test.cpp:1977 |
+| TS-03 | bits[1:0]=10 selects PSG1 (id=10) | turbosound.vhd:132 | pass | test/audio/audio_test.cpp:1963 |
+| TS-04 | bits[1:0]=01 selects PSG2 (id=01) | turbosound.vhd:133 | pass | test/audio/audio_test.cpp:1970 |
+| TS-05 | selection ignored when turbosound disabled | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:1989 |
+| TS-06 | select requires psg_reg_addr=1 (reg_write skipped) | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2002 |
+| TS-07 | bit7=0 does not trigger select | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2014 |
+| TS-08 | bits[4:2]!=111 does not trigger select | turbosound.vhd:129 | pass | test/audio/audio_test.cpp:2026 |
+| TS-09 | pan bits[6:5]=10 at select time -> PSG0 L only | turbosound.vhd:132-134,323-327 | pass | test/audio/audio_test.cpp:2048 |
+| TS-10 | default pan=11 -> both L and R non-zero | turbosound.vhd:123-127,186-192 | pass | test/audio/audio_test.cpp:2069 |
+| TS-15 | reg addr bits[7:5]=000 reaches active PSG | turbosound.vhd:141 | pass | test/audio/audio_test.cpp:2087 |
+| TS-16 | reg write routed only to selected PSG | turbosound.vhd:143-150 | pass | test/audio/audio_test.cpp:2102 |
+| TS-17 | psgN_we follows ay_select alone: each PSG keeps its own register contents and its own address latch across selection changes; a write never leaks into an unselected PSG | turbosound.vhd:141,143-150 | pass | test/audio/audio_test.cpp:2154 |
+| TS-18 | psg_d_o muxes on ay_select | turbosound.vhd:321 | pass | test/audio/audio_test.cpp:2177 |
+| TS-20 | ABC: A=max -> L>0, R=0 | turbosound.vhd:186-190 | pass | test/audio/audio_test.cpp:2209 |
+| TS-21 | ACB: A=0 B=max C=0 -> L=0, R>0 | turbosound.vhd:186-190 | pass | test/audio/audio_test.cpp:2237 |
+| TS-22 | PSG0 mono_mode=1 -> L==R>0 | turbosound.vhd:189-192 | pass | test/audio/audio_test.cpp:2265 |
+| TS-23 | mono_mode[1]=1 leaves PSG0 stereo (L>0, R=0) | turbosound.vhd:189-192 | pass | test/audio/audio_test.cpp:2295 |
+| TS-24 | global stereo_mode flips L_mux on all 3 PSGs | turbosound.vhd:186,241,296 | pass | test/audio/audio_test.cpp:2360 |
+| TS-30 | ts disabled + PSG0 selected -> non-zero | turbosound.vhd:197-203 | pass | test/audio/audio_test.cpp:2818 |
+| TS-31 | ts enabled: all three PSGs contribute (L > 0xFF) | turbosound.vhd:197,252,307 | pass | test/audio/audio_test.cpp:2839 |
+| TS-32 | PSG0 silenced: aggregate L drops by PSG0's 0xFF | turbosound.vhd:197 | pass | test/audio/audio_test.cpp:2894 |
+| TS-33 | PSG1 silenced: aggregate L drops by PSG1's 0x41 | turbosound.vhd:252 | pass | test/audio/audio_test.cpp:2907 |
+| TS-34 | PSG2 silenced: aggregate L drops by PSG2's 0x0F | turbosound.vhd:307 | pass | test/audio/audio_test.cpp:2920 |
+| TS-35 | TurboSound off: unselected AY#1 stays in lockstep with AY#0, mix gated | turbosound.vhd:162,217,252,334, zxnext.vhd:6385 | pass | test/audio/audio_test.cpp:2441 |
+| TS-36 | TurboSound off: unselected AY#2 stays in lockstep with AY#0, mix gated | turbosound.vhd:162,272,307,334, zxnext.vhd:6385 | pass | test/audio/audio_test.cpp:2446 |
+| TS-37 | TurboSound off, AY#1 selected: all chips run, only AY#1 reaches the mix | turbosound.vhd:129,162,197,217,252,272,307 | pass | test/audio/audio_test.cpp:2471 |
+| TS-38 | TurboSound off: noise and envelope of unselected chips run in lockstep | ym2149.vhd:281-300,334-462, turbosound.vhd:217,272 | pass | test/audio/audio_test.cpp:2514 |
+| TS-62 | TurboSound::reset() keeps all three chips' generators running | turbosound.vhd:162/217/272, ym2149.vhd:258-519 | pass | test/audio/audio_test.cpp:2695 |
+| TS-63 | TurboSound::power_on() equals a freshly constructed TurboSound | ym2149.vhd:105-125, turbosound.vhd:123-127 | pass | test/audio/audio_test.cpp:2720 |
+| TS-64 | held in reset: register select and register writes are ignored | ym2149.vhd:170,184,216-250 | pass | test/audio/audio_test.cpp:2730 |
+| TS-65 | held in reset: the select/pan command is ignored, ay_select stays 11 | turbosound.vhd:121-135 | pass | test/audio/audio_test.cpp:2753 |
+| TS-66 | held in reset: outputs stay 0 and the generators keep running | ym2149.vhd:258-330,525-528, zxnext.vhd:6379 | pass | test/audio/audio_test.cpp:2787 |
+| TS-67 | release: reset values stand and register writes land again | ym2149.vhd:184-188 | pass | test/audio/audio_test.cpp:2800 |
+| TS-60 | reset_ay_only preserves NR-driven enabled/stereo/mono AND clears ay_select+pan | turbosound.vhd:118-138 | pass | test/audio/audio_test.cpp:2952 |
+| TS-61 | reset_ay_only preserves NR 0x09 mono_mode (per-PSG triplet) | turbosound.vhd:118-138 | pass | test/audio/audio_test.cpp:2981 |
+| TS-40 | pan "11" opens both pan gates: L and R both carry the PSG (and pan "00" had silenced both) | turbosound.vhd:129-134,323,327 | pass | test/audio/audio_test.cpp:3024 |
+| TS-41 | pan=10 -> L>0 and R=0 | turbosound.vhd:323-327 | pass | test/audio/audio_test.cpp:3049 |
+| TS-42 | pan=01 -> L=0 and R>0 | turbosound.vhd:186-192,323-329 | pass | test/audio/audio_test.cpp:3072 |
+| TS-43 | pan=00 -> L=0 and R=0 | turbosound.vhd:323-329 | pass | test/audio/audio_test.cpp:3090 |
+| TS-44 | L = sum of L contributions (PSG0 pan=10, PSG2 pan=11) | turbosound.vhd:331-336 | pass | test/audio/audio_test.cpp:3118 |
+| TS-45 | R = sum of R contributions (PSG1 pan=01, PSG2 pan=11) | turbosound.vhd:331-336 | pass | test/audio/audio_test.cpp:3121 |
+| TS-50 | PSG0 AY_ID = 11 | turbosound.vhd:158 | pass | test/audio/audio_test.cpp:3135 |
+| TS-51 | PSG1 AY_ID = 10 | turbosound.vhd:213 | pass | test/audio/audio_test.cpp:3141 |
+| TS-52 | PSG2 AY_ID = 01 | turbosound.vhd:268 | pass | test/audio/audio_test.cpp:3147 |
+| SD-01 | reset: all channels 0x80 (L=R=0x100) | soundrive.vhd:72-78 | pass | test/audio/audio_test.cpp:3162 |
+| AUD-SD-02 | write channel A latches value | soundrive.vhd:81-82 | pass | test/audio/audio_test.cpp:3172 |
+| SD-03 | write channel B latches value | soundrive.vhd:87-88 | pass | test/audio/audio_test.cpp:3181 |
+| SD-04 | write channel C latches value | soundrive.vhd:93-94 | pass | test/audio/audio_test.cpp:3190 |
+| SD-05 | write channel D latches value | soundrive.vhd:99-100 | pass | test/audio/audio_test.cpp:3199 |
+| SD-06 | nr_mono writes chA and chD | soundrive.vhd:83-85,101-103 | pass | test/audio/audio_test.cpp:3208 |
+| SD-07 | nr_left writes chB only | soundrive.vhd:89-91 | pass | test/audio/audio_test.cpp:3218 |
+| SD-08 | nr_right writes chC only | soundrive.vhd:95-97 | pass | test/audio/audio_test.cpp:3228 |
 | AUD-SD-19 | nr_08_dac_en 1->0 resets DAC channels to 0x80 silence [soundrive.vhd:69-78, zxnext.vhd:6436] | soundrive.vhd:69-78, zxnext.vhd:6436 | pass | test/audio/audio_nextreg_test.cpp:2068 |
 | SD-10 | Soundrive mode 1 ports 0x1F/0x0F/0x4F/0x5F map to DAC channels A/B/C/D [zxnext.vhd:2429; emulator.cpp 0xFFFF/0x005F] | zxnext.vhd:2429 | pass | test/audio/audio_port_dispatch_test.cpp:163 |
 | SD-11 | Soundrive mode 2 ports 0xF1/0xF3/0xF9/0xFB map to DAC channels A/B/C/D [zxnext.vhd:2432; emulator.cpp:1291-1298] | zxnext.vhd:2432 | pass | test/audio/audio_port_dispatch_test.cpp:184 |
@@ -2066,14 +2078,14 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | AUD-SD-16 | SpecDrum port 0xDF writes both DAC channels A+D [zxnext.vhd:2662; emulator.cpp:1304-1308] | zxnext.vhd:2662 | pass | test/audio/audio_port_dispatch_test.cpp:294 |
 | AUD-SD-17 | nr_08_dac_en gates Soundrive port writes [zxnext.vhd:5179, :6436] | zxnext.vhd:5179,6436 | pass | test/audio/audio_nextreg_test.cpp:2012 |
 | AUD-SD-18 | Mono-port aliasing: one write to 0xDF lands on both ch A and ch D simultaneously [zxnext.vhd port-decode fan] | zxnext.vhd | pass | test/audio/audio_port_dispatch_test.cpp:321 |
-| AUD-SD-20 | pcm_L = chA + chB | soundrive.vhd:112 | pass | test/audio/audio_test.cpp:3286 |
-| AUD-SD-21 | pcm_R = chC + chD | soundrive.vhd:113 | pass | test/audio/audio_test.cpp:3296 |
-| AUD-SD-22 | max pcm_L = 0x1FE (9-bit) | soundrive.vhd:112 | pass | test/audio/audio_test.cpp:3306 |
-| AUD-SD-23 | reset output L=R=0x100 | soundrive.vhd:72-78,112-113 | pass | test/audio/audio_test.cpp:3314 |
+| AUD-SD-20 | pcm_L = chA + chB | soundrive.vhd:112 | pass | test/audio/audio_test.cpp:3284 |
+| AUD-SD-21 | pcm_R = chC + chD | soundrive.vhd:113 | pass | test/audio/audio_test.cpp:3294 |
+| AUD-SD-22 | max pcm_L = 0x1FE (9-bit) | soundrive.vhd:112 | pass | test/audio/audio_test.cpp:3304 |
+| AUD-SD-23 | reset output L=R=0x100 | soundrive.vhd:72-78,112-113 | pass | test/audio/audio_test.cpp:3312 |
 | BP-01 | OUT (0xFE), A stores bits [4:0] into port_fe_reg (border, MIC, EAR all captured) [zxnext.vhd:3593; emulator.cpp:1181-1185] | zxnext.vhd:3593 | pass | test/audio/audio_port_dispatch_test.cpp:359 |
-| BP-02 | EAR latch toggles via set_ear() | zxnext.vhd:3598 | pass | test/audio/audio_test.cpp:3345 |
-| BP-03 | MIC latch via set_mic() | zxnext.vhd:3599 | pass | test/audio/audio_test.cpp:3354 |
-| BP-05 | reset clears ear/mic/tape_ear | zxnext.vhd:3591 | pass | test/audio/audio_test.cpp:3366 |
+| BP-02 | EAR latch toggles via set_ear() | zxnext.vhd:3598 | pass | test/audio/audio_test.cpp:3343 |
+| BP-03 | MIC latch via set_mic() | zxnext.vhd:3599 | pass | test/audio/audio_test.cpp:3352 |
+| BP-05 | reset clears ear/mic/tape_ear | zxnext.vhd:3591 | pass | test/audio/audio_test.cpp:3364 |
 | BP-06 | port 0xFE dispatch lands on the beeper/border handler; 0xFF does not alias it [zxnext.vhd:2582-2583, :2711, :2714] | zxnext.vhd:2582-2583,2711,2714 | pass | test/audio/audio_port_dispatch_test.cpp:393 |
 | BP-10 | beep_mic_final XOR expression matches zxnext.vhd:6503 over all 8 corners | zxnext.vhd:6503 | pass | test/audio/audio_nextreg_test.cpp:722 |
 | BP-11 | issue2 path cancels MIC → beep_mic_final = i_AUDIO_EAR [zxnext.vhd:6503] | zxnext.vhd:6503 | pass | test/audio/audio_nextreg_test.cpp:739 |
@@ -2082,13 +2094,13 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | MX-63 | issue 3: the tape level is XORed with the port 0xFE MIC bit [zxnext.vhd:6503] | zxnext.vhd:6503 | pass | test/audio/audio_nextreg_test.cpp:1221 |
 | MX-64 | issue 2 (NR 0x08 bit 0): the port 0xFE MIC bit cancels while a tape plays [zxnext.vhd:6503] | zxnext.vhd:6503 | pass | test/audio/audio_nextreg_test.cpp:1238 |
 | MX-65 | no tape: the MIC term is the MIC bit on both keyboard settings; after the eject it is the relaxed issue2_mic at once (jnext's model, the board holds the last tape level 32768 master cycles first) [zxnext.vhd:6503,1636; zxnext_top_issue2.vhd:674-675] | zxnext.vhd:6503,1636, symmetric_relaxation.vhd:76,89-90 | pass | test/audio/audio_nextreg_test.cpp:1272 |
-| MX-01 | EAR alone -> signed = 512*4 = 2048 | audio_mixer.vhd:63,80 | pass | test/audio/audio_test.cpp:3399 |
-| MX-02 | MIC alone -> signed = 128*4 = 512 | audio_mixer.vhd:64,81 | pass | test/audio/audio_test.cpp:3411 |
+| MX-01 | EAR alone -> signed = 512*4 = 2048 | audio_mixer.vhd:63,80 | pass | test/audio/audio_test.cpp:3397 |
+| MX-02 | MIC alone -> signed = 128*4 = 512 | audio_mixer.vhd:64,81 | pass | test/audio/audio_test.cpp:3409 |
 | AUD-MX-03 | exc_i (beep_spkr_excl) tracks NR 0x06 bit 6 AND NR 0x08 bit 4 [zxnext.vhd:6504, :6514] | zxnext.vhd:6504,6514 | pass | test/audio/audio_nextreg_test.cpp:829 |
-| AUD-MX-04 | AY_L routed verbatim (signed = ay_L*4) | audio_mixer.vhd:83-84 | pass | test/audio/audio_test.cpp:3438 |
-| MX-05 | DAC L max -> signed = 4064 | audio_mixer.vhd:86-87 | pass | test/audio/audio_test.cpp:3452 |
-| MX-06 | I2S max (1023,1023) sums into L and R (10->13 zero-extend) | audio_mixer.vhd:89-90,99-100 | pass | test/audio/audio_test.cpp:3487 |
-| MX-07 | I2S min (0,0) is a full-NEGATIVE excursion about the 0x200 midpoint, not silence | i2s.vhd:179, zxnext.vhd:2674-2675, audio_mixer.vhd:89-90 | pass | test/audio/audio_test.cpp:3513 |
+| AUD-MX-04 | AY_L routed verbatim (signed = ay_L*4) | audio_mixer.vhd:83-84 | pass | test/audio/audio_test.cpp:3436 |
+| MX-05 | DAC L max -> signed = 4064 | audio_mixer.vhd:86-87 | pass | test/audio/audio_test.cpp:3450 |
+| MX-06 | I2S max (1023,1023) sums into L and R (10->13 zero-extend) | audio_mixer.vhd:89-90,99-100 | pass | test/audio/audio_test.cpp:3485 |
+| MX-07 | I2S min (0,0) is a full-NEGATIVE excursion about the 0x200 midpoint, not silence | i2s.vhd:179, zxnext.vhd:2674-2675, audio_mixer.vhd:89-90 | pass | test/audio/audio_test.cpp:3511 |
 | MX-31 | the Pi I2S source prebuffers 2205 frames (50 ms) before playing, reports an underrun as silence when it runs dry, and prebuffers again before resuming (jnext-only buffering, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:170 |
 | MX-32 | a Pi I2S backlog beyond the maximum latency is trimmed to 4410 frames (100 ms) by dropping the oldest frames (jnext-only buffering, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:201 |
 | MX-33 | with nothing consuming, the Pi I2S ring keeps exactly its capacity (131072 frames) and drops, counting them, the frames past it (jnext-only buffering, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:234 |
@@ -2106,8 +2118,8 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | MX-39 | the Pi audio reader holds one close-on-exec descriptor on its FIFO, a second open does not leak the first, and close() releases it and forgets it, so closing again cannot close a descriptor that reused its number (jnext-only, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:836 |
 | MX-40 | a signal interrupting the Pi audio reader's poll() (EINTR) does not end the reader: a stream written afterwards still arrives (jnext-only, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:883 |
 | MX-41 | the Pi I2S source delivers a continuous stream: PiAudio reads QEMU's WAV stream from a FIFO frame for frame (header and frames split across writes), to_i2s maps it to 10-bit offset binary, and a Pi frame reaches the mix; all 3000 frames are counted received and none dropped (i2s.vhd:177-180) | i2s.vhd:177-180 | pass | test/audio/audio_posix_test.cpp:131 |
-| MX-48 | NR 0xA2 bit 0's EAR comparator rises at L(9:8) OR R(9:8) = 11, falls at 00 and holds in between, on the raw samples, either channel driving it (zxnext.vhd:2677-2690) | zxnext.vhd:2677-2690 | pass | test/audio/audio_test.cpp:3549 |
-| MX-49 | NR 0xA2 bit 0's EAR comparator is forced to 0 unless I2S is enabled (b7 or b6) and bit 0 is set, re-evaluated on each NR 0xA2 write; with bit 0 set the Pi leaves the mixer (0x200); reset clears it (zxnext.vhd:2674-2690) | zxnext.vhd:2674-2690 | pass | test/audio/audio_test.cpp:3572 |
+| MX-48 | NR 0xA2 bit 0's EAR comparator rises at L(9:8) OR R(9:8) = 11, falls at 00 and holds in between, on the raw samples, either channel driving it (zxnext.vhd:2677-2690) | zxnext.vhd:2677-2690 | pass | test/audio/audio_test.cpp:3547 |
+| MX-49 | NR 0xA2 bit 0's EAR comparator is forced to 0 unless I2S is enabled (b7 or b6) and bit 0 is set, re-evaluated on each NR 0xA2 write; with bit 0 set the Pi leaves the mixer (0x200); reset clears it (zxnext.vhd:2674-2690) | zxnext.vhd:2674-2690 | pass | test/audio/audio_test.cpp:3570 |
 | MX-50 | after the ring overflowed during a pause, the flush also ends playback: 100 fresh frames (below the 2205-frame prebuffer) are not played, and the prebuffer's worth is, from its first frame (jnext-only, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:370 |
 | MX-51 | a second stream's WAV header split between its 12th and 44th byte across two reads is still skipped whole: exactly 6000 frames arrive, exact (jnext-only, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:409 |
 | MX-52 | audio frames that spell RIFF at a frame boundary without WAVE at byte 8 are played as audio, not skipped as a header: all 3003 frames arrive, exact (jnext-only, no VHDL counterpart) | — | pass | test/audio/audio_posix_test.cpp:444 |
@@ -2116,20 +2128,20 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | MX-55 | in tape mode a Pi audio level above 14333 frames is brought down by skipping single frames, one every 500 pops exactly (12 in 6001, the first seen at pop 500), with nothing trimmed below the 44100-frame tape limit (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:962 |
 | MX-56 | in tape mode a Pi audio level below 7717 frames is made up by repeating single frames, one every 500 pops exactly (the first seen at pop 3310, 4 in 5001), without an underrun (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:1008 |
 | MX-57 | entering tape mode while playing prebuffers the Pi audio again to 11025 frames, and leaving it drops the oldest frames beyond 4410 once, so music latency returns to 100 ms (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:1044 |
-| MX-58 | NR 0xA2 sends the Pi's audio to EAR (I2s::ear_routed) exactly when I2S is enabled (b7 or b6) and bit 0 is set, independent of the comparator's level (zxnext.vhd:2677-2690) | zxnext.vhd:2677-2690 | pass | test/audio/audio_test.cpp:3590 |
+| MX-58 | NR 0xA2 sends the Pi's audio to EAR (I2s::ear_routed) exactly when I2S is enabled (b7 or b6) and bit 0 is set, independent of the comparator's level (zxnext.vhd:2677-2690) | zxnext.vhd:2677-2690 | pass | test/audio/audio_test.cpp:3588 |
 | MX-59 | in tape mode a Pi audio backlog of 44100 frames (1 s) is kept, and one of 44101 is trimmed to 11025 by dropping the oldest (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:1080 |
 | MX-60 | in tape mode a Pi audio level of 14333 frames (the band's upper edge, 11025 + 3308) is left alone, and 14334 gets exactly one skip, at pop 500 (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:1118 |
 | MX-61 | in tape mode the drift-correction timer restarts with each playback: after a refill to 14833 frames (one above the band's upper edge at pop 500) the first skip is seen at pop 500, even when the previous playback ended with the timer part-way (jnext-only buffering) | — | pass | test/audio/audio_posix_test.cpp:1155 |
-| MX-10 | silence: pcm_L = 0 | audio_mixer.vhd:99 | pass | test/audio/audio_test.cpp:3622 |
-| MX-11 | silence: pcm_R = 0 | audio_mixer.vhd:100 | pass | test/audio/audio_test.cpp:3633 |
-| MX-12 | reset empties ring buffer | audio_mixer.vhd:95-97 | pass | test/audio/audio_test.cpp:3670 |
-| MX-13 | EAR+MIC contribute equally to L and R | audio_mixer.vhd:99-100 | pass | test/audio/audio_test.cpp:3683 |
-| MX-14 | EAR+MIC+DAC subset sum: signed = 6624 | audio_mixer.vhd:99 | pass | test/audio/audio_test.cpp:3699 |
-| MX-15 | full-scale mix does not saturate: 512+128+2295+2040+1023 = 5998 arrives intact on both channels | audio_mixer.vhd:63-64,80-89,99-100 | pass | test/audio/audio_test.cpp:3748 |
-| MX-16 | silence with the Pi I2S input wired and idle is digital ZERO, not its 0x200 midpoint | zxnext.vhd:2674-2675, i2s.vhd:179, audio_mixer.vhd:89-90 | pass | test/audio/audio_test.cpp:3657 |
+| MX-10 | silence: pcm_L = 0 | audio_mixer.vhd:99 | pass | test/audio/audio_test.cpp:3620 |
+| MX-11 | silence: pcm_R = 0 | audio_mixer.vhd:100 | pass | test/audio/audio_test.cpp:3631 |
+| MX-12 | reset empties ring buffer | audio_mixer.vhd:95-97 | pass | test/audio/audio_test.cpp:3668 |
+| MX-13 | EAR+MIC contribute equally to L and R | audio_mixer.vhd:99-100 | pass | test/audio/audio_test.cpp:3681 |
+| MX-14 | EAR+MIC+DAC subset sum: signed = 6624 | audio_mixer.vhd:99 | pass | test/audio/audio_test.cpp:3697 |
+| MX-15 | full-scale mix does not saturate: 512+128+2295+2040+1023 = 5998 arrives intact on both channels | audio_mixer.vhd:63-64,80-89,99-100 | pass | test/audio/audio_test.cpp:3746 |
+| MX-16 | silence with the Pi I2S input wired and idle is digital ZERO, not its 0x200 midpoint | zxnext.vhd:2674-2675, i2s.vhd:179, audio_mixer.vhd:89-90 | pass | test/audio/audio_test.cpp:3655 |
 | MX-17 | an assembled power-on machine emits DIGITAL ZERO — silence is 0, so a zero-padded device seam is inaudible [GH #116] | zxnext.vhd:2674-2675, i2s.vhd:179, audio_mixer.vhd:89-90,99-100 | pass | test/audio/audio_nextreg_test.cpp:974 |
 | MX-20 | exc_i silencing path fires for exactly one NR combination (speaker_beep=1 AND speaker_en=1) [zxnext.vhd:6504] | zxnext.vhd:6504 | pass | test/audio/audio_nextreg_test.cpp:851 |
-| MX-21 | exc_i=0 reopens both beeper muxes combinationally: EAR contributes 512, MIC 128, together 640 (x4 into int16) | audio_mixer.vhd:63-64,80-81 | pass | test/audio/audio_test.cpp:3791 |
+| MX-21 | exc_i=0 reopens both beeper muxes combinationally: EAR contributes 512, MIC 128, together 640 (x4 into int16) | audio_mixer.vhd:63-64,80-81 | pass | test/audio/audio_test.cpp:3789 |
 | MX-22 | exc_i depends only on NR 0x06 b6 + NR 0x08 b4 — no AY/DAC/issue2 crosstalk [zxnext.vhd:6504] | zxnext.vhd:6504 | pass | test/audio/audio_nextreg_test.cpp:872 |
 | MX-23 | Mixer gates EAR/MIC when exc_i=1 (audio_mixer.vhd:80-81; exc_i = beep_spkr_excl per zxnext.vhd:6504) | audio_mixer.vhd:80-81, zxnext.vhd:6504 | pass | test/audio/audio_nextreg_test.cpp:926 |
 | MX-62 | the tape reaches the mix through the MIC term at 128 (x4 = 512), not as a term of its own [audio_mixer.vhd:64,81,99; zxnext.vhd:6503,6516] | audio_mixer.vhd:64,81,99 | pass | test/audio/audio_nextreg_test.cpp:1202 |
@@ -2140,7 +2152,7 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | MX-70 | ear_relax: a Pi EAR level held 64 x 512 master cycles relaxes to the issue-2 MIC level [symmetric_relaxation.vhd:76,89-90; zxnext_top_issue2.vhd:666-675,1179] | symmetric_relaxation.vhd:76,89-90 | pass | test/audio/audio_nextreg_test.cpp:1369 |
 | MX-71 | a state load re-derives the MIC term [zxnext.vhd:6503] | zxnext.vhd:6503 | pass | test/audio/audio_nextreg_test.cpp:1787 |
 | MX-72 | a state load re-derives the exc gate: NR 0x06 b6 and exc_i come back from the restored registers [zxnext.vhd:6504,6514; audio_mixer.vhd:80] | zxnext.vhd:6504,6514, audio_mixer.vhd:80 | pass | test/audio/audio_nextreg_test.cpp:1802 |
-| MX-73 | the mixer has no tape input: the raw tape level alone adds 0, mic_final alone adds 128 (x4 = 512) without the MIC bit, and set_mic() makes mic_final the MIC bit | audio_mixer.vhd:35-37,64,81, zxnext.vhd:6503,6516 | pass | test/audio/audio_test.cpp:3827 |
+| MX-73 | the mixer has no tape input: the raw tape level alone adds 0, mic_final alone adds 128 (x4 = 512) without the MIC bit, and set_mic() makes mic_final the MIC bit | audio_mixer.vhd:35-37,64,81, zxnext.vhd:6503,6516 | pass | test/audio/audio_test.cpp:3825 |
 | MX-78 | a state load re-derives the NMI button enables from the restored NR 0x06 (bits 4:3) [zxnext.vhd:5726-5727,2399-2400] | zxnext.vhd:5726-5727,2399-2400 | pass | test/audio/audio_nextreg_test.cpp:1891 |
 | MX-79 | a state load re-derives nr_06_ps2_mode: the NR 0x06 read returns bit 2 as saved [zxnext.vhd:5728-5729,6488] | zxnext.vhd:5728-5729,6488 | pass | test/audio/audio_nextreg_test.cpp:1912 |
 | MX-80 | a state load re-derives the hotkey enables from the restored NR 0x06: F8 (bit 7 clear) leaves the CPU speed alone [zxnext.vhd:6347,5162] | zxnext.vhd:6347,5162 | pass | test/audio/audio_nextreg_test.cpp:1930 |
@@ -2169,31 +2181,6 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | MX-99 | a restore in a TZX pulse phase takes the edge as just changed: derived age 0, never earlier than the continuous edge and at most one pulse later [symmetric_relaxation.vhd:62,76] | symmetric_relaxation.vhd:62,76 | pass | test/audio/audio_nextreg_test.cpp:1695 |
 | MX-100 | a WAV restore finds the edge by looking back along the recording: equal to the continuous edge, unrelaxed 1000 T after it (mix 512) and relaxed 9000 T after it (mix 0) [symmetric_relaxation.vhd:62,76,89-90] | symmetric_relaxation.vhd:62,76,89-90 | pass | test/audio/audio_nextreg_test.cpp:1715 |
 | MX-101 | a .jns load inside a tape's hold derives the tape edge when the deck is reattached: the restored age matches the saved one (within 800 master cycles), the held level is unrelaxed (mix 512) and the deck is playing [symmetric_relaxation.vhd:62,76,89-90] | symmetric_relaxation.vhd:62,76,89-90 | pass | test/audio/audio_nextreg_test.cpp:1749 |
-| OS-HU-01 | off by default; off again after on, the output is bit-identical | — | pass | test/audio/audio_test.cpp:4062 |
-| OS-HU-02 | a silent machine is exact digital zero with oversampling on | — | pass | test/audio/audio_test.cpp:4074 |
-| OS-HU-03 | a constant level settles at the plain path's level, left and right separately | — | pass | test/audio/audio_test.cpp:4088 |
-| OS-HU-04 | the folded images of a stepped 3 kHz tone are at least 30 dB lower than on the plain path | — | pass | test/audio/audio_test.cpp:4101 |
-| OS-HU-05 | unity gain at 1 kHz and within 0.3 dB at 16 kHz, where the plain path is down 1.5 dB or more | — | pass | test/audio/audio_test.cpp:4114 |
-| OS-HU-06 | the output does not depend on how the span is sliced | — | pass | test/audio/audio_test.cpp:4124 |
-| OS-HU-07 | Mixer::reset() clears the filter's past and keeps the setting | — | pass | test/audio/audio_test.cpp:4137 |
-| DM-HU-01 | the defaults are the machine's routing, bit for bit, also after the controls were moved and put back | soundrive.vhd:112-113 | pass | test/audio/audio_test.cpp:4203 |
-| DM-HU-02 | left and right give the whole channel to one side, centre half to each | — | pass | test/audio/audio_test.cpp:4222 |
-| DM-HU-03 | a mono write to A and D is as loud with every channel centred as on the machine | soundrive.vhd:85-109 | pass | test/audio/audio_test.cpp:4231 |
-| DM-HU-04 | left-centre-right mixes the four channels as placed | — | pass | test/audio/audio_test.cpp:4240 |
-| DM-HU-05 | a channel's volume scales that channel alone | — | pass | test/audio/audio_test.cpp:4254 |
-| DM-HU-06 | the DAC and master volumes multiply with it; the debugger's DAC and channel mutes still silence | — | pass | test/audio/audio_test.cpp:4271 |
-| DM-HU-07 | an idle DAC is exact digital zero at any setting, and overload clips | — | pass | test/audio/audio_test.cpp:4288 |
-| DM-HU-08 | Mixer::reset() keeps the setting, other channel numbers are ignored, and oversampling mixes the same level | — | pass | test/audio/audio_test.cpp:4308 |
-| DM-HU-09 | any place between left and right shares the channel linearly; a value beyond an end is that end | — | pass | test/audio/audio_test.cpp:4330 |
-| DM-HU-10 | no solo: every channel; a solo: only the soloed channels, each as set; all off: the machine's routing again | — | pass | test/audio/audio_test.cpp:4352 |
-| AS-HU-01 | off by default; off again after on, the output is the machine's | — | pass | test/audio/audio_test.cpp:4421 |
-| AS-HU-02 | every override of every machine setting sounds as the machine set that way; a mono of the machine's stays | — | pass | test/audio/audio_test.cpp:4447 |
-| AS-HU-03 | the hardware sum stays the un-overridden machine's | — | pass | test/audio/audio_test.cpp:4449 |
-| AS-HU-04 | pan and TurboSound off are never overridden | — | pass | test/audio/audio_test.cpp:4467 |
-| AS-HU-05 | setting and clearing it is heard on the next PSG tick | — | pass | test/audio/audio_test.cpp:4480 |
-| AS-HU-06 | composes with the chip mute, the channel mutes and the stems' latch, and none of them clears another | — | pass | test/audio/audio_test.cpp:4510 |
-| AS-HU-07 | not machine state: a saved state is byte-identical, reset() and load_state() keep it in force | — | pass | test/audio/audio_test.cpp:4529 |
-| AS-HU-08 | the mixer hears it at 0 dB and with a chip volume set | — | pass | test/audio/audio_test.cpp:4552 |
 | AUD-NR-01 | NR 0x06 bits[1:0] handler forwards to TurboSound::ay_mode [zxnext.vhd:5170, :6389] | zxnext.vhd:5170,6389 | pass | test/audio/audio_nextreg_test.cpp:160 |
 | AUD-NR-02 | psg_mode=00 sinks to YM mode [zxnext.vhd:6389] | zxnext.vhd:6389 | pass | test/audio/audio_nextreg_test.cpp:172 |
 | AUD-NR-03 | psg_mode=01 sinks to AY mode [zxnext.vhd:6389] | zxnext.vhd:6389 | pass | test/audio/audio_nextreg_test.cpp:183 |
@@ -2569,21 +2556,21 @@ Notes and rationale: [AUDIO-TEST-PLAN-DESIGN.md](AUDIO-TEST-PLAN-DESIGN.md).
 | STM-12 | lifecycle: refused when idle; start makes the seven files and installs the tap with no scope asked (revision +1); a second start is refused; stop (revision +1) removes it; the files are valid 44100/2/16 with equal lengths, the mix file equals the mixer's output sample for sample; nothing is written after the stop; with a scope asked first the tap stays the same one across start and stop | — | pass | test/debug/audio_debug_test.cpp:6076 |
 | STM-13 | refusals: under --silent the start is refused and creates nothing; a DIR under a regular file is refused and leaves nothing (only the file in its parent); a refused start leaves pre-existing user files byte for byte (a directory or a write-protected file in the way, a directory that cannot take new files, ay0.wav before it); a directory in the way of the last file refuses before anything is created; a start into a fresh directory leaves exactly the seven files; all seven present in a directory that takes no new files starts Ok; a missing nested DIR is created | — | pass | test/debug/audio_debug_test.cpp:6175 |
 | STM-14 | sync rule: a sample the stems saw only 535 of 635 cycles of gets no frame; the next whole one does, all stems at rest (0) | — | pass | test/debug/audio_debug_test.cpp:6192 |
-| AY-50a | tone period 0 -> comp=0 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:713 |
-| AY-50b | tone period 1 -> comp=0 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:717 |
-| AY-61a | noise period 0 -> comp=0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:813 |
-| AY-61b | noise period 1 -> comp=0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:817 |
+| AY-50a | tone period 0 -> comp=0 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:711 |
+| AY-50b | tone period 1 -> comp=0 | ym2149.vhd:310 | pass | test/audio/audio_test.cpp:715 |
+| AY-61a | noise period 0 -> comp=0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:811 |
+| AY-61b | noise period 1 -> comp=0 | ym2149.vhd:283 | pass | test/audio/audio_test.cpp:815 |
 | SD2-01 | NR 0x84 b2 SET: OUT to 0x7FF1/0xDFF9/0x1FF1 (low byte F1/F9) leaves 7FFD/DFFD/1FFD unchanged, byte goes to Soundrive [zxnext.vhd:2708, 2718-2720; conflict resolves DAC-wards] | zxnext.vhd:2708,2718-2720 | pass | test/audio/audio_port_dispatch_test.cpp:831 |
 | SD2-02 | NR 0x84 b2 CLEAR: identical OUTs to 0x7FF1/0xDFF9/0x1FF1 DO reapply 7FFD/DFFD/1FFD paging, DAC untouched [zxnext.vhd:2708 conflict term 0; :2718-2720 fire] | zxnext.vhd:2708 | pass | test/audio/audio_port_dispatch_test.cpp:863 |
-| AY-63a | noise output is poly17 BIT 0: 96 shifts match an independent re-implementation of the VHDL LFSR recurrence bit for bit | ym2149.vhd:111,284,293,302 | pass | test/audio/audio_test.cpp:884 |
-| AY-63b | a single shared noise drives all three channel mixers (A == B == C on every tick, with the stream actually moving) | ym2149.vhd:302,470-472 | pass | test/audio/audio_test.cpp:915 |
-| AY-101a | env period 0 -> comp=0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1362 |
-| AY-101b | env period 1 -> comp=0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1366 |
+| AY-63a | noise output is poly17 BIT 0: 96 shifts match an independent re-implementation of the VHDL LFSR recurrence bit for bit | ym2149.vhd:111,284,293,302 | pass | test/audio/audio_test.cpp:882 |
+| AY-63b | a single shared noise drives all three channel mixers (A == B == C on every tick, with the stream actually moving) | ym2149.vhd:302,470-472 | pass | test/audio/audio_test.cpp:913 |
+| AY-101a | env period 0 -> comp=0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1360 |
+| AY-101b | env period 1 -> comp=0 | ym2149.vhd:335 | pass | test/audio/audio_test.cpp:1364 |
 | AWL-29 | a step back over a window of AY data writes, chip selects, EAR changes and DAC writes (the log holds all four kinds first) logs none of them again: the entries before the landing are unchanged, the later ones gone, one Rewind marker last | — | pass | test/debug/audio_debug_test.cpp:3851 |
-| MX-BL-01 | emit_sample = time-weighted average of the interval | — | pass | test/audio/audio_test.cpp:3870 |
-| MX-BL-02 | a supersonic beeper averages out instead of aliasing | — | pass | test/audio/audio_test.cpp:3901 |
-| MX-BL-03 | emit with nothing accumulated produces no sample | — | pass | test/audio/audio_test.cpp:3914 |
-| MX-BL-04 | generate_sample == accumulate(1) + emit_sample | — | pass | test/audio/audio_test.cpp:3932 |
+| MX-BL-01 | emit_sample = time-weighted average of the interval | — | pass | test/audio/audio_test.cpp:3868 |
+| MX-BL-02 | a supersonic beeper averages out instead of aliasing | — | pass | test/audio/audio_test.cpp:3899 |
+| MX-BL-03 | emit with nothing accumulated produces no sample | — | pass | test/audio/audio_test.cpp:3912 |
+| MX-BL-04 | generate_sample == accumulate(1) + emit_sample | — | pass | test/audio/audio_test.cpp:3930 |
 
 ## DMA — `test/dma/dma_test.cpp`
 
@@ -2782,218 +2769,212 @@ Notes and rationale: [DMA-TEST-PLAN-DESIGN.md](DMA-TEST-PLAN-DESIGN.md).
 | 23.9 | 8-byte mem->mem DMA burst from SRAM at 28 MHz with the experimental core: no source read waits and the burst takes the T-states of the same burst at 14 MHz (3.02.03: 40 T vs 32 T); data copied | zxnext.vhd:1839,1844,3171-3181 | pass | test/dma/dma_test.cpp:3907 |
 | 23.10 | 8-byte DMA burst through a Layer 2 read mapping (seg 11) over a bank-7 slot at 28 MHz with the experimental core: no wait, T-states of the 14 MHz burst; data copied (3.02.03: 40 T) | zxnext.vhd:3077,3100-3107 | pass | test/dma/dma_test.cpp:3910 |
 | 23.11 | 8-byte DMA burst sourced from bank 5 BRAM (page 0x0A) at 28 MHz with the experimental core: no wait, T-states of the 14 MHz burst; data copied (ASSUMPTION A2+A3) | zxnext.vhd:3175 | pass | test/dma/dma_test.cpp:3913 |
-| DMA-HU-01 | Emulator::init failed (Next machine) | dma.vhd, zxnext.vhd:3167,3171-3181 | pass | test/dma/dma_test.cpp:3981 |
-| DMA-HU-02 | Emulator::init failed (Next machine) | dma.vhd:307-342,359-410 | pass | test/dma/dma_test.cpp:4010 |
-| DMA-HU-03 | Emulator::init failed (Next machine) | dma.vhd:310-325,362-377 | pass | test/dma/dma_test.cpp:4053 |
-| DMA-HU-04 | continuous, prescaler 8, 3.5 MHz: a byte after a prescaler wait starts 32 + 3 clocks after the previous one (WAITING_ACK before READ_1, dma.vhd:436-462,309; KS3 B8 80 lines) | dma.vhd:436-462 | pass | test/dma/dma_test.cpp:4109 |
-| DMA-HU-05 | burst, prescaler 8, NOPs at 3.5 MHz: the bus is taken back at the instruction end, 3 clocks (START_DMA, WAITING_ACK) + 1 (T80 BusReq_s) before READ_1: bytes 38 clocks apart (dma.vhd:436-462,266-300; t80n.vhd:1663) | dma.vhd:436-462,266-300, t80n.vhd:1663 | pass | test/dma/dma_test.cpp:4124 |
-| DMA-HU-06 | burst, prescaler 8, 19-T instructions at 3.5 MHz: what the instruction ran past the Z80's 4-clock bus grant starts the next window early (29, 48 clocks apart, not 48, 48) | dma.vhd:309,436-462 | pass | test/dma/dma_test.cpp:4139 |
-| GH283-01 | Emulator::init failed (48K) | zxnext.vhd:2405,2643 | pass | test/dma/dma_test.cpp:4323 |
-| GH283-02 | under RZX recording every DMA port read is captured, in order, with the value the DMA delivered | — | pass | test/dma/dma_test.cpp:4329 |
-| GH283-03 | a recorded DMA port read keeps the DMA's timing: 4-byte burst = 24 T, and the T-state counter moves by those 24 T only | — | pass | test/dma/dma_test.cpp:4338 |
-| GH283-04 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4352 |
-| GH283-05 | and the live port is not read: a replay never consults the hardware the recording was made against | — | pass | test/dma/dma_test.cpp:4377 |
-| GH283-06 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4391 |
-| GH283-07 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4408 |
-| GH283-08 | RZX playback: an IO_READ watchpoint stops the machine on the DMA's replayed read of the watched port | — | pass | test/dma/dma_test.cpp:4484 |
-| GH283-09 | RZX playback: an IO_READ watchpoint stops the machine after the CPU's replayed IN of the watched port | — | pass | test/dma/dma_test.cpp:4502 |
-| GH283-10 | and a watchpoint on another port does not stop either replayed read | — | pass | test/dma/dma_test.cpp:4520 |
-| GH283-11 | RZX playback: a Port subscription sees the DMA's read and then the CPU's, each carrying the REPLAYED value, not the live one | — | pass | test/dma/dma_test.cpp:4554 |
-| GH283-12 | and a subscription on another port sees neither | — | pass | test/dma/dma_test.cpp:4566 |
-| ZDD-01 | option off: $D7 is dropped, $7D is parsed as WR0 (A=0x8000, len 4) | — | pass | test/dma/dma_test.cpp:4724 |
-| ZDD-02 | option on, port 0x0B: $D7 is dropped, $7D is parsed as WR0 | — | pass | test/dma/dma_test.cpp:4734 |
-| ZDD-03 | $D7 05 + physical: one physical read at 0x051000, one write at 0x004000, no 16-bit call | — | pass | test/dma/dma_test.cpp:4746 |
-| ZDD-04 | $DB 06 + physical: the write is at 0x064000 | — | pass | test/dma/dma_test.cpp:4759 |
-| ZDD-05 | $DF 01 takes one byte ($7D is WR0); a later $DF 00 turns physical off again | — | pass | test/dma/dma_test.cpp:4775 |
-| ZDD-06 | $DF 11 05 00 07: three follow bytes, then $CF is a command; write at 0x064507 | — | pass | test/dma/dma_test.cpp:4787 |
-| ZDD-07 | $E3 $E7 $EB $EF take 16 bits low byte first; the next $7D is WR0 | — | pass | test/dma/dma_test.cpp:4797 |
-| ZDD-08 | $F3 sets the transparent colour, $F7 the fill value | — | pass | test/dma/dma_test.cpp:4807 |
-| ZDD-09 | $FB is ignored with no follow byte: $7D is WR0 | — | pass | test/dma/dma_test.cpp:4816 |
-| ZDD-10 | $DF C1 keeps bits 5:0 (01); $DF D1 consumes 3 bytes and the $CF after them loads | — | pass | test/dma/dma_test.cpp:4831 |
-| ZDD-11 | detection probe E-cmp:201-215: option on writes the marker physically at 0x0B8151; off writes 16-bit 0x8151 | — | pass | test/dma/dma_test.cpp:4857 |
-| ZDD-12 | physical increment carries into the extended byte | — | pass | test/dma/dma_test.cpp:4871 |
-| ZDD-13 | physical decrement borrows from the extended byte | — | pass | test/dma/dma_test.cpp:4883 |
-| ZDD-14 | physical off: 16-bit wrap through the memory callback, no physical read | — | pass | test/dma/dma_test.cpp:4895 |
-| ZDD-15 | $D7 C5 addresses 0x050000: extended bits 7:6 are dropped | — | pass | test/dma/dma_test.cpp:4907 |
-| ZDD-16 | a $D7 written after $CF does not move the loaded transfer | — | pass | test/dma/dma_test.cpp:4918 |
-| ZDD-17 | physical + 2D with an I/O Port B: four writes to port 0xFFDF, no physical write | — | pass | test/dma/dma_test.cpp:4929 |
-| ZDD-68 | physical + 2D with an I/O Port A: four reads of port 0xFFDF, no physical read | — | pass | test/dma/dma_test.cpp:4942 |
-| ZDD-69 | $C3 after an enable clears both the flags register and the latched copy | — | pass | test/dma/dma_test.cpp:4957 |
-| ZDD-70 | a $DF written mid-fill leaves the cost at the fill rate: byte 2 costs its 3 write cycles | — | pass | test/dma/dma_test.cpp:5800 |
-| ZDD-82 | zxnDDMA loop: byte n's write sees 6(n-1) + 3 CPU clocks accumulated | — | pass | test/dma/dma_test.cpp:5840 |
-| ZDD-81 | zxnDDMA loop cycles: 2+2 with wait 4 x 5 = 20; 3+3 never waits 24; physical 2+2 20, 3+3 24 with no wait; fill 4 x 2 = 8; 4+4 = 32 | dma.vhd:307-379 | pass | test/dma/dma_test.cpp:5827 |
-| ZDD-71 | transparent flag clear: bytes equal to the key colour are all written | — | pass | test/dma/dma_test.cpp:5332 |
-| ZDD-72 | zxnDDMA loop: dma_delay mid-transfer releases the bus (twin of 20.2) | dma.vhd:427-428 | pass | test/dma/dma_test.cpp:5857 |
-| ZDD-73 | zxnDDMA loop: burst mode moves one byte per enable | dma.vhd:441-449 | pass | test/dma/dma_test.cpp:5865 |
-| ZDD-74 | zxnDDMA loop: status bit 0 is set after the first byte | dma.vhd:265 | pass | test/dma/dma_test.cpp:5876 |
-| ZDD-75 | zxnDDMA loop: burst prescaler wait releases the bus, its end re-requests it (twin of 12.5) | dma.vhd:441-460 | pass | test/dma/dma_test.cpp:5886 |
-| ZDD-76 | B to A, physical, ext A=05 B=06: reads 0x068000.., writes 0x054000.. | — | pass | test/dma/dma_test.cpp:5895 |
-| ZDD-77 | WR3 enable runs the same 2D physical transfer as $87 | — | pass | test/dma/dma_test.cpp:5910 |
-| ZDD-78 | auto restart: the second pass runs 1D when $DF 00 was written during the first | — | pass | test/dma/dma_test.cpp:5927 |
-| ZDD-79 | $D3 after a stop at byte 2 of a 4 x 2 rectangle: rows run from 0x8002 and 0x8102 | — | pass | test/dma/dma_test.cpp:5942 |
-| ZDD-80 | 48K: 0x03FFFF reads 0xFF (a write there is lost), a write below 0x040000 is dropped (top of RAM intact), a write to 0x040000 is RAM page 0 at CPU 0xC000, read back | — | pass | test/dma/dma_test.cpp:5969 |
-| ZDD-18 | mode 0, bank 9, X=0x0110 Y=3: 0x064310 (X high ignored) | — | pass | test/dma/dma_test.cpp:4966 |
-| ZDD-19 | mode 1, bank 9, X=0x0123 and X=0x0323 (only bit 0 of X high counts), Y=0x45: both 0x076345 | — | pass | test/dma/dma_test.cpp:4975 |
-| ZDD-20 | mode 2, X=319 Y=255: 0x077FFF | — | pass | test/dma/dma_test.cpp:4983 |
-| ZDD-21 | mode 3 behaves as mode 1 | — | pass | test/dma/dma_test.cpp:4991 |
-| ZDD-22 | $DF 31 uses bank 14 (0x078000); $DF 21 takes one byte and does not recompute | — | pass | test/dma/dma_test.cpp:5000 |
-| ZDD-23 | Port B stride: 256 after X,Y, 256 after a later $DF, 16 after $EF, 0 after $C3 | — | pass | test/dma/dma_test.cpp:5018 |
-| ZDD-24 | WR4 after the X,Y form replaces the start address: write at 0x062000 | — | pass | test/dma/dma_test.cpp:5029 |
-| ZDD-25 | X,Y without physical: 16-bit write at 0x4507, no physical write | — | pass | test/dma/dma_test.cpp:5040 |
-| ZDD-26 | NR 0x12 changed after the Y byte does not move the target (bank 9: 0x064000) | — | pass | test/dma/dma_test.cpp:5053 |
-| ZDD-27 | 2D 3 x 2 with WR0 length 1 moves 6 bytes | — | pass | test/dma/dma_test.cpp:5066 |
-| ZDD-28 | 2D 3 x 2, strides 16 / 256: rows start at A+16k and B+256k | — | pass | test/dma/dma_test.cpp:5078 |
-| ZDD-29 | 5 rows of 16K, stride 16K: 0x14000 bytes, byte 0x8000 read at 0x080000, last write at 0x077FFF | — | pass | test/dma/dma_test.cpp:5093 |
-| ZDD-30 | non-physical 2D: row 2 starts at 0xFF00 + 0x100 = 0x0000 | — | pass | test/dma/dma_test.cpp:5105 |
-| ZDD-31 | row length 0 x 3 rows moves 3 bytes; 2 x 0 rows moves 2 | — | pass | test/dma/dma_test.cpp:5122 |
-| ZDD-32 | fixed source reads one address 8 times; a decrementing one reads A, A-1, A+16, A+15 | — | pass | test/dma/dma_test.cpp:5137 |
-| ZDD-33 | B to A: the source (B) steps 256 per row, the destination (A) 16 | — | pass | test/dma/dma_test.cpp:5149 |
-| ZDD-34 | 2D 3 x 2: end of block only after byte 6, one interrupt callback, counter 6 | — | pass | test/dma/dma_test.cpp:5169 |
-| ZDD-35 | burst + prescaler, 2 x 2: one byte per gate opening, none extra at the row boundary | — | pass | test/dma/dma_test.cpp:5186 |
-| ZDD-36 | auto restart: the second pass reads row 0 again from the start | — | pass | test/dma/dma_test.cpp:5203 |
-| ZDD-37 | after a rectangle Port A reads back the next row start 0x8200; $D3 $87 draws the next rectangle from it | — | pass | test/dma/dma_test.cpp:5219 |
-| ZDD-38 | transparent 0xE3: the key bytes are not written, both addresses still move | — | pass | test/dma/dma_test.cpp:5234 |
-| ZDD-39 | transparent colour set, flag off: all four bytes are written | — | pass | test/dma/dma_test.cpp:5248 |
-| ZDD-40 | transparent 4-byte transfer, two bytes skipped: 2 Byte events, counter 4 | — | pass | test/dma/dma_test.cpp:5273 |
-| ZDD-41 | transparent with an I/O destination: only the two non-key bytes reach the port | — | pass | test/dma/dma_test.cpp:5285 |
-| ZDD-42 | fill: no read callback of any kind (memory or I/O source), every byte is the fill value | — | pass | test/dma/dma_test.cpp:5305 |
-| ZDD-43 | fill + transparent: a fill value equal to the key writes nothing, any other writes all | — | pass | test/dma/dma_test.cpp:5320 |
-| ZDD-44 | fill 4 bytes: Port A reads back 0x8004 | — | pass | test/dma/dma_test.cpp:5345 |
-| ZDD-45 | $C3 clears the flags, both extended bytes, row length and count, both strides, colour and fill | — | pass | test/dma/dma_test.cpp:5367 |
-| ZDD-46 | after $C3 and $CF: B to A, A=0x8123 (I/O, inc), B=0x5678 (memory, fixed), length 5, burst, read mask Port A | — | pass | test/dma/dma_test.cpp:5379 |
-| ZDD-47 | reset(): the state stream equals a fresh option-on DMA's, and the option stays on | — | pass | test/dma/dma_test.cpp:5399 |
-| ZDD-48 | second shape from the short reload: same size and transparency at the new X,Y (X=7 Y=1: base 0x064701) | — | pass | test/dma/dma_test.cpp:5420 |
-| ZDD-49 | flags set on port 0x6B apply to a transfer started from port 0x0B | — | pass | test/dma/dma_test.cpp:5435 |
-| ZDD-50 | 2-cycle physical copy of 4 bytes with a 1 T read wait: 4 waits, 20 T; physical fill: 0 waits | — | pass | test/dma/dma_test.cpp:5455 |
-| ZDD-51 | 8-byte burst at 14 MHz: fill 24 T (8 x 3 write cycles), copy 48 T (8 x (3 + 3)) | — | pass | test/dma/dma_test.cpp:5475 |
-| ZDD-52 | 8-byte burst at 14 MHz with 4 transparent bytes (left unwritten) = 48 T, the copy's | — | pass | test/dma/dma_test.cpp:5500 |
-| ZDD-53 | physical write to 0x054000 lands in the SRAM byte, not in bank5_vram; the read returns the SRAM byte | — | pass | test/dma/dma_test.cpp:5516 |
-| ZDD-54 | physical 0x0B8151 is the byte the CPU sees at 0xE151 with 8K page 60 mapped | — | pass | test/dma/dma_test.cpp:5531 |
-| ZDD-55 | physical 0x264000 reads the byte written at 0x064000 (2 MB wrap) | — | pass | test/dma/dma_test.cpp:5545 |
-| ZDD-56 | a physical write to 0x000000 is what the CPU reads at 0x0000: no write protection | — | pass | test/dma/dma_test.cpp:5562 |
-| ZDD-57 | a physical 2D write of 6 bytes into a Layer 2 bank adds 6 entries to the SRAM beam log | — | pass | test/dma/dma_test.cpp:5584 |
-| ZDD-58 | NR 0x12 = 9, NR 0x70 = 0x10, X=1 Y=2: the byte lands at 0x064102 | — | pass | test/dma/dma_test.cpp:5604 |
-| ZDD-59 | 8-byte 2-cycle physical copy: 32 T at 28 MHz and at 14 MHz (the option has no read wait) | — | pass | test/dma/dma_test.cpp:5622 |
-| ZDD-60 | the DMA is a zxnDDMA only with experimental_core_30303 | — | pass | test/dma/dma_test.cpp:5635 |
-| ZDD-61 | 48K: a physical write to 0x054000 is the first ULA screen byte; below 0x40000 reads 0xFF | — | pass | test/dma/dma_test.cpp:5655 |
-| ZDD-62 | state saved mid-sequence and mid-2D resumes identically; option off writes 43 bytes, on 74 | — | pass | test/dma/dma_test.cpp:5695 |
-| ZDD-63 | hostile flags / row position / row index: flags masked to 0x3F, at most one byte moves, the block ends | — | pass | test/dma/dma_test.cpp:5717 |
-| ZDD-64 | ordinal 0x7F in ddma_seq: the walk reports a failure and the pre-load sequencer value is kept | — | pass | test/dma/dma_test.cpp:5738 |
-| ZDD-65 | fixed Port A, stride 16: reads 0x8000, 0x8000, 0x8010, 0x8010 | — | pass | test/dma/dma_test.cpp:5748 |
-| ZDD-66 | no $C3 after an X,Y transfer: a fixed I/O Port B steps 256 per row (ports 0x00FE, 0x00FE, 0x01FE, 0x01FE) | — | pass | test/dma/dma_test.cpp:5763 |
-| ZDD-67 | flags latched at enable: the transfer in flight keeps 2D (4 bytes at the 2D addresses), the next one runs 1D | — | pass | test/dma/dma_test.cpp:5784 |
-| GH230-11 | zxnDDMA loop: write_io still alive when Emulator::init() would reassign it mid-burst | — | pass | test/dma/dma_test.cpp:5999 |
-| GH230-12 | zxnDDMA loop: the executing write_io reads its own capture after the reassignment | — | pass | test/dma/dma_test.cpp:6002 |
-| GH230-13 | zxnDDMA loop: the burst still delivered the byte to the I/O destination | — | pass | test/dma/dma_test.cpp:6004 |
-| S6-DMA-DEFAULTS-01 | every declared default of the zxnDDMA block equals the value reset() leaves | — | pass | test/dma/dma_test.cpp:6025 |
-| S6-DMA-DEFAULTS-02 | the gate saw 18 defaulted fields and the 36 required fields of the default block | — | pass | test/dma/dma_test.cpp:6032 |
-| DWS-01 | 48K 3.5 MHz mem->mem 8 bytes 3+3 from bank 5 at the ULA origin: read clock 1 is stopped by contention; phase locks to 8 T per byte (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6149 |
-| DWS-02 | 48K mem->mem 8 bytes 3+3 into bank 5: the write cycle's clock 1 is stopped (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6155 |
-| DWS-03 | 48K bank 5 -> bank 5 2+2: every cycle starts at h = 4 and waits 6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6160 |
-| DWS-04 | 48K bank 2 -> bank 2 is not contended (zxnext.vhd:4490): 8 x 6 T | zxnext.vhd:4490 | pass | test/dma/dma_test.cpp:6165 |
-| DWS-05 | 48K DWS-01 burst from the raw frame start (top border): no contention (zxula.vhd:414, :582) | zxula.vhd:414,582 | pass | test/dma/dma_test.cpp:6170 |
-| DWS-06 | 48K DWS-01 burst with contention disabled (NR 0x08 bit 6): none (zxnext.vhd:4481) | zxnext.vhd:4481 | pass | test/dma/dma_test.cpp:6176 |
-| DWS-07 | 48K DWS-01 burst at 7 MHz: contention only fires at 3.5 MHz (zxnext.vhd:4481) | zxnext.vhd:4481 | pass | test/dma/dma_test.cpp:6182 |
-| DWS-08 | 48K I/O source port 0x40FF (page bank 5, port not contended): the page term stretches every clock of the read (zxula.vhd:587-595; dma.vhd:149-155) | zxula.vhd:587-595, dma.vhd:149-155 | pass | test/dma/dma_test.cpp:6188 |
-| DWS-09 | 48K I/O source port 0x40FE (port contended): only clock 1 is stretched (ioreqtw3_n = 0 afterwards) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6194 |
-| DWS-10 | 48K I/O source port 0x00FE (ROM page): the port term never fires for a DMA (IORQ falls on a falling edge) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6199 |
-| DWS-11 | 48K mem -> I/O destination 0x40FE: write clock 1 page term only (port contended) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6204 |
-| DWS-12 | 128K bank 7 at 0xC000 (odd banks contended on 128K timing, zxnext.vhd:4491): as DWS-01 | zxnext.vhd:4491 | pass | test/dma/dma_test.cpp:6210 |
-| DWS-13 | 128K bank 6 (even bank) is not contended: 8 x 6 T | zxnext.vhd:4491 | pass | test/dma/dma_test.cpp:6216 |
-| DWS-14 | +3 mem->mem 3+3 from bank 5: WAIT sampled in READ_4 (kPatP3 at the cycle's last clock) | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6222 |
-| DWS-15 | +3 mem->mem 3+3 into bank 5: WAIT sampled in WRITE_4 | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6227 |
-| DWS-16 | +3 mem->mem 2+2 from bank 5: the sample clock is the cycle's second | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6232 |
-| DWS-17 | +3 I/O source: the +3 WAIT is memory-only (zxula.vhd:599-600): 8 x 6 T | zxula.vhd:599-600 | pass | test/dma/dma_test.cpp:6237 |
-| DWS-18 | 48K continuous, prescaler 0xFF: idle held-bus clocks are stopped by the source page's contention, and the timer counts one edge per clock actually run (dma.vhd:249-255, :439-462) | dma.vhd:249-255,439-462 | pass | test/dma/dma_test.cpp:6252 |
-| DWS-19 | +3 continuous, prescaler 0xFF: the WAIT clocks of byte 1 are timer edges; idle clocks never wait | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6269 |
-| DWS-20 | 48K continuous, prescaler 0xFF, burst at h4: READ_1 stopped 6 clocks; the timer counts 6 edges, not 12 | dma.vhd:249-255 | pass | test/dma/dma_test.cpp:6287 |
-| DWS-21 | 48K burst-mode DMA in its prescaler wait, CPU runs LD A,(HL) from bank 2 reading bank 5: the CPU's clock-stop contention is not counted by the DMA timer (zxnext_top_issue2.vhd:1104-1131) | zxnext_top_issue2.vhd:1104-1131 | pass | test/dma/dma_test.cpp:6301 |
-| DWS-22 | +3 burst-mode DMA in its prescaler wait, CPU LD A,(HL): WAIT clocks are timer edges | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6314 |
-| DWS-23 | bare Dma, stub hook {1,3} on reads / {5,2} on writes: strobes after the write lead, hook called at each cycle start, the burst total and the contention sum (reset per call) are exact | dma.vhd:140-155 | pass | test/dma/dma_test.cpp:6349 |
-| DWS-24 | bare Dma I/O -> I/O, port A timing 10 and port B timing 00: the hook sees kind Io and the per-side clock counts at the right offsets (dma.vhd:307-325, :359-379) | dma.vhd:307-325,359-379 | pass | test/dma/dma_test.cpp:6371 |
-| DWS-25 | 48K DMA burst started 4 T before the frame end: positions wrap into the top border, no contention, the block completes (derive_hc_vc wraps) | — | pass | test/dma/dma_test.cpp:6387 |
-| DWS-26 | contend_read site: NOP fetched from bank 5 at h4 (+6): 10 T, the timer counts 4 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6397 |
-| DWS-27 | fuse_z80_writebyte site: LD (HL),A into bank 5: 11 T, 7 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6405 |
-| DWS-28 | io_clock_stretch site: IN A,(C) on port 0x40FF: 18 T, 12 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6413 |
-| DWS-29 | contend_read_no_mreq site: INC (HL) on bank 5: 20 T, 11 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6421 |
-| DWS-30 | contend_write_no_mreq site: EX (SP),HL with SP in bank 5: 42 T, 19 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6429 |
-| DWS-31 | INT acknowledge return path: IM 1 ack with SP in bank 5, pushes contended: 19 T, 13 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6437 |
-| DWS-32 | NMI acknowledge return path: SP in bank 5, pushes contended: 19 T, 11 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6446 |
-| DWS-33 | Z80Cpu::memory_contention_at() binds its own CPU: 6 on A's bank 5 at h4 while B (28 MHz) was bound | zxula.vhd:582-595 | pass | test/dma/dma_test.cpp:6462 |
-| DWS-34 | Next 3.5 MHz, DMA reads NR 0x1F, slot 160 cycles before the cvc step: bytes 0-3 before, 4-7 after (a registered reader is sampled at 48i + 11, dma.vhd:163-170) | dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6614 |
-| DWS-35 | same, slot 150 cycles before: bytes 0-2 before, 3-7 after (48i + 11, not the cycle start) | — | pass | test/dma/dma_test.cpp:6620 |
-| DWS-36 | same at 28 MHz, slot 14 cycles before: bytes 0-2 before, 3-7 after (6i + 1) | — | pass | test/dma/dma_test.cpp:6625 |
-| DWS-37 | same at 14 MHz, slot 27 cycles before: bytes 0-1 before, 2-7 after (12i + 4) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6630 |
-| DWS-38 | same at 14 MHz, slot 29 cycles before: bytes 0-2 before, 3-7 after (the register loaded on the last falling edge, not the one before) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6635 |
-| DWS-39 | 48K 3.5 MHz, DMA reads the floating bus from mc_in 0 of ULA line 0: the byte the ULA has on the bus at each read's latch edge (zxula.vhd:308-340) | zxula.vhd:308-340 | pass | test/dma/dma_test.cpp:6645 |
-| DWS-40 | same at 14 MHz one master cycle later: the combinational reader latches on the rising edge that ends the read cycle (dma_d_p_s, dma.vhd:172-181) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6654 |
-| DWS-41 | 48K contended DMA burst (port 0x40FF) with the FUSE counter and the master clock tied: the latch edge follows every stretch of the read cycles | zxula.vhd:587-595,308-340 | pass | test/dma/dma_test.cpp:6671 |
-| DWS-42 | bare Dma, I/O read stretched {lead 2, tail 5, last 3}: in_io_read() is true only inside the read callback, latch clock 9 and 22, reload clock 5 and 18, burst 26 clocks | dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6695 |
-| DWS-43 | Next 3.5 MHz, DMA reads CTC channel 0 (timer, prescaler 16): successive bytes are 3 counts apart, the devices run to each read's own edge (ctc_chan.vhd:132-146) | ctc_chan.vhd:132-146 | pass | test/dma/dma_test.cpp:6715 |
-| DWS-44 | 48K, DMA reads NR 0x22: a pulse running before the burst ends on its own edge inside it (bit 7 1,1,1,1,1,0,0,0); a request raised before the burst starts no pulse in it (all 0) | zxnext.vhd:2017-2044 | pass | test/dma/dma_test.cpp:6745 |
-| DWS-45 | 48K, DMA reads NR 0xC8 with a ULA request raised at 5160: bit 0 flips at the first read whose edge is at least te + 2 (0,0,0,0,1,1,1,1); at 6000 it never does | im2_peripheral.vhd:154-178 | pass | test/dma/dma_test.cpp:6754 |
-| DWS-46 | 48K, a TZX pure tone (24 T pulses) played in real time, DMA reads port 0xFEFE: EAR (bit 6) of byte i+4 differs from byte i (one pulse apart at 6 T per byte) | zxnext.vhd:3450-3462 | pass | test/dma/dma_test.cpp:6785 |
-| DWS-47 | 48K, a TAP pilot 37-40 T from its next edge, DMA reads port 0xFEFE: bytes 0-5 equal, byte 7 past the edge, and the slot end advances the deck only by the rest (48 T in all) | — | pass | test/dma/dma_test.cpp:6828 |
-| DWS-48 | a real-time TAP keeps playing through a DMA slot: ticks_since_edge() grows by the slot's 48 T | — | pass | test/dma/dma_test.cpp:7000 |
-| DWS-49 | after a DMA burst a tool read of NR 0x1F samples at the clock itself (100 cycles before the cvc step), not at a stale burst clock | — | pass | test/dma/dma_test.cpp:6845 |
-| DWS-50 | a request raised during a DMA burst of NR 0xC8 reads is latched at the next instruction's tick, not in the burst (a read syncs the devices but not the fabric): the NOP runs, then the IM 1 acknowledge (im2.h:95-103, im2.cpp:390) | zxnext.vhd:2017-2044 | pass | test/dma/dma_test.cpp:7026 |
-| DWS-51 | same, a request one cycle either side of byte 3's sample edge (5155): at 5153 bit 0 flips at byte 3 (edge = te + 2), at 5154 at byte 4 (edge = te + 1) | im2_peripheral.vhd:154-178 | pass | test/dma/dma_test.cpp:6764 |
-| DWS-52 | 48K, page 10 over 0x2000, DMA reads NR 0xC8 via 0x253B from the ULA origin: the read cycle's last-clock stretch (6) moves the reload edge 6 clocks earlier; a request at S + 161 shows from byte 2, not byte 1 | zxula.vhd:587-595, dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6872 |
-| DWS-53 | 48K 14 MHz, DMA reads the floating bus from mc_in 0 of ULA line 0: sampled at 12i + 5, one cycle before a change (DWS-40 samples at 12i + 6) | zxula.vhd:319-340 | pass | test/dma/dma_test.cpp:6885 |
-| DWS-54 | Next 3.5 MHz, DMA writes CTC channel 0's time constant as byte 1 / byte 2 of a block: the count at the slot's end is 3 lower for the earlier write and equals a bare Ctc written at each strobe edge + 1 (a write within 5 cycles of that edge reads the same here; DWS-56 and DWS-57 pin the edge) | dma.vhd:149-155, ctc_chan.vhd:246-254 | pass | test/dma/dma_test.cpp:6925 |
-| DWS-55 | bare Dma, I/O write stretched {lead 2, tail 5}: in_io_write() is true only inside the write callback, strobe clock 5 and 18 (after each cycle's lead), burst 26 clocks | dma.vhd:149-155 | pass | test/dma/dma_test.cpp:6965 |
-| DWS-56 | 28 MHz, DMA block to CTC0 then a CPU IN of its count at every sample phase: each equals a CTC written at S + (6j+3) + 1, and one phase sees a write one cycle earlier differently (d = 1: no half clock) | dma.vhd:149-155, ctc_chan.vhd:246-254 | pass | test/dma/dma_test.cpp:6934 |
-| DWS-57 | 3.5 MHz, same: each equals a CTC written at S + 8(6j+3) + 4 + 1, and a phase sees a write at the clock start (half a clock earlier) differently | — | pass | test/dma/dma_test.cpp:6941 |
-| ZDD-W01 | zxnDDMA loop, 48K bank 5 -> bank 2 at the ULA origin: the read's clock 1 is stopped by contention as the zxnDMA's (DWS-01: 62 T) | — | pass | test/dma/dma_test.cpp:7075 |
-| ZDD-W02 | zxnDDMA loop, bank 2 -> bank 5: the write's clock 1 is stopped (DWS-02: 67 T) | — | pass | test/dma/dma_test.cpp:7081 |
-| ZDD-W03 | zxnDDMA loop, every byte equals the transparent colour (nothing written): the same 67 T as the opaque copy, a skipped write cycle pays its stretch (DDMA-K-03) | — | pass | test/dma/dma_test.cpp:7097 |
-| ZDD-W04 | zxnDDMA loop, I/O source 0x40FF (page contended, port not): the page term stretches every clock of the read (DWS-08: 124 T) | — | pass | test/dma/dma_test.cpp:7103 |
-| ZDD-W05 | zxnDDMA loop, memory -> I/O destination 0x40FE (port contended): the write's clock 1 only (DWS-11: 67 T) | — | pass | test/dma/dma_test.cpp:7109 |
-| ZDD-W06 | zxnDDMA fill into bank 5 from a bank 5 source address: no read cycle, so no read stretch; the writes alone: 3 + 7 x 8 = 59 T (DDMA-L-02, zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:7120 |
-| ZDD-W07 | zxnDDMA physical copy 0x054000 -> 0x048000 (low 16 bits 0x4000 and 0x8000): physical mode bypasses the MMU, no contention: 8 x 6 = 48 T (DDMA-P-03, OP-24; reading (a) would give 62 T) | — | pass | test/dma/dma_test.cpp:7132 |
-| ZDD-W08 | zxnDDMA loop on +3 timing: the WAIT is sampled in the read cycle's last clock (DWS-14: 69 T) | — | pass | test/dma/dma_test.cpp:7138 |
-| ZDD-W09 | zxnDDMA loop at 7 MHz: contention only fires at 3.5 MHz (DWS-07: 48 T) | — | pass | test/dma/dma_test.cpp:7144 |
-| ZDD-W10 | zxnDDMA loop, NR 0x1F read through the DMA 160 master cycles before the cvc step: bytes 0-3 before, 4-7 after (each read sampled at its own latch edge, as DWS-34) | — | pass | test/dma/dma_test.cpp:7194 |
-| ZDD-W11 | bare zxnDDMA, I/O read stretched {lead 2, tail 5, last 3}: in_io_read() only inside the read callback, latch clock 9 and 22, reload 5 and 18, 26 clocks (DWS-42) | — | pass | test/dma/dma_test.cpp:7220 |
-| ZDD-W12 | bare zxnDDMA, I/O write stretched {lead 2, tail 5}: in_io_write() only inside the write callback, strobe clock 5 and 18 (after each cycle's lead), 26 clocks (DWS-55) | — | pass | test/dma/dma_test.cpp:7245 |
-| ZDD-W13 | bare zxnDDMA fill: the hook sees the two write cycles only (no read cycle), at clocks 0 and 3 (DDMA-L-01/L-02) | — | pass | test/dma/dma_test.cpp:7266 |
-| ZDD-W14 | bare zxnDDMA physical -> physical, 2 bytes: the hook is never asked (no MMU page, OP-24), both bytes copied (DDMA-P-03) | — | pass | test/dma/dma_test.cpp:7283 |
-| ZDD-W15 | bare zxnDDMA, both bytes transparent: nothing written, the hook is still asked for each write cycle (at clocks 3 and 9) and the burst is 12 clocks (DDMA-K-03) | — | pass | test/dma/dma_test.cpp:7309 |
-| ZDD-W16 | bare zxnDDMA, stub hook {1,3} on reads / {5,2} on writes: strobes after the write lead (clocks 12, 29, 46, 63), burst 68 clocks, contention sum 44 (DWS-23) | — | pass | test/dma/dma_test.cpp:7329 |
-| ZDD-W17 | zxnDDMA loop, continuous, prescaler 0xFF, burst at h4: READ_1 stopped 6 clocks; the timer counts 6 edges, not 12 (DWS-20: the contention sum feeds the slot) | — | pass | test/dma/dma_test.cpp:7352 |
-| ZDD-W18 | zxnDDMA loop, SRAM source at 28 MHz with the experimental core: no read wait, the T-states of the same burst at 14 MHz (GH #631; 3.02.03 would take 40 T vs 32 T) | — | pass | test/dma/dma_test.cpp:7172 |
-| ZDD-W19 | zxnDDMA physical source, continuous, prescaler 0xFF: the held-bus idle clocks have no MMU page (DDMA-P-03, OP-24), so none is stopped (DWS-18 with a physical source: 6, 1, 1, 1 T; the timer counts every clock) | — | pass | test/dma/dma_test.cpp:7371 |
-| ZDD-W20 | zxnDDMA physical flag with an I/O source at a contended page (an I/O port is never physical, OP-10), continuous, prescaler 0xFF: the idle clocks are stopped as without the flag (DWS-08 byte 1 = 12 T, then 5, 1, 7) | — | pass | test/dma/dma_test.cpp:7393 |
-| ZDD-W21 | bare zxnDDMA, I/O source timing 2 cycles, memory destination 4 cycles: the hook gets 2 clocks for the read at 0 and 4 for the write at 2 (dma.vhd:307-325, :359-379) | dma.vhd:307-325,359-379 | pass | test/dma/dma_test.cpp:7415 |
-| ZDD-W22 | bare zxnDDMA, memory source timing 4 cycles, I/O destination 2 cycles: the hook gets 4 clocks for the read at 0 and 2 for the write at 4 | — | pass | test/dma/dma_test.cpp:7434 |
-| DSPI-01 | 28 MHz, DMA 0xEB -> memory, 4 bytes, master idle: 34 clocks per byte (an 18-clock read cycle, the write held to state_last_d of the held strobe's second exchange), with the reset timing and with both codes 2 | — | pass | test/dma/dma_test.cpp:7499 |
-| DSPI-02 | same burst: the memory holds m0 = 0, then the results of exchanges 2, 4, 6; the slave saw 8 exchanges | — | pass | test/dma/dma_test.cpp:7502 |
-| DSPI-03 | 28 MHz, memory -> DMA 0xEB, 3 bytes, master idle: the slave receives A1 A1 B2 B2 C3 C3 and the burst is 3 + 18 + 34 * 2 = 89 clocks | — | pass | test/dma/dma_test.cpp:7519 |
-| DSPI-04 | 28 MHz, a CPU exchange begun at the slot's first edge, then a memory -> memory DMA byte: the read cycle waits for state_last_d (ends at edge 17) and the byte takes 20 clocks, not 6 | — | pass | test/dma/dma_test.cpp:7537 |
-| DSPI-05 | 28 MHz, DMA 0xEB read inside a running exchange: the byte is the one before the running exchange's result (0x55, not 0x66), one exchange more (3 in all), the slot is 33 clocks | — | pass | test/dma/dma_test.cpp:7555 |
-| DSPI-06 | a strobe whose first edge is state_last of the running exchange (16): a 2-clock cycle runs one exchange, ends at 17 and reads the byte before the running result (0x00); a 3-clock cycle runs two (16, 32), ends at 33 and reads the running result 0x55; one edge later (idle) two exchanges, ends at 34 | — | pass | test/dma/dma_test.cpp:7575 |
-| DSPI-07 | NR 0x83 bit 3 clear: a DMA read of 0xEB gets 0xFF, starts no exchange and takes the base 6 clocks (port_eb needs port_spi_io_en, zxnext.vhd:2621) | zxnext.vhd:2621 | pass | test/dma/dma_test.cpp:7611 |
-| DSPI-09 | 28 MHz: OUT (C),A, OUT (0xEB),A and IN A,(C) on port 0xEB leave the begin stamp 2 edges old at the slot's end (begin = the third clock of the I/O cycle: t80na.vhd:151-154, :334-352) | t80na.vhd:151-154,334-352 | pass | test/dma/dma_test.cpp:7629 |
-| DSPI-10 | 48K 3.5 MHz, OUT (C),A to port 0x40EB (contended page) at the ULA origin: the slot is stretched past 12 clocks but the stamp is 2 edges old (the clock is gated by contention, zxnext_top_issue2.vhd:1031,1109) | zxnext_top_issue2.vhd:1031,1109 | pass | test/dma/dma_test.cpp:7648 |
-| DSPI-11 | a begin by OUT (0xEB),A, then a frame of HALT of which the HALT batch absorbs repeats: the master is idle at the end (stamp saturated) and a DMA memory byte takes its base 6 clocks | — | pass | test/dma/dma_test.cpp:7674 |
-| DSPI-12 | SpiMaster save/load keeps the begin stamp (2) and the previous miso_dat: a DMA read after the restore is case B and returns 0x55; a new master is idle | — | pass | test/dma/dma_test.cpp:7696 |
-| DSPI-13 | 14 MHz: the burst of DSPI-01 is still 136 clocks and the bytes are 0, 2, 4, 6 | — | pass | test/dma/dma_test.cpp:7708 |
-| DSPI-14 | 48K 3.5 MHz, DMA 0xEB x 4: with port 0x40EB the contention stops are reported as contention (> 0) and the clocks net of them are 136, as with port 0x00EB (no contention) | — | pass | test/dma/dma_test.cpp:7951 |
-| DSPI-15 | 28 MHz, zxnDDMA loop (experimental core), DMA 0xEB -> memory, 4 bytes, master idle: 136 clocks, bytes 0, 2, 4, 6 and 8 exchanges, as DSPI-01/02 | — | pass | test/dma/dma_test.cpp:7732 |
-| DSPI-17 | a DMA write strobe at the running exchange's state_last: a cycle ending at 17 sends the byte once, one ending at 18 sends it twice (exchanges at 16 and 32) | — | pass | test/dma/dma_test.cpp:7593 |
-| DSPI-18 | 28 MHz, DMA 0xEB -> memory, reset timing (3 clocks) starting 1 edge before state_last of a CPU exchange: the strobe is held through state_last_d, 2 more exchanges (3 in all), the byte is the CPU exchange's result 1, the burst 34 clocks | dma.vhd:147,337 | pass | test/dma/dma_test.cpp:7758 |
-| DSPI-19 | 28 MHz, timing code 00 (4 clocks) starting 2 edges before state_last: the same late case, byte 1, 3 exchanges; the read ends at state_last + 17 = 19, the burst at 35 | — | pass | test/dma/dma_test.cpp:7762 |
-| DSPI-20 | 28 MHz, timing code 10 (2 clocks) starting 1 edge before state_last: ends at state_last + 1 with one exchange (2 in all), the byte is the one before the CPU exchange's result (0), the memory write waits for the new exchange: 18 clocks | — | pass | test/dma/dma_test.cpp:7765 |
-| DSPI-21 | 48K 3.5 MHz, DMA 0xEB x 4 to 0x4000 (contended): the contention is reported (> 0) and the clocks net of it are 136, as to 0x8000 (no contention) | — | pass | test/dma/dma_test.cpp:7784 |
-| DSPI-22 | DMA 0xEB -> port 0x00FE from an idle master, zxnDMA and zxnDDMA loops: the read latches in clock 17 and the write strobe is at clock 18 | — | pass | test/dma/dma_test.cpp:7814 |
-| DSPI-23 | 28 MHz, zxnDDMA loop, memory -> DMA 0xEB, 3 bytes, master idle: the slave receives A1 A1 B2 B2 C3 C3 and the burst is 89 clocks, as DSPI-03 | — | pass | test/dma/dma_test.cpp:7839 |
-| DSPI-24 | burst DMA 64 bytes -> 0xEB during a HALT: the master clock at each of the 128 exchanges is the same with the HALT batch on (which absorbed repeats) and off | — | pass | test/dma/dma_test.cpp:7880 |
-| DSPI-25 | the same burst during a raster-register poll loop: the exchange timeline is the same with the poll batch on (which absorbed passes) and off | — | pass | test/dma/dma_test.cpp:7885 |
-| DSPI-26 | 48K 3.5 MHz, DMA 0xEB x 4 to 0x4000 (contended write cycles): the master is idle (stamp 17) after the burst, not a begin in the future | — | pass | test/dma/dma_test.cpp:7906 |
-| DSPI-27 | 28 MHz, zxnDDMA fill 0x5C to 0xEB, one byte, 15 edges after a CPU exchange: the byte is sent twice (log 12 5C 5C) and the cycle takes 18 clocks | — | pass | test/dma/dma_test.cpp:7932 |
-| GH230-08 | write_io still alive when Emulator::init() would reassign it mid-burst | — | pass | test/dma/dma_test.cpp:4229 |
-| GH230-09 | executing write_io reads its own capture after the reassignment | — | pass | test/dma/dma_test.cpp:4236 |
-| GH230-10 | the burst still delivered the byte to the I/O destination | — | pass | test/dma/dma_test.cpp:4241 |
+| GH283-01 | Emulator::init failed (48K) | zxnext.vhd:2405,2643 | pass | test/dma/dma_test.cpp:4129 |
+| GH283-02 | under RZX recording every DMA port read is captured, in order, with the value the DMA delivered | — | pass | test/dma/dma_test.cpp:4135 |
+| GH283-03 | a recorded DMA port read keeps the DMA's timing: 4-byte burst = 24 T, and the T-state counter moves by those 24 T only | — | pass | test/dma/dma_test.cpp:4144 |
+| GH283-04 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4158 |
+| GH283-05 | and the live port is not read: a replay never consults the hardware the recording was made against | — | pass | test/dma/dma_test.cpp:4183 |
+| GH283-06 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4197 |
+| GH283-07 | Emulator::init failed (48K) | — | pass | test/dma/dma_test.cpp:4214 |
+| GH283-08 | RZX playback: an IO_READ watchpoint stops the machine on the DMA's replayed read of the watched port | — | pass | test/dma/dma_test.cpp:4290 |
+| GH283-09 | RZX playback: an IO_READ watchpoint stops the machine after the CPU's replayed IN of the watched port | — | pass | test/dma/dma_test.cpp:4308 |
+| GH283-10 | and a watchpoint on another port does not stop either replayed read | — | pass | test/dma/dma_test.cpp:4326 |
+| GH283-11 | RZX playback: a Port subscription sees the DMA's read and then the CPU's, each carrying the REPLAYED value, not the live one | — | pass | test/dma/dma_test.cpp:4360 |
+| GH283-12 | and a subscription on another port sees neither | — | pass | test/dma/dma_test.cpp:4372 |
+| ZDD-01 | option off: $D7 is dropped, $7D is parsed as WR0 (A=0x8000, len 4) | — | pass | test/dma/dma_test.cpp:4530 |
+| ZDD-02 | option on, port 0x0B: $D7 is dropped, $7D is parsed as WR0 | — | pass | test/dma/dma_test.cpp:4540 |
+| ZDD-03 | $D7 05 + physical: one physical read at 0x051000, one write at 0x004000, no 16-bit call | — | pass | test/dma/dma_test.cpp:4552 |
+| ZDD-04 | $DB 06 + physical: the write is at 0x064000 | — | pass | test/dma/dma_test.cpp:4565 |
+| ZDD-05 | $DF 01 takes one byte ($7D is WR0); a later $DF 00 turns physical off again | — | pass | test/dma/dma_test.cpp:4581 |
+| ZDD-06 | $DF 11 05 00 07: three follow bytes, then $CF is a command; write at 0x064507 | — | pass | test/dma/dma_test.cpp:4593 |
+| ZDD-07 | $E3 $E7 $EB $EF take 16 bits low byte first; the next $7D is WR0 | — | pass | test/dma/dma_test.cpp:4603 |
+| ZDD-08 | $F3 sets the transparent colour, $F7 the fill value | — | pass | test/dma/dma_test.cpp:4613 |
+| ZDD-09 | $FB is ignored with no follow byte: $7D is WR0 | — | pass | test/dma/dma_test.cpp:4622 |
+| ZDD-10 | $DF C1 keeps bits 5:0 (01); $DF D1 consumes 3 bytes and the $CF after them loads | — | pass | test/dma/dma_test.cpp:4637 |
+| ZDD-11 | detection probe E-cmp:201-215: option on writes the marker physically at 0x0B8151; off writes 16-bit 0x8151 | — | pass | test/dma/dma_test.cpp:4663 |
+| ZDD-12 | physical increment carries into the extended byte | — | pass | test/dma/dma_test.cpp:4677 |
+| ZDD-13 | physical decrement borrows from the extended byte | — | pass | test/dma/dma_test.cpp:4689 |
+| ZDD-14 | physical off: 16-bit wrap through the memory callback, no physical read | — | pass | test/dma/dma_test.cpp:4701 |
+| ZDD-15 | $D7 C5 addresses 0x050000: extended bits 7:6 are dropped | — | pass | test/dma/dma_test.cpp:4713 |
+| ZDD-16 | a $D7 written after $CF does not move the loaded transfer | — | pass | test/dma/dma_test.cpp:4724 |
+| ZDD-17 | physical + 2D with an I/O Port B: four writes to port 0xFFDF, no physical write | — | pass | test/dma/dma_test.cpp:4735 |
+| ZDD-68 | physical + 2D with an I/O Port A: four reads of port 0xFFDF, no physical read | — | pass | test/dma/dma_test.cpp:4748 |
+| ZDD-69 | $C3 after an enable clears both the flags register and the latched copy | — | pass | test/dma/dma_test.cpp:4763 |
+| ZDD-70 | a $DF written mid-fill leaves the cost at the fill rate: byte 2 costs its 3 write cycles | — | pass | test/dma/dma_test.cpp:5606 |
+| ZDD-82 | zxnDDMA loop: byte n's write sees 6(n-1) + 3 CPU clocks accumulated | — | pass | test/dma/dma_test.cpp:5646 |
+| ZDD-81 | zxnDDMA loop cycles: 2+2 with wait 4 x 5 = 20; 3+3 never waits 24; physical 2+2 20, 3+3 24 with no wait; fill 4 x 2 = 8; 4+4 = 32 | dma.vhd:307-379 | pass | test/dma/dma_test.cpp:5633 |
+| ZDD-71 | transparent flag clear: bytes equal to the key colour are all written | — | pass | test/dma/dma_test.cpp:5138 |
+| ZDD-72 | zxnDDMA loop: dma_delay mid-transfer releases the bus (twin of 20.2) | dma.vhd:427-428 | pass | test/dma/dma_test.cpp:5663 |
+| ZDD-73 | zxnDDMA loop: burst mode moves one byte per enable | dma.vhd:441-449 | pass | test/dma/dma_test.cpp:5671 |
+| ZDD-74 | zxnDDMA loop: status bit 0 is set after the first byte | dma.vhd:265 | pass | test/dma/dma_test.cpp:5682 |
+| ZDD-75 | zxnDDMA loop: burst prescaler wait releases the bus, its end re-requests it (twin of 12.5) | dma.vhd:441-460 | pass | test/dma/dma_test.cpp:5692 |
+| ZDD-76 | B to A, physical, ext A=05 B=06: reads 0x068000.., writes 0x054000.. | — | pass | test/dma/dma_test.cpp:5701 |
+| ZDD-77 | WR3 enable runs the same 2D physical transfer as $87 | — | pass | test/dma/dma_test.cpp:5716 |
+| ZDD-78 | auto restart: the second pass runs 1D when $DF 00 was written during the first | — | pass | test/dma/dma_test.cpp:5733 |
+| ZDD-79 | $D3 after a stop at byte 2 of a 4 x 2 rectangle: rows run from 0x8002 and 0x8102 | — | pass | test/dma/dma_test.cpp:5748 |
+| ZDD-80 | 48K: 0x03FFFF reads 0xFF (a write there is lost), a write below 0x040000 is dropped (top of RAM intact), a write to 0x040000 is RAM page 0 at CPU 0xC000, read back | — | pass | test/dma/dma_test.cpp:5775 |
+| ZDD-18 | mode 0, bank 9, X=0x0110 Y=3: 0x064310 (X high ignored) | — | pass | test/dma/dma_test.cpp:4772 |
+| ZDD-19 | mode 1, bank 9, X=0x0123 and X=0x0323 (only bit 0 of X high counts), Y=0x45: both 0x076345 | — | pass | test/dma/dma_test.cpp:4781 |
+| ZDD-20 | mode 2, X=319 Y=255: 0x077FFF | — | pass | test/dma/dma_test.cpp:4789 |
+| ZDD-21 | mode 3 behaves as mode 1 | — | pass | test/dma/dma_test.cpp:4797 |
+| ZDD-22 | $DF 31 uses bank 14 (0x078000); $DF 21 takes one byte and does not recompute | — | pass | test/dma/dma_test.cpp:4806 |
+| ZDD-23 | Port B stride: 256 after X,Y, 256 after a later $DF, 16 after $EF, 0 after $C3 | — | pass | test/dma/dma_test.cpp:4824 |
+| ZDD-24 | WR4 after the X,Y form replaces the start address: write at 0x062000 | — | pass | test/dma/dma_test.cpp:4835 |
+| ZDD-25 | X,Y without physical: 16-bit write at 0x4507, no physical write | — | pass | test/dma/dma_test.cpp:4846 |
+| ZDD-26 | NR 0x12 changed after the Y byte does not move the target (bank 9: 0x064000) | — | pass | test/dma/dma_test.cpp:4859 |
+| ZDD-27 | 2D 3 x 2 with WR0 length 1 moves 6 bytes | — | pass | test/dma/dma_test.cpp:4872 |
+| ZDD-28 | 2D 3 x 2, strides 16 / 256: rows start at A+16k and B+256k | — | pass | test/dma/dma_test.cpp:4884 |
+| ZDD-29 | 5 rows of 16K, stride 16K: 0x14000 bytes, byte 0x8000 read at 0x080000, last write at 0x077FFF | — | pass | test/dma/dma_test.cpp:4899 |
+| ZDD-30 | non-physical 2D: row 2 starts at 0xFF00 + 0x100 = 0x0000 | — | pass | test/dma/dma_test.cpp:4911 |
+| ZDD-31 | row length 0 x 3 rows moves 3 bytes; 2 x 0 rows moves 2 | — | pass | test/dma/dma_test.cpp:4928 |
+| ZDD-32 | fixed source reads one address 8 times; a decrementing one reads A, A-1, A+16, A+15 | — | pass | test/dma/dma_test.cpp:4943 |
+| ZDD-33 | B to A: the source (B) steps 256 per row, the destination (A) 16 | — | pass | test/dma/dma_test.cpp:4955 |
+| ZDD-34 | 2D 3 x 2: end of block only after byte 6, one interrupt callback, counter 6 | — | pass | test/dma/dma_test.cpp:4975 |
+| ZDD-35 | burst + prescaler, 2 x 2: one byte per gate opening, none extra at the row boundary | — | pass | test/dma/dma_test.cpp:4992 |
+| ZDD-36 | auto restart: the second pass reads row 0 again from the start | — | pass | test/dma/dma_test.cpp:5009 |
+| ZDD-37 | after a rectangle Port A reads back the next row start 0x8200; $D3 $87 draws the next rectangle from it | — | pass | test/dma/dma_test.cpp:5025 |
+| ZDD-38 | transparent 0xE3: the key bytes are not written, both addresses still move | — | pass | test/dma/dma_test.cpp:5040 |
+| ZDD-39 | transparent colour set, flag off: all four bytes are written | — | pass | test/dma/dma_test.cpp:5054 |
+| ZDD-40 | transparent 4-byte transfer, two bytes skipped: 2 Byte events, counter 4 | — | pass | test/dma/dma_test.cpp:5079 |
+| ZDD-41 | transparent with an I/O destination: only the two non-key bytes reach the port | — | pass | test/dma/dma_test.cpp:5091 |
+| ZDD-42 | fill: no read callback of any kind (memory or I/O source), every byte is the fill value | — | pass | test/dma/dma_test.cpp:5111 |
+| ZDD-43 | fill + transparent: a fill value equal to the key writes nothing, any other writes all | — | pass | test/dma/dma_test.cpp:5126 |
+| ZDD-44 | fill 4 bytes: Port A reads back 0x8004 | — | pass | test/dma/dma_test.cpp:5151 |
+| ZDD-45 | $C3 clears the flags, both extended bytes, row length and count, both strides, colour and fill | — | pass | test/dma/dma_test.cpp:5173 |
+| ZDD-46 | after $C3 and $CF: B to A, A=0x8123 (I/O, inc), B=0x5678 (memory, fixed), length 5, burst, read mask Port A | — | pass | test/dma/dma_test.cpp:5185 |
+| ZDD-47 | reset(): the state stream equals a fresh option-on DMA's, and the option stays on | — | pass | test/dma/dma_test.cpp:5205 |
+| ZDD-48 | second shape from the short reload: same size and transparency at the new X,Y (X=7 Y=1: base 0x064701) | — | pass | test/dma/dma_test.cpp:5226 |
+| ZDD-49 | flags set on port 0x6B apply to a transfer started from port 0x0B | — | pass | test/dma/dma_test.cpp:5241 |
+| ZDD-50 | 2-cycle physical copy of 4 bytes with a 1 T read wait: 4 waits, 20 T; physical fill: 0 waits | — | pass | test/dma/dma_test.cpp:5261 |
+| ZDD-51 | 8-byte burst at 14 MHz: fill 24 T (8 x 3 write cycles), copy 48 T (8 x (3 + 3)) | — | pass | test/dma/dma_test.cpp:5281 |
+| ZDD-52 | 8-byte burst at 14 MHz with 4 transparent bytes (left unwritten) = 48 T, the copy's | — | pass | test/dma/dma_test.cpp:5306 |
+| ZDD-53 | physical write to 0x054000 lands in the SRAM byte, not in bank5_vram; the read returns the SRAM byte | — | pass | test/dma/dma_test.cpp:5322 |
+| ZDD-54 | physical 0x0B8151 is the byte the CPU sees at 0xE151 with 8K page 60 mapped | — | pass | test/dma/dma_test.cpp:5337 |
+| ZDD-55 | physical 0x264000 reads the byte written at 0x064000 (2 MB wrap) | — | pass | test/dma/dma_test.cpp:5351 |
+| ZDD-56 | a physical write to 0x000000 is what the CPU reads at 0x0000: no write protection | — | pass | test/dma/dma_test.cpp:5368 |
+| ZDD-57 | a physical 2D write of 6 bytes into a Layer 2 bank adds 6 entries to the SRAM beam log | — | pass | test/dma/dma_test.cpp:5390 |
+| ZDD-58 | NR 0x12 = 9, NR 0x70 = 0x10, X=1 Y=2: the byte lands at 0x064102 | — | pass | test/dma/dma_test.cpp:5410 |
+| ZDD-59 | 8-byte 2-cycle physical copy: 32 T at 28 MHz and at 14 MHz (the option has no read wait) | — | pass | test/dma/dma_test.cpp:5428 |
+| ZDD-60 | the DMA is a zxnDDMA only with experimental_core_30303 | — | pass | test/dma/dma_test.cpp:5441 |
+| ZDD-61 | 48K: a physical write to 0x054000 is the first ULA screen byte; below 0x40000 reads 0xFF | — | pass | test/dma/dma_test.cpp:5461 |
+| ZDD-62 | state saved mid-sequence and mid-2D resumes identically; option off writes 43 bytes, on 74 | — | pass | test/dma/dma_test.cpp:5501 |
+| ZDD-63 | hostile flags / row position / row index: flags masked to 0x3F, at most one byte moves, the block ends | — | pass | test/dma/dma_test.cpp:5523 |
+| ZDD-64 | ordinal 0x7F in ddma_seq: the walk reports a failure and the pre-load sequencer value is kept | — | pass | test/dma/dma_test.cpp:5544 |
+| ZDD-65 | fixed Port A, stride 16: reads 0x8000, 0x8000, 0x8010, 0x8010 | — | pass | test/dma/dma_test.cpp:5554 |
+| ZDD-66 | no $C3 after an X,Y transfer: a fixed I/O Port B steps 256 per row (ports 0x00FE, 0x00FE, 0x01FE, 0x01FE) | — | pass | test/dma/dma_test.cpp:5569 |
+| ZDD-67 | flags latched at enable: the transfer in flight keeps 2D (4 bytes at the 2D addresses), the next one runs 1D | — | pass | test/dma/dma_test.cpp:5590 |
+| GH230-11 | zxnDDMA loop: write_io still alive when Emulator::init() would reassign it mid-burst | — | pass | test/dma/dma_test.cpp:5805 |
+| GH230-12 | zxnDDMA loop: the executing write_io reads its own capture after the reassignment | — | pass | test/dma/dma_test.cpp:5808 |
+| GH230-13 | zxnDDMA loop: the burst still delivered the byte to the I/O destination | — | pass | test/dma/dma_test.cpp:5810 |
+| S6-DMA-DEFAULTS-01 | every declared default of the zxnDDMA block equals the value reset() leaves | — | pass | test/dma/dma_test.cpp:5831 |
+| S6-DMA-DEFAULTS-02 | the gate saw 18 defaulted fields and the 36 required fields of the default block | — | pass | test/dma/dma_test.cpp:5838 |
+| DWS-01 | 48K 3.5 MHz mem->mem 8 bytes 3+3 from bank 5 at the ULA origin: read clock 1 is stopped by contention; phase locks to 8 T per byte (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:5955 |
+| DWS-02 | 48K mem->mem 8 bytes 3+3 into bank 5: the write cycle's clock 1 is stopped (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:5961 |
+| DWS-03 | 48K bank 5 -> bank 5 2+2: every cycle starts at h = 4 and waits 6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:5966 |
+| DWS-04 | 48K bank 2 -> bank 2 is not contended (zxnext.vhd:4490): 8 x 6 T | zxnext.vhd:4490 | pass | test/dma/dma_test.cpp:5971 |
+| DWS-05 | 48K DWS-01 burst from the raw frame start (top border): no contention (zxula.vhd:414, :582) | zxula.vhd:414,582 | pass | test/dma/dma_test.cpp:5976 |
+| DWS-06 | 48K DWS-01 burst with contention disabled (NR 0x08 bit 6): none (zxnext.vhd:4481) | zxnext.vhd:4481 | pass | test/dma/dma_test.cpp:5982 |
+| DWS-07 | 48K DWS-01 burst at 7 MHz: contention only fires at 3.5 MHz (zxnext.vhd:4481) | zxnext.vhd:4481 | pass | test/dma/dma_test.cpp:5988 |
+| DWS-08 | 48K I/O source port 0x40FF (page bank 5, port not contended): the page term stretches every clock of the read (zxula.vhd:587-595; dma.vhd:149-155) | zxula.vhd:587-595, dma.vhd:149-155 | pass | test/dma/dma_test.cpp:5994 |
+| DWS-09 | 48K I/O source port 0x40FE (port contended): only clock 1 is stretched (ioreqtw3_n = 0 afterwards) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6000 |
+| DWS-10 | 48K I/O source port 0x00FE (ROM page): the port term never fires for a DMA (IORQ falls on a falling edge) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6005 |
+| DWS-11 | 48K mem -> I/O destination 0x40FE: write clock 1 page term only (port contended) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6010 |
+| DWS-12 | 128K bank 7 at 0xC000 (odd banks contended on 128K timing, zxnext.vhd:4491): as DWS-01 | zxnext.vhd:4491 | pass | test/dma/dma_test.cpp:6016 |
+| DWS-13 | 128K bank 6 (even bank) is not contended: 8 x 6 T | zxnext.vhd:4491 | pass | test/dma/dma_test.cpp:6022 |
+| DWS-14 | +3 mem->mem 3+3 from bank 5: WAIT sampled in READ_4 (kPatP3 at the cycle's last clock) | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6028 |
+| DWS-15 | +3 mem->mem 3+3 into bank 5: WAIT sampled in WRITE_4 | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6033 |
+| DWS-16 | +3 mem->mem 2+2 from bank 5: the sample clock is the cycle's second | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6038 |
+| DWS-17 | +3 I/O source: the +3 WAIT is memory-only (zxula.vhd:599-600): 8 x 6 T | zxula.vhd:599-600 | pass | test/dma/dma_test.cpp:6043 |
+| DWS-18 | 48K continuous, prescaler 0xFF: idle held-bus clocks are stopped by the source page's contention, and the timer counts one edge per clock actually run (dma.vhd:249-255, :439-462) | dma.vhd:249-255,439-462 | pass | test/dma/dma_test.cpp:6058 |
+| DWS-19 | +3 continuous, prescaler 0xFF: the WAIT clocks of byte 1 are timer edges; idle clocks never wait | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6075 |
+| DWS-20 | 48K continuous, prescaler 0xFF, burst at h4: READ_1 stopped 6 clocks; the timer counts 6 edges, not 12 | dma.vhd:249-255 | pass | test/dma/dma_test.cpp:6093 |
+| DWS-21 | 48K burst-mode DMA in its prescaler wait, CPU runs LD A,(HL) from bank 2 reading bank 5: the CPU's clock-stop contention is not counted by the DMA timer (zxnext_top_issue2.vhd:1104-1131) | zxnext_top_issue2.vhd:1104-1131 | pass | test/dma/dma_test.cpp:6107 |
+| DWS-22 | +3 burst-mode DMA in its prescaler wait, CPU LD A,(HL): WAIT clocks are timer edges | zxula.vhd:600 | pass | test/dma/dma_test.cpp:6120 |
+| DWS-23 | bare Dma, stub hook {1,3} on reads / {5,2} on writes: strobes after the write lead, hook called at each cycle start, the burst total and the contention sum (reset per call) are exact | dma.vhd:140-155 | pass | test/dma/dma_test.cpp:6155 |
+| DWS-24 | bare Dma I/O -> I/O, port A timing 10 and port B timing 00: the hook sees kind Io and the per-side clock counts at the right offsets (dma.vhd:307-325, :359-379) | dma.vhd:307-325,359-379 | pass | test/dma/dma_test.cpp:6177 |
+| DWS-25 | 48K DMA burst started 4 T before the frame end: positions wrap into the top border, no contention, the block completes (derive_hc_vc wraps) | — | pass | test/dma/dma_test.cpp:6193 |
+| DWS-26 | contend_read site: NOP fetched from bank 5 at h4 (+6): 10 T, the timer counts 4 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6203 |
+| DWS-27 | fuse_z80_writebyte site: LD (HL),A into bank 5: 11 T, 7 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6211 |
+| DWS-28 | io_clock_stretch site: IN A,(C) on port 0x40FF: 18 T, 12 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6219 |
+| DWS-29 | contend_read_no_mreq site: INC (HL) on bank 5: 20 T, 11 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6227 |
+| DWS-30 | contend_write_no_mreq site: EX (SP),HL with SP in bank 5: 42 T, 19 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6235 |
+| DWS-31 | INT acknowledge return path: IM 1 ack with SP in bank 5, pushes contended: 19 T, 13 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6243 |
+| DWS-32 | NMI acknowledge return path: SP in bank 5, pushes contended: 19 T, 11 edges | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6252 |
+| DWS-33 | Z80Cpu::memory_contention_at() binds its own CPU: 6 on A's bank 5 at h4 while B (28 MHz) was bound | zxula.vhd:582-595 | pass | test/dma/dma_test.cpp:6268 |
+| DWS-34 | Next 3.5 MHz, DMA reads NR 0x1F, slot 160 cycles before the cvc step: bytes 0-3 before, 4-7 after (a registered reader is sampled at 48i + 11, dma.vhd:163-170) | dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6420 |
+| DWS-35 | same, slot 150 cycles before: bytes 0-2 before, 3-7 after (48i + 11, not the cycle start) | — | pass | test/dma/dma_test.cpp:6426 |
+| DWS-36 | same at 28 MHz, slot 14 cycles before: bytes 0-2 before, 3-7 after (6i + 1) | — | pass | test/dma/dma_test.cpp:6431 |
+| DWS-37 | same at 14 MHz, slot 27 cycles before: bytes 0-1 before, 2-7 after (12i + 4) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6436 |
+| DWS-38 | same at 14 MHz, slot 29 cycles before: bytes 0-2 before, 3-7 after (the register loaded on the last falling edge, not the one before) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6441 |
+| DWS-39 | 48K 3.5 MHz, DMA reads the floating bus from mc_in 0 of ULA line 0: the byte the ULA has on the bus at each read's latch edge (zxula.vhd:308-340) | zxula.vhd:308-340 | pass | test/dma/dma_test.cpp:6451 |
+| DWS-40 | same at 14 MHz one master cycle later: the combinational reader latches on the rising edge that ends the read cycle (dma_d_p_s, dma.vhd:172-181) | dma.vhd:172-181 | pass | test/dma/dma_test.cpp:6460 |
+| DWS-41 | 48K contended DMA burst (port 0x40FF) with the FUSE counter and the master clock tied: the latch edge follows every stretch of the read cycles | zxula.vhd:587-595,308-340 | pass | test/dma/dma_test.cpp:6477 |
+| DWS-42 | bare Dma, I/O read stretched {lead 2, tail 5, last 3}: in_io_read() is true only inside the read callback, latch clock 9 and 22, reload clock 5 and 18, burst 26 clocks | dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6501 |
+| DWS-43 | Next 3.5 MHz, DMA reads CTC channel 0 (timer, prescaler 16): successive bytes are 3 counts apart, the devices run to each read's own edge (ctc_chan.vhd:132-146) | ctc_chan.vhd:132-146 | pass | test/dma/dma_test.cpp:6521 |
+| DWS-44 | 48K, DMA reads NR 0x22: a pulse running before the burst ends on its own edge inside it (bit 7 1,1,1,1,1,0,0,0); a request raised before the burst starts no pulse in it (all 0) | zxnext.vhd:2017-2044 | pass | test/dma/dma_test.cpp:6551 |
+| DWS-45 | 48K, DMA reads NR 0xC8 with a ULA request raised at 5160: bit 0 flips at the first read whose edge is at least te + 2 (0,0,0,0,1,1,1,1); at 6000 it never does | im2_peripheral.vhd:154-178 | pass | test/dma/dma_test.cpp:6560 |
+| DWS-46 | 48K, a TZX pure tone (24 T pulses) played in real time, DMA reads port 0xFEFE: EAR (bit 6) of byte i+4 differs from byte i (one pulse apart at 6 T per byte) | zxnext.vhd:3450-3462 | pass | test/dma/dma_test.cpp:6591 |
+| DWS-47 | 48K, a TAP pilot 37-40 T from its next edge, DMA reads port 0xFEFE: bytes 0-5 equal, byte 7 past the edge, and the slot end advances the deck only by the rest (48 T in all) | — | pass | test/dma/dma_test.cpp:6634 |
+| DWS-48 | a real-time TAP keeps playing through a DMA slot: ticks_since_edge() grows by the slot's 48 T | — | pass | test/dma/dma_test.cpp:6806 |
+| DWS-49 | after a DMA burst a tool read of NR 0x1F samples at the clock itself (100 cycles before the cvc step), not at a stale burst clock | — | pass | test/dma/dma_test.cpp:6651 |
+| DWS-50 | a request raised during a DMA burst of NR 0xC8 reads is latched at the next instruction's tick, not in the burst (a read syncs the devices but not the fabric): the NOP runs, then the IM 1 acknowledge (im2.h:95-103, im2.cpp:390) | zxnext.vhd:2017-2044 | pass | test/dma/dma_test.cpp:6832 |
+| DWS-51 | same, a request one cycle either side of byte 3's sample edge (5155): at 5153 bit 0 flips at byte 3 (edge = te + 2), at 5154 at byte 4 (edge = te + 1) | im2_peripheral.vhd:154-178 | pass | test/dma/dma_test.cpp:6570 |
+| DWS-52 | 48K, page 10 over 0x2000, DMA reads NR 0xC8 via 0x253B from the ULA origin: the read cycle's last-clock stretch (6) moves the reload edge 6 clocks earlier; a request at S + 161 shows from byte 2, not byte 1 | zxula.vhd:587-595, dma.vhd:163-170 | pass | test/dma/dma_test.cpp:6678 |
+| DWS-53 | 48K 14 MHz, DMA reads the floating bus from mc_in 0 of ULA line 0: sampled at 12i + 5, one cycle before a change (DWS-40 samples at 12i + 6) | zxula.vhd:319-340 | pass | test/dma/dma_test.cpp:6691 |
+| DWS-54 | Next 3.5 MHz, DMA writes CTC channel 0's time constant as byte 1 / byte 2 of a block: the count at the slot's end is 3 lower for the earlier write and equals a bare Ctc written at each strobe edge + 1 (a write within 5 cycles of that edge reads the same here; DWS-56 and DWS-57 pin the edge) | dma.vhd:149-155, ctc_chan.vhd:246-254 | pass | test/dma/dma_test.cpp:6731 |
+| DWS-55 | bare Dma, I/O write stretched {lead 2, tail 5}: in_io_write() is true only inside the write callback, strobe clock 5 and 18 (after each cycle's lead), burst 26 clocks | dma.vhd:149-155 | pass | test/dma/dma_test.cpp:6771 |
+| DWS-56 | 28 MHz, DMA block to CTC0 then a CPU IN of its count at every sample phase: each equals a CTC written at S + (6j+3) + 1, and one phase sees a write one cycle earlier differently (d = 1: no half clock) | dma.vhd:149-155, ctc_chan.vhd:246-254 | pass | test/dma/dma_test.cpp:6740 |
+| DWS-57 | 3.5 MHz, same: each equals a CTC written at S + 8(6j+3) + 4 + 1, and a phase sees a write at the clock start (half a clock earlier) differently | — | pass | test/dma/dma_test.cpp:6747 |
+| ZDD-W01 | zxnDDMA loop, 48K bank 5 -> bank 2 at the ULA origin: the read's clock 1 is stopped by contention as the zxnDMA's (DWS-01: 62 T) | — | pass | test/dma/dma_test.cpp:6881 |
+| ZDD-W02 | zxnDDMA loop, bank 2 -> bank 5: the write's clock 1 is stopped (DWS-02: 67 T) | — | pass | test/dma/dma_test.cpp:6887 |
+| ZDD-W03 | zxnDDMA loop, every byte equals the transparent colour (nothing written): the same 67 T as the opaque copy, a skipped write cycle pays its stretch (DDMA-K-03) | — | pass | test/dma/dma_test.cpp:6903 |
+| ZDD-W04 | zxnDDMA loop, I/O source 0x40FF (page contended, port not): the page term stretches every clock of the read (DWS-08: 124 T) | — | pass | test/dma/dma_test.cpp:6909 |
+| ZDD-W05 | zxnDDMA loop, memory -> I/O destination 0x40FE (port contended): the write's clock 1 only (DWS-11: 67 T) | — | pass | test/dma/dma_test.cpp:6915 |
+| ZDD-W06 | zxnDDMA fill into bank 5 from a bank 5 source address: no read cycle, so no read stretch; the writes alone: 3 + 7 x 8 = 59 T (DDMA-L-02, zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/dma/dma_test.cpp:6926 |
+| ZDD-W07 | zxnDDMA physical copy 0x054000 -> 0x048000 (low 16 bits 0x4000 and 0x8000): physical mode bypasses the MMU, no contention: 8 x 6 = 48 T (DDMA-P-03, OP-24; reading (a) would give 62 T) | — | pass | test/dma/dma_test.cpp:6938 |
+| ZDD-W08 | zxnDDMA loop on +3 timing: the WAIT is sampled in the read cycle's last clock (DWS-14: 69 T) | — | pass | test/dma/dma_test.cpp:6944 |
+| ZDD-W09 | zxnDDMA loop at 7 MHz: contention only fires at 3.5 MHz (DWS-07: 48 T) | — | pass | test/dma/dma_test.cpp:6950 |
+| ZDD-W10 | zxnDDMA loop, NR 0x1F read through the DMA 160 master cycles before the cvc step: bytes 0-3 before, 4-7 after (each read sampled at its own latch edge, as DWS-34) | — | pass | test/dma/dma_test.cpp:7000 |
+| ZDD-W11 | bare zxnDDMA, I/O read stretched {lead 2, tail 5, last 3}: in_io_read() only inside the read callback, latch clock 9 and 22, reload 5 and 18, 26 clocks (DWS-42) | — | pass | test/dma/dma_test.cpp:7026 |
+| ZDD-W12 | bare zxnDDMA, I/O write stretched {lead 2, tail 5}: in_io_write() only inside the write callback, strobe clock 5 and 18 (after each cycle's lead), 26 clocks (DWS-55) | — | pass | test/dma/dma_test.cpp:7051 |
+| ZDD-W13 | bare zxnDDMA fill: the hook sees the two write cycles only (no read cycle), at clocks 0 and 3 (DDMA-L-01/L-02) | — | pass | test/dma/dma_test.cpp:7072 |
+| ZDD-W14 | bare zxnDDMA physical -> physical, 2 bytes: the hook is never asked (no MMU page, OP-24), both bytes copied (DDMA-P-03) | — | pass | test/dma/dma_test.cpp:7089 |
+| ZDD-W15 | bare zxnDDMA, both bytes transparent: nothing written, the hook is still asked for each write cycle (at clocks 3 and 9) and the burst is 12 clocks (DDMA-K-03) | — | pass | test/dma/dma_test.cpp:7115 |
+| ZDD-W16 | bare zxnDDMA, stub hook {1,3} on reads / {5,2} on writes: strobes after the write lead (clocks 12, 29, 46, 63), burst 68 clocks, contention sum 44 (DWS-23) | — | pass | test/dma/dma_test.cpp:7135 |
+| ZDD-W17 | zxnDDMA loop, continuous, prescaler 0xFF, burst at h4: READ_1 stopped 6 clocks; the timer counts 6 edges, not 12 (DWS-20: the contention sum feeds the slot) | — | pass | test/dma/dma_test.cpp:7158 |
+| ZDD-W18 | zxnDDMA loop, SRAM source at 28 MHz with the experimental core: no read wait, the T-states of the same burst at 14 MHz (GH #631; 3.02.03 would take 40 T vs 32 T) | — | pass | test/dma/dma_test.cpp:6978 |
+| ZDD-W19 | zxnDDMA physical source, continuous, prescaler 0xFF: the held-bus idle clocks have no MMU page (DDMA-P-03, OP-24), so none is stopped (DWS-18 with a physical source: 6, 1, 1, 1 T; the timer counts every clock) | — | pass | test/dma/dma_test.cpp:7177 |
+| ZDD-W20 | zxnDDMA physical flag with an I/O source at a contended page (an I/O port is never physical, OP-10), continuous, prescaler 0xFF: the idle clocks are stopped as without the flag (DWS-08 byte 1 = 12 T, then 5, 1, 7) | — | pass | test/dma/dma_test.cpp:7199 |
+| ZDD-W21 | bare zxnDDMA, I/O source timing 2 cycles, memory destination 4 cycles: the hook gets 2 clocks for the read at 0 and 4 for the write at 2 (dma.vhd:307-325, :359-379) | dma.vhd:307-325,359-379 | pass | test/dma/dma_test.cpp:7221 |
+| ZDD-W22 | bare zxnDDMA, memory source timing 4 cycles, I/O destination 2 cycles: the hook gets 4 clocks for the read at 0 and 2 for the write at 4 | — | pass | test/dma/dma_test.cpp:7240 |
+| DSPI-01 | 28 MHz, DMA 0xEB -> memory, 4 bytes, master idle: 34 clocks per byte (an 18-clock read cycle, the write held to state_last_d of the held strobe's second exchange), with the reset timing and with both codes 2 | — | pass | test/dma/dma_test.cpp:7305 |
+| DSPI-02 | same burst: the memory holds m0 = 0, then the results of exchanges 2, 4, 6; the slave saw 8 exchanges | — | pass | test/dma/dma_test.cpp:7308 |
+| DSPI-03 | 28 MHz, memory -> DMA 0xEB, 3 bytes, master idle: the slave receives A1 A1 B2 B2 C3 C3 and the burst is 3 + 18 + 34 * 2 = 89 clocks | — | pass | test/dma/dma_test.cpp:7325 |
+| DSPI-04 | 28 MHz, a CPU exchange begun at the slot's first edge, then a memory -> memory DMA byte: the read cycle waits for state_last_d (ends at edge 17) and the byte takes 20 clocks, not 6 | — | pass | test/dma/dma_test.cpp:7343 |
+| DSPI-05 | 28 MHz, DMA 0xEB read inside a running exchange: the byte is the one before the running exchange's result (0x55, not 0x66), one exchange more (3 in all), the slot is 33 clocks | — | pass | test/dma/dma_test.cpp:7361 |
+| DSPI-06 | a strobe whose first edge is state_last of the running exchange (16): a 2-clock cycle runs one exchange, ends at 17 and reads the byte before the running result (0x00); a 3-clock cycle runs two (16, 32), ends at 33 and reads the running result 0x55; one edge later (idle) two exchanges, ends at 34 | — | pass | test/dma/dma_test.cpp:7381 |
+| DSPI-07 | NR 0x83 bit 3 clear: a DMA read of 0xEB gets 0xFF, starts no exchange and takes the base 6 clocks (port_eb needs port_spi_io_en, zxnext.vhd:2621) | zxnext.vhd:2621 | pass | test/dma/dma_test.cpp:7417 |
+| DSPI-09 | 28 MHz: OUT (C),A, OUT (0xEB),A and IN A,(C) on port 0xEB leave the begin stamp 2 edges old at the slot's end (begin = the third clock of the I/O cycle: t80na.vhd:151-154, :334-352) | t80na.vhd:151-154,334-352 | pass | test/dma/dma_test.cpp:7435 |
+| DSPI-10 | 48K 3.5 MHz, OUT (C),A to port 0x40EB (contended page) at the ULA origin: the slot is stretched past 12 clocks but the stamp is 2 edges old (the clock is gated by contention, zxnext_top_issue2.vhd:1031,1109) | zxnext_top_issue2.vhd:1031,1109 | pass | test/dma/dma_test.cpp:7454 |
+| DSPI-11 | a begin by OUT (0xEB),A, then a frame of HALT of which the HALT batch absorbs repeats: the master is idle at the end (stamp saturated) and a DMA memory byte takes its base 6 clocks | — | pass | test/dma/dma_test.cpp:7480 |
+| DSPI-12 | SpiMaster save/load keeps the begin stamp (2) and the previous miso_dat: a DMA read after the restore is case B and returns 0x55; a new master is idle | — | pass | test/dma/dma_test.cpp:7502 |
+| DSPI-13 | 14 MHz: the burst of DSPI-01 is still 136 clocks and the bytes are 0, 2, 4, 6 | — | pass | test/dma/dma_test.cpp:7514 |
+| DSPI-14 | 48K 3.5 MHz, DMA 0xEB x 4: with port 0x40EB the contention stops are reported as contention (> 0) and the clocks net of them are 136, as with port 0x00EB (no contention) | — | pass | test/dma/dma_test.cpp:7757 |
+| DSPI-15 | 28 MHz, zxnDDMA loop (experimental core), DMA 0xEB -> memory, 4 bytes, master idle: 136 clocks, bytes 0, 2, 4, 6 and 8 exchanges, as DSPI-01/02 | — | pass | test/dma/dma_test.cpp:7538 |
+| DSPI-17 | a DMA write strobe at the running exchange's state_last: a cycle ending at 17 sends the byte once, one ending at 18 sends it twice (exchanges at 16 and 32) | — | pass | test/dma/dma_test.cpp:7399 |
+| DSPI-18 | 28 MHz, DMA 0xEB -> memory, reset timing (3 clocks) starting 1 edge before state_last of a CPU exchange: the strobe is held through state_last_d, 2 more exchanges (3 in all), the byte is the CPU exchange's result 1, the burst 34 clocks | dma.vhd:147,337 | pass | test/dma/dma_test.cpp:7564 |
+| DSPI-19 | 28 MHz, timing code 00 (4 clocks) starting 2 edges before state_last: the same late case, byte 1, 3 exchanges; the read ends at state_last + 17 = 19, the burst at 35 | — | pass | test/dma/dma_test.cpp:7568 |
+| DSPI-20 | 28 MHz, timing code 10 (2 clocks) starting 1 edge before state_last: ends at state_last + 1 with one exchange (2 in all), the byte is the one before the CPU exchange's result (0), the memory write waits for the new exchange: 18 clocks | — | pass | test/dma/dma_test.cpp:7571 |
+| DSPI-21 | 48K 3.5 MHz, DMA 0xEB x 4 to 0x4000 (contended): the contention is reported (> 0) and the clocks net of it are 136, as to 0x8000 (no contention) | — | pass | test/dma/dma_test.cpp:7590 |
+| DSPI-22 | DMA 0xEB -> port 0x00FE from an idle master, zxnDMA and zxnDDMA loops: the read latches in clock 17 and the write strobe is at clock 18 | — | pass | test/dma/dma_test.cpp:7620 |
+| DSPI-23 | 28 MHz, zxnDDMA loop, memory -> DMA 0xEB, 3 bytes, master idle: the slave receives A1 A1 B2 B2 C3 C3 and the burst is 89 clocks, as DSPI-03 | — | pass | test/dma/dma_test.cpp:7645 |
+| DSPI-24 | burst DMA 64 bytes -> 0xEB during a HALT: the master clock at each of the 128 exchanges is the same with the HALT batch on (which absorbed repeats) and off | — | pass | test/dma/dma_test.cpp:7686 |
+| DSPI-25 | the same burst during a raster-register poll loop: the exchange timeline is the same with the poll batch on (which absorbed passes) and off | — | pass | test/dma/dma_test.cpp:7691 |
+| DSPI-26 | 48K 3.5 MHz, DMA 0xEB x 4 to 0x4000 (contended write cycles): the master is idle (stamp 17) after the burst, not a begin in the future | — | pass | test/dma/dma_test.cpp:7712 |
+| DSPI-27 | 28 MHz, zxnDDMA fill 0x5C to 0xEB, one byte, 15 edges after a CPU exchange: the byte is sent twice (log 12 5C 5C) and the cycle takes 18 clocks | — | pass | test/dma/dma_test.cpp:7738 |
+| GH230-08 | write_io still alive when Emulator::init() would reassign it mid-burst | — | pass | test/dma/dma_test.cpp:4035 |
+| GH230-09 | executing write_io reads its own capture after the reassignment | — | pass | test/dma/dma_test.cpp:4042 |
+| GH230-10 | the burst still delivered the byte to the I/O destination | — | pass | test/dma/dma_test.cpp:4047 |
 
 ## DivMMC+SPI — `test/divmmc/divmmc_test.cpp`
 
@@ -3317,12 +3298,11 @@ Notes and rationale: [CTC-INTERRUPTS-TEST-PLAN-DESIGN.md](CTC-INTERRUPTS-TEST-PL
 | IM2C-18 | im2_control.vhd:243-247: ED 56 straight after a RETI sets IM 1 | im2_control.vhd:243-247 | pass | test/ctc/ctc_test.cpp:1273 |
 | IM2C-19 | im2_control.vhd:166, :193-198: RETI, CB 00, ED 4D: the CB path from S_0 returns to S_0 and the RETI is seen | im2_control.vhd:166,193-198 | pass | test/ctc/ctc_test.cpp:1285 |
 | IM2C-20 | im2_device.vhd:122-127, :141: a line handler EI;RETI right after the CTC's RETI frees the line device and the CTCs are acknowledged again | im2_device.vhd:122-127,141 | pass | test/ctc/ctc_test.cpp:1325 |
-| CTCI-556-01 | hw IM2, line handler `EI ; RETI`, CTC handlers `EI ; RETI`: the CTC count rises in every 10-frame window for 100 frames (the line device never sticks in S_ISR; im2_control.vhd:181-192, im2_device.vhd:122-127) | im2_control.vhd:181-192, im2_device.vhd:122-127 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3811 |
-| CTCI-556-02 | same with NR CC=03/CD=07 and a 1152-byte DMA to port 0x5B started in a loop: transfers keep completing in every window (the DMA is not held for ever by CTCs stuck in S_REQ; im2_device.vhd:151) | im2_device.vhd:151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3821 |
-| CTCI-556-03 | line handler `NOP ; EI ; RETI` (the ED is the 3rd fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3830 |
-| CTCI-556-05 | line handler is a bare RETI (ED 4D, the ED being the first fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3841 |
-| CTCI-556-04 | CTC0 request latched, then NR C5 bit 0 cleared before the acknowledge: still acknowledged exactly once, held the DMA until then, no further CTC0 interrupts (im2_peripheral.vhd:167-178, im2_device.vhd:148/:151) | im2_peripheral.vhd:167-178, im2_device.vhd:148 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3861 |
-| IM2C-HU-03 | EI; RETI handlers of CTC0 and CTC1 at every relative phase: no RETI is lost [VHDL im2_control.vhd:181-192, im2_device.vhd:123-128] | im2_control.vhd:181-192, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1093 |
+| CTCI-556-01 | hw IM2, line handler `EI ; RETI`, CTC handlers `EI ; RETI`: the CTC count rises in every 10-frame window for 100 frames (the line device never sticks in S_ISR; im2_control.vhd:181-192, im2_device.vhd:122-127) | im2_control.vhd:181-192, im2_device.vhd:122-127 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3774 |
+| CTCI-556-02 | same with NR CC=03/CD=07 and a 1152-byte DMA to port 0x5B started in a loop: transfers keep completing in every window (the DMA is not held for ever by CTCs stuck in S_REQ; im2_device.vhd:151) | im2_device.vhd:151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3784 |
+| CTCI-556-03 | line handler `NOP ; EI ; RETI` (the ED is the 3rd fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3793 |
+| CTCI-556-05 | line handler is a bare RETI (ED 4D, the ED being the first fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3804 |
+| CTCI-556-04 | CTC0 request latched, then NR C5 bit 0 cleared before the acknowledge: still acknowledged exactly once, held the DMA until then, no further CTC0 interrupts (im2_peripheral.vhd:167-178, im2_device.vhd:148/:151) | im2_peripheral.vhd:167-178, im2_device.vhd:148 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3824 |
 | IM2C-G87-01 | RETI (ED 4D) advances IM2 FSM and pulses o_reti_seen [VHDL im2_control.vhd:158-209,234] | im2_control.vhd:158-209,234 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1030 |
 | IM2C-G87-02 | RETN (ED 45) advances IM2 FSM and pulses o_retn_seen [VHDL im2_control.vhd:233-238] | im2_control.vhd:233-238 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1054 |
 | IM2D-01 | im2_device.vhd:106 S_0 → S_REQ on i_int_req=1 | im2_device.vhd:106 | pass | test/ctc/ctc_test.cpp:1344 |
@@ -3344,130 +3324,128 @@ Notes and rationale: [CTC-INTERRUPTS-TEST-PLAN-DESIGN.md](CTC-INTERRUPTS-TEST-PL
 | IM2P-05 | peripherals.vhd:86-128 IntAck resolves to higher-priority device (LINE over CTC3) | peripherals.vhd:86-128 | pass | test/ctc/ctc_test.cpp:1622 |
 | IM2P-06 | im2_device.vhd:143-144 lower-priority S_REQ waits while LINE S_ISR blocks chain | im2_device.vhd:143-144 | pass | test/ctc/ctc_test.cpp:1650 |
 | IM2P-07 | im2_device.vhd:123-128 + chain: post-RETI lower-priority proceeds | im2_device.vhd:123-128 | pass | test/ctc/ctc_test.cpp:1676 |
-| IM2P-08 | peripherals.vhd generate: 3-way chain — LINE wins first ack | peripherals.vhd | pass | test/ctc/ctc_test.cpp:1762 |
-| IM2P-HU-01 | im2_device.vhd:123-128 one RETI clears one device; the outer ISR keeps the chain | im2_device.vhd:123-128 | pass | test/ctc/ctc_test.cpp:1717 |
-| IM2P-HU-02 | im2_control.vhd:234 o_reti_seen is one clock: a second tick does not repeat it | im2_control.vhd:234 | pass | test/ctc/ctc_test.cpp:1741 |
-| IM2P-09 | peripherals.vhd:146-156 AND-reduction: any S_REQ device asserts aggregate | peripherals.vhd:146-156 | pass | test/ctc/ctc_test.cpp:1779 |
-| IM2P-10 | peripherals.vhd:134-144 vector OR-reduction selects S_ACK device | peripherals.vhd:134-144 | pass | test/ctc/ctc_test.cpp:1795 |
-| PULSE-01 | im2_peripheral.vhd:186 pulse_en → pulse_int_n drops on edge | im2_peripheral.vhd:186 | pass | test/ctc/ctc_test.cpp:1817 |
-| PULSE-02 | im2_peripheral.vhd:186 non-exception pulse suppressed in IM2 mode | im2_peripheral.vhd:186 | pass | test/ctc/ctc_test.cpp:1832 |
-| PULSE-03 | im2_peripheral.vhd:192 ULA EXCEPTION fires even in IM2 mode (CPU not in IM 2) | im2_peripheral.vhd:192 | pass | test/ctc/ctc_test.cpp:1857 |
-| PULSE-04 | zxnext.vhd:2017-2031 pulse_int_n stays low during pulse window | zxnext.vhd:2017-2031 | pass | test/ctc/ctc_test.cpp:1877 |
-| PULSE-05 | zxnext.vhd:2033 48K/+3 pulse width ~ 32 cycles (bit5 terminator) | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:1903 |
-| PULSE-06 | zxnext.vhd:2033 128K/Pentagon pulse width ~ 36 cycles (bit5 AND bit2) | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:1925 |
-| PULSE-07 | zxnext.vhd:2036-2044 pulse counter reset while pulse_int_n=1 | zxnext.vhd:2036-2044 | pass | test/ctc/ctc_test.cpp:1961 |
-| PULSE-08 | zxnext.vhd:1840 INT_n = pulse_int_n AND im2_int_n; im2_int_n high in pulse mode | zxnext.vhd:1840 | pass | test/ctc/ctc_test.cpp:1982 |
-| PULSE-G89-01 | LDIRX (ED B4) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2095-2138] | t80n_mcode.vhd:2095-2138 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1179 |
-| PULSE-G89-02 | LDDRX (ED BC) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2230-2256] | t80n_mcode.vhd:2230-2256 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1220 |
-| PULSE-G89-03 | LDPIRX (ED B7) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0; HL stays fixed [VHDL t80n_mcode.vhd:1953-1991] | t80n_mcode.vhd:1953-1991 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1261 |
-| PULSE-G89-04 | LDIRSCALE (ED B6) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2188-2226] | t80n_mcode.vhd:2188-2226 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1300 |
-| PULSE-G89-INT | LDIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2095-2138 + zxnext.vhd INT path] | t80n_mcode.vhd:2095-2138, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1390 |
-| PULSE-G89-INT-02 | LDDRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2230-2256 + zxnext.vhd INT path] | t80n_mcode.vhd:2230-2256, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1399 |
-| PULSE-G89-INT-03 | LDPIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:1953-1991 + zxnext.vhd INT path] | t80n_mcode.vhd:1953-1991, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1408 |
-| PULSE-G89-INT-04 | LDIRSCALE inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2188-2226 + zxnext.vhd INT path] | t80n_mcode.vhd:2188-2226, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1417 |
-| PULSE-G121-01 | zxnext.vhd:2033 pulse_count_end follows runtime NR 0x03 timing change | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:2033 |
-| IM2W-01 | im2_peripheral.vhd:90-101 int_req edge detect fires once per rising edge | im2_peripheral.vhd:90-101 | pass | test/ctc/ctc_test.cpp:2070 |
-| IM2W-02 | im2_peripheral.vhd:167-178 im2_int_req latched on qualified edge | im2_peripheral.vhd:167-178 | pass | test/ctc/ctc_test.cpp:2085 |
-| IM2W-03 | im2_peripheral.vhd:148,175 im2_isr_serviced clears im2_int_req latch | im2_peripheral.vhd:148,175 | pass | test/ctc/ctc_test.cpp:2109 |
-| IM2W-04 | im2_peripheral.vhd:160 int_status set on int_req edge | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2122 |
-| IM2W-05 | im2_peripheral.vhd:160 NR 0xC8/C9/CA write clears int_status register | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2177 |
-| IM2W-06 | im2_peripheral.vhd:180 o_int_status = int_status OR im2_int_req | im2_peripheral.vhd:180 | pass | test/ctc/ctc_test.cpp:2196 |
-| IM2W-07 | im2_peripheral.vhd:105 im2_reset_n composite gates state transitions | im2_peripheral.vhd:105 | pass | test/ctc/ctc_test.cpp:2232 |
-| IM2W-08 | im2_peripheral.vhd:172 int_unq latches im2_int_req without int_en | im2_peripheral.vhd:172 | pass | test/ctc/ctc_test.cpp:2248 |
-| IM2W-G119-01 | zxnext.vhd:1941 ZC/TO must reach IM2 unconditionally; int_en gates at fabric | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2302 |
+| IM2P-08 | peripherals.vhd generate: 3-way chain — LINE wins first ack | peripherals.vhd | pass | test/ctc/ctc_test.cpp:1695 |
+| IM2P-09 | peripherals.vhd:146-156 AND-reduction: any S_REQ device asserts aggregate | peripherals.vhd:146-156 | pass | test/ctc/ctc_test.cpp:1712 |
+| IM2P-10 | peripherals.vhd:134-144 vector OR-reduction selects S_ACK device | peripherals.vhd:134-144 | pass | test/ctc/ctc_test.cpp:1728 |
+| PULSE-01 | im2_peripheral.vhd:186 pulse_en → pulse_int_n drops on edge | im2_peripheral.vhd:186 | pass | test/ctc/ctc_test.cpp:1750 |
+| PULSE-02 | im2_peripheral.vhd:186 non-exception pulse suppressed in IM2 mode | im2_peripheral.vhd:186 | pass | test/ctc/ctc_test.cpp:1765 |
+| PULSE-03 | im2_peripheral.vhd:192 ULA EXCEPTION fires even in IM2 mode (CPU not in IM 2) | im2_peripheral.vhd:192 | pass | test/ctc/ctc_test.cpp:1790 |
+| PULSE-04 | zxnext.vhd:2017-2031 pulse_int_n stays low during pulse window | zxnext.vhd:2017-2031 | pass | test/ctc/ctc_test.cpp:1810 |
+| PULSE-05 | zxnext.vhd:2033 48K/+3 pulse width ~ 32 cycles (bit5 terminator) | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:1836 |
+| PULSE-06 | zxnext.vhd:2033 128K/Pentagon pulse width ~ 36 cycles (bit5 AND bit2) | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:1858 |
+| PULSE-07 | zxnext.vhd:2036-2044 pulse counter reset while pulse_int_n=1 | zxnext.vhd:2036-2044 | pass | test/ctc/ctc_test.cpp:1894 |
+| PULSE-08 | zxnext.vhd:1840 INT_n = pulse_int_n AND im2_int_n; im2_int_n high in pulse mode | zxnext.vhd:1840 | pass | test/ctc/ctc_test.cpp:1915 |
+| PULSE-G89-01 | LDIRX (ED B4) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2095-2138] | t80n_mcode.vhd:2095-2138 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1142 |
+| PULSE-G89-02 | LDDRX (ED BC) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2230-2256] | t80n_mcode.vhd:2230-2256 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1183 |
+| PULSE-G89-03 | LDPIRX (ED B7) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0; HL stays fixed [VHDL t80n_mcode.vhd:1953-1991] | t80n_mcode.vhd:1953-1991 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1224 |
+| PULSE-G89-04 | LDIRSCALE (ED B6) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2188-2226] | t80n_mcode.vhd:2188-2226 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1263 |
+| PULSE-G89-INT | LDIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2095-2138 + zxnext.vhd INT path] | t80n_mcode.vhd:2095-2138, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1353 |
+| PULSE-G89-INT-02 | LDDRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2230-2256 + zxnext.vhd INT path] | t80n_mcode.vhd:2230-2256, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1362 |
+| PULSE-G89-INT-03 | LDPIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:1953-1991 + zxnext.vhd INT path] | t80n_mcode.vhd:1953-1991, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1371 |
+| PULSE-G89-INT-04 | LDIRSCALE inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2188-2226 + zxnext.vhd INT path] | t80n_mcode.vhd:2188-2226, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1380 |
+| PULSE-G121-01 | zxnext.vhd:2033 pulse_count_end follows runtime NR 0x03 timing change | zxnext.vhd:2033 | pass | test/ctc/ctc_test.cpp:1966 |
+| IM2W-01 | im2_peripheral.vhd:90-101 int_req edge detect fires once per rising edge | im2_peripheral.vhd:90-101 | pass | test/ctc/ctc_test.cpp:2003 |
+| IM2W-02 | im2_peripheral.vhd:167-178 im2_int_req latched on qualified edge | im2_peripheral.vhd:167-178 | pass | test/ctc/ctc_test.cpp:2018 |
+| IM2W-03 | im2_peripheral.vhd:148,175 im2_isr_serviced clears im2_int_req latch | im2_peripheral.vhd:148,175 | pass | test/ctc/ctc_test.cpp:2042 |
+| IM2W-04 | im2_peripheral.vhd:160 int_status set on int_req edge | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2055 |
+| IM2W-05 | im2_peripheral.vhd:160 NR 0xC8/C9/CA write clears int_status register | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2111 |
+| IM2W-06 | im2_peripheral.vhd:180 o_int_status = int_status OR im2_int_req | im2_peripheral.vhd:180 | pass | test/ctc/ctc_test.cpp:2130 |
+| IM2W-07 | im2_peripheral.vhd:105 im2_reset_n composite gates state transitions | im2_peripheral.vhd:105 | pass | test/ctc/ctc_test.cpp:2166 |
+| IM2W-08 | im2_peripheral.vhd:172 int_unq latches im2_int_req without int_en | im2_peripheral.vhd:172 | pass | test/ctc/ctc_test.cpp:2182 |
+| IM2W-G119-01 | zxnext.vhd:1941 ZC/TO must reach IM2 unconditionally; int_en gates at fabric | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2236 |
 | ULA-INT-01 | ULA HC/VC interrupt fires at int_h/int_v → NR 0xC8 bit 0 set [zxnext.vhd:1937,1941; emulator.cpp:1988-1998; im2.cpp:264-266] | zxnext.vhd:1937,1941 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:143 |
 | ULA-INT-02 | ULA int suppressed when port_ff(6)/NR 0x22[2] set → NR 0xC8 bit 0 clear [zxnext.vhd:3619-3620, :3635, :6711; emulator.cpp:1989 gate] | zxnext.vhd:3619-3620,3635,6711 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:173 |
 | ULA-INT-03 | NR 0xC4 read bit 0 = NOT port_ff_interrupt_disable [zxnext.vhd:6239, :6711; emulator.cpp:802] | zxnext.vhd:6239,6711 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:197 |
 | ULA-INT-04 | Line interrupt fires at cvc match (int_line pulse → NR 0xC8 bit 1) [zxula_timing.vhd:577-582; zxnext.vhd:1941; emulator.cpp:2392-2402] | zxula_timing.vhd:577-582, zxnext.vhd:1941 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:253 |
 | ULA-INT-05 | NR 0x22 bit 1 drives line_interrupt_en, visible on NR 0xC4 read bit 1 [zxnext.vhd:5297, :6239; emulator.cpp:542-546, :801] | zxnext.vhd:5297,6239 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:221 |
 | ULA-INT-06 | Line interrupt value 0 still fires within frame (VHDL: wraps to c_max_vc) [zxula_timing.vhd:566-570; emulator.cpp:2392-2402] | zxula_timing.vhd:566-570 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:280 |
-| ULA-INT-07 | zxnext.vhd:1941 priority idx11 (ULA) below LINE (idx0) | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2344 |
-| ULA-INT-08 | zxnext.vhd:1941 LINE at priority idx0 (chain head) | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2364 |
-| ULA-INT-09 | zxnext.vhd:1964 EXCEPTION=1 only for ULA (IM2-mode pulse fires) | zxnext.vhd:1964 | pass | test/ctc/ctc_test.cpp:2399 |
-| NR-C0-01 | zxnext.vhd:5597/1999 NR 0xC0 stores im2_vector_base[2:0] | zxnext.vhd:5597/1999 | pass | test/ctc/ctc_test.cpp:2416 |
-| NR-C0-02 | NR 0xC0 bit 3 selects the stackless NMI acknowledge: set, the two acknowledge writes leave RAM untouched and arm the RETN substitution; clear, the interrupted PC is written to the stack and no substitution is armed (SP -= 2 either way) [zxnext.vhd:5598, :2075-2085; t80n.vhd:1765-1767] | zxnext.vhd:5598,2075-2085, t80n.vhd:1765-1767 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2664 |
-| NR-C0-03 | zxnext.vhd:5599/1975 NR 0xC0 bit 0 toggles pulse/IM2 mode | zxnext.vhd:5599/1975 | pass | test/ctc/ctc_test.cpp:2444 |
+| ULA-INT-07 | zxnext.vhd:1941 priority idx11 (ULA) below LINE (idx0) | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2278 |
+| ULA-INT-08 | zxnext.vhd:1941 LINE at priority idx0 (chain head) | zxnext.vhd:1941 | pass | test/ctc/ctc_test.cpp:2298 |
+| ULA-INT-09 | zxnext.vhd:1964 EXCEPTION=1 only for ULA (IM2-mode pulse fires) | zxnext.vhd:1964 | pass | test/ctc/ctc_test.cpp:2333 |
+| NR-C0-01 | zxnext.vhd:5597/1999 NR 0xC0 stores im2_vector_base[2:0] | zxnext.vhd:5597/1999 | pass | test/ctc/ctc_test.cpp:2350 |
+| NR-C0-02 | NR 0xC0 bit 3 selects the stackless NMI acknowledge: set, the two acknowledge writes leave RAM untouched and arm the RETN substitution; clear, the interrupted PC is written to the stack and no substitution is armed (SP -= 2 either way) [zxnext.vhd:5598, :2075-2085; t80n.vhd:1765-1767] | zxnext.vhd:5598,2075-2085, t80n.vhd:1765-1767 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2627 |
+| NR-C0-03 | zxnext.vhd:5599/1975 NR 0xC0 bit 0 toggles pulse/IM2 mode | zxnext.vhd:5599/1975 | pass | test/ctc/ctc_test.cpp:2378 |
 | NR-C0-04 | NR 0xC0 read composes VVV_0_S_MM_I (vector + stackless + im_mode + int_mode) [zxnext.vhd:6229-6230; emulator.cpp:771-778] | zxnext.vhd:6229-6230 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:836 |
-| NR-C4-01 | zxnext.vhd NR 0xC4 bit1 enables LINE interrupt fan-out | zxnext.vhd | pass | test/ctc/ctc_test.cpp:2462 |
+| NR-C4-01 | zxnext.vhd NR 0xC4 bit1 enables LINE interrupt fan-out | zxnext.vhd | pass | test/ctc/ctc_test.cpp:2396 |
 | NR-C4-02 | NR 0xC4 bit 1 write drives line_interrupt_en (read bit 1 round-trip) [zxnext.vhd:5607-5610, :6239; emulator.cpp:792] | zxnext.vhd:5607-5610,6239 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:857 |
 | NR-C4-03 | NR 0xC4 readback format E_00000_UU (expbus, 5x zero, line, ula) [zxnext.vhd:6239 / :3621-3622 / :3635 / :6711; emulator.cpp:796-804] | zxnext.vhd:6239/3621-3622/3635/6711 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:889 |
-| NR-C5-01 | zxnext.vhd:4078/1949 NR 0xC5 fans out CTC int_en bits 0..7 | zxnext.vhd:4078/1949 | pass | test/ctc/ctc_test.cpp:2482 |
-| NR-C5-02 | NR 0xC5 read returns the live per-channel ctc_int_en with bits 7:4 hardwired 0 — only nr_wr_dat(3:0) reaches the CTC on a write, and a control word's D7 moves the same bit [zxnext.vhd:6242, :4079, :4089, :4093; ctc_chan.vhd:269,276] | zxnext.vhd:4093 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2708 |
-| NR-C6-01 | zxnext.vhd NR 0xC6/1949 UART1_TX int_en enables fabric path | zxnext.vhd | pass | test/ctc/ctc_test.cpp:2501 |
+| NR-C5-01 | zxnext.vhd:4078/1949 NR 0xC5 fans out CTC int_en bits 0..7 | zxnext.vhd:4078/1949 | pass | test/ctc/ctc_test.cpp:2416 |
+| NR-C5-02 | NR 0xC5 read returns the live per-channel ctc_int_en with bits 7:4 hardwired 0 — only nr_wr_dat(3:0) reaches the CTC on a write, and a control word's D7 moves the same bit [zxnext.vhd:6242, :4079, :4089, :4093; ctc_chan.vhd:269,276] | zxnext.vhd:4093 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2671 |
+| NR-C6-01 | zxnext.vhd NR 0xC6/1949 UART1_TX int_en enables fabric path | zxnext.vhd | pass | test/ctc/ctc_test.cpp:2435 |
 | NR-C6-02 | NR 0xC6 read format 0_654_0_210 (bits 7 and 3 read as 0) [zxnext.vhd:6244-6245; emulator.cpp:828-831] | zxnext.vhd:6244-6245 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:905 |
-| NR-C8-01 | zxnext.vhd:6247 NR 0xC8 read {LINE,ULA} → bits 1:0 | zxnext.vhd:6247 | pass | test/ctc/ctc_test.cpp:2521 |
-| NR-C9-01 | zxnext.vhd:6250 NR 0xC9 read CTC7..0 packs int_status bits | zxnext.vhd:6250 | pass | test/ctc/ctc_test.cpp:2537 |
-| NR-CA-01 | zxnext.vhd:6253 NR 0xCA read packs UART int_status | zxnext.vhd:6253 | pass | test/ctc/ctc_test.cpp:2555 |
-| NR-CC-01 | zxnext.vhd:5629-5630/1957-1958 NR 0xCC DMA int enable bit routes through mask | zxnext.vhd:5629-5630/1957-1958 | pass | test/ctc/ctc_test.cpp:2572 |
-| NR-CD-01 | zxnext.vhd:5633/1957 NR 0xCD DMA int enable bit routes through mask | zxnext.vhd:5633/1957 | pass | test/ctc/ctc_test.cpp:2590 |
-| NR-CE-01 | zxnext.vhd:5636-5637/1957-1958 NR 0xCE DMA int enable bit routes through mask | zxnext.vhd:5636-5637/1957-1958 | pass | test/ctc/ctc_test.cpp:2605 |
-| NR-C2-01 | NR 0xC2 mirrors NMI return-address LSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6232] | zxnext.vhd:2050-2085 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1125 |
-| NR-C3-01 | NR 0xC3 mirrors NMI return-address MSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6236] | zxnext.vhd:6236 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1130 |
-| ISC-01 | zxnext.vhd:1955 NR 0xC8 b1 clears LINE int_status | zxnext.vhd:1955 | pass | test/ctc/ctc_test.cpp:2663 |
-| ISC-02 | zxnext.vhd:1952 NR 0xC8 b0 clears ULA int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2684 |
-| ISC-03 | zxnext.vhd:1953 NR 0xC9 bit clears CTC0 int_status | zxnext.vhd:1953 | pass | test/ctc/ctc_test.cpp:2706 |
-| ISC-04 | zxnext.vhd:1952 NR 0xCA b6 clears UART1_TX int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2727 |
-| ISC-05 | zxnext.vhd:1952 NR 0xCA b2 clears UART0_TX int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2748 |
-| ISC-06 | zxnext.vhd:1954 NR 0xCA bits 5\|4 clear UART1_RX int_status | zxnext.vhd:1954 | pass | test/ctc/ctc_test.cpp:2769 |
-| ISC-07 | zxnext.vhd:1954 NR 0xCA bits 1\|0 clear UART0_RX int_status | zxnext.vhd:1954 | pass | test/ctc/ctc_test.cpp:2790 |
-| ISC-08 | im2_peripheral.vhd:160 new int_req edge re-sets int_status during clear | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2828 |
+| NR-C8-01 | zxnext.vhd:6247 NR 0xC8 read {LINE,ULA} → bits 1:0 | zxnext.vhd:6247 | pass | test/ctc/ctc_test.cpp:2455 |
+| NR-C9-01 | zxnext.vhd:6250 NR 0xC9 read CTC7..0 packs int_status bits | zxnext.vhd:6250 | pass | test/ctc/ctc_test.cpp:2471 |
+| NR-CA-01 | zxnext.vhd:6253 NR 0xCA read packs UART int_status | zxnext.vhd:6253 | pass | test/ctc/ctc_test.cpp:2489 |
+| NR-CC-01 | zxnext.vhd:5629-5630/1957-1958 NR 0xCC DMA int enable bit routes through mask | zxnext.vhd:5629-5630/1957-1958 | pass | test/ctc/ctc_test.cpp:2506 |
+| NR-CD-01 | zxnext.vhd:5633/1957 NR 0xCD DMA int enable bit routes through mask | zxnext.vhd:5633/1957 | pass | test/ctc/ctc_test.cpp:2524 |
+| NR-CE-01 | zxnext.vhd:5636-5637/1957-1958 NR 0xCE DMA int enable bit routes through mask | zxnext.vhd:5636-5637/1957-1958 | pass | test/ctc/ctc_test.cpp:2539 |
+| NR-C2-01 | NR 0xC2 mirrors NMI return-address LSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6232] | zxnext.vhd:2050-2085 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1088 |
+| NR-C3-01 | NR 0xC3 mirrors NMI return-address MSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6236] | zxnext.vhd:6236 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1093 |
+| ISC-01 | zxnext.vhd:1955 NR 0xC8 b1 clears LINE int_status | zxnext.vhd:1955 | pass | test/ctc/ctc_test.cpp:2597 |
+| ISC-02 | zxnext.vhd:1952 NR 0xC8 b0 clears ULA int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2618 |
+| ISC-03 | zxnext.vhd:1953 NR 0xC9 bit clears CTC0 int_status | zxnext.vhd:1953 | pass | test/ctc/ctc_test.cpp:2640 |
+| ISC-04 | zxnext.vhd:1952 NR 0xCA b6 clears UART1_TX int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2661 |
+| ISC-05 | zxnext.vhd:1952 NR 0xCA b2 clears UART0_TX int_status | zxnext.vhd:1952 | pass | test/ctc/ctc_test.cpp:2682 |
+| ISC-06 | zxnext.vhd:1954 NR 0xCA bits 5\|4 clear UART1_RX int_status | zxnext.vhd:1954 | pass | test/ctc/ctc_test.cpp:2703 |
+| ISC-07 | zxnext.vhd:1954 NR 0xCA bits 1\|0 clear UART0_RX int_status | zxnext.vhd:1954 | pass | test/ctc/ctc_test.cpp:2724 |
+| ISC-08 | im2_peripheral.vhd:160 new int_req edge re-sets int_status during clear | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:2762 |
 | ISC-09 | NR 0x20 read = LINE_ULA_00_CTC3..CTC0 mixed status [zxnext.vhd:5988-5989; emulator.cpp:917-926] | zxnext.vhd:5988-5989 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:945 |
 | ISC-10 | NR 0x22 read bit 7 = NOT pulse_int_n (reset: 0x00) [zxnext.vhd:5991-5992 — NR 0x22 read_handler missing in jnext; reset-state invariant only] | zxnext.vhd:5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:975 |
-| DMA-01 | peripherals.vhd:174-184 im2_dma_int OR-reduction across devices | peripherals.vhd:174-184 | pass | test/ctc/ctc_test.cpp:2855 |
-| DMA-02 | zxnext.vhd:2001-2010 im2_dma_delay latches on im2_dma_int | zxnext.vhd:2001-2010 | pass | test/ctc/ctc_test.cpp:2870 |
-| DMA-03b | same through ED 45: the latch is released by the end of the RETN (im2_control.vhd:186-192, :238) | im2_control.vhd:186-192,238 | pass | test/ctc/ctc_test.cpp:2910 |
-| DMA-03 | zxnext.vhd:2007 im2_dma_delay self-holds while the decoder is in S_ED_T4 (source already gone) and is released by the end of the RETI | zxnext.vhd:2007 | pass | test/ctc/ctc_test.cpp:2903 |
-| DMA-04 | zxnext.vhd:2007 NMI-activated DMA delay (nmi_activated AND nr_cc_dma_int_en_0_7) | zxnext.vhd:2007 | pass | test/ctc/ctc_test.cpp:2944 |
-| DMA-05 | zxnext.vhd:2004-2005 reset clears im2_dma_delay latch | zxnext.vhd:2004-2005 | pass | test/ctc/ctc_test.cpp:2964 |
-| DMA-06 | zxnext.vhd:1957-1958 per-device dma_int_en fan-out via mask | zxnext.vhd:1957-1958 | pass | test/ctc/ctc_test.cpp:2986 |
-| UNQ-01 | zxnext.vhd:1946-1947 NR 0x20 b7 unqualified LINE int (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:3004 |
-| UNQ-02 | zxnext.vhd:1946-1947 NR 0x20 b0 unqualified CTC0 (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:3020 |
-| UNQ-03 | zxnext.vhd:1946-1947 NR 0x20 b6 unqualified ULA (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:3036 |
-| UNQ-04 | im2_peripheral.vhd:172 int_unq bypasses i_int_en | im2_peripheral.vhd:172 | pass | test/ctc/ctc_test.cpp:3066 |
-| UNQ-05 | im2_peripheral.vhd:160 int_unq feeds int_status register | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:3081 |
-| CTC-JOY-01 | in NR 0x0B iomode "01" each CTC channel-3 ZC/TO toggles joy_iomode_pin7, and a channel-0 ZC/TO does not [zxnext.vhd:3518-3524, :4088] | zxnext.vhd:3522 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2752 |
-| CTC-JOY-02 | the pin-7 toggle is conditioned on (nr_0b_joy_iomode_0='1' OR joy_iomode_pin7='0'): with NR 0x0B bit 0 clear a ZC/TO moves pin7 only from '0' to '1' and never back [zxnext.vhd:3519-3524] | zxnext.vhd:3519-3520 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2793 |
-| SSTEP-01 | Pulse-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840; im2_peripheral.vhd:186-194] | zxnext.vhd:1840, im2_peripheral.vhd:186-194 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1490 |
-| SSTEP-02 | IM2-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840, :1999 ack vector composition] | zxnext.vhd:1840,1999 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1536 |
-| SSTEP-03 | Trace log records one entry per debugger single-step (parity with run_frame's per-instruction record) | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1564 |
-| SSTEP-04 | MD6 FSM latches raw inputs during debugger single-step [md6_joystick_connector_x2.vhd:103-114, :151-152] | md6_joystick_connector_x2.vhd:103-114,151-152 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1595 |
-| SSTEP-05 | ULA frame INT is scheduled and delivered during debugger single-step [zxula_timing.vhd:551; zxnext.vhd:1840] | zxula_timing.vhd:551, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1667 |
-| SSTEP-06 | A debugger Step at a HALT leaves the halt into the ISR [t80n.vhd:496, :502-503, :1727] | t80n.vhd:496,502-503,1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1701 |
-| SSTEP-07 | Frames keep turning over while stepping — a second HALT is also left [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1751 |
-| SSTEP-08 | A Step at a DI'd HALT is bounded and reports no progress [t80n.vhd:1727 — Halt_FF clears only on IntCycle/NMICycle] | t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1788 |
-| SSTEP-09 | A Step consumes the data-breakpoint latch, so a watchpoint firing inside a halt cannot freeze every later Step [t80n.vhd:502-503 — the halted core re-fetches every slot] | t80n.vhd:502-503 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1846 |
-| SSTEP-10 | A halt-run crossing a frame boundary takes the frame's rewind snapshot and leaves the machine rewindable [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1911 |
-| CIM2-QUIESCE-01 | pulse mode: quiescent ticks are serialized no-ops; pulse after stretch keeps exact 36-cycle width [zxnext.vhd:2033-2044] and edge detect is not masked by a stale int_req_d [im2_peripheral.vhd:98-101] | zxnext.vhd:2033-2044, im2_peripheral.vhd:98-101,154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2002 |
-| CIM2-QUIESCE-02 | im2 mode: S_REQ/S_ISR stable across quiescent stretches (serialized no-ops); ACK vector [zxnext.vhd:1999] and RETI clear via tick [im2_device.vhd:123-128] still exact after skipped stretches | zxnext.vhd:1999, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2073 |
-| CTC-C1-ACC-01 | timer /16 TC=3: single tick(150) span fires exactly the 3 ZC/TO at 49/97/145 [ctc_chan.vhd:214-226,143-146,:162-170]; prescaler phase survives the closed-form jump (4th ZC/TO exactly at 193) | ctc_chan.vhd:143-146 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2131 |
-| CTC-C1-ACC-02 | ch0 timer /16 TC=3 chained into ch1 counter TC=2 [zxnext.vhd:4084]: one tick(200) equals 200 tick(1) calls — sequence 0,0,1,0,0,1 and identical counters | zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2183 |
-| CTC-C1-ACC-03 | timer ch1 armed by D3=1 started by ch0's ZC/TO at 17 through clk_trg_d, fires at 35 [ctc_chan.vhd:115-127,219-226,134-139; zxnext.vhd:4084]; tick(35) == 35x tick(1) | ctc_chan.vhd:115-127,219-226,134-139, zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2230 |
-| CTC-CW-INTEN-01 | CTC control word D7=1 enables that channel's IM2 interrupt even when NR 0xC5 left it masked [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2493 |
-| CTC-CW-INTEN-02 | CTC control word D7=0 disables that channel's IM2 interrupt even when NR 0xC5 had enabled it [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2526 |
-| CTC-CW-INTEN-03 | a control word enables exactly its own channel, leaves the others' enables intact, and never enables CTC4..7 [ctc_chan.vhd:269,276 + zxnext.vhd:4067,4093] | zxnext.vhd:4067 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2572 |
-| INT-GH265-01 | 48K pulse-mode INT taken at the first boundary whose last T-state starts on a CPU edge that samples the pulse low (zxula_timing.vhd:548-557; im2_peripheral.vhd:90-101,184-194; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:548-557, im2_peripheral.vhd:90-101,184-194, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2960 |
-| INT-GH265-02 | 128K pulse-mode INT taken at the first boundary >= 294 T (zxula_timing.vhd:187,199,548-557; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:187,199,548-557, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2982 |
-| INT-GH265-03 | hardware-IM2 INT: S_REQ on the first CPU edge after im2_int_req with M1_n high, INT_s one edge later (im2_peripheral.vhd:167-178; im2_device.vhd:91-107,150; t80n.vhd:1729-1731,1761,1788) | im2_peripheral.vhd:167-178, im2_device.vhd:91-107,150, t80n.vhd:1729-1731,1761,1788 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3006 |
-| INT-GH265-04 | 48K pulse: 32 CPU edges sample it low, the last at E_1 + 31*8; the boundary after that edge is the last taken (zxnext.vhd:2033-2044; t80n.vhd:1664,1742-1772) | zxnext.vhd:2033-2044, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3025 |
-| INT-GH265-05 | 128K pulse: 36 CPU edges, last boundary E_1 + 36*8 (zxnext.vhd:2033 pulse_count(5) and pulse_count(2)) | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3041 |
-| INT-GH265-06 | a pulse straddling the frame edge is still taken after it (zxnext.vhd:2017-2044 has no frame term) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3081 |
-| INT-GH265-10 | a pulse straddling the frame edge survives a snapshot taken there (zxnext.vhd:2017-2044) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3126 |
-| INT-GH265-11 | a pulse pending across a CPU-speed change lasts its remaining CPU edges at the new speed (zxnext.vhd:2035-2044) | zxnext.vhd:2035-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3174 |
-| INT-GH265-12 | EI grace survives a snapshot taken straight after the EI (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3227 |
-| INT-GH265-07 | EI grace across the frame edge (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3270 |
-| INT-GH265-08 | IM2 hardware mode, CPU in IM 1: the ULA's exception pulse is taken (im2_peripheral.vhd:192; zxnext.vhd:1840) | im2_peripheral.vhd:192, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3295 |
-| INT-GH265-09 | NR 0x20 unqualified request taken at the boundary after the OUT that writes it (zxnext.vhd:1946-1947,4747-4777; t80n.vhd:1664,1742-1772) | zxnext.vhd:1946-1947,4747-4777, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3323 |
-| ISC-GH265-01 | NR 0xC8 read by IN A,(C) sees a status set before the port_253b_dat load 83 cycles in, not one set on it (zxnext.vhd:5871-5882,6247-6248; im2_peripheral.vhd:154-162) | zxnext.vhd:5871-5882,6247-6248, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3363 |
-| ISC-GH265-02 | polling NR 0xC8 for the frame interrupt: an IN starting at 49 T sees it, one at 48 T does not (zxula_timing.vhd:548-557; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882,6247-6248) | zxula_timing.vhd:548-557, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882,6247-6248 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3405 |
-| ISC-GH265-03 | NR 0x22 bit 7 sees pulse_int_n fall on the CLK_28 falling edge after the request (zxnext.vhd:2017-2031,5991-5992) | zxnext.vhd:2017-2031,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3432 |
-| ISC-GH265-04 | NR 0x22 bit 7 clears on the load edge after the 32nd CPU edge of the pulse (zxnext.vhd:2033-2044,5991-5992) | zxnext.vhd:2033-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3460 |
-| ISC-GH265-05 | NR 0xC8 clear commits on its edge: a request set before it is cleared, one set on it survives (im2_peripheral.vhd:160; zxnext.vhd:1952-1955,4747-4777) | im2_peripheral.vhd:160, zxnext.vhd:1952-1955,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3491 |
-| ISC-GH265-06 | NR 0xC5 enable commits on its edge: a ZC/TO before it is not latched, one on it is (im2_peripheral.vhd:167-178; zxnext.vhd:1949,4747-4777) | im2_peripheral.vhd:167-178, zxnext.vhd:1949,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3527 |
-| ISC-GH265-07 | NR 0xC8 bit 1 sees the line interrupt from its registered int_line, one pixel after the hc_ula = 255 compare (zxula_timing.vhd:423-436,455-472,566-583; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882) | zxula_timing.vhd:423-436,455-472,566-583, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3555 |
-| ISC-GH265-08 | a request reaching the pulse fabric before pulse_int_n has returned to '1' is lost; one after it starts a new pulse (zxnext.vhd:2017-2044,5991-5992) | zxnext.vhd:2017-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3588 |
-| CTC-RD-GH265-01 | CTC programmed and read by OUT/IN: written on its commit edge, read at the port_ctc_dat reload (zxnext.vhd:4095-4100; ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150,214-222) | zxnext.vhd:4095-4100, ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150,214-222 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3631 |
-| CTC-RD-GH265-02 | IN of a CTC port latches t_count as of the edge before the port_ctc_dat reload 83 cycles in (zxnext.vhd:4095-4100) | zxnext.vhd:4095-4100 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3662 |
-| CTC-WR-GH265-01 | a CTC constant written by OUT is taken on its commit edge: its first count 17 edges on, its ZC/TO 16 per count after (ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150; im2_peripheral.vhd:154-162) | ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3700 |
+| DMA-01 | peripherals.vhd:174-184 im2_dma_int OR-reduction across devices | peripherals.vhd:174-184 | pass | test/ctc/ctc_test.cpp:2789 |
+| DMA-02 | zxnext.vhd:2001-2010 im2_dma_delay latches on im2_dma_int | zxnext.vhd:2001-2010 | pass | test/ctc/ctc_test.cpp:2804 |
+| DMA-03b | same through ED 45: the latch is released by the end of the RETN (im2_control.vhd:186-192, :238) | im2_control.vhd:186-192,238 | pass | test/ctc/ctc_test.cpp:2844 |
+| DMA-03 | zxnext.vhd:2007 im2_dma_delay self-holds while the decoder is in S_ED_T4 (source already gone) and is released by the end of the RETI | zxnext.vhd:2007 | pass | test/ctc/ctc_test.cpp:2837 |
+| DMA-04 | zxnext.vhd:2007 NMI-activated DMA delay (nmi_activated AND nr_cc_dma_int_en_0_7) | zxnext.vhd:2007 | pass | test/ctc/ctc_test.cpp:2878 |
+| DMA-05 | zxnext.vhd:2004-2005 reset clears im2_dma_delay latch | zxnext.vhd:2004-2005 | pass | test/ctc/ctc_test.cpp:2898 |
+| DMA-06 | zxnext.vhd:1957-1958 per-device dma_int_en fan-out via mask | zxnext.vhd:1957-1958 | pass | test/ctc/ctc_test.cpp:2920 |
+| UNQ-01 | zxnext.vhd:1946-1947 NR 0x20 b7 unqualified LINE int (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:2938 |
+| UNQ-02 | zxnext.vhd:1946-1947 NR 0x20 b0 unqualified CTC0 (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:2954 |
+| UNQ-03 | zxnext.vhd:1946-1947 NR 0x20 b6 unqualified ULA (bypasses int_en) | zxnext.vhd:1946-1947 | pass | test/ctc/ctc_test.cpp:2970 |
+| UNQ-04 | im2_peripheral.vhd:172 int_unq bypasses i_int_en | im2_peripheral.vhd:172 | pass | test/ctc/ctc_test.cpp:3000 |
+| UNQ-05 | im2_peripheral.vhd:160 int_unq feeds int_status register | im2_peripheral.vhd:160 | pass | test/ctc/ctc_test.cpp:3015 |
+| CTC-JOY-01 | in NR 0x0B iomode "01" each CTC channel-3 ZC/TO toggles joy_iomode_pin7, and a channel-0 ZC/TO does not [zxnext.vhd:3518-3524, :4088] | zxnext.vhd:3522 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2715 |
+| CTC-JOY-02 | the pin-7 toggle is conditioned on (nr_0b_joy_iomode_0='1' OR joy_iomode_pin7='0'): with NR 0x0B bit 0 clear a ZC/TO moves pin7 only from '0' to '1' and never back [zxnext.vhd:3519-3524] | zxnext.vhd:3519-3520 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2756 |
+| SSTEP-01 | Pulse-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840; im2_peripheral.vhd:186-194] | zxnext.vhd:1840, im2_peripheral.vhd:186-194 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1453 |
+| SSTEP-02 | IM2-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840, :1999 ack vector composition] | zxnext.vhd:1840,1999 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1499 |
+| SSTEP-03 | Trace log records one entry per debugger single-step (parity with run_frame's per-instruction record) | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1527 |
+| SSTEP-04 | MD6 FSM latches raw inputs during debugger single-step [md6_joystick_connector_x2.vhd:103-114, :151-152] | md6_joystick_connector_x2.vhd:103-114,151-152 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1558 |
+| SSTEP-05 | ULA frame INT is scheduled and delivered during debugger single-step [zxula_timing.vhd:551; zxnext.vhd:1840] | zxula_timing.vhd:551, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1630 |
+| SSTEP-06 | A debugger Step at a HALT leaves the halt into the ISR [t80n.vhd:496, :502-503, :1727] | t80n.vhd:496,502-503,1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1664 |
+| SSTEP-07 | Frames keep turning over while stepping — a second HALT is also left [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1714 |
+| SSTEP-08 | A Step at a DI'd HALT is bounded and reports no progress [t80n.vhd:1727 — Halt_FF clears only on IntCycle/NMICycle] | t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1751 |
+| SSTEP-09 | A Step consumes the data-breakpoint latch, so a watchpoint firing inside a halt cannot freeze every later Step [t80n.vhd:502-503 — the halted core re-fetches every slot] | t80n.vhd:502-503 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1809 |
+| SSTEP-10 | A halt-run crossing a frame boundary takes the frame's rewind snapshot and leaves the machine rewindable [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1874 |
+| CIM2-QUIESCE-01 | pulse mode: quiescent ticks are serialized no-ops; pulse after stretch keeps exact 36-cycle width [zxnext.vhd:2033-2044] and edge detect is not masked by a stale int_req_d [im2_peripheral.vhd:98-101] | zxnext.vhd:2033-2044, im2_peripheral.vhd:98-101,154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1965 |
+| CIM2-QUIESCE-02 | im2 mode: S_REQ/S_ISR stable across quiescent stretches (serialized no-ops); ACK vector [zxnext.vhd:1999] and RETI clear via tick [im2_device.vhd:123-128] still exact after skipped stretches | zxnext.vhd:1999, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2036 |
+| CTC-C1-ACC-01 | timer /16 TC=3: single tick(150) span fires exactly the 3 ZC/TO at 49/97/145 [ctc_chan.vhd:214-226,143-146,:162-170]; prescaler phase survives the closed-form jump (4th ZC/TO exactly at 193) | ctc_chan.vhd:143-146 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2094 |
+| CTC-C1-ACC-02 | ch0 timer /16 TC=3 chained into ch1 counter TC=2 [zxnext.vhd:4084]: one tick(200) equals 200 tick(1) calls — sequence 0,0,1,0,0,1 and identical counters | zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2146 |
+| CTC-C1-ACC-03 | timer ch1 armed by D3=1 started by ch0's ZC/TO at 17 through clk_trg_d, fires at 35 [ctc_chan.vhd:115-127,219-226,134-139; zxnext.vhd:4084]; tick(35) == 35x tick(1) | ctc_chan.vhd:115-127,219-226,134-139, zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2193 |
+| CTC-CW-INTEN-01 | CTC control word D7=1 enables that channel's IM2 interrupt even when NR 0xC5 left it masked [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2456 |
+| CTC-CW-INTEN-02 | CTC control word D7=0 disables that channel's IM2 interrupt even when NR 0xC5 had enabled it [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2489 |
+| CTC-CW-INTEN-03 | a control word enables exactly its own channel, leaves the others' enables intact, and never enables CTC4..7 [ctc_chan.vhd:269,276 + zxnext.vhd:4067,4093] | zxnext.vhd:4067 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2535 |
+| INT-GH265-01 | 48K pulse-mode INT taken at the first boundary whose last T-state starts on a CPU edge that samples the pulse low (zxula_timing.vhd:548-557; im2_peripheral.vhd:90-101,184-194; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:548-557, im2_peripheral.vhd:90-101,184-194, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2923 |
+| INT-GH265-02 | 128K pulse-mode INT taken at the first boundary >= 294 T (zxula_timing.vhd:187,199,548-557; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:187,199,548-557, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2945 |
+| INT-GH265-03 | hardware-IM2 INT: S_REQ on the first CPU edge after im2_int_req with M1_n high, INT_s one edge later (im2_peripheral.vhd:167-178; im2_device.vhd:91-107,150; t80n.vhd:1729-1731,1761,1788) | im2_peripheral.vhd:167-178, im2_device.vhd:91-107,150, t80n.vhd:1729-1731,1761,1788 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2969 |
+| INT-GH265-04 | 48K pulse: 32 CPU edges sample it low, the last at E_1 + 31*8; the boundary after that edge is the last taken (zxnext.vhd:2033-2044; t80n.vhd:1664,1742-1772) | zxnext.vhd:2033-2044, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2988 |
+| INT-GH265-05 | 128K pulse: 36 CPU edges, last boundary E_1 + 36*8 (zxnext.vhd:2033 pulse_count(5) and pulse_count(2)) | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3004 |
+| INT-GH265-06 | a pulse straddling the frame edge is still taken after it (zxnext.vhd:2017-2044 has no frame term) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3044 |
+| INT-GH265-10 | a pulse straddling the frame edge survives a snapshot taken there (zxnext.vhd:2017-2044) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3089 |
+| INT-GH265-11 | a pulse pending across a CPU-speed change lasts its remaining CPU edges at the new speed (zxnext.vhd:2035-2044) | zxnext.vhd:2035-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3137 |
+| INT-GH265-12 | EI grace survives a snapshot taken straight after the EI (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3190 |
+| INT-GH265-07 | EI grace across the frame edge (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3233 |
+| INT-GH265-08 | IM2 hardware mode, CPU in IM 1: the ULA's exception pulse is taken (im2_peripheral.vhd:192; zxnext.vhd:1840) | im2_peripheral.vhd:192, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3258 |
+| INT-GH265-09 | NR 0x20 unqualified request taken at the boundary after the OUT that writes it (zxnext.vhd:1946-1947,4747-4777; t80n.vhd:1664,1742-1772) | zxnext.vhd:1946-1947,4747-4777, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3286 |
+| ISC-GH265-01 | NR 0xC8 read by IN A,(C) sees a status set before the port_253b_dat load 83 cycles in, not one set on it (zxnext.vhd:5871-5882,6247-6248; im2_peripheral.vhd:154-162) | zxnext.vhd:5871-5882,6247-6248, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3326 |
+| ISC-GH265-02 | polling NR 0xC8 for the frame interrupt: an IN starting at 49 T sees it, one at 48 T does not (zxula_timing.vhd:548-557; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882,6247-6248) | zxula_timing.vhd:548-557, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882,6247-6248 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3368 |
+| ISC-GH265-03 | NR 0x22 bit 7 sees pulse_int_n fall on the CLK_28 falling edge after the request (zxnext.vhd:2017-2031,5991-5992) | zxnext.vhd:2017-2031,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3395 |
+| ISC-GH265-04 | NR 0x22 bit 7 clears on the load edge after the 32nd CPU edge of the pulse (zxnext.vhd:2033-2044,5991-5992) | zxnext.vhd:2033-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3423 |
+| ISC-GH265-05 | NR 0xC8 clear commits on its edge: a request set before it is cleared, one set on it survives (im2_peripheral.vhd:160; zxnext.vhd:1952-1955,4747-4777) | im2_peripheral.vhd:160, zxnext.vhd:1952-1955,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3454 |
+| ISC-GH265-06 | NR 0xC5 enable commits on its edge: a ZC/TO before it is not latched, one on it is (im2_peripheral.vhd:167-178; zxnext.vhd:1949,4747-4777) | im2_peripheral.vhd:167-178, zxnext.vhd:1949,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3490 |
+| ISC-GH265-07 | NR 0xC8 bit 1 sees the line interrupt from its registered int_line, one pixel after the hc_ula = 255 compare (zxula_timing.vhd:423-436,455-472,566-583; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882) | zxula_timing.vhd:423-436,455-472,566-583, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3518 |
+| ISC-GH265-08 | a request reaching the pulse fabric before pulse_int_n has returned to '1' is lost; one after it starts a new pulse (zxnext.vhd:2017-2044,5991-5992) | zxnext.vhd:2017-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3551 |
+| CTC-RD-GH265-01 | CTC programmed and read by OUT/IN: written on its commit edge, read at the port_ctc_dat reload (zxnext.vhd:4095-4100; ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150,214-222) | zxnext.vhd:4095-4100, ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150,214-222 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3594 |
+| CTC-RD-GH265-02 | IN of a CTC port latches t_count as of the edge before the port_ctc_dat reload 83 cycles in (zxnext.vhd:4095-4100) | zxnext.vhd:4095-4100 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3625 |
+| CTC-WR-GH265-01 | a CTC constant written by OUT is taken on its commit edge: its first count 17 edges on, its ZC/TO 16 per count after (ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150; im2_peripheral.vhd:154-162) | ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3663 |
 | CTC-CH-GH265-01 | ctc_chan.vhd:115-127,173-182 rising-edge trigger counts one edge after the ZC/TO | ctc_chan.vhd:115-127,173-182 | pass | test/ctc/ctc_test.cpp:784 |
 | CTC-CH-GH265-02 | ctc_chan.vhd:115-127,173-182 a ZC/TO in flight reaches the next channel after its source stops | ctc_chan.vhd:115-127,173-182 | pass | test/ctc/ctc_test.cpp:808 |
 
@@ -4116,26 +4094,26 @@ Notes and rationale: [INPUT-TEST-PLAN-DESIGN.md](INPUT-TEST-PLAN-DESIGN.md).
 | MD6-11g | phase 0111 latches right bits 5:0 (md6_joystick_connector_x2.vhd:154-155) | md6_joystick_connector_x2.vhd:154-155 | pass | test/input/input_test.cpp:1851 |
 | MD6-11h | phase 1011 + 6-btn: latch right bits 11:8 (md6_joystick_connector_x2.vhd:168-171) | md6_joystick_connector_x2.vhd:168-171 | pass | test/input/input_test.cpp:1866 |
 | MD6-11i | phase 1010 without 6-btn: bits 11:8 NOT latched (md6_joystick_connector_x2.vhd:163-166 — six-button gate) | md6_joystick_connector_x2.vhd:163-166 | pass | test/input/input_test.cpp:1882 |
-| NRB2-01 | L.MODE → NR 0xB2 bit 0 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5600 |
-| NRB2-02 | L.Y → NR 0xB2 bit 1 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5601 |
-| NRB2-03 | L.Z → NR 0xB2 bit 2 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5602 |
-| NRB2-04 | L.X → NR 0xB2 bit 3 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5603 |
-| NRB2-05 | R.MODE → NR 0xB2 bit 4 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5618 |
-| NRB2-06 | R.Y → NR 0xB2 bit 5 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5619 |
-| NRB2-07 | R.Z → NR 0xB2 bit 6 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5620 |
-| NRB2-08 | R.X → NR 0xB2 bit 7 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5621 |
-| NRB2-09 | both pads, all extras → 0xFF (zxnext.vhd:6215) | zxnext.vhd:6215 | pass | test/input/input_test.cpp:5640 |
-| NRB2-10 | no buttons / no pad → 0x00 | — | pass | test/input/input_test.cpp:5649 |
-| NRB2-11 | bits 7:0 of the vector do not leak into NR 0xB2 (mux reads only 11:8, zxnext.vhd:6215) | zxnext.vhd:6215 | pass | test/input/input_test.cpp:5660 |
-| NRB2-12 | Kempston mode does not gate NR 0xB2 (no NR 0x05 term at zxnext.vhd:6214-6215) | zxnext.vhd:6214-6215 | pass | test/input/input_test.cpp:5674 |
-| NRB2-13 | MD6 extras reach no port lane (zxnext.vhd:3470-3494) | zxnext.vhd:3470-3494 | pass | test/input/input_test.cpp:5688 |
-| NRB2-14 | guest read of NR 0xB2 returns the live pad extras | — | pass | test/input/input_test.cpp:5708 |
-| NRB2-15 | host raw pad buttons 5 / 7 reach NR 0xB2 as L.X / R.Z | — | pass | test/input/input_test.cpp:5723 |
-| NRB2-16 | controller shoulders → L.X / L.Z; face button does not | — | pass | test/input/input_test.cpp:5762 |
-| NRB2-17 | host raw pad button 6 reaches NR 0xB2 as L.Y | — | pass | test/input/input_test.cpp:5735 |
-| NRB2-18 | raw indices 5/6/7 map onto distinct X/Y/Z bits | — | pass | test/input/input_test.cpp:5748 |
-| NRB2-19 | LEFTSHOULDER alone → L.X (bit 3) | — | pass | test/input/input_test.cpp:5775 |
-| NRB2-20 | RIGHTSHOULDER alone → L.Z (bit 2) | — | pass | test/input/input_test.cpp:5783 |
+| NRB2-01 | L.MODE → NR 0xB2 bit 0 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5510 |
+| NRB2-02 | L.Y → NR 0xB2 bit 1 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5511 |
+| NRB2-03 | L.Z → NR 0xB2 bit 2 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5512 |
+| NRB2-04 | L.X → NR 0xB2 bit 3 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5513 |
+| NRB2-05 | R.MODE → NR 0xB2 bit 4 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5528 |
+| NRB2-06 | R.Y → NR 0xB2 bit 5 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5529 |
+| NRB2-07 | R.Z → NR 0xB2 bit 6 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5530 |
+| NRB2-08 | R.X → NR 0xB2 bit 7 (zxnext.vhd:6215) | zxnext.vhd:6215, md6_joystick_connector_x2.vhd:48-49 | pass | test/input/input_test.cpp:5531 |
+| NRB2-09 | both pads, all extras → 0xFF (zxnext.vhd:6215) | zxnext.vhd:6215 | pass | test/input/input_test.cpp:5550 |
+| NRB2-10 | no buttons / no pad → 0x00 | — | pass | test/input/input_test.cpp:5559 |
+| NRB2-11 | bits 7:0 of the vector do not leak into NR 0xB2 (mux reads only 11:8, zxnext.vhd:6215) | zxnext.vhd:6215 | pass | test/input/input_test.cpp:5570 |
+| NRB2-12 | Kempston mode does not gate NR 0xB2 (no NR 0x05 term at zxnext.vhd:6214-6215) | zxnext.vhd:6214-6215 | pass | test/input/input_test.cpp:5584 |
+| NRB2-13 | MD6 extras reach no port lane (zxnext.vhd:3470-3494) | zxnext.vhd:3470-3494 | pass | test/input/input_test.cpp:5598 |
+| NRB2-14 | guest read of NR 0xB2 returns the live pad extras | — | pass | test/input/input_test.cpp:5618 |
+| NRB2-15 | host raw pad buttons 5 / 7 reach NR 0xB2 as L.X / R.Z | — | pass | test/input/input_test.cpp:5633 |
+| NRB2-16 | controller shoulders → L.X / L.Z; face button does not | — | pass | test/input/input_test.cpp:5672 |
+| NRB2-17 | host raw pad button 6 reaches NR 0xB2 as L.Y | — | pass | test/input/input_test.cpp:5645 |
+| NRB2-18 | raw indices 5/6/7 map onto distinct X/Y/Z bits | — | pass | test/input/input_test.cpp:5658 |
+| NRB2-19 | LEFTSHOULDER alone → L.X (bit 3) | — | pass | test/input/input_test.cpp:5685 |
+| NRB2-20 | RIGHTSHOULDER alone → L.Z (bit 2) | — | pass | test/input/input_test.cpp:5693 |
 | SINC1-01 | S1 LEFT → row 4 bit 4 (key 6) low | — | pass | test/input/input_test.cpp:1940 |
 | SINC1-02 | S1 RIGHT → row 4 bit 3 (key 7) low | — | pass | test/input/input_test.cpp:1945 |
 | SINC1-03 | S1 DOWN → row 4 bit 2 (key 8) low | — | pass | test/input/input_test.cpp:1950 |
@@ -4177,28 +4155,24 @@ Notes and rationale: [INPUT-TEST-PLAN-DESIGN.md](INPUT-TEST-PLAN-DESIGN.md).
 | MOUSE-09 | NR 0x0A bit 3 (button reverse) does not touch the 0xFADF composition — reversal is host-adapter side (zxnext.vhd:3560 has no reverse term; :5197 -> :1599 o_MOUSE_CONTROL is the only consumer) | zxnext.vhd:3560 | pass | test/input/input_test.cpp:2630 |
 | MOUSE-10 | 0xFADF bits 7:4 track i_MOUSE_WHEEL as a pure 4-bit unsigned field: 0xF -> 0x0 wraps with no carry into the button nibble and a >4-bit value truncates (zxnext.vhd:104, :3560) | zxnext.vhd:104,3560 | pass | test/input/input_test.cpp:2658 |
 | MOUSE-11 | nr_0a_mouse_dpi = "00" vs "11" gives identical 0xFBDF / 0xFFDF bytes for the same motion — DPI scaling is applied by the host adapter before i_MOUSE_X/Y (zxnext.vhd:3546, :3553; :1128 default, :5198 write, :1599 the only consumer) | zxnext.vhd:3546,3553 | pass | test/input/input_test.cpp:2690 |
-| MOUSE-HU-01 | NR 0x0A bit 3 swaps left and right at the host adapter, the middle button stays (ps2_mouse.v mbutton; hungarian-ui) | — | pass | test/input/input_test.cpp:3084 |
-| MOUSE-HU-02 | a button held while NR 0x0A bit 3 changes is released cleanly (no button latched; hungarian-ui) | — | pass | test/input/input_test.cpp:3100 |
-| MOUSE-HU-03 | NR 0x0A bits 1:0 scale host motion at the adapter: 00 = x2, 01 = x1, 10 = /2, 11 = /4 (ps2_mouse.v xydelta; hungarian-ui) | — | pass | test/input/input_test.cpp:3118 |
-| MOUSE-HU-04 | slow motion keeps its remainder: 8 steps of +1 at /4 move 2, 8 of -1 bring it back to 0 (no drift), reset() drops a remainder; at 01 every single step passes unchanged (hungarian-ui) | — | pass | test/input/input_test.cpp:3141 |
 | MOUSE-12 | 0xDF Kempston-joy alias gates: DAC=1 AND mouse=0 AND Kempston/MD-Left live (zxnext.vhd:2674; G130 closure) | zxnext.vhd:2674 | pass | test/input/input_test.cpp:2763 |
-| NMI-01 | NR 0x06 bit3=1 + hotkey_m1 → nmi_assert_mf=1 | — | pass | test/input/input_test.cpp:3205 |
-| NMI-02 | NR 0x06 bit3=0 + hotkey_m1 → nmi_assert_mf=0 | — | pass | test/input/input_test.cpp:3222 |
-| NMI-03 | NR 0x06 bit4=1 + hotkey_drive → nmi_assert_divmmc=1 | — | pass | test/input/input_test.cpp:3239 |
-| NMI-04 | NR 0x06 bit4=0 + hotkey_drive → nmi_assert_divmmc=0 | — | pass | test/input/input_test.cpp:3256 |
-| NMI-05 | NR 0x06 bit3=1 + nmi_sw_gen_mf → nmi_assert_mf=1 | zxnext.vhd:2090 | pass | test/input/input_test.cpp:3275 |
-| NMI-06 | NR 0x06 bit4=1 + nmi_sw_gen_divmmc → nmi_assert_divmmc=1 | — | pass | test/input/input_test.cpp:3293 |
-| NMI-07 | NR 0x06 bits 3+4=1 + both hotkeys → both gates assert | — | pass | test/input/input_test.cpp:3311 |
+| NMI-01 | NR 0x06 bit3=1 + hotkey_m1 → nmi_assert_mf=1 | — | pass | test/input/input_test.cpp:3115 |
+| NMI-02 | NR 0x06 bit3=0 + hotkey_m1 → nmi_assert_mf=0 | — | pass | test/input/input_test.cpp:3132 |
+| NMI-03 | NR 0x06 bit4=1 + hotkey_drive → nmi_assert_divmmc=1 | — | pass | test/input/input_test.cpp:3149 |
+| NMI-04 | NR 0x06 bit4=0 + hotkey_drive → nmi_assert_divmmc=0 | — | pass | test/input/input_test.cpp:3166 |
+| NMI-05 | NR 0x06 bit3=1 + nmi_sw_gen_mf → nmi_assert_mf=1 | zxnext.vhd:2090 | pass | test/input/input_test.cpp:3185 |
+| NMI-06 | NR 0x06 bit4=1 + nmi_sw_gen_divmmc → nmi_assert_divmmc=1 | — | pass | test/input/input_test.cpp:3203 |
+| NMI-07 | NR 0x06 bits 3+4=1 + both hotkeys → both gates assert | — | pass | test/input/input_test.cpp:3221 |
 | FE-01 | port 0xFE no keys, EAR idle → 0xBF (idle bit 6 = 0) (zxnext.vhd:3459 — duplicate of KBD-22) | zxnext.vhd:3459 | pass | test/input/input_integration_test.cpp:240 |
 | FE-02 | i_AUDIO_EAR driven high (issue-2 MIC relaxation) → port 0xFE bit 6 = 1 (zxnext.vhd:3459 + :1636 + top_issue2.vhd:674-675) | zxnext.vhd:3459,1636 | pass | test/input/input_integration_test.cpp:261 |
 | FE-03 | OUT 0xFE bit 4=1 then IN 0xFE → bit 6 = 1 (zxnext.vhd:3459 OR-term + :3598 port_fe_ear latch) | zxnext.vhd:3459 | pass | test/input/input_integration_test.cpp:280 |
 | FE-04 | NR 0x08 bit 0 = 1 (issue-2) → port 0xFE bit 6 tracks MIC (OUT bit 3); bit 0 = 0 (issue-3) → no leak (zxnext.vhd:5182 + :1636 + :3459; steady-state symmetric_relaxation per top_issue2.vhd:662) | zxnext.vhd:5182,1636,3459 | pass | test/input/input_integration_test.cpp:344 |
 | FE-GH265-01 | port 0xFE bit 6 is the TAP level of the IN's port_fe_dat_0 reload, 9 T-states into IN A,(n) (zxnext.vhd:3455-3464; t80na.vhd:214-222) | zxnext.vhd:3455-3464, t80na.vhd:214-222 | pass | test/input/input_integration_test.cpp:1235 |
 | FE-GH265-02 | port 0xFE bit 6 is the WAV level of the IN's port_fe_dat_0 reload (zxnext.vhd:3455-3464; t80na.vhd:214-222) | zxnext.vhd:3455-3464, t80na.vhd:214-222 | pass | test/input/input_integration_test.cpp:1253 |
-| JCAL-01 | NR 0x28 keymap_sel write handler routes bit 7 + bit 0 | membrane_stick.vhd | pass | test/input/input_test.cpp:3385 |
-| JCAL-02 | NR 0x29 addr-low + NR 0x2B data write + auto-inc | zxnext.vhd:6304-6308, membrane_stick.vhd:182 | pass | test/input/input_test.cpp:3424 |
-| JCAL-03 | NR 0x05=111 + UDK[16]=(4,3) + bit0 press → row4 col3 low | membrane_stick.vhd:172-183 | pass | test/input/input_test.cpp:3468 |
-| FNK-01 | F8 press increments NR 0x07 cpu_speed (VHDL :5789-5791) | input/membrane/emu_fnkeys.vhd:53-202 | pass | test/input/input_test.cpp:3508 |
+| JCAL-01 | NR 0x28 keymap_sel write handler routes bit 7 + bit 0 | membrane_stick.vhd | pass | test/input/input_test.cpp:3295 |
+| JCAL-02 | NR 0x29 addr-low + NR 0x2B data write + auto-inc | zxnext.vhd:6304-6308, membrane_stick.vhd:182 | pass | test/input/input_test.cpp:3334 |
+| JCAL-03 | NR 0x05=111 + UDK[16]=(4,3) + bit0 press → row4 col3 low | membrane_stick.vhd:172-183 | pass | test/input/input_test.cpp:3378 |
+| FNK-01 | F8 press increments NR 0x07 cpu_speed (VHDL :5789-5791) | input/membrane/emu_fnkeys.vhd:53-202 | pass | test/input/input_test.cpp:3418 |
 | HOTKEY-01 | F8/F3/F7 dispatch via simulate_mf_fkey_press → NR side-effects; F5/F6 strobes latched (G147 + G132) | zxnext.vhd:5790-5791,6342-6347 | pass | test/input/input_integration_test.cpp:997 |
 | JOY-WIRE-01 | OUT 0x253B[NR 0x05] propagates to MembraneStick (G126; zxnext.vhd:5157-5158 + membrane_stick.vhd:117-149) | membrane_stick.vhd:124-131 | pass | test/input/input_integration_test.cpp:652 |
 | ROMKB-01 | B 2 ENTER delivered in one host gap reaches the 48K ROM as BORDER 2 (48.rom KEYBOARD 0x02BF-0x02F4: a third key inside 5 frames is dropped) | — | pass | test/input/input_integration_test.cpp:1920 |
@@ -4223,13 +4197,13 @@ Notes and rationale: [INPUT-TEST-PLAN-DESIGN.md](INPUT-TEST-PLAN-DESIGN.md).
 | HIC-17 | a .jns load (emulator_apply_load) leaves the guest seeing every key released before the next interrupt | — | pass | test/input/input_integration_test.cpp:2628 |
 | HIC-18 | a soft reset leaves the guest seeing every key released before the next interrupt | — | pass | test/input/input_integration_test.cpp:2648 |
 | HIC-19 | 128K, DI: a read whose instruction starts at or after the interrupt position (offset+4) sees the key and every earlier read does not, over a one-T sweep of the read's start | zxula_timing.vhd:551 | pass | test/input/input_integration_test.cpp:2715 |
-| FNK-02 | F3 press toggles NR 0x05 bit 2 (5060), readable after the frame edge only (VHDL :5839-5841; eff latch :6697-6700) | zxnext.vhd:5897 | pass | test/input/input_test.cpp:3541 |
-| FNK-03 | F2 press toggles NR 0x05 bit 0 (scandouble), readable after the frame edge only (VHDL :5849-5852; eff latch :6702) | zxnext.vhd:5897 | pass | test/input/input_test.cpp:3569 |
-| FNK-09 | reset held 100 enable ticks -> F1 hard reset (emu_fnkeys.vhd:55, :83-97, :190-192) | emu_fnkeys.vhd:55,83-97,190-192 | pass | test/input/input_test.cpp:3750 |
-| FNK-10 | reset held 99 enable ticks -> F4 soft reset (emu_fnkeys.vhd:55, :83-97, :190-194) | emu_fnkeys.vhd:55,83-97,190-194 | pass | test/input/input_test.cpp:3758 |
-| FNK-11 | M1 held 99 enable ticks -> MF NMI F9 (short press) (emu_fnkeys.vhd:55, :133-138, :188-189) | emu_fnkeys.vhd:55,133-138,188-189 | pass | test/input/input_test.cpp:3766 |
-| FNK-12 | M1 held 102 enable ticks -> no MF NMI (long press, timer saturates at 0) (emu_fnkeys.vhd:55, :93-94, :188-189) | emu_fnkeys.vhd:55,93-94,188-189 | pass | test/input/input_test.cpp:3774 |
-| FNK-13 | production EmuFnKeys instance carries PERIOD 100: hold 99 -> F4, hold 100 -> F1 (emu_fnkeys.vhd:55, :190-194) | emu_fnkeys.vhd:55,190-194 | pass | test/input/input_test.cpp:3789 |
+| FNK-02 | F3 press toggles NR 0x05 bit 2 (5060), readable after the frame edge only (VHDL :5839-5841; eff latch :6697-6700) | zxnext.vhd:5897 | pass | test/input/input_test.cpp:3451 |
+| FNK-03 | F2 press toggles NR 0x05 bit 0 (scandouble), readable after the frame edge only (VHDL :5849-5852; eff latch :6702) | zxnext.vhd:5897 | pass | test/input/input_test.cpp:3479 |
+| FNK-09 | reset held 100 enable ticks -> F1 hard reset (emu_fnkeys.vhd:55, :83-97, :190-192) | emu_fnkeys.vhd:55,83-97,190-192 | pass | test/input/input_test.cpp:3660 |
+| FNK-10 | reset held 99 enable ticks -> F4 soft reset (emu_fnkeys.vhd:55, :83-97, :190-194) | emu_fnkeys.vhd:55,83-97,190-194 | pass | test/input/input_test.cpp:3668 |
+| FNK-11 | M1 held 99 enable ticks -> MF NMI F9 (short press) (emu_fnkeys.vhd:55, :133-138, :188-189) | emu_fnkeys.vhd:55,133-138,188-189 | pass | test/input/input_test.cpp:3676 |
+| FNK-12 | M1 held 102 enable ticks -> no MF NMI (long press, timer saturates at 0) (emu_fnkeys.vhd:55, :93-94, :188-189) | emu_fnkeys.vhd:55,93-94,188-189 | pass | test/input/input_test.cpp:3684 |
+| FNK-13 | production EmuFnKeys instance carries PERIOD 100: hold 99 -> F4, hold 100 -> F1 (emu_fnkeys.vhd:55, :190-194) | emu_fnkeys.vhd:55,190-194 | pass | test/input/input_test.cpp:3699 |
 | EXTC-08a | LEFT folds to CAPS SHIFT + 5 (row 3 col 4) | — | pass | test/input/input_test.cpp:552 |
 | EXTC-08b | DOWN folds to CAPS SHIFT + 6 (row 4 col 4) | — | pass | test/input/input_test.cpp:553 |
 | EXTC-08c | UP folds to CAPS SHIFT + 7 (row 4 col 3) | — | pass | test/input/input_test.cpp:554 |
@@ -4244,200 +4218,200 @@ Notes and rationale: [INPUT-TEST-PLAN-DESIGN.md](INPUT-TEST-PLAN-DESIGN.md).
 | MOUSE-SDL3-MOTION | sub-unit float motion accumulates across events instead of truncating to nothing (GH #57) | zxnext.vhd:3560 | pass | test/input/input_test.cpp:3013 |
 | MOUSE-16 | reset() clears a held button so it cannot latch across a capture drop (issue #37) | — | pass | test/input/input_test.cpp:3037 |
 | MOUSE-17 | reset() clears EVERY button and the wheel, not just one (issue #37) | — | pass | test/input/input_test.cpp:3053 |
-| FNK-04 | F7 press increments NR 0x09 bits 1:0 (scanlines), readable after the frame edge only (VHDL :5861-5863; eff latch :6701) | zxnext.vhd:5909 | pass | test/input/input_test.cpp:3601 |
-| FNK-05 | F8 gated off (NR 0x06 bit 7 = 0) → NR 0x07 unchanged (VHDL :6347) | — | pass | test/input/input_test.cpp:3623 |
-| FNK-06 | F3 gated off (NR 0x06 bit 5 = 0) → NR 0x05 bit 2 unchanged (VHDL :6342) | — | pass | test/input/input_test.cpp:3646 |
-| FNK-07 | FSM IDLE→MF_ROW_A11→A12→CHECK→DONE→IDLE on M1 tap (VHDL :118-141) | — | pass | test/input/input_test.cpp:3678 |
-| FNK-08X | F8 press leaves NR 0x05 unchanged (row isolation, VHDL :159+:185) | — | pass | test/input/input_test.cpp:3699 |
-| FNK-08 | rows_filtered = 0xF7 in MF_ROW_A11, 0xEF in MF_ROW_A12 (VHDL :159) | — | pass | test/input/input_test.cpp:3720 |
-| SL-KBD-01 | Keyboard membrane matrix restored | — | pass | test/input/input_test.cpp:3873 |
-| SL-KBD-02 | Keyboard extended-key register (NR 0xB0/0xB1) restored | — | pass | test/input/input_test.cpp:3879 |
-| SL-KBD-03 | Keyboard in-flight auto-type queue restored | — | pass | test/input/input_test.cpp:3883 |
-| SL-JOY-01 | Joystick NR 0x05 modes + raw byte restored | — | pass | test/input/input_test.cpp:3904 |
-| SL-JOY-02 | Joystick raw 12-bit connector vectors restored | — | pass | test/input/input_test.cpp:3908 |
-| SL-MOU-01 | Kempston mouse X/Y counters restored | — | pass | test/input/input_test.cpp:3931 |
-| SL-MOU-02 | Kempston mouse buttons/wheel (port 0xFADF) restored | — | pass | test/input/input_test.cpp:3934 |
-| SL-MOU-03 | Kempston mouse NR 0x0A button-reverse + DPI restored | — | pass | test/input/input_test.cpp:3937 |
-| SL-MD6-01 | MD6 FSM state counter restored mid-sequence | — | pass | test/input/input_test.cpp:3959 |
-| SL-MD6-02 | MD6 latched connector words + NR 0xB2 restored | — | pass | test/input/input_test.cpp:3962 |
-| SL-MD6-03 | MD6 six-button-detect flags + seeded latches restored | — | pass | test/input/input_test.cpp:3981 |
-| SL-MD6-04 | MD6 CLK_EN accumulator restored (phase-accurate tick) | — | pass | test/input/input_test.cpp:4001 |
-| SL-MEM-01 | MembraneStick reprogrammed keymap cell restored | — | pass | test/input/input_test.cpp:4024 |
-| SL-MEM-02 | MembraneStick NR 0x28/0x29 sel + auto-inc addr restored | — | pass | test/input/input_test.cpp:4027 |
-| SL-IOM-01 | IoMode NR 0x0B raw byte + pin7 register restored | — | pass | test/input/input_test.cpp:4059 |
-| SL-IOM-02 | IoMode injected UART-TX / joystick-bit5 lines restored | — | pass | test/input/input_test.cpp:4073 |
-| SL-EMU-01 | Emulator::load_state accepts the input sentinel block | — | pass | test/input/input_test.cpp:4107 |
-| SL-EMU-02 | Emulator save/load restores mouse + MD6 + keyboard input | — | pass | test/input/input_test.cpp:4109 |
-| SL-REW-01 | rewind_to_frame restores MD6 FSM + mouse input state | — | pass | test/input/input_test.cpp:4137 |
-| SL-DISP-01 | JoystickDispatcher::resync stops stale bits_ stomping restored vector | — | pass | test/input/input_test.cpp:4159 |
-| SL-DISP-02 | MouseDispatcher::resync stops cumulative wheel shadow stomping restore | — | pass | test/input/input_test.cpp:4172 |
-| SL-DISP-03 | MouseDispatcher::resync stops stale button mask stomping restore | — | pass | test/input/input_test.cpp:4184 |
-| JSRC-D01 | default source is Sdl for both connectors | — | pass | test/input/input_test.cpp:4205 |
-| JSRC-D02 | cursor-key input ignored while source is Sdl | — | pass | test/input/input_test.cpp:4213 |
-| JSRC-D03 | cursor keys drive Kempston1 port 0x1F (R/L/D/U/Fire) | — | pass | test/input/input_test.cpp:4228 |
-| JSRC-D04 | SDL controller input ignored while source is CursorKeys | — | pass | test/input/input_test.cpp:4237 |
-| JSRC-D05 | changing source clears the held vector | — | pass | test/input/input_test.cpp:4246 |
-| JSRC-D06 | cursor keys route to the selected connector (Joy 2) | — | pass | test/input/input_test.cpp:4256 |
-| JSRC-K01 | arrow key drives joystick, not the ZX matrix, in cursor mode | — | pass | test/input/input_test.cpp:4273 |
-| JSRC-K02 | Space is Fire in cursor mode, not the ZX SPACE key | — | pass | test/input/input_test.cpp:4288 |
-| JSRC-K03 | with no cursor target, arrows remain ZX cursor keys | — | pass | test/input/input_test.cpp:4301 |
-| JSRC-K04 | non-arrow keys still reach the ZX matrix in cursor mode | — | pass | test/input/input_test.cpp:4315 |
-| JSRC-E01 | emulator default sources are Sdl/Sdl | — | pass | test/input/input_test.cpp:4323 |
-| JSRC-E02 | setting a connector to CursorKeys sets the keyboard target | — | pass | test/input/input_test.cpp:4330 |
-| JSRC-E03 | only one connector may use cursor keys (mutual exclusion) | — | pass | test/input/input_test.cpp:4339 |
-| JSRC-E04 | source change notifies the frontend callback | — | pass | test/input/input_test.cpp:4354 |
-| JSRC-E05 | refresh re-pushes both connectors to the frontend | — | pass | test/input/input_test.cpp:4363 |
-| JRAW-01 | raw button 0 -> Fire 1 (bit 4) | — | pass | test/input/input_test.cpp:4383 |
-| JRAW-02 | raw button 1 -> Fire 2 (bit 5) | — | pass | test/input/input_test.cpp:4390 |
-| JRAW-03 | raw button 2 -> MD A (bit 6) | — | pass | test/input/input_test.cpp:4397 |
-| JRAW-04 | raw button 3 -> START (bit 7) | — | pass | test/input/input_test.cpp:4407 |
-| JRAW-05 | raw button 4 -> MODE (bit 11) | — | pass | test/input/input_test.cpp:4416 |
-| JRAW-06 | raw buttons past the mapped range are dropped | — | pass | test/input/input_test.cpp:4430 |
-| JRAW-07 | raw button release clears its bit | — | pass | test/input/input_test.cpp:4438 |
-| JRAW-08 | raw axis 0 full negative -> LEFT (bit 1) | — | pass | test/input/input_test.cpp:4446 |
-| JRAW-09 | raw axis 0 full positive -> RIGHT (bit 0) | — | pass | test/input/input_test.cpp:4453 |
-| JRAW-10 | raw axis 1 full negative -> UP (bit 3) | — | pass | test/input/input_test.cpp:4461 |
-| JRAW-11 | raw axis 1 full positive -> DOWN (bit 2) | — | pass | test/input/input_test.cpp:4468 |
-| JRAW-12 | raw axis returning to the deadzone clears its bit | — | pass | test/input/input_test.cpp:4476 |
-| JRAW-13 | raw axis inside the deadzone does not fire | — | pass | test/input/input_test.cpp:4485 |
-| JRAW-14 | raw axes past index 1 are unmapped | — | pass | test/input/input_test.cpp:4493 |
-| JRAW-15 | raw hat UP -> bit 3 | — | pass | test/input/input_test.cpp:4500 |
-| JRAW-16 | raw hat diagonal sets both directions | — | pass | test/input/input_test.cpp:4509 |
-| JRAW-17 | raw hat centred clears every direction | — | pass | test/input/input_test.cpp:4517 |
-| JRAW-18 | raw hat centred leaves button bits untouched | — | pass | test/input/input_test.cpp:4526 |
-| JRAW-19 | raw button gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4534 |
-| JRAW-20 | raw axis gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4542 |
-| JRAW-21 | raw hat gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4550 |
-| JRAW-22 | out-of-range connector index is ignored on raw paths | — | pass | test/input/input_test.cpp:4558 |
-| JRAW-23 | raw input on connector 1 drives the right lane | — | pass | test/input/input_test.cpp:4566 |
-| JRAW-24 | SDL_EVENT_JOYSTICK_BUTTON_DOWN routes via the instance map | — | pass | test/input/input_test.cpp:4578 |
-| JRAW-25 | SDL_EVENT_JOYSTICK_BUTTON_UP clears the bit | — | pass | test/input/input_test.cpp:4592 |
-| JRAW-26 | SDL_EVENT_JOYSTICK_AXIS_MOTION routes to the mapped connector | — | pass | test/input/input_test.cpp:4603 |
-| JRAW-27 | SDL_EVENT_JOYSTICK_HAT_MOTION routes to the mapped connector | — | pass | test/input/input_test.cpp:4614 |
-| JRAW-28 | raw event from an unmapped device is refused | — | pass | test/input/input_test.cpp:4626 |
-| JRAW-29 | instance id 0 (SDL3's invalid id) is never mapped nor resolved, and does not consume a device-map entry (GH #57) | — | pass | test/input/input_test.cpp:4662 |
-| JRAW-30 | unmapping frees the device-map entry for reuse (the free marker is 0, representable in SDL3's Uint32 id) and leaves the freed entries carrying no connector (GH #57) | — | pass | test/input/input_test.cpp:4692 |
-| JRAW-31 | mapping the invalid id 0 leaves no device-map entry that is both free and assigned to a connector (GH #57) | — | pass | test/input/input_test.cpp:4717 |
-| JRAW-32 | the invalid id matches no free entry and cannot disturb a live mapping (GH #57) | — | pass | test/input/input_test.cpp:4736 |
-| JMRG-01 | hat release keeps a direction the analogue stick still holds | — | pass | test/input/input_test.cpp:4766 |
-| JMRG-02 | D-pad release keeps a direction the analogue stick still holds | — | pass | test/input/input_test.cpp:4775 |
-| JMRG-03 | centring one hat does not cancel another still held | — | pass | test/input/input_test.cpp:4783 |
-| JMRG-04 | two hats OR their directions together | — | pass | test/input/input_test.cpp:4791 |
-| JMRG-05 | shared direction survives while one source still holds it | — | pass | test/input/input_test.cpp:4801 |
-| JMRG-06 | direction clears once every source has released it | — | pass | test/input/input_test.cpp:4812 |
-| JMRG-07 | hat index past MAX_HATS is ignored, not aliased to hat 0 | — | pass | test/input/input_test.cpp:4819 |
-| JMRG-08 | direction churn leaves the fire button held | — | pass | test/input/input_test.cpp:4829 |
-| JMRG-09 | switching source clears every held direction source | — | pass | test/input/input_test.cpp:4840 |
-| JMRG-10 | cursor direction release leaves fire held | — | pass | test/input/input_test.cpp:4854 |
-| JRST-01 | D-pad release after resync clears a restored direction | — | pass | test/input/input_test.cpp:4879 |
-| JRST-02 | hat centring after resync clears a restored direction | — | pass | test/input/input_test.cpp:4889 |
-| JRST-03 | cursor-key release after resync clears a restored direction | — | pass | test/input/input_test.cpp:4899 |
-| JRST-04 | axis returning to centre after resync clears it too | — | pass | test/input/input_test.cpp:4908 |
-| JRST-05 | fire press after resync preserves the restored direction | — | pass | test/input/input_test.cpp:4919 |
-| JRST-06 | a live direction supersedes the restored guess entirely | — | pass | test/input/input_test.cpp:4930 |
-| JRST-07 | D-pad release supersedes only its own pair, UP survives | — | pass | test/input/input_test.cpp:4950 |
-| JRST-08 | X-axis centring leaves a restored UP untouched | — | pass | test/input/input_test.cpp:4959 |
-| JRST-09 | cursor-key release supersedes only its own pair | — | pass | test/input/input_test.cpp:4969 |
-| JRST-10 | a hat speaks for both pairs, so it supersedes all four | — | pass | test/input/input_test.cpp:4981 |
-| JRST-11 | pressing the opposing direction replaces its pair only | — | pass | test/input/input_test.cpp:4991 |
-| JRST-12 | accepted: a second hat's event clobbers all restored bits | — | pass | test/input/input_test.cpp:5015 |
-| T77J-01 | raw btn0 → B, port 0x1F bit4, Kempston1 | zxnext.vhd:3479 | pass | test/input/input_test.cpp:5063 |
-| T77J-02 | raw btn0 → B, port 0x1F bit4, Md3Left | — | pass | test/input/input_test.cpp:5065 |
-| T77J-03 | raw btn1 → C, port 0x1F bit5, Kempston1 | zxnext.vhd:3479 | pass | test/input/input_test.cpp:5072 |
-| T77J-04 | raw btn1 → C, port 0x1F bit5, Md3Left | — | pass | test/input/input_test.cpp:5074 |
-| T77J-05 | raw btn2 → A, port 0x1F bit6 set in Md3Left | zxnext.vhd:3477-3478 | pass | test/input/input_test.cpp:5084 |
-| T77J-06 | raw btn2 → A, port 0x1F bit6 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:5086 |
-| T77J-07 | raw btn3 → START, port 0x1F bit7 set in Md3Left | — | pass | test/input/input_test.cpp:5095 |
-| T77J-08 | raw btn3 → START, port 0x1F bit7 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:5097 |
-| T77J-09 | raw btn0..3 → distinct bits 7:4 (0xF0) in Md3Left | — | pass | test/input/input_test.cpp:5109 |
-| T77J-10 | raw btn4 → MODE, bit 11 of the 12-bit vector | zxnext.vhd:3477-3479 | pass | test/input/input_test.cpp:5120 |
-| T77J-11 | raw btn4 (MODE) reaches no port in either mode | — | pass | test/input/input_test.cpp:5124 |
-| T77J-12 | raw btn3 release clears START | — | pass | test/input/input_test.cpp:5137 |
-| T77J-13 | controller Y → START, bit7 set in Md3Left | — | pass | test/input/input_test.cpp:5147 |
-| T77J-14 | controller Y → START, bit7 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:5149 |
-| T77J-15 | controller A/B/X/Y → bits 7:4 (0xF0) in Md3Left | — | pass | test/input/input_test.cpp:5163 |
-| T77J-16 | controller BACK → MODE, bit 11 of the vector | — | pass | test/input/input_test.cpp:5173 |
-| T77J-17 | controller START still → START bit7 in Md3Left | — | pass | test/input/input_test.cpp:5180 |
-| T77J-18 | raw btn3 → START on port 0x37, Md3Right | zxnext.vhd:3489-3494 | pass | test/input/input_test.cpp:5192 |
-| T77K-01 | Tab → EXTEND MODE = CS + SYM SHIFT | — | pass | test/input/input_test.cpp:5243 |
-| T77K-19 | Esc → BREAK = CS + SPACE | — | pass | test/input/input_test.cpp:5247 |
-| T77K-02 | grave (key left of 1) → TRUE VIDEO = CS + 3 | — | pass | test/input/input_test.cpp:5250 |
-| T77K-03 | Alt+grave → INV VIDEO = CS + 4 | — | pass | test/input/input_test.cpp:5253 |
-| T77K-05 | Alt+E → EDIT = CS + 1 | — | pass | test/input/input_test.cpp:5256 |
-| T77K-20 | Alt+G → GRAPH = CS + 9 | — | pass | test/input/input_test.cpp:5259 |
-| T77K-21 | Alt+C → CAPS LOCK = CS + 2 | — | pass | test/input/input_test.cpp:5262 |
-| T77K-06 | apostrophe → '"' = SS + P | — | pass | test/input/input_test.cpp:5265 |
-| T77K-07 | semicolon → ';' = SS + O | — | pass | test/input/input_test.cpp:5268 |
-| T77K-08 | period → '.' = SS + M | — | pass | test/input/input_test.cpp:5271 |
-| T77K-09 | comma → ',' = SS + N | — | pass | test/input/input_test.cpp:5274 |
-| T77K-10 | Backspace → DELETE = CS + 0 (unchanged) | — | pass | test/input/input_test.cpp:5280 |
-| T77K-11 | Alt+E does not leak the plain ZX 'E' key | — | pass | test/input/input_test.cpp:5290 |
-| T77K-22 | Alt+G does not leak the plain ZX 'G' key | — | pass | test/input/input_test.cpp:5301 |
-| T77K-23 | Alt+C does not leak the plain ZX 'C' key | — | pass | test/input/input_test.cpp:5311 |
-| T77K-12 | plain E is still ZX 'E' and asserts no CS/1 | — | pass | test/input/input_test.cpp:5323 |
-| T77K-13 | Alt released before key still clears CS+1 | — | pass | test/input/input_test.cpp:5339 |
-| T77K-14 | Alt pressed mid-hold still clears the plain key | — | pass | test/input/input_test.cpp:5352 |
-| T77K-15 | Alt alone presses no ZX key | — | pass | test/input/input_test.cpp:5365 |
-| T77K-16 | RAlt+E → EDIT = CS + 1, same as LAlt | — | pass | test/input/input_test.cpp:5374 |
-| T77K-17 | reset clears held Alt; E resolves plain again | — | pass | test/input/input_test.cpp:5390 |
-| T77K-18 | cursor-target arrows still bypass the ZX matrix | — | pass | test/input/input_test.cpp:5408 |
-| GH115-01 | LShift → CAPS SHIFT (row 0 col 0) | keymaps.vhd:83,113, ps2_keyb.vhd:198 | pass | test/input/input_test.cpp:5486 |
-| GH115-02 | RShift → CAPS SHIFT (row 0 col 0) | keymaps.vhd:83,131, ps2_keyb.vhd:198 | pass | test/input/input_test.cpp:5491 |
-| GH115-03 | LCtrl → SYMBOL SHIFT (row 7 col 1) | keymaps.vhd:84,113, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5496 |
-| GH115-04 | RCtrl → SYMBOL SHIFT (row 7 col 1) | keymaps.vhd:84,165, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5501 |
-| GH115-05 | Shift leaves SYM SHIFT alone and Ctrl leaves CAPS SHIFT alone | keymaps.vhd:83-84, ps2_keyb.vhd:197-198 | pass | test/input/input_test.cpp:5518 |
-| GH115-06 | CapsLock → CAPS LOCK = CS + 2 | keymaps.vhd:43,89,131, membrane.vhd:236-237 | pass | test/input/input_test.cpp:5531 |
-| GH115-07 | backslash → INV VIDEO = CS + 4 | keymaps.vhd:44,94,131, membrane.vhd:236-237 | pass | test/input/input_test.cpp:5536 |
-| GH115-08 | slash → '/' = SS + V | keymaps.vhd:42,127, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5541 |
-| GH115-09 | minus → '-' = SS + J | keymaps.vhd:48,127, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5546 |
-| GH115-10 | equals → '=' = SS + L | keymaps.vhd:48,129, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5551 |
-| GH115-11 | CapsLock/backslash also report on NR 0xB1 | keymaps.vhd:43-44, membrane.vhd:253 | pass | test/input/input_test.cpp:5568 |
-| JASN-01 | normalize: uppercase -> lowercase, #1 dropped, #2 and #10 kept | — | pass | test/input/input_test.cpp:5827 |
-| JASN-02 | normalize rejects 31/33 hex, non-hex, #0, #, #x, #-1, a 7-digit ordinal and empty | — | pass | test/input/input_test.cpp:5841 |
-| JASN-03 | make_joy_device_id: ordinal 1 bare, 3 -> #3 | — | pass | test/input/input_test.cpp:5844 |
-| JASN-04 | next_joy_ordinal is the smallest free ordinal per GUID | — | pass | test/input/input_test.cpp:5846 |
-| JASN-05 | both Automatic, nothing current: first two in arrival order | — | pass | test/input/input_test.cpp:5853 |
-| JASN-06 | Joy 1 assigned H: H on Joy 1, Joy 2 takes the first other | — | pass | test/input/input_test.cpp:5856 |
-| JASN-07 | Joy 2 assigned G: Automatic Joy 1 skips the device R2 took | — | pass | test/input/input_test.cpp:5859 |
-| JASN-08 | explicit pre-empts the connector holding the device | — | pass | test/input/input_test.cpp:5862 |
-| JASN-09 | absent assigned id falls back to the first free controller | — | pass | test/input/input_test.cpp:5865 |
-| JASN-10 | sticky: current bindings are kept when still valid | — | pass | test/input/input_test.cpp:5868 |
-| JASN-11 | a vacated Automatic connector adopts an idle controller | — | pass | test/input/input_test.cpp:5871 |
-| JASN-12 | source None binds nothing and leaves the device to the other connector | — | pass | test/input/input_test.cpp:5874 |
-| JASN-13 | a dormant id on a Keys connector reserves nothing | — | pass | test/input/input_test.cpp:5877 |
-| JASN-14 | joy_choices order and labels; only Automatic checked | — | pass | test/input/input_test.cpp:5891 |
-| JASN-15 | joy_choices adds a checked '(not connected)' entry for an absent id | — | pass | test/input/input_test.cpp:5901 |
-| JASN-16 | joy_choices checks Cursor Keys / None for those sources only; one entry checked even with a dormant absent id | — | pass | test/input/input_test.cpp:5911 |
-| JDEV-01 | default controller assignment is empty (Automatic) on both connectors | — | pass | test/input/input_test.cpp:5924 |
-| JDEV-02 | the same controller on the other connector clears the first (last pick wins) | — | pass | test/input/input_test.cpp:5934 |
-| JDEV-03 | re-setting an unchanged assignment fires no callback | — | pass | test/input/input_test.cpp:5946 |
-| JDEV-04 | refresh pushes both assignments to the frontend | — | pass | test/input/input_test.cpp:5955 |
-| JDEV-05 | 'none' parses, prints back, and None frees the cursor-key target | — | pass | test/input/input_test.cpp:5966 |
-| JDEV-06 | a None connector ignores both pad and cursor-key input | — | pass | test/input/input_test.cpp:5979 |
-| GH289-01 | the crafted documents below patch keys that are really there — auto00_row1/col1 and auto01_row2/col2 all present in an honest save | — | pass | test/input/input_test.cpp:6153 |
-| GH289-02 | an honest document still restores, byte-for-byte in the re-emitted JSON — the range check does not reject the sequences jnext itself queues | — | pass | test/input/input_test.cpp:6175 |
-| GH289-03 | row1 = 8, one past the last membrane row, is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6203 |
-| GH289-04 | row1 = -1 is REFUSED — the -1 sentinel belongs to the SECOND key, and the first key has no 'absent' form | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6206 |
-| GH289-05 | col1 = 5, one past the last membrane column, is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6210 |
-| GH289-06 | row2 = 8 beside a live col2 is REFUSED — the second key is checked whenever it is not the -1/-1 pair | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6213 |
-| GH289-07 | col2 = 5 beside a live row2 is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6217 |
-| GH289-08 | the 0x40000000 row from the issue report is REFUSED — the value that wrote 1 GB past the array | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6220 |
-| GH289-09 | col1 = 32 is REFUSED — `1 << col` past the width of the shift is undefined behaviour independently of the array bound | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6224 |
-| GH289-20 | col1 = -1 is REFUSED — the sentinel belongs to the second key, and a negative shift count is undefined | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6228 |
-| GH289-21 | row2 = -1 beside a LIVE col2 is REFUSED — half a sentinel is not a sentinel | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6237 |
-| GH289-22 | col2 = -1 beside a LIVE row2 is REFUSED — the other half of the same rule | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6241 |
-| GH289-10 | the -1/-1 'no second key' pair is ACCEPTED in both slots — the sentinel is legal, so the refusal is not over-broad | — | pass | test/input/input_test.cpp:6281 |
-| GH289-11 | row 0, row 7, col 0 and col 4 are ACCEPTED in both the primary and the secondary position — the bounds are inclusive, so a `> 6` / `> 3` guard fails here and nowhere else | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6306 |
-| GH289-12 | `frames` is deliberately unchecked — 0 and INT32_MAX both load, because frames counts ticks and can neither size nor place a write, and no bound for it exists in the code to check against | — | pass | test/input/input_test.cpp:6330 |
-| GH289-18 | a forged count of 2^30 still loads: the range check walks the sixteen slots the DOCUMENT carries, not the count it claims, and the promoted padding is a valid 0/0 position | — | pass | test/input/input_test.cpp:6357 |
-| GH289-26 | garbage in a PADDING slot past the count is ACCEPTED — the range check is bounded by the live count as well as by the capacity, so a slot nothing will ever consume cannot refuse the file | — | pass | test/input/input_test.cpp:6382 |
-| GH289-13 | row1, col1 and the row2/col2 pair each refuse with their OWN message — no one message covers two different fields | — | pass | test/input/input_test.cpp:6406 |
-| GH289-14 | bytes 16-19 of Keyboard's 353-byte block are auto-type slot 0's row1 — the field the next row forges, proved by an honest save of a known key | — | pass | test/input/input_test.cpp:6432 |
-| GH289-15 | a forged coordinate in the REWIND stream leaves the queue at its pre-load value and still consumes the declared 353 bytes — the refusal must not desync a positional stream | — | pass | test/input/input_test.cpp:6444 |
-| GH289-19 | the rewind path NAMES the field it refused in the log, from load_state itself — load_state returns void, so a rewind cannot refuse, and an unlogged drop would leave a keyboard nobody saved with no trace | — | pass | test/input/input_test.cpp:6470 |
-| GH289-16 | an auto-type column outside 0..4 — 5 above and -1 below — is IGNORED by set_matrix_bit, leaving the raw membrane bytes untouched, while the last LEGAL column still presses (0xEF) so the row cannot pass by failing to observe a write | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6518 |
-| GH289-17 | an auto-type row outside 0..7 — 8 above and -1 below — is IGNORED: the membrane is untouched, the queue drains, and the object is still functional afterwards, while row 7 (the last legal one) still presses | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6549 |
-| GH289-18B | set_matrix_bit LOGS each out-of-range coordinate it ignores — row 8, row -1, col 5 and col -1 — which is the only defined observation of the two LOW bounds, whose mutants write somewhere undefined instead of somewhere visible | — | pass | test/input/input_test.cpp:6590 |
+| FNK-04 | F7 press increments NR 0x09 bits 1:0 (scanlines), readable after the frame edge only (VHDL :5861-5863; eff latch :6701) | zxnext.vhd:5909 | pass | test/input/input_test.cpp:3511 |
+| FNK-05 | F8 gated off (NR 0x06 bit 7 = 0) → NR 0x07 unchanged (VHDL :6347) | — | pass | test/input/input_test.cpp:3533 |
+| FNK-06 | F3 gated off (NR 0x06 bit 5 = 0) → NR 0x05 bit 2 unchanged (VHDL :6342) | — | pass | test/input/input_test.cpp:3556 |
+| FNK-07 | FSM IDLE→MF_ROW_A11→A12→CHECK→DONE→IDLE on M1 tap (VHDL :118-141) | — | pass | test/input/input_test.cpp:3588 |
+| FNK-08X | F8 press leaves NR 0x05 unchanged (row isolation, VHDL :159+:185) | — | pass | test/input/input_test.cpp:3609 |
+| FNK-08 | rows_filtered = 0xF7 in MF_ROW_A11, 0xEF in MF_ROW_A12 (VHDL :159) | — | pass | test/input/input_test.cpp:3630 |
+| SL-KBD-01 | Keyboard membrane matrix restored | — | pass | test/input/input_test.cpp:3783 |
+| SL-KBD-02 | Keyboard extended-key register (NR 0xB0/0xB1) restored | — | pass | test/input/input_test.cpp:3789 |
+| SL-KBD-03 | Keyboard in-flight auto-type queue restored | — | pass | test/input/input_test.cpp:3793 |
+| SL-JOY-01 | Joystick NR 0x05 modes + raw byte restored | — | pass | test/input/input_test.cpp:3814 |
+| SL-JOY-02 | Joystick raw 12-bit connector vectors restored | — | pass | test/input/input_test.cpp:3818 |
+| SL-MOU-01 | Kempston mouse X/Y counters restored | — | pass | test/input/input_test.cpp:3841 |
+| SL-MOU-02 | Kempston mouse buttons/wheel (port 0xFADF) restored | — | pass | test/input/input_test.cpp:3844 |
+| SL-MOU-03 | Kempston mouse NR 0x0A button-reverse + DPI restored | — | pass | test/input/input_test.cpp:3847 |
+| SL-MD6-01 | MD6 FSM state counter restored mid-sequence | — | pass | test/input/input_test.cpp:3869 |
+| SL-MD6-02 | MD6 latched connector words + NR 0xB2 restored | — | pass | test/input/input_test.cpp:3872 |
+| SL-MD6-03 | MD6 six-button-detect flags + seeded latches restored | — | pass | test/input/input_test.cpp:3891 |
+| SL-MD6-04 | MD6 CLK_EN accumulator restored (phase-accurate tick) | — | pass | test/input/input_test.cpp:3911 |
+| SL-MEM-01 | MembraneStick reprogrammed keymap cell restored | — | pass | test/input/input_test.cpp:3934 |
+| SL-MEM-02 | MembraneStick NR 0x28/0x29 sel + auto-inc addr restored | — | pass | test/input/input_test.cpp:3937 |
+| SL-IOM-01 | IoMode NR 0x0B raw byte + pin7 register restored | — | pass | test/input/input_test.cpp:3969 |
+| SL-IOM-02 | IoMode injected UART-TX / joystick-bit5 lines restored | — | pass | test/input/input_test.cpp:3983 |
+| SL-EMU-01 | Emulator::load_state accepts the input sentinel block | — | pass | test/input/input_test.cpp:4017 |
+| SL-EMU-02 | Emulator save/load restores mouse + MD6 + keyboard input | — | pass | test/input/input_test.cpp:4019 |
+| SL-REW-01 | rewind_to_frame restores MD6 FSM + mouse input state | — | pass | test/input/input_test.cpp:4047 |
+| SL-DISP-01 | JoystickDispatcher::resync stops stale bits_ stomping restored vector | — | pass | test/input/input_test.cpp:4069 |
+| SL-DISP-02 | MouseDispatcher::resync stops cumulative wheel shadow stomping restore | — | pass | test/input/input_test.cpp:4082 |
+| SL-DISP-03 | MouseDispatcher::resync stops stale button mask stomping restore | — | pass | test/input/input_test.cpp:4094 |
+| JSRC-D01 | default source is Sdl for both connectors | — | pass | test/input/input_test.cpp:4115 |
+| JSRC-D02 | cursor-key input ignored while source is Sdl | — | pass | test/input/input_test.cpp:4123 |
+| JSRC-D03 | cursor keys drive Kempston1 port 0x1F (R/L/D/U/Fire) | — | pass | test/input/input_test.cpp:4138 |
+| JSRC-D04 | SDL controller input ignored while source is CursorKeys | — | pass | test/input/input_test.cpp:4147 |
+| JSRC-D05 | changing source clears the held vector | — | pass | test/input/input_test.cpp:4156 |
+| JSRC-D06 | cursor keys route to the selected connector (Joy 2) | — | pass | test/input/input_test.cpp:4166 |
+| JSRC-K01 | arrow key drives joystick, not the ZX matrix, in cursor mode | — | pass | test/input/input_test.cpp:4183 |
+| JSRC-K02 | Space is Fire in cursor mode, not the ZX SPACE key | — | pass | test/input/input_test.cpp:4198 |
+| JSRC-K03 | with no cursor target, arrows remain ZX cursor keys | — | pass | test/input/input_test.cpp:4211 |
+| JSRC-K04 | non-arrow keys still reach the ZX matrix in cursor mode | — | pass | test/input/input_test.cpp:4225 |
+| JSRC-E01 | emulator default sources are Sdl/Sdl | — | pass | test/input/input_test.cpp:4233 |
+| JSRC-E02 | setting a connector to CursorKeys sets the keyboard target | — | pass | test/input/input_test.cpp:4240 |
+| JSRC-E03 | only one connector may use cursor keys (mutual exclusion) | — | pass | test/input/input_test.cpp:4249 |
+| JSRC-E04 | source change notifies the frontend callback | — | pass | test/input/input_test.cpp:4264 |
+| JSRC-E05 | refresh re-pushes both connectors to the frontend | — | pass | test/input/input_test.cpp:4273 |
+| JRAW-01 | raw button 0 -> Fire 1 (bit 4) | — | pass | test/input/input_test.cpp:4293 |
+| JRAW-02 | raw button 1 -> Fire 2 (bit 5) | — | pass | test/input/input_test.cpp:4300 |
+| JRAW-03 | raw button 2 -> MD A (bit 6) | — | pass | test/input/input_test.cpp:4307 |
+| JRAW-04 | raw button 3 -> START (bit 7) | — | pass | test/input/input_test.cpp:4317 |
+| JRAW-05 | raw button 4 -> MODE (bit 11) | — | pass | test/input/input_test.cpp:4326 |
+| JRAW-06 | raw buttons past the mapped range are dropped | — | pass | test/input/input_test.cpp:4340 |
+| JRAW-07 | raw button release clears its bit | — | pass | test/input/input_test.cpp:4348 |
+| JRAW-08 | raw axis 0 full negative -> LEFT (bit 1) | — | pass | test/input/input_test.cpp:4356 |
+| JRAW-09 | raw axis 0 full positive -> RIGHT (bit 0) | — | pass | test/input/input_test.cpp:4363 |
+| JRAW-10 | raw axis 1 full negative -> UP (bit 3) | — | pass | test/input/input_test.cpp:4371 |
+| JRAW-11 | raw axis 1 full positive -> DOWN (bit 2) | — | pass | test/input/input_test.cpp:4378 |
+| JRAW-12 | raw axis returning to the deadzone clears its bit | — | pass | test/input/input_test.cpp:4386 |
+| JRAW-13 | raw axis inside the deadzone does not fire | — | pass | test/input/input_test.cpp:4395 |
+| JRAW-14 | raw axes past index 1 are unmapped | — | pass | test/input/input_test.cpp:4403 |
+| JRAW-15 | raw hat UP -> bit 3 | — | pass | test/input/input_test.cpp:4410 |
+| JRAW-16 | raw hat diagonal sets both directions | — | pass | test/input/input_test.cpp:4419 |
+| JRAW-17 | raw hat centred clears every direction | — | pass | test/input/input_test.cpp:4427 |
+| JRAW-18 | raw hat centred leaves button bits untouched | — | pass | test/input/input_test.cpp:4436 |
+| JRAW-19 | raw button gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4444 |
+| JRAW-20 | raw axis gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4452 |
+| JRAW-21 | raw hat gated out on a CursorKeys connector | — | pass | test/input/input_test.cpp:4460 |
+| JRAW-22 | out-of-range connector index is ignored on raw paths | — | pass | test/input/input_test.cpp:4468 |
+| JRAW-23 | raw input on connector 1 drives the right lane | — | pass | test/input/input_test.cpp:4476 |
+| JRAW-24 | SDL_EVENT_JOYSTICK_BUTTON_DOWN routes via the instance map | — | pass | test/input/input_test.cpp:4488 |
+| JRAW-25 | SDL_EVENT_JOYSTICK_BUTTON_UP clears the bit | — | pass | test/input/input_test.cpp:4502 |
+| JRAW-26 | SDL_EVENT_JOYSTICK_AXIS_MOTION routes to the mapped connector | — | pass | test/input/input_test.cpp:4513 |
+| JRAW-27 | SDL_EVENT_JOYSTICK_HAT_MOTION routes to the mapped connector | — | pass | test/input/input_test.cpp:4524 |
+| JRAW-28 | raw event from an unmapped device is refused | — | pass | test/input/input_test.cpp:4536 |
+| JRAW-29 | instance id 0 (SDL3's invalid id) is never mapped nor resolved, and does not consume a device-map entry (GH #57) | — | pass | test/input/input_test.cpp:4572 |
+| JRAW-30 | unmapping frees the device-map entry for reuse (the free marker is 0, representable in SDL3's Uint32 id) and leaves the freed entries carrying no connector (GH #57) | — | pass | test/input/input_test.cpp:4602 |
+| JRAW-31 | mapping the invalid id 0 leaves no device-map entry that is both free and assigned to a connector (GH #57) | — | pass | test/input/input_test.cpp:4627 |
+| JRAW-32 | the invalid id matches no free entry and cannot disturb a live mapping (GH #57) | — | pass | test/input/input_test.cpp:4646 |
+| JMRG-01 | hat release keeps a direction the analogue stick still holds | — | pass | test/input/input_test.cpp:4676 |
+| JMRG-02 | D-pad release keeps a direction the analogue stick still holds | — | pass | test/input/input_test.cpp:4685 |
+| JMRG-03 | centring one hat does not cancel another still held | — | pass | test/input/input_test.cpp:4693 |
+| JMRG-04 | two hats OR their directions together | — | pass | test/input/input_test.cpp:4701 |
+| JMRG-05 | shared direction survives while one source still holds it | — | pass | test/input/input_test.cpp:4711 |
+| JMRG-06 | direction clears once every source has released it | — | pass | test/input/input_test.cpp:4722 |
+| JMRG-07 | hat index past MAX_HATS is ignored, not aliased to hat 0 | — | pass | test/input/input_test.cpp:4729 |
+| JMRG-08 | direction churn leaves the fire button held | — | pass | test/input/input_test.cpp:4739 |
+| JMRG-09 | switching source clears every held direction source | — | pass | test/input/input_test.cpp:4750 |
+| JMRG-10 | cursor direction release leaves fire held | — | pass | test/input/input_test.cpp:4764 |
+| JRST-01 | D-pad release after resync clears a restored direction | — | pass | test/input/input_test.cpp:4789 |
+| JRST-02 | hat centring after resync clears a restored direction | — | pass | test/input/input_test.cpp:4799 |
+| JRST-03 | cursor-key release after resync clears a restored direction | — | pass | test/input/input_test.cpp:4809 |
+| JRST-04 | axis returning to centre after resync clears it too | — | pass | test/input/input_test.cpp:4818 |
+| JRST-05 | fire press after resync preserves the restored direction | — | pass | test/input/input_test.cpp:4829 |
+| JRST-06 | a live direction supersedes the restored guess entirely | — | pass | test/input/input_test.cpp:4840 |
+| JRST-07 | D-pad release supersedes only its own pair, UP survives | — | pass | test/input/input_test.cpp:4860 |
+| JRST-08 | X-axis centring leaves a restored UP untouched | — | pass | test/input/input_test.cpp:4869 |
+| JRST-09 | cursor-key release supersedes only its own pair | — | pass | test/input/input_test.cpp:4879 |
+| JRST-10 | a hat speaks for both pairs, so it supersedes all four | — | pass | test/input/input_test.cpp:4891 |
+| JRST-11 | pressing the opposing direction replaces its pair only | — | pass | test/input/input_test.cpp:4901 |
+| JRST-12 | accepted: a second hat's event clobbers all restored bits | — | pass | test/input/input_test.cpp:4925 |
+| T77J-01 | raw btn0 → B, port 0x1F bit4, Kempston1 | zxnext.vhd:3479 | pass | test/input/input_test.cpp:4973 |
+| T77J-02 | raw btn0 → B, port 0x1F bit4, Md3Left | — | pass | test/input/input_test.cpp:4975 |
+| T77J-03 | raw btn1 → C, port 0x1F bit5, Kempston1 | zxnext.vhd:3479 | pass | test/input/input_test.cpp:4982 |
+| T77J-04 | raw btn1 → C, port 0x1F bit5, Md3Left | — | pass | test/input/input_test.cpp:4984 |
+| T77J-05 | raw btn2 → A, port 0x1F bit6 set in Md3Left | zxnext.vhd:3477-3478 | pass | test/input/input_test.cpp:4994 |
+| T77J-06 | raw btn2 → A, port 0x1F bit6 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:4996 |
+| T77J-07 | raw btn3 → START, port 0x1F bit7 set in Md3Left | — | pass | test/input/input_test.cpp:5005 |
+| T77J-08 | raw btn3 → START, port 0x1F bit7 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:5007 |
+| T77J-09 | raw btn0..3 → distinct bits 7:4 (0xF0) in Md3Left | — | pass | test/input/input_test.cpp:5019 |
+| T77J-10 | raw btn4 → MODE, bit 11 of the 12-bit vector | zxnext.vhd:3477-3479 | pass | test/input/input_test.cpp:5030 |
+| T77J-11 | raw btn4 (MODE) reaches no port in either mode | — | pass | test/input/input_test.cpp:5034 |
+| T77J-12 | raw btn3 release clears START | — | pass | test/input/input_test.cpp:5047 |
+| T77J-13 | controller Y → START, bit7 set in Md3Left | — | pass | test/input/input_test.cpp:5057 |
+| T77J-14 | controller Y → START, bit7 GATED OFF in Kempston1 | — | pass | test/input/input_test.cpp:5059 |
+| T77J-15 | controller A/B/X/Y → bits 7:4 (0xF0) in Md3Left | — | pass | test/input/input_test.cpp:5073 |
+| T77J-16 | controller BACK → MODE, bit 11 of the vector | — | pass | test/input/input_test.cpp:5083 |
+| T77J-17 | controller START still → START bit7 in Md3Left | — | pass | test/input/input_test.cpp:5090 |
+| T77J-18 | raw btn3 → START on port 0x37, Md3Right | zxnext.vhd:3489-3494 | pass | test/input/input_test.cpp:5102 |
+| T77K-01 | Tab → EXTEND MODE = CS + SYM SHIFT | — | pass | test/input/input_test.cpp:5153 |
+| T77K-19 | Esc → BREAK = CS + SPACE | — | pass | test/input/input_test.cpp:5157 |
+| T77K-02 | grave (key left of 1) → TRUE VIDEO = CS + 3 | — | pass | test/input/input_test.cpp:5160 |
+| T77K-03 | Alt+grave → INV VIDEO = CS + 4 | — | pass | test/input/input_test.cpp:5163 |
+| T77K-05 | Alt+E → EDIT = CS + 1 | — | pass | test/input/input_test.cpp:5166 |
+| T77K-20 | Alt+G → GRAPH = CS + 9 | — | pass | test/input/input_test.cpp:5169 |
+| T77K-21 | Alt+C → CAPS LOCK = CS + 2 | — | pass | test/input/input_test.cpp:5172 |
+| T77K-06 | apostrophe → '"' = SS + P | — | pass | test/input/input_test.cpp:5175 |
+| T77K-07 | semicolon → ';' = SS + O | — | pass | test/input/input_test.cpp:5178 |
+| T77K-08 | period → '.' = SS + M | — | pass | test/input/input_test.cpp:5181 |
+| T77K-09 | comma → ',' = SS + N | — | pass | test/input/input_test.cpp:5184 |
+| T77K-10 | Backspace → DELETE = CS + 0 (unchanged) | — | pass | test/input/input_test.cpp:5190 |
+| T77K-11 | Alt+E does not leak the plain ZX 'E' key | — | pass | test/input/input_test.cpp:5200 |
+| T77K-22 | Alt+G does not leak the plain ZX 'G' key | — | pass | test/input/input_test.cpp:5211 |
+| T77K-23 | Alt+C does not leak the plain ZX 'C' key | — | pass | test/input/input_test.cpp:5221 |
+| T77K-12 | plain E is still ZX 'E' and asserts no CS/1 | — | pass | test/input/input_test.cpp:5233 |
+| T77K-13 | Alt released before key still clears CS+1 | — | pass | test/input/input_test.cpp:5249 |
+| T77K-14 | Alt pressed mid-hold still clears the plain key | — | pass | test/input/input_test.cpp:5262 |
+| T77K-15 | Alt alone presses no ZX key | — | pass | test/input/input_test.cpp:5275 |
+| T77K-16 | RAlt+E → EDIT = CS + 1, same as LAlt | — | pass | test/input/input_test.cpp:5284 |
+| T77K-17 | reset clears held Alt; E resolves plain again | — | pass | test/input/input_test.cpp:5300 |
+| T77K-18 | cursor-target arrows still bypass the ZX matrix | — | pass | test/input/input_test.cpp:5318 |
+| GH115-01 | LShift → CAPS SHIFT (row 0 col 0) | keymaps.vhd:83,113, ps2_keyb.vhd:198 | pass | test/input/input_test.cpp:5396 |
+| GH115-02 | RShift → CAPS SHIFT (row 0 col 0) | keymaps.vhd:83,131, ps2_keyb.vhd:198 | pass | test/input/input_test.cpp:5401 |
+| GH115-03 | LCtrl → SYMBOL SHIFT (row 7 col 1) | keymaps.vhd:84,113, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5406 |
+| GH115-04 | RCtrl → SYMBOL SHIFT (row 7 col 1) | keymaps.vhd:84,165, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5411 |
+| GH115-05 | Shift leaves SYM SHIFT alone and Ctrl leaves CAPS SHIFT alone | keymaps.vhd:83-84, ps2_keyb.vhd:197-198 | pass | test/input/input_test.cpp:5428 |
+| GH115-06 | CapsLock → CAPS LOCK = CS + 2 | keymaps.vhd:43,89,131, membrane.vhd:236-237 | pass | test/input/input_test.cpp:5441 |
+| GH115-07 | backslash → INV VIDEO = CS + 4 | keymaps.vhd:44,94,131, membrane.vhd:236-237 | pass | test/input/input_test.cpp:5446 |
+| GH115-08 | slash → '/' = SS + V | keymaps.vhd:42,127, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5451 |
+| GH115-09 | minus → '-' = SS + J | keymaps.vhd:48,127, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5456 |
+| GH115-10 | equals → '=' = SS + L | keymaps.vhd:48,129, ps2_keyb.vhd:197 | pass | test/input/input_test.cpp:5461 |
+| GH115-11 | CapsLock/backslash also report on NR 0xB1 | keymaps.vhd:43-44, membrane.vhd:253 | pass | test/input/input_test.cpp:5478 |
+| JASN-01 | normalize: uppercase -> lowercase, #1 dropped, #2 and #10 kept | — | pass | test/input/input_test.cpp:5737 |
+| JASN-02 | normalize rejects 31/33 hex, non-hex, #0, #, #x, #-1, a 7-digit ordinal and empty | — | pass | test/input/input_test.cpp:5751 |
+| JASN-03 | make_joy_device_id: ordinal 1 bare, 3 -> #3 | — | pass | test/input/input_test.cpp:5754 |
+| JASN-04 | next_joy_ordinal is the smallest free ordinal per GUID | — | pass | test/input/input_test.cpp:5756 |
+| JASN-05 | both Automatic, nothing current: first two in arrival order | — | pass | test/input/input_test.cpp:5763 |
+| JASN-06 | Joy 1 assigned H: H on Joy 1, Joy 2 takes the first other | — | pass | test/input/input_test.cpp:5766 |
+| JASN-07 | Joy 2 assigned G: Automatic Joy 1 skips the device R2 took | — | pass | test/input/input_test.cpp:5769 |
+| JASN-08 | explicit pre-empts the connector holding the device | — | pass | test/input/input_test.cpp:5772 |
+| JASN-09 | absent assigned id falls back to the first free controller | — | pass | test/input/input_test.cpp:5775 |
+| JASN-10 | sticky: current bindings are kept when still valid | — | pass | test/input/input_test.cpp:5778 |
+| JASN-11 | a vacated Automatic connector adopts an idle controller | — | pass | test/input/input_test.cpp:5781 |
+| JASN-12 | source None binds nothing and leaves the device to the other connector | — | pass | test/input/input_test.cpp:5784 |
+| JASN-13 | a dormant id on a Keys connector reserves nothing | — | pass | test/input/input_test.cpp:5787 |
+| JASN-14 | joy_choices order and labels; only Automatic checked | — | pass | test/input/input_test.cpp:5801 |
+| JASN-15 | joy_choices adds a checked '(not connected)' entry for an absent id | — | pass | test/input/input_test.cpp:5811 |
+| JASN-16 | joy_choices checks Cursor Keys / None for those sources only; one entry checked even with a dormant absent id | — | pass | test/input/input_test.cpp:5821 |
+| JDEV-01 | default controller assignment is empty (Automatic) on both connectors | — | pass | test/input/input_test.cpp:5834 |
+| JDEV-02 | the same controller on the other connector clears the first (last pick wins) | — | pass | test/input/input_test.cpp:5844 |
+| JDEV-03 | re-setting an unchanged assignment fires no callback | — | pass | test/input/input_test.cpp:5856 |
+| JDEV-04 | refresh pushes both assignments to the frontend | — | pass | test/input/input_test.cpp:5865 |
+| JDEV-05 | 'none' parses, prints back, and None frees the cursor-key target | — | pass | test/input/input_test.cpp:5876 |
+| JDEV-06 | a None connector ignores both pad and cursor-key input | — | pass | test/input/input_test.cpp:5889 |
+| GH289-01 | the crafted documents below patch keys that are really there — auto00_row1/col1 and auto01_row2/col2 all present in an honest save | — | pass | test/input/input_test.cpp:6063 |
+| GH289-02 | an honest document still restores, byte-for-byte in the re-emitted JSON — the range check does not reject the sequences jnext itself queues | — | pass | test/input/input_test.cpp:6085 |
+| GH289-03 | row1 = 8, one past the last membrane row, is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6113 |
+| GH289-04 | row1 = -1 is REFUSED — the -1 sentinel belongs to the SECOND key, and the first key has no 'absent' form | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6116 |
+| GH289-05 | col1 = 5, one past the last membrane column, is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6120 |
+| GH289-06 | row2 = 8 beside a live col2 is REFUSED — the second key is checked whenever it is not the -1/-1 pair | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6123 |
+| GH289-07 | col2 = 5 beside a live row2 is REFUSED | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6127 |
+| GH289-08 | the 0x40000000 row from the issue report is REFUSED — the value that wrote 1 GB past the array | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6130 |
+| GH289-09 | col1 = 32 is REFUSED — `1 << col` past the width of the shift is undefined behaviour independently of the array bound | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6134 |
+| GH289-20 | col1 = -1 is REFUSED — the sentinel belongs to the second key, and a negative shift count is undefined | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6138 |
+| GH289-21 | row2 = -1 beside a LIVE col2 is REFUSED — half a sentinel is not a sentinel | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6147 |
+| GH289-22 | col2 = -1 beside a LIVE row2 is REFUSED — the other half of the same rule | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6151 |
+| GH289-10 | the -1/-1 'no second key' pair is ACCEPTED in both slots — the sentinel is legal, so the refusal is not over-broad | — | pass | test/input/input_test.cpp:6191 |
+| GH289-11 | row 0, row 7, col 0 and col 4 are ACCEPTED in both the primary and the secondary position — the bounds are inclusive, so a `> 6` / `> 3` guard fails here and nowhere else | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6216 |
+| GH289-12 | `frames` is deliberately unchecked — 0 and INT32_MAX both load, because frames counts ticks and can neither size nor place a write, and no bound for it exists in the code to check against | — | pass | test/input/input_test.cpp:6240 |
+| GH289-18 | a forged count of 2^30 still loads: the range check walks the sixteen slots the DOCUMENT carries, not the count it claims, and the promoted padding is a valid 0/0 position | — | pass | test/input/input_test.cpp:6267 |
+| GH289-26 | garbage in a PADDING slot past the count is ACCEPTED — the range check is bounded by the live count as well as by the capacity, so a slot nothing will ever consume cannot refuse the file | — | pass | test/input/input_test.cpp:6292 |
+| GH289-13 | row1, col1 and the row2/col2 pair each refuse with their OWN message — no one message covers two different fields | — | pass | test/input/input_test.cpp:6316 |
+| GH289-14 | bytes 16-19 of Keyboard's 353-byte block are auto-type slot 0's row1 — the field the next row forges, proved by an honest save of a known key | — | pass | test/input/input_test.cpp:6342 |
+| GH289-15 | a forged coordinate in the REWIND stream leaves the queue at its pre-load value and still consumes the declared 353 bytes — the refusal must not desync a positional stream | — | pass | test/input/input_test.cpp:6354 |
+| GH289-19 | the rewind path NAMES the field it refused in the log, from load_state itself — load_state returns void, so a rewind cannot refuse, and an unlogged drop would leave a keyboard nobody saved with no trace | — | pass | test/input/input_test.cpp:6380 |
+| GH289-16 | an auto-type column outside 0..4 — 5 above and -1 below — is IGNORED by set_matrix_bit, leaving the raw membrane bytes untouched, while the last LEGAL column still presses (0xEF) so the row cannot pass by failing to observe a write | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6428 |
+| GH289-17 | an auto-type row outside 0..7 — 8 above and -1 below — is IGNORED: the membrane is untouched, the queue drains, and the object is still functional afterwards, while row 7 (the last legal one) still presses | membrane.vhd:38-39 | pass | test/input/input_test.cpp:6459 |
+| GH289-18B | set_matrix_bit LOGS each out-of-range coordinate it ignores — row 8, row -1, col 5 and col -1 — which is the only defined observation of the two LOW bounds, whose mutants write somewhere undefined instead of somewhere visible | — | pass | test/input/input_test.cpp:6500 |
 
 ## Rewind — `test/rewind/rewind_test.cpp`
 
@@ -4804,23 +4778,27 @@ Notes and rationale: [INPUT-TEST-PLAN-DESIGN.md](INPUT-TEST-PLAN-DESIGN.md).
 | PFXCH-SAVE-01 | a binary stream saved at the cut of a 65 DD run restores the pending prefix (the next slot writes IX, HL untouched) in one byte of the stream (same length as with nothing pending); a stream with nothing pending clears it; the values 6, 7 and 8 are refused; value 2 leaves the stackless latch clear and 3 sets both; an FD pending is saved and restored as FD (the next slot writes IY) | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8088 |
 | PFXCH-SAVE-02 | a .jns saved at the cut of a 65 DD run names cpu_prefix_pending in state/emulator.json and restores it; an FD pending is saved as "fd" and restores 0xFD (the next slot writes IY) | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8113 |
 | PFXCH-SAVE-03 | a .jns whose cpu_prefix_pending is not none, dd or fd is refused naming the field; "fd" loads as a pending FD | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8152 |
-| RWLOAD-PRE-01 | RWLOAD fixtures: .sna/.szx/.nex written | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8207 |
-| RWLOAD-PRE-02 | RWLOAD fixtures: Next .jns written (its slot is 8192 bytes smaller than the 48K one) | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8236 |
-| RWLOAD-01 | a .sna load keeps the debugger-enabled rewind: ring rebuilt empty at size 8, recording again | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8266 |
-| RWLOAD-02 | a .szx load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8276 |
-| RWLOAD-03 | a .z80 load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8285 |
-| RWLOAD-04 | a .nex load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8294 |
-| RWLOAD-05 | a machine-switching .jns keeps the rewind setting and re-measures the slot for the new machine | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8303 |
-| RWLOAD-06 | an in-memory snapshot load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8317 |
-| RWLOAD-07 | a load keeps the size chosen in the debugger, not the command-line one | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8326 |
-| RWLOAD-08 | a load keeps a paused rewind paused; resuming records again | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8344 |
-| RWLOAD-09 | a load keeps a rewind freed in the debugger freed | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8352 |
-| RWLOAD-10 | a resize after a pause is recorded as running: the load keeps it enabled | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8363 |
-| RWLOAD-11 | control: a tape load re-inits nothing, so ring and history are kept | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8372 |
-| RWLOAD-12 | pause then resume then load: rewind comes back running, not paused | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8386 |
-| FBG-PRE-05 | rewind buffer exists | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8412 |
-| FBG-05 | rewind_to_frame() re-renders the framebuffer and advances the generation | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8416 |
-| FBG-06 | rewind_to_cycle() re-renders the framebuffer and advances the generation | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8424 |
+| S6-EMU-TAPE-42 | a real-time TZX stopped mid-DATA of its second block restores stopped, with the deck where it was; after both machines Play at the same T-state 400 frames later the state streams and decks are identical and the program has loaded every block | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8211 |
+| S6-EMU-TAPE-45 | a real-time WAV stopped mid-recording is written with "stopped": true and restores stopped, with the deck where it was; after both machines Play at the same T-state 120 frames later the state streams and decks are identical | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8251 |
+| S6-EMU-TAPE-43 | a fast TAP stopped between blocks is written with "stopped": true and restores stopped: the trap does not fire for 60 frames, and after Play it serves blocks 2 and 3 into RAM | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8277 |
+| S6-EMU-TAPE-44 | a state/tape.json without "stopped" (an older jnext) reattaches the deck not stopped; "stopped": "yes" is refused with exactly one warning naming tape.stopped and nothing attached; a stopped fast deck loaded into a real-time auto-play-off session stays stopped, at rest | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8307 |
+| RWLOAD-PRE-01 | RWLOAD fixtures: .sna/.szx/.nex written | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8361 |
+| RWLOAD-PRE-02 | RWLOAD fixtures: Next .jns written (its slot is 8192 bytes smaller than the 48K one) | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8390 |
+| RWLOAD-01 | a .sna load keeps the debugger-enabled rewind: ring rebuilt empty at size 8, recording again | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8420 |
+| RWLOAD-02 | a .szx load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8430 |
+| RWLOAD-03 | a .z80 load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8439 |
+| RWLOAD-04 | a .nex load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8448 |
+| RWLOAD-05 | a machine-switching .jns keeps the rewind setting and re-measures the slot for the new machine | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8457 |
+| RWLOAD-06 | an in-memory snapshot load keeps the debugger-enabled rewind | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8471 |
+| RWLOAD-07 | a load keeps the size chosen in the debugger, not the command-line one | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8480 |
+| RWLOAD-08 | a load keeps a paused rewind paused; resuming records again | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8498 |
+| RWLOAD-09 | a load keeps a rewind freed in the debugger freed | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8506 |
+| RWLOAD-10 | a resize after a pause is recorded as running: the load keeps it enabled | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8517 |
+| RWLOAD-11 | control: a tape load re-inits nothing, so ring and history are kept | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8526 |
+| RWLOAD-12 | pause then resume then load: rewind comes back running, not paused | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8540 |
+| FBG-PRE-05 | rewind buffer exists | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8566 |
+| FBG-05 | rewind_to_frame() re-renders the framebuffer and advances the generation | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8570 |
+| FBG-06 | rewind_to_cycle() re-renders the framebuffer and advances the generation | (jnext-internal) | pass | test/rewind/rewind_test.cpp:8578 |
 
 ## Floating Bus — `test/floating_bus/floating_bus_test.cpp`
 
@@ -4894,119 +4872,139 @@ Notes and rationale: [VIDEOTIMING-TEST-PLAN-DESIGN.md](VIDEOTIMING-TEST-PLAN-DES
 
 | Test ID | Description | VHDL file:line | Status | Test file:line |
 |---------|-------------|----------------|--------|----------------|
-| VT-T51-01 | init_timing(Pentagon): hc_max=447, vc_max=319, display origin (128,80), INT at (439,319) [zxula_timing.vhd:155,159,160,163,167,168] | zxula_timing.vhd:155,159,160,163,167,168 | pass | test/videotiming/videotiming_test.cpp:999 |
-| VT-T51-02 | init(MachineType) == init_timing(default_machine_timing_for) for all four machine types (delegation preserves the pre-Task-51 constants exactly) | — | pass | test/videotiming/videotiming_test.cpp:1036 |
-| VT-T51-03 | init_timing 60Hz: 128K honours (vc_max=263, flag set); Pentagon ignores (vc_max=319, flag clear) [zxula_timing.vhd:214-308 vs :150-168] | zxula_timing.vhd:214-308 | pass | test/videotiming/videotiming_test.cpp:1052 |
-| VT-T56-01 | Emulator::init(ZX128K) failed | zxnext.vhd:6697-6700, zxula_timing.vhd:233,237,238 | pass | test/videotiming/videotiming_test.cpp:1137 |
-| VT-T56-02 | Emulator::init(ZX128K) failed | zxnext.vhd:6697-6700, zxula_timing.vhd:199,203,204 | pass | test/videotiming/videotiming_test.cpp:1164 |
-| VT-T56-03 | Emulator::init(ZX128K) failed | zxnext.vhd:5835-5836, zxula_timing.vhd:150-168 | pass | test/videotiming/videotiming_test.cpp:1208 |
-| VT-T56-04 | Emulator::init(ZX128K) #1 failed | zxnext.vhd:6697-6700 | pass | test/videotiming/videotiming_test.cpp:1257 |
-| VT-GH257-01 | Next: line-int target 208 fires at raw (271, hc 380) = (271*456+380)*4 = 495824 master cycles, hc_ula 255 not raw hc 0 (zxula_timing.vhd:423-436,566-570,577) | zxula_timing.vhd:423-436,566-570,577 | pass | test/videotiming/videotiming_test.cpp:1567 |
-| VT-GH257-02 | 48K timing: line-int target 208 fires at raw (271, hc 372) = (271*448+372)*4 = 487120 (zxula_timing.vhd:257-270,423-436,577) | zxula_timing.vhd:257-270,423-436,577 | pass | test/videotiming/videotiming_test.cpp:1582 |
-| VT-GH257-03 | Pentagon timing: line-int target 208 fires at raw (287, hc 372) = (287*448+372)*4 = 515792 (zxula_timing.vhd:155-168,423-436,577) | zxula_timing.vhd:155-168,423-436,577 | pass | test/videotiming/videotiming_test.cpp:1596 |
-| VT-GH257-04 | Next: line-int target 0 (int_line_num = c_max_vc = 310) fires at raw (63, hc 380) = (63*456+380)*4 = 116432 (zxula_timing.vhd:566-570,577) | zxula_timing.vhd:566-570,577 | pass | test/videotiming/videotiming_test.cpp:1610 |
-| VT-GH257-05 | Emulator raises the target-208 line interrupt in the instruction crossing raw (271, hc 380), hc_ula 255 (zxula_timing.vhd:423-436,577; zxnext.vhd:6752-6758) | zxula_timing.vhd:423-436,577, zxnext.vhd:6752-6758 | pass | test/videotiming/videotiming_test.cpp:1643 |
-| VT-GH257-06 | NR 0x1E/0x1F cvc steps at hc_ula 0 (raw hc 125, master cycle 500): raw line 64 reads 310 up to cycle 499 and 0 from 500 (zxula_timing.vhd:423-436,457-470; zxnext.vhd:5982-5986) | zxula_timing.vhd:423-436,457-470, zxnext.vhd:5982-5986 | pass | test/videotiming/videotiming_test.cpp:1677 |
-| VT-GH265-01 | IN A,(C) of NR 0x1F starting before the cvc step samples at its I/O cycle: reads 0x00, not the start-of-instruction 0x36 (zxnext.vhd:2819,5871-5876,5985-5986; t80na.vhd:214-222) | zxnext.vhd:2819,5871-5876,5985-5986, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1796 |
-| VT-GH265-02 | IN A,(C) of NR 0x1E starting before the cvc step reads cvc(8) at its I/O cycle: 0x00, not the start-of-instruction 0x01 (zxnext.vhd:2819,5871-5876,5982-5983) | zxnext.vhd:2819,5871-5876,5982-5983 | pass | test/videotiming/videotiming_test.cpp:1810 |
-| VT-GH265-03 | IN A,(C) reload edge 2.5 T into the I/O cycle: edge on the cvc step reads the old line 0x36, one T-state later reads 0x00 (zxnext.vhd:5871-5876; t80na.vhd:214-222; t80n.vhd:1781-1782) | zxnext.vhd:5871-5876, t80na.vhd:214-222, t80n.vhd:1781-1782 | pass | test/videotiming/videotiming_test.cpp:1827 |
-| VT-GH265-04 | IN A,(n) of NR 0x1F: I/O cycle after 7 T, edge on the cvc step reads 0x36, one T-state later 0x00 (zxnext.vhd:5871-5876; t80na.vhd:214-222) | zxnext.vhd:5871-5876, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1844 |
-| VT-GH265-05 | a loop polling NR 0x1F for line 0 leaves on the first turn whose IN samples past the cvc step: 12 instructions, not 15 (zxnext.vhd:5871-5876,5985-5986; t80na.vhd:214-222) | zxnext.vhd:5871-5876,5985-5986, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1886 |
-| VT-GH265-06 | a NR 0x1F read outside any instruction samples at the clock, even after an IN has executed: 8 cycles before the step it reads 0x36 (zxnext.vhd:5985-5986; zxula_timing.vhd:457-470) | zxnext.vhd:5985-5986, zxula_timing.vhd:457-470 | pass | test/videotiming/videotiming_test.cpp:1917 |
-| VT-GH290-01 | NR 0x64 written after the frame's cvc reload: NR 0x1E/0x1F keep counting from the old offset for the rest of the frame — cvc samples i_cu_offset only at ula_min_vactive (zxula_timing.vhd:457-466; zxnext.vhd:5982-5986) | zxula_timing.vhd:457-466, zxnext.vhd:5982-5986 | pass | test/videotiming/videotiming_test.cpp:2089 |
-| VT-GH290-02 | …and through the next frame's lines before its ula_min_vactive line, including that line's own raw hc < c_min_hactive - 11 (zxula_timing.vhd:423-425,457-470) | zxula_timing.vhd:423-425,457-470 | pass | test/videotiming/videotiming_test.cpp:2097 |
-| VT-GH290-03 | …and count from the new offset from that line's hc_ula 0 on, the one reload of the frame (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2104 |
-| VT-GH290-04 | the NR 0x64 register itself reads the write back at once, while cvc has not taken it (zxnext.vhd:5442,6090) | zxnext.vhd:5442,6090 | pass | test/videotiming/videotiming_test.cpp:2110 |
-| VT-GH290-05 | NR 0x64 written before the frame's cvc reload: the lines before it keep the old offset, the reload loads the new one in the same frame (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2132 |
-| VT-GH290-06 | NR 0x22/0x23 written after a mid-frame NR 0x64 write: the line interrupt fires on the line the RELOADED offset selects (raw 213), not the register's (raw 193) (zxula_timing.vhd:462,577) | zxula_timing.vhd:462,577 | pass | test/videotiming/videotiming_test.cpp:2168 |
-| VT-GH290-07 | …and in the next frame, after its reload, on the new offset's line only (raw 193, not also 213) (zxula_timing.vhd:457-462,577) | zxula_timing.vhd:457-462,577 | pass | test/videotiming/videotiming_test.cpp:2174 |
-| VT-GH290-08 | NR 0x64 written before the reload in a frame whose line interrupt is already scheduled: the reload re-derives it, so it fires on the reloaded offset's line (raw 193) and not the stale one (213) (zxula_timing.vhd:457-462,577) | zxula_timing.vhd:457-462,577 | pass | test/videotiming/videotiming_test.cpp:2205 |
-| VT-GH290-09 | a frame whose cvc reloads a smaller offset repeats cvc values: the line interrupt fires on both (raw 59 counting from 10, raw 69 counting from 0) and on no third line (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2241 |
-| VT-GH290-10 | a frame whose cvc reloads a larger offset skips cvc values: a target among them does not fire that frame, and fires the next one before its reload (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2275 |
-| VT-GH290-11 | save_state/load_state carry the offset cvc counts from apart from NR 0x64: the restored frame's lines before its reload count from 10, the reload loads the register's 20, and the stream re-saves byte-identical (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2307 |
-| VT-GH290-12 | a .jns carries the offset cvc counts from apart from NR 0x64: the restored frame counts from 10 until its reload, then from 20 (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2347 |
-| VT-GH290-13 | a rewind into a frame restores the offset cvc counts from: before the frame's reload 10 (not the 20 it had reloaded when the rewind began), and 20 again after the replayed reload (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2380 |
-| VT-GH290-14 | a tail block without cvc_offset_delta (a pre-GH #290 .jns) restores cvc counting from NR 0x64, as that jnext's did, and is not refused (NEXT-SNAPSHOT-FORMAT.md §12.2) | — | pass | test/videotiming/videotiming_test.cpp:2406 |
-| VT-GH290-15 | a hard init leaves cvc_offset_delta at its declared default 0 (the offset cvc counts from and NR 0x64 both 0, zxnext.vhd:5024), and it is the tail block's one defaulted field | zxnext.vhd:5024 | pass | test/videotiming/videotiming_test.cpp:2431 |
-| VT-GH290-16 | a soft reset clears NR 0x64 but cvc keeps counting from its last reload (10) until the next one loads the cleared 0 (zxnext.vhd:5024; zxula_timing.vhd has no reset input) | zxnext.vhd:5024, zxula_timing.vhd | pass | test/videotiming/videotiming_test.cpp:2466 |
-| VT-GH290-17 | the cvc reload sits at raw (c_min_vactive, c_min_hactive - 11) on every timing: 48K, 128K, +3, Pentagon, 48K and 128K at 60 Hz (zxula_timing.vhd:159-167,195-204,229-238,261-270,289-298,423-425,457-462) | zxula_timing.vhd:159-167,195-204,229-238,261-270,289-298,423-425,457-462 | pass | test/videotiming/videotiming_test.cpp:2509 |
-| VT-GH290-18 | at 60 Hz the reload is on raw line 40, not 64: NR 0x64 written mid-frame reaches cvc at the next frame's line 40, hc_ula 0 (zxula_timing.vhd:237-238,457-462) | zxula_timing.vhd:237-238,457-462 | pass | test/videotiming/videotiming_test.cpp:2541 |
-| VT-GH290-19 | an IN sampling the cycle before the reload reads cvc counting from the old offset (line 63: 310 -> 0x36), one sampling after it the reloaded 20 (0x14), inside the instruction whose end runs the reload (zxula_timing.vhd:423-425,457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:423-425,457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2580 |
-| VT-GH290-20 | OUT (C),A committing NR 0x64 = 20 two cycles before the reload is loaded by it: line 100 of the same frame reads 56 (zxula_timing.vhd:457-462; zxnext.vhd:4739-4777,5442) | zxula_timing.vhd:457-462, zxnext.vhd:4739-4777,5442 | pass | test/videotiming/videotiming_test.cpp:2630 |
-| VT-GH290-21 | …and committing six cycles after it is not: line 100 still reads 36, the register already 20 (zxula_timing.vhd:457-462; zxnext.vhd:4739-4777,5442,6090) | zxula_timing.vhd:457-462, zxnext.vhd:4739-4777,5442,6090 | pass | test/videotiming/videotiming_test.cpp:2636 |
-| VT-GH290-22 | no frame events: the line interrupt counts the lines from the reload's position on from NR 0x64 (raw 64 + 149 - 20 = 193), as the readback does, not from the never-reloaded 0 (raw 213) (zxula_timing.vhd:457-462,566-570,577) | zxula_timing.vhd:457-462,566-570,577 | pass | test/videotiming/videotiming_test.cpp:2663 |
-| VT-GH290-23 | no frame events, target 6: neither side of the first frame holds cvc 5 (raw 69 counting from 0 lies after the reload's position, raw 49 counting from 20 before it), so it rolls into the next frame's lines before that position, counting from NR 0x64: raw 49 (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2686 |
-| VT-GH290-24 | in the second frame run, an IN sampling just after the reload's position reads the value it loads (0x14), not the previous frame's reload (0x00) (zxula_timing.vhd:457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2712 |
-| VT-GH290-25 | after a restore into a machine that was past its reload, an IN sampling just after the restored frame's reload position reads the value it loads (0x14), not the restored pre-reload offset (0x0a) (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2741 |
-| VT-GH290-26 | no frame events: an IN sampling the reload cycle itself reads the value the reload loads (0x14), not line 63's 310 counting from 0 (zxula_timing.vhd:457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2767 |
-| VT-GH290-27 | running frame: an IN sampling the reload cycle reads the value the reload loads (0x14), inside the instruction whose end runs the reload event (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2784 |
-| VT-GH290-28 | a line-interrupt target landing ON the compare cycle is one pixel too late for it: no fire this frame, one the next (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2827 |
-| VT-GH290-29 | …and one landing the cycle before it counts: fires this frame (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2833 |
-| VT-GH290-30 | no frame events: a target whose line has passed rolls into the next frame's lines from the reload position on, counting from NR 0x64 (raw 193), not from the never-reloaded 0 (raw 213) (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2863 |
-| VT-GH290-31 | the line-interrupt ENABLE landing 3 cycles after the compare pixel starts still reaches it: fires this frame (zxula_timing.vhd:574-583; zxnext.vhd:6752) | zxula_timing.vhd:574-583, zxnext.vhd:6752 | pass | test/videotiming/videotiming_test.cpp:2919 |
-| VT-GH290-32 | …and landing 4 cycles after it (on the edge the compare is registered) does not: no fire this frame, one the next (zxula_timing.vhd:574-583) | zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:2928 |
-| VT-GH290-33 | rewriting NR 0x22 unchanged 2 cycles into the compare pixel does not lose the fire the unchanged enable and target make (zxula_timing.vhd:563-583) | zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:2937 |
-| VT-GH290-34 | a TARGET change landing ON the compare cycle is too late for it: the OLD target still fires there (raw 150), and the new one then fires at raw 163 (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2946 |
-| VT-GH290-35 | …and one landing the cycle before the pixel replaces it: no fire at raw 150, one at raw 163 (zxula_timing.vhd:563-572) | zxula_timing.vhd:563-572 | pass | test/videotiming/videotiming_test.cpp:2955 |
-| VT-GH290-36 | OUT (C),A committing NR 0x23 = 87 six cycles before the compare, in the same instruction window: the compare sees it and fires this frame (zxnext.vhd:4739-4777; zxula_timing.vhd:563-583) | zxnext.vhd:4739-4777, zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:3004 |
-| VT-GH290-37 | OUT (C),A retargeting NR 0x23 ten cycles AFTER the compare, in the same instruction window: the compare had already fired on the old target (raw 150), then the new one fires at raw 163 (zxnext.vhd:4739-4777; zxula_timing.vhd:563-583) | zxnext.vhd:4739-4777, zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:3013 |
-| VT-GH290-38 | a line-interrupt DISABLE landing 3 cycles into the compare pixel stops that compare: no fire (zxula_timing.vhd:574-583; zxnext.vhd:6752) | zxula_timing.vhd:574-583, zxnext.vhd:6752 | pass | test/videotiming/videotiming_test.cpp:3031 |
-| VT-GH290-39 | …one landing on the edge the compare is registered on is too late: the compare already scheduled keeps its event and fires (zxula_timing.vhd:574-583) | zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3039 |
-| VT-GH290-40 | a restore drops the replaced machine's pending line interrupt: no fire before the restored frame begins, nor after its first reschedule (the restored line interrupt is off) | — | pass | test/videotiming/videotiming_test.cpp:3081 |
-| VT-GH290-41 | an in-place hard init leaves no line interrupt live: a later reschedule has nothing to keep, and nothing fires | — | pass | test/videotiming/videotiming_test.cpp:3115 |
-| VT-GH290-42 | an NR 0x22 write clearing the target MSB 1 cycle into the old target's compare pixel is too late for it: target 300 still fires at raw 52, then 44 at raw 107 (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:3154 |
-| VT-GH290-43 | …and the cycle before that pixel it replaces the target: only raw 107 fires (zxula_timing.vhd:563-572) | zxula_timing.vhd:563-572 | pass | test/videotiming/videotiming_test.cpp:3164 |
-| VT-GH290-44 | OUT (C),A enabling the line interrupt through NR 0x22, committed 6 cycles before the compare in the same instruction: it fires this frame (zxnext.vhd:4739-4777,6752; zxula_timing.vhd:574-583) | zxnext.vhd:4739-4777,6752, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3213 |
-| VT-GH290-45 | OUT (C),A disabling it through NR 0x22, committed 2 cycles into the compare pixel: in time for the enable sample, no fire (zxnext.vhd:4739-4777,6752; zxula_timing.vhd:574-583) | zxnext.vhd:4739-4777,6752, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3222 |
-| VT-GH290-46 | the same enable through NR 0xC4 bit 1 (the same flip-flop, zxnext.vhd:5607-5610): fires this frame (zxula_timing.vhd:574-583) | zxnext.vhd:5607-5610, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3231 |
-| VT-GH290-47 | …and the same disable through NR 0xC4: no fire (zxnext.vhd:5607-5610; zxula_timing.vhd:574-583) | zxnext.vhd:5607-5610, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3239 |
-| VT-01 | 48K hc_max()=447, vc_max()=311 after init(ZX48K) (zxula_timing.vhd:262,270) | zxula_timing.vhd:262,270 | pass | test/videotiming/videotiming_test.cpp:110 |
-| VT-02 | 128K hc_max()=455, vc_max()=310 after init(ZX128K) (zxula_timing.vhd:196,204) | zxula_timing.vhd:196,204 | pass | test/videotiming/videotiming_test.cpp:118 |
-| VT-04 | 128K display_origin() = {136, 64} (zxula_timing.vhd:195,203) | zxula_timing.vhd:195,203 | pass | test/videotiming/videotiming_test.cpp:140 |
-| VT-06 | 48K display_origin() = {128, 64} (zxula_timing.vhd:261,269) | zxula_timing.vhd:261,269 | pass | test/videotiming/videotiming_test.cpp:149 |
-| VT-07 | 48K ula_prefetch_origin_hc() = 128 - 12 = 116 (zxula_timing.vhd:423) | zxula_timing.vhd:423 | pass | test/videotiming/videotiming_test.cpp:168 |
-| VT-08 | 128K ula_prefetch_origin_hc() = 136 - 12 = 124 (zxula_timing.vhd:423) | zxula_timing.vhd:423 | pass | test/videotiming/videotiming_test.cpp:175 |
-| VT-GH181-01 | 48K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:261,423-436,344) | zxula_timing.vhd:261,423-436,344 | pass | test/videotiming/videotiming_test.cpp:214 |
-| VT-GH181-02 | 128K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:223 |
-| VT-GH181-03 | +3 timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:232 |
-| VT-GH181-04 | Pentagon timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:159,423-436,344) | zxula_timing.vhd:159,423-436,344 | pass | test/videotiming/videotiming_test.cpp:241 |
-| VT-GH181-05 | Next (ZXN_ISSUE2, 128K-class slot): hc_ula==0 at raw hc = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:251 |
-| VT-GH181-06 | the registered reset puts hc_ula==0 exactly ONE pixel after the armed origin (VHDL zxula_timing.vhd:424 vs :427-436) | zxula_timing.vhd:424 | pass | test/videotiming/videotiming_test.cpp:263 |
-| VT-10 | 48K int_position = {116, 0} (zxula_timing.vhd:257,265) | zxula_timing.vhd:257,265 | pass | test/videotiming/videotiming_test.cpp:284 |
-| VT-11 | 128K int_position = {128, 1} (zxula_timing.vhd:187,199) | zxula_timing.vhd:187,199 | pass | test/videotiming/videotiming_test.cpp:291 |
-| VT-13 | +3 int_position = {126, 1} — i_timing(0)='1' (zxula_timing.vhd:189,199) | zxula_timing.vhd:189,199 | pass | test/videotiming/videotiming_test.cpp:299 |
-| VT-14 | 48K 60Hz frame = 448*264/2 = 59136 T-states (zxula_timing.vhd:290,298) | zxula_timing.vhd:290,298 | pass | test/videotiming/videotiming_test.cpp:324 |
-| VT-15 | 128K 60Hz frame = 456*264/2 = 60192 T-states (zxula_timing.vhd:230,238) | zxula_timing.vhd:230,238 | pass | test/videotiming/videotiming_test.cpp:334 |
-| VT-16 | 60Hz display_origin.vc = 40 for 48K + 128K (zxula_timing.vhd:297,237) | zxula_timing.vhd:297,237 | pass | test/videotiming/videotiming_test.cpp:345 |
-| VT-17 | 60Hz int_position.vc = 0 for 48K + 128K (zxula_timing.vhd:293,233) | zxula_timing.vhd:293,233 | pass | test/videotiming/videotiming_test.cpp:355 |
-| VT-17b | +3 60Hz int_h=126 vs 128K 60Hz int_h=128 — i_timing(0)='1' split (zxula_timing.vhd:221,223) | zxula_timing.vhd:221,223 | pass | test/videotiming/videotiming_test.cpp:362 |
-| VT-18 | 48K target=0 → int_line_num() == c_max_vc == 311 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:386 |
-| VT-19 | 128K target=0 → int_line_num() == c_max_vc == 310 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:395 |
-| VT-21 | any machine: target=10 → int_line_num() == 9 (zxula_timing.vhd:568) | zxula_timing.vhd:568 | pass | test/videotiming/videotiming_test.cpp:405 |
-| VT-22 | G106: 48K target=10 → pulse on cvc=9 transition (vc=73 with min_vactive=64, cu_offset=0); zxula_timing.vhd:462,566-570,577 | zxula_timing.vhd:462,566-570,577 | pass | test/videotiming/videotiming_test.cpp:454 |
-| VT-23 | G106: 48K target=0 → one pulse per frame at cvc=c_max_vc=311 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:474 |
-| VT-24 | G107: 128K frame-INT offset = (vc=1 * 456 + hc=128) * 4 = 2336 master cycles (zxula_timing.vhd:187,199,551) | zxula_timing.vhd:187,199,551 | pass | test/videotiming/videotiming_test.cpp:489 |
-| VT-25 | G109: NR 0x64=5 + target=10 → pulse at vc=68 (cvc=9; min_vactive=64); zxula_timing.vhd:462,577 | zxula_timing.vhd:462,577 | pass | test/videotiming/videotiming_test.cpp:517 |
-| VT-26 | G71: VideoTiming line-int enable + 9-bit target round-trip; int_line_num(target=0x123)=0x122 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:540 |
-| VT-G163-MIDRETARGET-01 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:705 |
-| VT-G163-WRAP-02 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxula_timing.vhd:566-570,577 | pass | test/videotiming/videotiming_test.cpp:777 |
-| VT-G163-DISABLE-03 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxnext.vhd:5607-5610, zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:837 |
-| VT-G163-C4-DISABLE-04 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxnext.vhd:5607-5610, zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:899 |
-| VT-VBT-01 | NEXT 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:203) | zxula_timing.vhd:203 | pass | test/videotiming/videotiming_test.cpp:935 |
-| VT-VBT-02 | 48K 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:269) | zxula_timing.vhd:269 | pass | test/videotiming/videotiming_test.cpp:945 |
-| VT-VBT-03 | 128K 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:203) | zxula_timing.vhd:203 | pass | test/videotiming/videotiming_test.cpp:955 |
-| VT-VBT-05 | NEXT 60Hz vblank_top() = min_vactive(40) - DISP_Y(32) = 8 (VHDL zxula_timing.vhd:237) | zxula_timing.vhd:237 | pass | test/videotiming/videotiming_test.cpp:970 |
-| VT-GH237-01 | Next cold boot: ULA interrupt at (126, 1) — the i_timing(0)='1' arm the "011" power-on tim_sel selects, not the 128 of the 128K arm [zxnext.vhd:1099,:6721; zxula_timing.vhd:186-190,199] | zxnext.vhd:1099,6721, zxula_timing.vhd:186-190,199 | pass | test/videotiming/videotiming_test.cpp:1344 |
-| VT-GH237-02 | Next cold boot: the interrupt position tracks the NR 0x03 tim_sel register ("011") and NOT default_machine_timing_for(cfg.type), which still says 128K — the two disagree, and the register wins [zxnext.vhd:6721 i_timing <= eff_nr_03_machine_timing] | zxnext.vhd:6721 | pass | test/videotiming/videotiming_test.cpp:1374 |
-| VT-GH237-03 | Next cold boot: c_int_h is the ONLY constant that moves — c_max_hc 455, c_max_vc 310, origin (136,64) and the 456x311 master-cycle frame are shared by the 128K and +3 arms [zxula_timing.vhd:195,196,203,204, all outside the if i_timing(0) at :186-190] | zxula_timing.vhd:195,196,203,204 | pass | test/videotiming/videotiming_test.cpp:1408 |
-| VT-GH237-04 | 128K + guest-selected +3 timing: RESET_SOFT neither reverts the raster to the CLI machine's arm nor applies the pending +3 early — INT stays at 128 until the next frame edge, then moves to the +3 arm (126) [zxnext.vhd:1099 no reset clause; :6696-6703,6721 eff_nr_03_machine_timing; zxula_timing.vhd:187,189] | zxnext.vhd:1099, zxula_timing.vhd:187,189 | pass | test/videotiming/videotiming_test.cpp:1440 |
-| VT-GH237-05 | 48K RESET_SOFT with no guest NR 0x03 write stays on 48K constants: INT (116,0) and 448x312 in BOTH VideoTiming and the master-cycle frame [zxula_timing.vhd:257,261,262,265] | zxula_timing.vhd:257,261,262,265 | pass | test/videotiming/videotiming_test.cpp:1472 |
-| VT-GH237-06 | NR 0x03 tim_sel survives RESET_SOFT — it is a plain FF with an initial value only and appears nowhere in the master reset block [zxnext.vhd:1099, :4926-5111] | zxnext.vhd:1099,4926-5111 | pass | test/videotiming/videotiming_test.cpp:1492 |
-| VT-GH237-07 | 128K + guest-selected Pentagon timing across RESET_SOFT: the reset frame keeps the 128K geometry, and from the next frame edge VideoTiming AND the master-cycle frame both follow the preserved tim_sel (448x320, INT (439,319)) — one source, no drift [zxnext.vhd:6696-6703,6721; zxula_timing.vhd:155,159,160,163,167,168,196,204] | zxnext.vhd:6696-6703,6721, zxula_timing.vhd:155,159,160,163,167,168,196,204 | pass | test/videotiming/videotiming_test.cpp:1529 |
-| VT-GH22-01 | 128K in_display() uses c_min_hactive=136, not the 48K 128 (zxula_timing.vhd:195) | zxula_timing.vhd:195 | pass | test/videotiming/videotiming_test.cpp:1759 |
-| VT-GH22-02 | Pentagon in_display() uses c_min_vactive=80, not the 48K 64 (zxula_timing.vhd:167) | zxula_timing.vhd:167 | pass | test/videotiming/videotiming_test.cpp:1775 |
-| PENT-08 | --machine pentagon: frame is 448x320 (71680 T-states, 573440 master cycles), VideoTiming hc_max 447, vc_max 319, interrupt at vc 319 [zxula_timing.vhd:150-168] | zxula_timing.vhd:150-168 | pass | test/videotiming/videotiming_test.cpp:3267 |
-| PENT-24 | machine_timing(PENTAGON) is the 448x320 frame: 224 T-states per line, 71680 per frame, 1792 / 573440 master cycles [zxula_timing.vhd:160,168] | zxula_timing.vhd:160,168 | pass | test/videotiming/videotiming_test.cpp:3282 |
+| VT-T51-01 | init_timing(Pentagon): hc_max=447, vc_max=319, display origin (128,80), INT at (439,319) [zxula_timing.vhd:155,159,160,163,167,168] | zxula_timing.vhd:155,159,160,163,167,168 | pass | test/videotiming/videotiming_test.cpp:1000 |
+| VT-T51-02 | init(MachineType) == init_timing(default_machine_timing_for) for all four machine types (delegation preserves the pre-Task-51 constants exactly) | — | pass | test/videotiming/videotiming_test.cpp:1037 |
+| VT-T51-03 | init_timing 60Hz: 128K honours (vc_max=263, flag set); Pentagon ignores (vc_max=319, flag clear) [zxula_timing.vhd:214-308 vs :150-168] | zxula_timing.vhd:214-308 | pass | test/videotiming/videotiming_test.cpp:1053 |
+| VT-T56-01 | Emulator::init(ZX128K) failed | zxnext.vhd:6697-6700, zxula_timing.vhd:233,237,238 | pass | test/videotiming/videotiming_test.cpp:1138 |
+| VT-T56-02 | Emulator::init(ZX128K) failed | zxnext.vhd:6697-6700, zxula_timing.vhd:199,203,204 | pass | test/videotiming/videotiming_test.cpp:1165 |
+| VT-T56-03 | Emulator::init(ZX128K) failed | zxnext.vhd:5835-5836, zxula_timing.vhd:150-168 | pass | test/videotiming/videotiming_test.cpp:1209 |
+| VT-T56-04 | Emulator::init(ZX128K) #1 failed | zxnext.vhd:6697-6700 | pass | test/videotiming/videotiming_test.cpp:1258 |
+| VT-GH257-01 | Next: line-int target 208 fires at raw (271, hc 380) = (271*456+380)*4 = 495824 master cycles, hc_ula 255 not raw hc 0 (zxula_timing.vhd:423-436,566-570,577) | zxula_timing.vhd:423-436,566-570,577 | pass | test/videotiming/videotiming_test.cpp:1568 |
+| VT-GH257-02 | 48K timing: line-int target 208 fires at raw (271, hc 372) = (271*448+372)*4 = 487120 (zxula_timing.vhd:257-270,423-436,577) | zxula_timing.vhd:257-270,423-436,577 | pass | test/videotiming/videotiming_test.cpp:1583 |
+| VT-GH257-03 | Pentagon timing: line-int target 208 fires at raw (287, hc 372) = (287*448+372)*4 = 515792 (zxula_timing.vhd:155-168,423-436,577) | zxula_timing.vhd:155-168,423-436,577 | pass | test/videotiming/videotiming_test.cpp:1597 |
+| VT-GH257-04 | Next: line-int target 0 (int_line_num = c_max_vc = 310) fires at raw (63, hc 380) = (63*456+380)*4 = 116432 (zxula_timing.vhd:566-570,577) | zxula_timing.vhd:566-570,577 | pass | test/videotiming/videotiming_test.cpp:1611 |
+| VT-GH257-05 | Emulator raises the target-208 line interrupt in the instruction crossing raw (271, hc 380), hc_ula 255 (zxula_timing.vhd:423-436,577; zxnext.vhd:6752-6758) | zxula_timing.vhd:423-436,577, zxnext.vhd:6752-6758 | pass | test/videotiming/videotiming_test.cpp:1644 |
+| VT-GH257-06 | NR 0x1E/0x1F cvc steps at hc_ula 0 (raw hc 125, master cycle 500): raw line 64 reads 310 up to cycle 499 and 0 from 500 (zxula_timing.vhd:423-436,457-470; zxnext.vhd:5982-5986) | zxula_timing.vhd:423-436,457-470, zxnext.vhd:5982-5986 | pass | test/videotiming/videotiming_test.cpp:1678 |
+| VT-GH265-01 | IN A,(C) of NR 0x1F starting before the cvc step samples at its I/O cycle: reads 0x00, not the start-of-instruction 0x36 (zxnext.vhd:2819,5871-5876,5985-5986; t80na.vhd:214-222) | zxnext.vhd:2819,5871-5876,5985-5986, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1797 |
+| VT-GH265-02 | IN A,(C) of NR 0x1E starting before the cvc step reads cvc(8) at its I/O cycle: 0x00, not the start-of-instruction 0x01 (zxnext.vhd:2819,5871-5876,5982-5983) | zxnext.vhd:2819,5871-5876,5982-5983 | pass | test/videotiming/videotiming_test.cpp:1811 |
+| VT-GH265-03 | IN A,(C) reload edge 2.5 T into the I/O cycle: edge on the cvc step reads the old line 0x36, one T-state later reads 0x00 (zxnext.vhd:5871-5876; t80na.vhd:214-222; t80n.vhd:1781-1782) | zxnext.vhd:5871-5876, t80na.vhd:214-222, t80n.vhd:1781-1782 | pass | test/videotiming/videotiming_test.cpp:1828 |
+| VT-GH265-04 | IN A,(n) of NR 0x1F: I/O cycle after 7 T, edge on the cvc step reads 0x36, one T-state later 0x00 (zxnext.vhd:5871-5876; t80na.vhd:214-222) | zxnext.vhd:5871-5876, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1845 |
+| VT-GH265-05 | a loop polling NR 0x1F for line 0 leaves on the first turn whose IN samples past the cvc step: 12 instructions, not 15 (zxnext.vhd:5871-5876,5985-5986; t80na.vhd:214-222) | zxnext.vhd:5871-5876,5985-5986, t80na.vhd:214-222 | pass | test/videotiming/videotiming_test.cpp:1887 |
+| VT-GH265-06 | a NR 0x1F read outside any instruction samples at the clock, even after an IN has executed: 8 cycles before the step it reads 0x36 (zxnext.vhd:5985-5986; zxula_timing.vhd:457-470) | zxnext.vhd:5985-5986, zxula_timing.vhd:457-470 | pass | test/videotiming/videotiming_test.cpp:1918 |
+| VT-GH290-01 | NR 0x64 written after the frame's cvc reload: NR 0x1E/0x1F keep counting from the old offset for the rest of the frame — cvc samples i_cu_offset only at ula_min_vactive (zxula_timing.vhd:457-466; zxnext.vhd:5982-5986) | zxula_timing.vhd:457-466, zxnext.vhd:5982-5986 | pass | test/videotiming/videotiming_test.cpp:2090 |
+| VT-GH290-02 | …and through the next frame's lines before its ula_min_vactive line, including that line's own raw hc < c_min_hactive - 11 (zxula_timing.vhd:423-425,457-470) | zxula_timing.vhd:423-425,457-470 | pass | test/videotiming/videotiming_test.cpp:2098 |
+| VT-GH290-03 | …and count from the new offset from that line's hc_ula 0 on, the one reload of the frame (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2105 |
+| VT-GH290-04 | the NR 0x64 register itself reads the write back at once, while cvc has not taken it (zxnext.vhd:5442,6090) | zxnext.vhd:5442,6090 | pass | test/videotiming/videotiming_test.cpp:2111 |
+| VT-GH290-05 | NR 0x64 written before the frame's cvc reload: the lines before it keep the old offset, the reload loads the new one in the same frame (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2133 |
+| VT-GH290-06 | NR 0x22/0x23 written after a mid-frame NR 0x64 write: the line interrupt fires on the line the RELOADED offset selects (raw 213), not the register's (raw 193) (zxula_timing.vhd:462,577) | zxula_timing.vhd:462,577 | pass | test/videotiming/videotiming_test.cpp:2169 |
+| VT-GH290-07 | …and in the next frame, after its reload, on the new offset's line only (raw 193, not also 213) (zxula_timing.vhd:457-462,577) | zxula_timing.vhd:457-462,577 | pass | test/videotiming/videotiming_test.cpp:2175 |
+| VT-GH290-08 | NR 0x64 written before the reload in a frame whose line interrupt is already scheduled: the reload re-derives it, so it fires on the reloaded offset's line (raw 193) and not the stale one (213) (zxula_timing.vhd:457-462,577) | zxula_timing.vhd:457-462,577 | pass | test/videotiming/videotiming_test.cpp:2206 |
+| VT-GH290-09 | a frame whose cvc reloads a smaller offset repeats cvc values: the line interrupt fires on both (raw 59 counting from 10, raw 69 counting from 0) and on no third line (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2242 |
+| VT-GH290-10 | a frame whose cvc reloads a larger offset skips cvc values: a target among them does not fire that frame, and fires the next one before its reload (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2276 |
+| VT-GH290-11 | save_state/load_state carry the offset cvc counts from apart from NR 0x64: the restored frame's lines before its reload count from 10, the reload loads the register's 20, and the stream re-saves byte-identical (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2308 |
+| VT-GH290-12 | a .jns carries the offset cvc counts from apart from NR 0x64: the restored frame counts from 10 until its reload, then from 20 (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2348 |
+| VT-GH290-13 | a rewind into a frame restores the offset cvc counts from: before the frame's reload 10 (not the 20 it had reloaded when the rewind began), and 20 again after the replayed reload (zxula_timing.vhd:457-466) | zxula_timing.vhd:457-466 | pass | test/videotiming/videotiming_test.cpp:2381 |
+| VT-GH290-14 | a tail block without cvc_offset_delta (a pre-GH #290 .jns) restores cvc counting from NR 0x64, as that jnext's did, and is not refused (NEXT-SNAPSHOT-FORMAT.md §12.2) | — | pass | test/videotiming/videotiming_test.cpp:2407 |
+| VT-GH290-15 | a hard init leaves cvc_offset_delta at its declared default 0 (the offset cvc counts from and NR 0x64 both 0, zxnext.vhd:5024), and it is the tail block's one defaulted field | zxnext.vhd:5024 | pass | test/videotiming/videotiming_test.cpp:2432 |
+| VT-GH290-16 | a soft reset clears NR 0x64 but cvc keeps counting from its last reload (10) until the next one loads the cleared 0 (zxnext.vhd:5024; zxula_timing.vhd has no reset input) | zxnext.vhd:5024, zxula_timing.vhd | pass | test/videotiming/videotiming_test.cpp:2467 |
+| VT-GH290-17 | the cvc reload sits at raw (c_min_vactive, c_min_hactive - 11) on every timing: 48K, 128K, +3, Pentagon, 48K and 128K at 60 Hz (zxula_timing.vhd:159-167,195-204,229-238,261-270,289-298,423-425,457-462) | zxula_timing.vhd:159-167,195-204,229-238,261-270,289-298,423-425,457-462 | pass | test/videotiming/videotiming_test.cpp:2510 |
+| VT-GH290-18 | at 60 Hz the reload is on raw line 40, not 64: NR 0x64 written mid-frame reaches cvc at the next frame's line 40, hc_ula 0 (zxula_timing.vhd:237-238,457-462) | zxula_timing.vhd:237-238,457-462 | pass | test/videotiming/videotiming_test.cpp:2542 |
+| VT-GH290-19 | an IN sampling the cycle before the reload reads cvc counting from the old offset (line 63: 310 -> 0x36), one sampling after it the reloaded 20 (0x14), inside the instruction whose end runs the reload (zxula_timing.vhd:423-425,457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:423-425,457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2581 |
+| VT-GH290-20 | OUT (C),A committing NR 0x64 = 20 two cycles before the reload is loaded by it: line 100 of the same frame reads 56 (zxula_timing.vhd:457-462; zxnext.vhd:4739-4777,5442) | zxula_timing.vhd:457-462, zxnext.vhd:4739-4777,5442 | pass | test/videotiming/videotiming_test.cpp:2631 |
+| VT-GH290-21 | …and committing six cycles after it is not: line 100 still reads 36, the register already 20 (zxula_timing.vhd:457-462; zxnext.vhd:4739-4777,5442,6090) | zxula_timing.vhd:457-462, zxnext.vhd:4739-4777,5442,6090 | pass | test/videotiming/videotiming_test.cpp:2637 |
+| VT-GH290-22 | no frame events: the line interrupt counts the lines from the reload's position on from NR 0x64 (raw 64 + 149 - 20 = 193), as the readback does, not from the never-reloaded 0 (raw 213) (zxula_timing.vhd:457-462,566-570,577) | zxula_timing.vhd:457-462,566-570,577 | pass | test/videotiming/videotiming_test.cpp:2664 |
+| VT-GH290-23 | no frame events, target 6: neither side of the first frame holds cvc 5 (raw 69 counting from 0 lies after the reload's position, raw 49 counting from 20 before it), so it rolls into the next frame's lines before that position, counting from NR 0x64: raw 49 (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2687 |
+| VT-GH290-24 | in the second frame run, an IN sampling just after the reload's position reads the value it loads (0x14), not the previous frame's reload (0x00) (zxula_timing.vhd:457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2713 |
+| VT-GH290-25 | after a restore into a machine that was past its reload, an IN sampling just after the restored frame's reload position reads the value it loads (0x14), not the restored pre-reload offset (0x0a) (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2742 |
+| VT-GH290-26 | no frame events: an IN sampling the reload cycle itself reads the value the reload loads (0x14), not line 63's 310 counting from 0 (zxula_timing.vhd:457-462; zxnext.vhd:5871-5876) | zxula_timing.vhd:457-462, zxnext.vhd:5871-5876 | pass | test/videotiming/videotiming_test.cpp:2768 |
+| VT-GH290-27 | running frame: an IN sampling the reload cycle reads the value the reload loads (0x14), inside the instruction whose end runs the reload event (zxula_timing.vhd:457-462) | zxula_timing.vhd:457-462 | pass | test/videotiming/videotiming_test.cpp:2785 |
+| VT-GH290-28 | a line-interrupt target landing ON the compare cycle is one pixel too late for it: no fire this frame, one the next (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2828 |
+| VT-GH290-29 | …and one landing the cycle before it counts: fires this frame (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2834 |
+| VT-GH290-30 | no frame events: a target whose line has passed rolls into the next frame's lines from the reload position on, counting from NR 0x64 (raw 193), not from the never-reloaded 0 (raw 213) (zxula_timing.vhd:457-466,577) | zxula_timing.vhd:457-466,577 | pass | test/videotiming/videotiming_test.cpp:2864 |
+| VT-GH290-31 | the line-interrupt ENABLE landing 3 cycles after the compare pixel starts still reaches it: fires this frame (zxula_timing.vhd:574-583; zxnext.vhd:6752) | zxula_timing.vhd:574-583, zxnext.vhd:6752 | pass | test/videotiming/videotiming_test.cpp:2920 |
+| VT-GH290-32 | …and landing 4 cycles after it (on the edge the compare is registered) does not: no fire this frame, one the next (zxula_timing.vhd:574-583) | zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:2929 |
+| VT-GH290-33 | rewriting NR 0x22 unchanged 2 cycles into the compare pixel does not lose the fire the unchanged enable and target make (zxula_timing.vhd:563-583) | zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:2938 |
+| VT-GH290-34 | a TARGET change landing ON the compare cycle is too late for it: the OLD target still fires there (raw 150), and the new one then fires at raw 163 (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:2947 |
+| VT-GH290-35 | …and one landing the cycle before the pixel replaces it: no fire at raw 150, one at raw 163 (zxula_timing.vhd:563-572) | zxula_timing.vhd:563-572 | pass | test/videotiming/videotiming_test.cpp:2956 |
+| VT-GH290-36 | OUT (C),A committing NR 0x23 = 87 six cycles before the compare, in the same instruction window: the compare sees it and fires this frame (zxnext.vhd:4739-4777; zxula_timing.vhd:563-583) | zxnext.vhd:4739-4777, zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:3005 |
+| VT-GH290-37 | OUT (C),A retargeting NR 0x23 ten cycles AFTER the compare, in the same instruction window: the compare had already fired on the old target (raw 150), then the new one fires at raw 163 (zxnext.vhd:4739-4777; zxula_timing.vhd:563-583) | zxnext.vhd:4739-4777, zxula_timing.vhd:563-583 | pass | test/videotiming/videotiming_test.cpp:3014 |
+| VT-GH290-38 | a line-interrupt DISABLE landing 3 cycles into the compare pixel stops that compare: no fire (zxula_timing.vhd:574-583; zxnext.vhd:6752) | zxula_timing.vhd:574-583, zxnext.vhd:6752 | pass | test/videotiming/videotiming_test.cpp:3032 |
+| VT-GH290-39 | …one landing on the edge the compare is registered on is too late: the compare already scheduled keeps its event and fires (zxula_timing.vhd:574-583) | zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3040 |
+| VT-GH290-40 | a restore drops the replaced machine's pending line interrupt: no fire before the restored frame begins, nor after its first reschedule (the restored line interrupt is off) | — | pass | test/videotiming/videotiming_test.cpp:3082 |
+| VT-GH290-41 | an in-place hard init leaves no line interrupt live: a later reschedule has nothing to keep, and nothing fires | — | pass | test/videotiming/videotiming_test.cpp:3116 |
+| VT-GH290-42 | an NR 0x22 write clearing the target MSB 1 cycle into the old target's compare pixel is too late for it: target 300 still fires at raw 52, then 44 at raw 107 (zxula_timing.vhd:563-572,574-583) | zxula_timing.vhd:563-572,574-583 | pass | test/videotiming/videotiming_test.cpp:3155 |
+| VT-GH290-43 | …and the cycle before that pixel it replaces the target: only raw 107 fires (zxula_timing.vhd:563-572) | zxula_timing.vhd:563-572 | pass | test/videotiming/videotiming_test.cpp:3165 |
+| VT-GH290-44 | OUT (C),A enabling the line interrupt through NR 0x22, committed 6 cycles before the compare in the same instruction: it fires this frame (zxnext.vhd:4739-4777,6752; zxula_timing.vhd:574-583) | zxnext.vhd:4739-4777,6752, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3214 |
+| VT-GH290-45 | OUT (C),A disabling it through NR 0x22, committed 2 cycles into the compare pixel: in time for the enable sample, no fire (zxnext.vhd:4739-4777,6752; zxula_timing.vhd:574-583) | zxnext.vhd:4739-4777,6752, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3223 |
+| VT-GH290-46 | the same enable through NR 0xC4 bit 1 (the same flip-flop, zxnext.vhd:5607-5610): fires this frame (zxula_timing.vhd:574-583) | zxnext.vhd:5607-5610, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3232 |
+| VT-GH290-47 | …and the same disable through NR 0xC4: no fire (zxnext.vhd:5607-5610; zxula_timing.vhd:574-583) | zxnext.vhd:5607-5610, zxula_timing.vhd:574-583 | pass | test/videotiming/videotiming_test.cpp:3240 |
+| VT-01 | 48K hc_max()=447, vc_max()=311 after init(ZX48K) (zxula_timing.vhd:262,270) | zxula_timing.vhd:262,270 | pass | test/videotiming/videotiming_test.cpp:111 |
+| VT-02 | 128K hc_max()=455, vc_max()=310 after init(ZX128K) (zxula_timing.vhd:196,204) | zxula_timing.vhd:196,204 | pass | test/videotiming/videotiming_test.cpp:119 |
+| VT-04 | 128K display_origin() = {136, 64} (zxula_timing.vhd:195,203) | zxula_timing.vhd:195,203 | pass | test/videotiming/videotiming_test.cpp:141 |
+| VT-06 | 48K display_origin() = {128, 64} (zxula_timing.vhd:261,269) | zxula_timing.vhd:261,269 | pass | test/videotiming/videotiming_test.cpp:150 |
+| VT-07 | 48K ula_prefetch_origin_hc() = 128 - 12 = 116 (zxula_timing.vhd:423) | zxula_timing.vhd:423 | pass | test/videotiming/videotiming_test.cpp:169 |
+| VT-08 | 128K ula_prefetch_origin_hc() = 136 - 12 = 124 (zxula_timing.vhd:423) | zxula_timing.vhd:423 | pass | test/videotiming/videotiming_test.cpp:176 |
+| VT-GH181-01 | 48K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:261,423-436,344) | zxula_timing.vhd:261,423-436,344 | pass | test/videotiming/videotiming_test.cpp:215 |
+| VT-GH181-02 | 128K timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:224 |
+| VT-GH181-03 | +3 timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:233 |
+| VT-GH181-04 | Pentagon timing: hc_ula==0 at raw hc = c_min_hactive - 11 = 117 (VHDL zxula_timing.vhd:159,423-436,344) | zxula_timing.vhd:159,423-436,344 | pass | test/videotiming/videotiming_test.cpp:242 |
+| VT-GH181-05 | Next (ZXN_ISSUE2, 128K-class slot): hc_ula==0 at raw hc = 125 (VHDL zxula_timing.vhd:195,423-436,344) | zxula_timing.vhd:195,423-436,344 | pass | test/videotiming/videotiming_test.cpp:252 |
+| VT-GH181-06 | the registered reset puts hc_ula==0 exactly ONE pixel after the armed origin (VHDL zxula_timing.vhd:424 vs :427-436) | zxula_timing.vhd:424 | pass | test/videotiming/videotiming_test.cpp:264 |
+| VT-10 | 48K int_position = {116, 0} (zxula_timing.vhd:257,265) | zxula_timing.vhd:257,265 | pass | test/videotiming/videotiming_test.cpp:285 |
+| VT-11 | 128K int_position = {128, 1} (zxula_timing.vhd:187,199) | zxula_timing.vhd:187,199 | pass | test/videotiming/videotiming_test.cpp:292 |
+| VT-13 | +3 int_position = {126, 1} — i_timing(0)='1' (zxula_timing.vhd:189,199) | zxula_timing.vhd:189,199 | pass | test/videotiming/videotiming_test.cpp:300 |
+| VT-14 | 48K 60Hz frame = 448*264/2 = 59136 T-states (zxula_timing.vhd:290,298) | zxula_timing.vhd:290,298 | pass | test/videotiming/videotiming_test.cpp:325 |
+| VT-15 | 128K 60Hz frame = 456*264/2 = 60192 T-states (zxula_timing.vhd:230,238) | zxula_timing.vhd:230,238 | pass | test/videotiming/videotiming_test.cpp:335 |
+| VT-16 | 60Hz display_origin.vc = 40 for 48K + 128K (zxula_timing.vhd:297,237) | zxula_timing.vhd:297,237 | pass | test/videotiming/videotiming_test.cpp:346 |
+| VT-17 | 60Hz int_position.vc = 0 for 48K + 128K (zxula_timing.vhd:293,233) | zxula_timing.vhd:293,233 | pass | test/videotiming/videotiming_test.cpp:356 |
+| VT-17b | +3 60Hz int_h=126 vs 128K 60Hz int_h=128 — i_timing(0)='1' split (zxula_timing.vhd:221,223) | zxula_timing.vhd:221,223 | pass | test/videotiming/videotiming_test.cpp:363 |
+| VT-18 | 48K target=0 → int_line_num() == c_max_vc == 311 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:387 |
+| VT-19 | 128K target=0 → int_line_num() == c_max_vc == 310 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:396 |
+| VT-21 | any machine: target=10 → int_line_num() == 9 (zxula_timing.vhd:568) | zxula_timing.vhd:568 | pass | test/videotiming/videotiming_test.cpp:406 |
+| VT-22 | G106: 48K target=10 → pulse on cvc=9 transition (vc=73 with min_vactive=64, cu_offset=0); zxula_timing.vhd:462,566-570,577 | zxula_timing.vhd:462,566-570,577 | pass | test/videotiming/videotiming_test.cpp:455 |
+| VT-23 | G106: 48K target=0 → one pulse per frame at cvc=c_max_vc=311 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:475 |
+| VT-24 | G107: 128K frame-INT offset = (vc=1 * 456 + hc=128) * 4 = 2336 master cycles (zxula_timing.vhd:187,199,551) | zxula_timing.vhd:187,199,551 | pass | test/videotiming/videotiming_test.cpp:490 |
+| VT-25 | G109: NR 0x64=5 + target=10 → pulse at vc=68 (cvc=9; min_vactive=64); zxula_timing.vhd:462,577 | zxula_timing.vhd:462,577 | pass | test/videotiming/videotiming_test.cpp:518 |
+| VT-26 | G71: VideoTiming line-int enable + 9-bit target round-trip; int_line_num(target=0x123)=0x122 (zxula_timing.vhd:566-570) | zxula_timing.vhd:566-570 | pass | test/videotiming/videotiming_test.cpp:541 |
+| VT-G163-MIDRETARGET-01 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:706 |
+| VT-G163-WRAP-02 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxula_timing.vhd:566-570,577 | pass | test/videotiming/videotiming_test.cpp:778 |
+| VT-G163-DISABLE-03 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxnext.vhd:5607-5610, zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:838 |
+| VT-G163-C4-DISABLE-04 | Emulator construction (ZXN_ISSUE2) — required for Section 8 | zxnext.vhd:5607-5610, zxula_timing.vhd:577 | pass | test/videotiming/videotiming_test.cpp:900 |
+| VT-VBT-01 | NEXT 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:203) | zxula_timing.vhd:203 | pass | test/videotiming/videotiming_test.cpp:936 |
+| VT-VBT-02 | 48K 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:269) | zxula_timing.vhd:269 | pass | test/videotiming/videotiming_test.cpp:946 |
+| VT-VBT-03 | 128K 50Hz vblank_top() = min_vactive(64) - DISP_Y(32) = 32 (VHDL zxula_timing.vhd:203) | zxula_timing.vhd:203 | pass | test/videotiming/videotiming_test.cpp:956 |
+| VT-VBT-05 | NEXT 60Hz vblank_top() = min_vactive(40) - DISP_Y(32) = 8 (VHDL zxula_timing.vhd:237) | zxula_timing.vhd:237 | pass | test/videotiming/videotiming_test.cpp:971 |
+| VT-GH237-01 | Next cold boot: ULA interrupt at (126, 1) — the i_timing(0)='1' arm the "011" power-on tim_sel selects, not the 128 of the 128K arm [zxnext.vhd:1099,:6721; zxula_timing.vhd:186-190,199] | zxnext.vhd:1099,6721, zxula_timing.vhd:186-190,199 | pass | test/videotiming/videotiming_test.cpp:1345 |
+| VT-GH237-02 | Next cold boot: the interrupt position tracks the NR 0x03 tim_sel register ("011") and NOT default_machine_timing_for(cfg.type), which still says 128K — the two disagree, and the register wins [zxnext.vhd:6721 i_timing <= eff_nr_03_machine_timing] | zxnext.vhd:6721 | pass | test/videotiming/videotiming_test.cpp:1375 |
+| VT-GH237-03 | Next cold boot: c_int_h is the ONLY constant that moves — c_max_hc 455, c_max_vc 310, origin (136,64) and the 456x311 master-cycle frame are shared by the 128K and +3 arms [zxula_timing.vhd:195,196,203,204, all outside the if i_timing(0) at :186-190] | zxula_timing.vhd:195,196,203,204 | pass | test/videotiming/videotiming_test.cpp:1409 |
+| VT-GH237-04 | 128K + guest-selected +3 timing: RESET_SOFT neither reverts the raster to the CLI machine's arm nor applies the pending +3 early — INT stays at 128 until the next frame edge, then moves to the +3 arm (126) [zxnext.vhd:1099 no reset clause; :6696-6703,6721 eff_nr_03_machine_timing; zxula_timing.vhd:187,189] | zxnext.vhd:1099, zxula_timing.vhd:187,189 | pass | test/videotiming/videotiming_test.cpp:1441 |
+| VT-GH237-05 | 48K RESET_SOFT with no guest NR 0x03 write stays on 48K constants: INT (116,0) and 448x312 in BOTH VideoTiming and the master-cycle frame [zxula_timing.vhd:257,261,262,265] | zxula_timing.vhd:257,261,262,265 | pass | test/videotiming/videotiming_test.cpp:1473 |
+| VT-GH237-06 | NR 0x03 tim_sel survives RESET_SOFT — it is a plain FF with an initial value only and appears nowhere in the master reset block [zxnext.vhd:1099, :4926-5111] | zxnext.vhd:1099,4926-5111 | pass | test/videotiming/videotiming_test.cpp:1493 |
+| VT-GH237-07 | 128K + guest-selected Pentagon timing across RESET_SOFT: the reset frame keeps the 128K geometry, and from the next frame edge VideoTiming AND the master-cycle frame both follow the preserved tim_sel (448x320, INT (439,319)) — one source, no drift [zxnext.vhd:6696-6703,6721; zxula_timing.vhd:155,159,160,163,167,168,196,204] | zxnext.vhd:6696-6703,6721, zxula_timing.vhd:155,159,160,163,167,168,196,204 | pass | test/videotiming/videotiming_test.cpp:1530 |
+| VT-GH22-01 | 128K in_display() uses c_min_hactive=136, not the 48K 128 (zxula_timing.vhd:195) | zxula_timing.vhd:195 | pass | test/videotiming/videotiming_test.cpp:1760 |
+| VT-GH22-02 | Pentagon in_display() uses c_min_vactive=80, not the 48K 64 (zxula_timing.vhd:167) | zxula_timing.vhd:167 | pass | test/videotiming/videotiming_test.cpp:1776 |
+| PENT-08 | --machine pentagon: frame is 448x320 (71680 T-states, 573440 master cycles), VideoTiming hc_max 447, vc_max 319, interrupt at vc 319 [zxula_timing.vhd:150-168] | zxula_timing.vhd:150-168 | pass | test/videotiming/videotiming_test.cpp:3268 |
+| PENT-24 | machine_timing(PENTAGON) is the 448x320 frame: 224 T-states per line, 71680 per frame, 1792 / 573440 master cycles [zxula_timing.vhd:160,168] | zxula_timing.vhd:160,168 | pass | test/videotiming/videotiming_test.cpp:3283 |
+| HDMIW-01 | 48K 50 Hz: HDMI window 16/24 left/right, 16/16 top/bottom, vc 16..303 [zxula_timing.vhd:274-277, hact 128 :262, vact 64 :270] | zxula_timing.vhd:274-277 | pass | test/videotiming/videotiming_test.cpp:3309 |
+| HDMIW-02 | 48K 60 Hz: HDMI window 16/24, top/bottom -8/-8 (HDMI crops 8 rows each), vc 16..255 [zxula_timing.vhd:302-305, vact 40 :298] | zxula_timing.vhd:302-305 | pass | test/videotiming/videotiming_test.cpp:3313 |
+| HDMIW-03 | 128K 50 Hz: HDMI window 16/24, 16/16, vc 16..303 [zxula_timing.vhd:208-211, hact 136 :196, vact 64 :204] | zxula_timing.vhd:208-211 | pass | test/videotiming/videotiming_test.cpp:3317 |
+| HDMIW-04 | 128K 60 Hz: HDMI window 16/24, -8/-8, vc 16..255 [zxula_timing.vhd:242-245, vact 40 :238] | zxula_timing.vhd:242-245 | pass | test/videotiming/videotiming_test.cpp:3321 |
+| HDMIW-05 | +3 50 Hz: the 128K window (the i_timing(1) branch is shared) [zxula_timing.vhd:178-212] | zxula_timing.vhd:178-212 | pass | test/videotiming/videotiming_test.cpp:3324 |
+| HDMIW-06 | Pentagon: HDMI window 20/20 left/right, 24/8 top/bottom, vc 24..311 [zxula_timing.vhd:172-175, hact 128 :160, vact 80 :168] | zxula_timing.vhd:172-175 | pass | test/videotiming/videotiming_test.cpp:3327 |
+| HDMIW-07 | Pentagon ignores 60 Hz: the same window [zxula_timing.vhd:150-176, no 60 Hz branch] | zxula_timing.vhd:150-176 | pass | test/videotiming/videotiming_test.cpp:3331 |
+| BRAS-01 | 48K 3.5 MHz, o=384: W+4 < S_0=390, the first cell already shows it [zxnext.vhd:3601-3605, zxula.vhd:368-380,421-431] | zxnext.vhd:3601-3605, zxula.vhd:368-380,421-431 | pass | test/videotiming/videotiming_test.cpp:3352 |
+| BRAS-02 | 48K 3.5 MHz, o=392: W+4=396 >= S_0, first shown in cell 1 (x=16) [zxula.vhd:368-380,421-431] | zxula.vhd:368-380,421-431 | pass | test/videotiming/videotiming_test.cpp:3356 |
+| BRAS-03 | 48K 3.5 MHz, o=1632: 1636 < S_39=1638, the last cell (x=624) [zxula.vhd:368-380] | zxula.vhd:368-380 | pass | test/videotiming/videotiming_test.cpp:3359 |
+| BRAS-04 | 48K 3.5 MHz, o=1640: past the last sample, x=640 (next row start) [zxula.vhd:368-380] | zxula.vhd:368-380 | pass | test/videotiming/videotiming_test.cpp:3362 |
+| BRAS-05 | 48K 7 MHz, o=388: W+2 = S_0 is a tie, not visible in cell 0 (x=16) [zxnext_top_issue2.vhd:1104-1152: the derived CLK_CPU trails CLK_14] | zxnext_top_issue2.vhd:1104-1152 | pass | test/videotiming/videotiming_test.cpp:3365 |
+| BRAS-06 | 48K 7 MHz, o=384: 386 < 390, x=0 [zxnext.vhd:3601-3605] | zxnext.vhd:3601-3605 | pass | test/videotiming/videotiming_test.cpp:3369 |
+| BRAS-07 | 48K 14 MHz: o=388 -> x=0, o=390 -> x=16 (D=1) [zxnext.vhd:3601-3605] | zxnext.vhd:3601-3605 | pass | test/videotiming/videotiming_test.cpp:3372 |
+| BRAS-08 | 48K 28 MHz: o=388 -> x=0, o=389 -> x=16 (W+1.5 vs S=390) [zxnext.vhd:3601-3605] | zxnext.vhd:3601-3605 | pass | test/videotiming/videotiming_test.cpp:3375 |
+| BRAS-09 | 128K 3.5 MHz: base 422 (c_min_hactive 136), o=416 -> x=0, o=424 -> x=16 [zxula_timing.vhd:195-196] | zxula_timing.vhd:195-196 | pass | test/videotiming/videotiming_test.cpp:3380 |
+| BRAS-10 | Pentagon 3.5 MHz, o=392: a column, not a cell: x=4 [zxula.vhd:443-448] | zxula.vhd:443-448 | pass | test/videotiming/videotiming_test.cpp:3386 |
+| BRAS-11 | Pentagon 28 MHz: o=390 -> x=1, o=391 -> x=2 (column c sampled at 390+2c) [zxula.vhd:443-448] | zxula.vhd:443-448 | pass | test/videotiming/videotiming_test.cpp:3389 |
+| BRAS-12 | raw line 10 and a line past the frame: rows -22 and 288, outside the shown rows [zxula_timing.vhd:203-204] | zxula_timing.vhd:203-204 | pass | test/videotiming/videotiming_test.cpp:3393 |
+| BRAS-13 | 48K 60 Hz (vblank_top 8): raw line 40, o=392 -> row 32, x=16 [zxula_timing.vhd:297-298] | zxula_timing.vhd:297-298 | pass | test/videotiming/videotiming_test.cpp:3399 |
 
 ## Contention — `test/contention/contention_test.cpp`
 
@@ -5014,212 +5012,329 @@ Notes and rationale: [CONTENTION-TEST-PLAN-DESIGN.md](CONTENTION-TEST-PLAN-DESIG
 
 | Test ID | Description | VHDL file:line | Status | Test file:line |
 |---------|-------------|----------------|--------|----------------|
-| CT-GATE-01 | ZX48K, mem_active_page=0x0A → is_contended_access()==true [zxnext.vhd:4481,4490] | zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:120 |
-| CT-GATE-02 | ZX48K, page=0x0A, set_contention_disable(true) → false [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:133 |
-| CT-GATE-03 | ZX48K, page=0x0A, set_cpu_speed(1) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:146 |
-| CT-GATE-04 | ZX48K, page=0x0A, set_cpu_speed(2) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:158 |
-| CT-GATE-05 | ZX48K, page=0x0A, set_cpu_speed(3) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:170 |
-| CT-GATE-07 | ZX48K, all gates off, page=0x0A → true [zxnext.vhd:4481,4490] | zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:191 |
-| CT-GATE-08 | Default-constructed model (no build()) honours VHDL :1099/:1377 power-on TimingPlus3 default — page=0x02 (bit3=0) → false; page=0x0A (bit3=1) → true [V24-MEM-01 fix; zxnext.vhd:4492,5761-5777] | zxnext.vhd:4492,5761-5777 | pass | test/contention/contention_test.cpp:217 |
-| CT-M48-01 | 48K, page=0x0A (bank 5, bits(3:1)=101) → contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:242 |
-| CT-M48-03 | 48K, page=0x00 (bank 0, bits(3:1)=000) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:253 |
-| CT-M48-05 | 48K, page=0x0E (bank 7, bits(3:1)=111) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:264 |
-| CT-M48-06 | 48K, page=0x10 (high nibble != 0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:276 |
-| CT-M48-08 | 48K, page=0xFF (floating-bus sentinel) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:288 |
-| CT-M128-01 | 128K, page=0x02 (bank 1, bit(1)=1) → contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:308 |
-| CT-M128-03 | 128K, page=0x04 (bank 2, bit(1)=0) → not contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:319 |
-| CT-M128-08 | 128K, page=0x10 (high nibble != 0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:330 |
-| CT-MP3-01 | +3, page=0x08 (bank 4, bit(3)=1) → contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:350 |
-| CT-MP3-05 | +3, page=0x00 (bank 0, bit(3)=0) → not contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:361 |
-| CT-MP3-08 | +3, ROM access (page >= 0xF0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:373 |
-| CT-IO-01 | 48K, cpu_a=0xFE (even port, ULA) → port_contend=1 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:399 |
-| CT-IO-02 | 48K, cpu_a=0xFF (odd port, non-ULA) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:407 |
-| CT-IO-03 | 48K, cpu_a=0x00 (even, lowest) → port_contend=1 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:415 |
-| CT-IO-04 | 48K, cpu_a=0x01 (odd, lowest) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:423 |
-| CT-IO-05 | 128K, cpu_a=0x7FFD bare-class port_contend → false today; Branch-A wires port_7ffd_active term [zxnext.vhd:4496,2594; contention.h:73-83 bare-class limitation] | zxnext.vhd:4496,2594 | pass | test/contention/contention_test.cpp:449 |
-| CT-IO-06 | 48K, cpu_a=0x7FFD (port_7ffd_active always 0 on 48K) → port_contend=0 [zxnext.vhd:4496,2594] | zxnext.vhd:4496,2594 | pass | test/contention/contention_test.cpp:461 |
-| CT-IO-07 | Any timing, cpu_a=0xBF3B (ULA+ index, port_bf3b OR-term) → 1 [zxnext.vhd:4496,2685] | zxnext.vhd:4496,2685 | pass | test/contention/contention_test.cpp:472 |
-| CT-IO-08 | Any timing, cpu_a=0xFF3B (ULA+ data, port_ff3b OR-term) → 1 [zxnext.vhd:4496,2686] | zxnext.vhd:4496,2686 | pass | test/contention/contention_test.cpp:480 |
-| CT-IO-09 | Any timing, cpu_a=0xBF3B, port_ulap_io_en=0 → port_contend=0 [zxnext.vhd:4496,2685] | zxnext.vhd:4496,2685 | pass | test/contention/contention_test.cpp:488 |
-| CT-WIN-01 | 48K, hc=0, vc=0 (hc_adj(3:2)=00 AND vc<64 border) → delay=0 [zxula.vhd:582-583; src/memory/contention.cpp:37-46] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:516 |
-| CT-WIN-02 | 48K, hc=3, vc=100 (hc_adj=4, (3:2)=01, first held tick) → delay=6 [zxula.vhd:582-583; Task 54 hc(3:0) table] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:532 |
-| CT-WIN-03 | 48K, hc=15, vc=100 (hc_adj=0 after 4-bit wrap) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:544 |
-| CT-WIN-04 | 48K, hc=255, vc=100 (last display col, hc_adj=0 wrap) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:556 |
-| CT-WIN-05 | 48K, hc=256, vc=100 (hc(8)=1 window gate off) → delay=0 [zxula.vhd:583; build()-loop bounds hc<=255] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:567 |
-| CT-WIN-06 | 48K, hc=100, vc=192 (border_active_v=1) → delay=0 [zxula.vhd:414,583] | zxula.vhd:414,583 | pass | test/contention/contention_test.cpp:582 |
-| CT-WIN-07 | 48K, hc=0..255 sweep at vc=100: per-phase LUT == inline VHDL-derived hc(3:0) table {0,0,0,6,6,5,5,4,4,3,3,2,2,1,1,0} (period 16 ticks = 8 T-states) [zxula.vhd:582-583; Task 54] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:619 |
-| CT-WIN-08 | +3 vs 48K, hc=15, vc=100: +3 clause-2 wait_s=1 → delay=1; 48K clause-2 absent → delay=0 [zxula.vhd:582-583; Task 54 hc(3:0) tables] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:644 |
-| CT-WIN-09 | 48K, hc=16, vc=100 (hc&0xF=0, hc_adj=1, (3:2)=00) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:660 |
-| CT-WIN-10 | 48K, hc=7, vc=100 (hc_adj=8 ⇒ wait_s=1, held 7..14) → delay=4 [zxula.vhd:582-583; Task 54 hc(3:0) table] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:676 |
-| CT-S48-01 | 48K bank-5 (page 0x0A) display+stretched (hc=4,vc=100) → gate=1 AND delay=6 [zxula.vhd:582-595; Task 54 table] | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:711 |
-| CT-S48-02 | 48K bank-5 display+NON-stretched (hc=0,vc=100) → gate=1 BUT delay=0 (hc_adj(3:2)=00) [zxula.vhd:582-595] | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:727 |
-| CT-S48-03 | 48K bank-0 (page 0x00, bits(3:1)=000) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:741 |
-| CT-S48-04 | 128K bank-1 (page 0x02) display+stretched (hc=4,vc=100) → gate=1 AND delay=6 (Task 54 hc(3:0) table, {3,4}->6) [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:754 |
-| CT-S48-05 | 128K bank-4 (page 0x08, bit(1)=0) → not contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:769 |
-| CT-S48-06 | 48K port=0xFE, hc=4, vc=100 → port_contend=1 AND delay=6 (port stretched; Task 54 hc(3:0) table) [zxula.vhd:587-595; zxnext.vhd:4496] | zxula.vhd:587-595, zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:784 |
-| CT-S48-07 | 48K port=0xFF (odd, no ULA+, no 7FFD) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:799 |
-| CT-S48-08 | 48K bank-5 outside display window (vc=300) → gate=1 BUT delay=0 (border_active_v=1) [zxula.vhd:583] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:813 |
-| CT-SP3-01 | +3 bank-4 (page 0x08) display+stretched (hc=4,vc=100) → gate=1 AND delay=7 (+3 window covers 15,0; Task 54 table) [zxula.vhd:600; zxnext.vhd:4492] | zxula.vhd:600, zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:843 |
-| CT-SP3-02 | +3 bank-7 (page 0x0E) display+stretched (hc=4,vc=100) → gate=1 AND delay=7 (+3 window covers 15,0; Task 54 table) [zxula.vhd:600; zxnext.vhd:4492] | zxula.vhd:600, zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:861 |
-| CT-SP3-03 | +3 bank-0 (page 0x00, bit(3)=0) → not contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:875 |
-| CT-SP3-04 | +3 bank-4 outside display window (vc=300) → gate=1 BUT delay=0 (border) [zxula.vhd:583,600] | zxula.vhd:583,600 | pass | test/contention/contention_test.cpp:889 |
-| CT-SP3-05 | +3 bank-4 with contention_disable=1 → not contended (enable gate off) [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:903 |
-| CT-SP3-06 | +3 port=0xFE bare port_contend=1; +3 WAIT_n is memory-only so Branch-A tick does NOT stall on I/O [zxula.vhd:599-600 commented OR-with-iorq clause] | zxula.vhd:599-600 | pass | test/contention/contention_test.cpp:923 |
-| CT-SP3-07 | +3 port=0xFE with contended MMU bank → port_contend=1 (memory-bank state does NOT enter port_contend decode) [zxula.vhd:599-600; zxnext.vhd:4496] | zxula.vhd:599-600, zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:940 |
-| CT-SP3-08 | +3 hc=15 hc_adj=0 (3:1)=000 clause-2 wait_s=1 with bank 4: delay=1 (+3 wrap phase); 48K same hc=15 delay=0 (clause-1 fails) [zxula.vhd:582-583,600; Task 54 tables] | zxula.vhd:582-583,600 | pass | test/contention/contention_test.cpp:963 |
-| CT-TURBO-01 | 48K, cpu_speed=1 (7 MHz), page=0x0A → not contended (gate off) [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:1002 |
-| CT-TURBO-04 | Emulator::init failed (likely missing 48K ROM) — row would otherwise verify NR 0x07=0x01 → cpu_speed=7 MHz → contention gate off [zxnext.vhd:5787-5790,5817] | zxnext.vhd:5787-5790,5817 | pass | test/contention/contention_test.cpp:1026 |
-| CT-TURBO-05 | Emulator::init failed — would verify NR 0x08 bit 6 → contention_disable [zxnext.vhd:4481,5823] | zxnext.vhd:4481,5823 | pass | test/contention/contention_test.cpp:1076 |
-| CT-TURBO-06 | NR 0x08 bit 6 shadow latches on hc(8) rising edge: shadow alone does not affect gate; hc<256 does not commit; hc>=256 commits [zxnext.vhd:5822-5823] | zxnext.vhd:5822-5823 | pass | test/contention/contention_test.cpp:1141 |
-| CT-TURBO-07 | NR 0x07 cpu_speed shadow → effective commits only on bus-idle (mreq_n & iorq_n & m1_n & not dma_holds_bus): shadow alone does not affect gate; bus_idle=0 does not commit; dma_holds_bus=1 does not commit; bus_idle=1 AND dma_holds_bus=0 commits [zxnext.vhd:5796-5828] | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:1208 |
-| CT-TURBO-09 | NR 0x07=0/1/2/3 → Clock divisor 8/4/2/1 and the CPU is granted exactly master_cycles_per_frame/divisor T-states in one run_frame() (overshoot <= one instruction). Pins the 28 MHz-master ÷ NR 0x07 CPU clock end-to-end, not just the divisor value [zxnext.vhd:5787-5790,5809,5817; GH #165] | zxnext.vhd:5787-5790,5809,5817 | pass | test/contention/contention_test.cpp:2442 |
-| CT-TURBO-10 | Uncontended self-looping LDIR: iterations retired in one frame == (master_cycles_per_frame/divisor - setup)/21 at NR 0x07=0/1/2, and 14 MHz retires exactly 4x the 3.5 MHz count. Pins per-instruction T-state charging against the frame budget — the composition GH #165 claimed was 590x wrong [zxnext.vhd:4481,5787-5790,5809,5817; GH #165] | zxnext.vhd:4481,5787-5790,5809,5817 | pass | test/contention/contention_test.cpp:2497 |
-| CT-TURBO-11 | Emulator::init failed (likely missing 48K ROM) — row would otherwise verify NR 0x07=0x02 disables the runtime contention path [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:2533 |
-| CT-FB-01 | Emulator::init failed (likely missing +3 ROMs) — would verify p3_floating_bus_dat captures bank-4 read [zxnext.vhd:4498-4505] | zxnext.vhd:4498-4505 | pass | test/contention/contention_test.cpp:1252 |
-| CT-FB-02 | Emulator::init failed — would verify mem write capture [zxnext.vhd:4498-4508] | zxnext.vhd:4498-4508 | pass | test/contention/contention_test.cpp:1282 |
-| CT-FB-03 | Emulator::init failed — would verify latch hold on non-contended access [zxnext.vhd:4498-4501] | zxnext.vhd:4498-4501 | pass | test/contention/contention_test.cpp:1308 |
-| CT-FB-04 | Emulator::init failed — would verify I/O bypasses latch [zxnext.vhd:4501] | zxnext.vhd:4501 | pass | test/contention/contention_test.cpp:1337 |
-| CT-INT-01 | Emulator::init failed — would verify 48K contention-ON adds non-zero T-states [zxula.vhd:582-595; zxula_timing.vhd] | zxula.vhd:582-595, zxula_timing.vhd | pass | test/contention/contention_test.cpp:1383 |
-| CT-INT-02 | Emulator::init failed — would verify 48K contention-OFF matches baseline [zxnext.vhd:4481,5823] | zxnext.vhd:4481,5823 | pass | test/contention/contention_test.cpp:1417 |
-| CT-INT-03 | Regression suite plumbing: floating-bus reference PNG exists AND regression_tests.conf includes a `floating-bus` entry — contention regressions land via test/00regression/regression.sh [test/00regression/img/floating-bus-reference.png; test/00regression/regression_tests.conf] | — | pass | test/contention/contention_test.cpp:1496 |
-| CT-FUSE-01 | Emulator::init failed — would verify M1 fetch contention [zxula.vhd:583; zxnext.vhd:4481,4490] | zxula.vhd:583, zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:1975 |
-| CT-FUSE-02 | Emulator::init failed — would verify LDIR no-MREQ tail contention [zxula.vhd:583,595; z80_ed.c:418-433] | zxula.vhd:583,595 | pass | test/contention/contention_test.cpp:2053 |
-| CT-FUSE-03 | OUT (0xFE),A from an uncontended code page stretches the port cycle (on > off, delta within the 6-T wait_s envelope) while the same loop on odd port 0x00FF is untouched (on == off) [zxnext.vhd:4496 port_contend = not cpu_a(0); zxula.vhd:583 wait_s pattern, :600 one-clock gate] | zxnext.vhd:4496, zxula.vhd:583 | pass | test/contention/contention_test.cpp:2143 |
-| CT-FUSE-04 | IN A,(0xFE) from an uncontended code page stretches the port cycle (on > off, delta within the 6-T wait_s envelope) while the same loop on odd port 0x00FF is untouched (on == off) [zxnext.vhd:4496 port_contend = not cpu_a(0); zxula.vhd:600 keys on iorq_n alone, no rd/wr term] | zxnext.vhd:4496, zxula.vhd:600 | pass | test/contention/contention_test.cpp:2177 |
-| T51-INT-01 | Emulator::init(ZX128K) failed — Task 51 video-timing re-push probe | zxula_timing.vhd:147-280, zxnext.vhd:6694-6703 | pass | test/contention/contention_test.cpp:3306 |
-| T56-INT-01 | Emulator::init(ZX128K) failed — Task 56 50/60 Hz frame-edge commit probe | zxnext.vhd:6697-6703, zxula_timing.vhd:282-298 | pass | test/contention/contention_test.cpp:3383 |
-| CT-SW28-01 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4303 |
-| CT-SW28-02 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4304 |
-| CT-SW28-03 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4305 |
-| CT-SW28-04 | Emulator::init failed (Next machine) | zxnext.vhd:3154,3167,3171-3181 | pass | test/contention/contention_test.cpp:4306 |
-| CT-SW28-05 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4340 |
-| CT-SW28-06 | Emulator::init failed (Next machine) | zxnext.vhd:3171-3181 | pass | test/contention/contention_test.cpp:4344 |
-| CT-SW28-07 | Emulator::init failed (Next machine) | zxnext.vhd:3154,3167,3175 | pass | test/contention/contention_test.cpp:4347 |
-| CT-SW28-08 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4351 |
-| CT-SW28-09 | Emulator::init failed (Next machine) | zxnext.vhd:3144 | pass | test/contention/contention_test.cpp:4355 |
-| CT-SW28-10 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4362 |
-| CT-SW28-11 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4368 |
-| CT-SW28-12 | Emulator::init failed (Next machine) | zxnext.vhd:3144 | pass | test/contention/contention_test.cpp:4372 |
-| CT-SW28-13 | Emulator::init failed (Next machine) | zxnext.vhd:6592,3175 | pass | test/contention/contention_test.cpp:4405 |
-| CT-SW28-14 | Emulator::init failed (Next machine) | zxnext.vhd:6670-6685 | pass | test/contention/contention_test.cpp:4432 |
-| CT-SW28-15 | Emulator::init failed (Next machine) | zxnext.vhd:2964,3061, zxnext.vhd:1864-1865 | pass | test/contention/contention_test.cpp:4462 |
-| CT-SW28-16 | Emulator::init failed (Next machine) | zxnext.vhd:1856 | pass | test/contention/contention_test.cpp:4501 |
-| CT-SW28-17 | Emulator::init failed (Next machine) | zxnext.vhd:3052-3053 | pass | test/contention/contention_test.cpp:4513 |
-| CT-SW28-18 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4538 |
-| CT-SW28-19 | Emulator::init failed (Next machine) | zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:4571 |
-| CT-SW28-20 | Emulator::init failed (Next machine) | zxnext.vhd:3028-3035 | pass | test/contention/contention_test.cpp:4610 |
-| CT-SW28-21 | Emulator::init failed (Next machine) | zxnext.vhd:3077 | pass | test/contention/contention_test.cpp:4646 |
-| CT-SW28-22 | Emulator::init failed (Next machine) | zxnext.vhd:3037-3043 | pass | test/contention/contention_test.cpp:4675 |
-| CT-SW28-23 | Emulator::init failed (Next machine) | zxnext.vhd:3037-3043 | pass | test/contention/contention_test.cpp:4698 |
-| CT-SW28-24 | Emulator::init failed (Next machine) | zxnext.vhd:3042,3049,3092-3099 | pass | test/contention/contention_test.cpp:4723 |
-| CT-SW28-25 | Emulator::init failed (Next machine) | zxnext.vhd:3029-3036 | pass | test/contention/contention_test.cpp:4753 |
-| CT-SW28-26 | Emulator::init failed (Next machine) | zxnext.vhd:3065,3077 | pass | test/contention/contention_test.cpp:4779 |
-| CT-SW28-27 | Emulator::init failed (Next machine) | zxnext.vhd:2969-2971,3100-3107 | pass | test/contention/contention_test.cpp:4808 |
-| CT-SW28-28 | Emulator::init failed (Next machine) | zxnext.vhd | pass | test/contention/contention_test.cpp:4833 |
-| CT-SW28-29 | Emulator::init failed (Next machine) | zxnext.vhd:2969-2971,3100-3107 | pass | test/contention/contention_test.cpp:4858 |
-| CT-SW28-30 | Emulator::init failed (Next machine) | zxnext.vhd:2966-2971 | pass | test/contention/contention_test.cpp:4878 |
-| CT-SW28-31 | Emulator::init failed (Next machine) | zxnext.vhd:2967,3922 | pass | test/contention/contention_test.cpp:4899 |
-| CT-SW28-32 | Emulator::init failed (Next machine) | zxnext.vhd:2968,3919 | pass | test/contention/contention_test.cpp:4920 |
-| CT-SW28X-01 | LD A,(HL) from SRAM at 28 MHz with the experimental core = 7 T (3.02.03: 9): fetch and data read do not wait (zxnext.vhd:3171-3181 off; ASSUMPTION A1, GH #631) | — | pass | test/contention/contention_test.cpp:3991 |
-| CT-SW28X-02 | NOP at 28 MHz with the experimental core = 4 T (3.02.03: 5): the M1 read does not wait (A1) | — | pass | test/contention/contention_test.cpp:3994 |
-| CT-SW28X-03 | LD HL,nn at 28 MHz with the experimental core = 10 T (3.02.03: 13): M1 and both operand reads do not wait (A1) | — | pass | test/contention/contention_test.cpp:3996 |
-| CT-SW28X-04 | LD IX,nn at 28 MHz with the experimental core = 14 T (3.02.03: 18): prefix and opcode M1s and both operand reads do not wait (A1) | — | pass | test/contention/contention_test.cpp:3999 |
-| CT-SW28X-05 | DJNZ not taken at 28 MHz with the experimental core = 8 T (3.02.03: 10): the displacement read does not wait (A1) | — | pass | test/contention/contention_test.cpp:4002 |
-| CT-SW28X-06 | DJNZ taken at 28 MHz with the experimental core = 13 T (3.02.03: 15) (A1) | — | pass | test/contention/contention_test.cpp:4005 |
-| CT-SW28X-07 | LD (HL),A at 28 MHz with the experimental core = 7 T (3.02.03: 8): writes never waited; only the M1 changes (A4) | — | pass | test/contention/contention_test.cpp:4007 |
-| CT-SW28X-08 | IN A,(n) at 28 MHz with the experimental core = 11 T (3.02.03: 13): the I/O cycle never waited, the M1 and the operand read no longer do (A4) | — | pass | test/contention/contention_test.cpp:4010 |
-| CT-SW28X-09 | LD A,(HL) from bank-5 BRAM (page 0x0A) at 28 MHz with the experimental core = 7 T (3.02.03: 9): the cpu_bank5_sched term of the wait expression is off too (zxnext.vhd:3175; ASSUMPTION A2) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4030 |
-| CT-SW28X-10 | LD A,(HL) from bank-7 BRAM (page 0x0E) at 28 MHz with the experimental core = 7 T (3.02.03: 8) and reads the BRAM byte (zxnext.vhd:6670-6685; A1) | zxnext.vhd:6670-6685 | pass | test/contention/contention_test.cpp:4047 |
-| CT-SW28X-11 | LD A,(HL) from slot-0 ROM (bootrom off) at 28 MHz with the experimental core = 7 T (3.02.03: 9) (zxnext.vhd:3052-3053; A1) | zxnext.vhd:3052-3053 | pass | test/contention/contention_test.cpp:4074 |
-| CT-SW28X-12 | Emulator::init failed (Next machine) | zxnext.vhd:1856,3051-3057 | pass | test/contention/contention_test.cpp:4067 |
-| CT-SW28X-13 | DivMMC ROM and RAM window reads at 28 MHz with the experimental core = 7 T each (3.02.03: 9), RAM marker read back (zxnext.vhd:3084-3099; A1) | zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:4091 |
-| CT-SW28X-14 | Multiface ROM and RAM half reads at 28 MHz with the experimental core = 7 T each (3.02.03: 9), RAM marker read back (zxnext.vhd:3028-3035; A1) | zxnext.vhd:3028-3035 | pass | test/contention/contention_test.cpp:4112 |
-| CT-SW28X-15 | Layer 2 read-over read at 28 MHz with the experimental core = 7 T (3.02.03: 9) with the L2 marker read back (zxnext.vhd:3077, :3100-3107; A1) | zxnext.vhd:3077,3100-3107 | pass | test/contention/contention_test.cpp:4130 |
-| CT-SW28X-16 | 70 DD then NOP at 28 MHz with the experimental core = 71 x 4 T over 2 slots (3.02.03: 71 x 5): no M1 of the chain waits, each M1 read as it is fetched into the fetch buffer (zxnext.vhd:3171-3181; A1) | zxnext.vhd:3171-3181 | pass | test/contention/contention_test.cpp:4157 |
-| CT-SW28X-17 | LD A,(HL) with the experimental core at cpu_speed 0, 1 and 2 = 7 T each: the option changes only the 28 MHz wait (A4) | — | pass | test/contention/contention_test.cpp:4178 |
-| CT-SW28X-18 | 71 NOPs from contended bank 5 on a 48K take the same T-states with the experimental core as without, and more than 71 x 4: ULA contention is untouched (A4) | — | pass | test/contention/contention_test.cpp:4209 |
-| CT-SW28X-19 | LD A,(HL) at 28 MHz after a soft reset with the experimental core = 7 T: init() re-seeds the mode from the configuration | — | pass | test/contention/contention_test.cpp:4219 |
-| CT-SW28X-20 | Emulator::init failed (Next machine) | — | pass | test/contention/contention_test.cpp:4236 |
-| CT-SW28X-21 | ContentionModel::sram_wait28_armed() is true only at cpu_speed 3 with zero_wait28 off (the cpu_speed="11" term of zxnext.vhd:3175, switched off by the option) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4273 |
-| CT-SW28X-22 | ContentionModel::build() clears zero_wait28; rebuild_for_type() leaves it alone | — | pass | test/contention/contention_test.cpp:4289 |
-| CT-GH183-01 | 48K: `contention_tick()` identical at both ticks of every T-state pair `{hc-1, hc}` over the contended span | zxula.vhd:582-583, zxula_timing.vhd:344,423-436 | pass | test/contention/contention_test.cpp:5223 |
-| CT-GH183-02 | 128K: same pair invariance | zxula.vhd:582-583, zxula_timing.vhd:344,423-436 | pass | test/contention/contention_test.cpp:5223 |
-| CT-GH183-03 | 48K: swapping jnext's independent (hc-12, vc) rebase for the VHDL-exact linear counter pair (hc-11) changes the contention delay at ZERO T-states of a full frame — the -12 in ula_prefetch_origin_hc() is unobservable here [zxula_timing.vhd:423-451] | zxula_timing.vhd:423-451 | pass | test/contention/contention_test.cpp:5246 |
-| CT-GH183-04 | 128K: same whole-frame VHDL-exact rebase comparison — zero differing T-states, identical per-frame contention total [zxula_timing.vhd:423-451] | zxula_timing.vhd:423-451 | pass | test/contention/contention_test.cpp:5258 |
-| CT-GH183-05 | +3: the hc_adj(3:1)=000 wait_s extension puts index pair {15,0} astride the i_hc(8) window edge, so the -12 vs -11 rebase relocates exactly 2 T-states per display line (384/frame) with an IDENTICAL per-frame contention total — a sub-T-state blip, not a delay change [zxula.vhd:583] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:5281 |
-| CT-GH183-06 | Emulator::init failed — would verify end-to-end origin invariance [zxula_timing.vhd:423-436] | zxula_timing.vhd:423-436 | pass | test/contention/contention_test.cpp:5304 |
-| CT-GH265-01 | 48K port-contended IN A,(C): the port handler runs after the I/O cycle's stretch, in its last clock (zxnext.vhd:4496; zxula.vhd:587-595; t80na.vhd:214-222) | zxnext.vhd:4496, zxula.vhd:587-595, t80na.vhd:214-222 | pass | test/contention/contention_test.cpp:5402 |
-| CT-GH265-02 | 48K IN A,(C) in the top border: no stretch, 12 T, handler at 11 T (zxula.vhd:414,583) | zxula.vhd:414,583 | pass | test/contention/contention_test.cpp:5418 |
-| CT-OVS-01 | Every IN of a 31-T loop over 4 frames finds the contention counter at clock - frame start: the frame start carries the overshoot (zxula.vhd:582-583 via derive_hc_vc) | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:5823 |
-| CT-OVS-02 | A DMA step moves the contention counter with the clock (dma_holds_bus: no CPU cycle, zxnext.vhd:1828-1844) | zxnext.vhd:1828-1844 | pass | test/contention/contention_test.cpp:5850 |
-| CT-OVS-03 | A parked frame advances the contention counter with the clock | — | pass | test/contention/contention_test.cpp:5872 |
-| CT-OVS-04 | After a 7 MHz -> 3.5 MHz switch mid-frame every IN finds the contention counter at clock - frame start (zxnext.vhd:5796-5828 commit) | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:5900 |
-| CT-OVS-05 | A tape-trap frame advances the contention counter with the clock | — | pass | test/contention/contention_test.cpp:5948 |
-| CT-IOC-01 | 48K IN A,(C) of 0x00FE (even port, uncontended page, N:1,C:3) matches FUSE 1.6 in all 8 phases (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5585 |
-| CT-IOC-02 | 48K IN A,(C) of 0x40FE (even port, contended page, C:1,C:3) matches FUSE 1.6 (zxula.vhd:587-595; zxnext.vhd:4489-4496) | zxula.vhd:587-595, zxnext.vhd:4489-4496 | pass | test/contention/contention_test.cpp:5588 |
-| CT-IOC-03 | 48K IN A,(C) of 0x40FF (odd port, contended page, C:1 x4) matches FUSE 1.6 (zxula.vhd:587-595; zxnext.vhd:4489-4493) | zxula.vhd:587-595, zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5591 |
-| CT-IOC-04 | 48K IN A,(C) of 0x00FF (odd port, uncontended page, N:4) takes 12 T in every phase, as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5594 |
-| CT-IOC-05 | 48K IN A,(C) of 0x7FFD: no port_7ffd_active on 48K timing, so an odd port in bank 5's page (C:1 x4), as FUSE 1.6 (zxnext.vhd:2594,4489-4496) | zxnext.vhd:2594,4489-4496 | pass | test/contention/contention_test.cpp:5597 |
-| CT-IOC-06 | 48K OUT (C),A to 0x00FE matches FUSE 1.6 (N:1,C:3) (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5601 |
-| CT-IOC-07 | 48K OUT (C),A to 0x40FE matches FUSE 1.6 (C:1,C:3) (zxula.vhd:587-595; zxnext.vhd:4489-4496) | zxula.vhd:587-595, zxnext.vhd:4489-4496 | pass | test/contention/contention_test.cpp:5604 |
-| CT-IOC-08 | 48K OUT (C),A to 0x40FF matches FUSE 1.6 (C:1 x4) (zxula.vhd:587-595; zxnext.vhd:4489-4493) | zxula.vhd:587-595, zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5607 |
-| CT-IOC-09 | 48K OUT (C),A to 0x00FF takes 12 T in every phase (N:4), as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5610 |
-| CT-IOC-10 | 48K IN A,(0xFF) with A=0x40 (port 0x40FF, contended page) matches FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5615 |
-| CT-IOC-11 | 48K IN A,(0xFF) with A=0x80 (port 0x80FF, bank 2 page) is never stretched, 11 T, as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5619 |
-| CT-IOC-12 | 128K IN A,(C) of 0xC0FF with bank 1 at 0xC000 (odd page, contended) matches FUSE 1.6 (C:1 x4; zxnext.vhd:4489-4493) | zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5623 |
-| CT-IOC-13 | 128K IN A,(C) of 0xC0FE with bank 1 at 0xC000 matches FUSE 1.6 (C:1,C:3; zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5627 |
-| CT-IOC-14 | 128K OUT (C),A to 0xC0FF with bank 1 at 0xC000 matches FUSE 1.6 (C:1 x4) | zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5631 |
-| CT-IOC-15 | 128K IN A,(C) of 0x40FF (bank 5) matches FUSE 1.6 (C:1 x4) | — | pass | test/contention/contention_test.cpp:5635 |
-| CT-IOC-16 | 128K IN A,(C) of 0x80FF (bank 2) takes 12 T in every phase, as FUSE 1.6 (N:4) | — | pass | test/contention/contention_test.cpp:5638 |
-| CT-IOC-17 | 128K IN A,(C) of 0x7FFE (keyboard half-row, even, bank 5) matches FUSE 1.6 (C:1,C:3) | — | pass | test/contention/contention_test.cpp:5641 |
-| CT-IOC-18 | 128K OUT (C),A to 0x7FFD: port_7ffd_active makes it a contended port in a contended page, C:1,C:3 (VHDL; FUSE differs) (zxnext.vhd:2594,4496; zxula.vhd:587-595) | zxnext.vhd:2594,4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5650 |
-| CT-IOC-19 | 128K OUT (C),A to 0xBF3B (ULA+ on, bank 2 page): a contended port in an uncontended page, N:1,C:3 (zxnext.vhd:2685,4496; zxula.vhd:587-595) | zxnext.vhd:2685,4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5656 |
-| CT-IOC-20 | 128K OUT (C),A to 0xFF3B (ULA+ on) with bank 1 at 0xC000: contended port and page, C:1,C:3 (zxnext.vhd:2686,4489-4496; zxula.vhd:587-595) | zxnext.vhd:2686,4489-4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5660 |
-| CT-IOC-21 | 128K OUT (C),A to 0xFF3B with ULA+ off (NR 0x85 b0=0), bank 1 at 0xC000: just an odd port in a contended page, C:1 x4 (zxnext.vhd:2439,2686,4496) | zxnext.vhd:2439,2686,4496 | pass | test/contention/contention_test.cpp:5665 |
-| CT-IOC-22 | 48K timing, MMU7 = page 10 (bank 5): IN A,(C) of 0xE0FF is in a contended page, C:1 x4 (zxnext.vhd:2952,4489-4493) | zxnext.vhd:2952,4489-4493 | pass | test/contention/contention_test.cpp:5675 |
-| CT-IOC-23 | 48K timing, MMU2 = page 4 (bank 2): IN A,(C) of 0x40FF is NOT in a contended page, N:4 (zxnext.vhd:2952,4489-4493) | zxnext.vhd:2952,4489-4493 | pass | test/contention/contention_test.cpp:5680 |
-| CT-IOC-24 | +3 timing: IN A,(C) of 0x40FE and 0x40FF are never stretched, 12 T in every phase (zxula.vhd:599-600) | zxula.vhd:599-600 | pass | test/contention/contention_test.cpp:5696 |
-| CT-DELAY-01 | Emulator::init failed for one or more machines — would verify per-frame contention drift bound across 48K/128K/+3 [zxula.vhd:582-595; zxnext.vhd:4481] | zxula.vhd:582-595, zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:1601 |
-| CT-FUSE-05 | Emulator::init failed — would verify single-contention-path invariant [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:2231 |
-| CT-TURBO-08 | Combined mid-line NR 0x07 + NR 0x08 b6 writes: each shadow commits on its OWN edge (NR 0x07 on bus-idle CLK_CPU; NR 0x08 b6 on bus-idle CLK_CPU AND hc(8)='1'); independent — one edge satisfied does not commit the other [zxnext.vhd:5796-5828] | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:2355 |
-| FIX-CONTEND-NR03-01 | ContentionModel::rebuild_for_type updates type/LUT and preserves ALL 5 dynamic gate fields (mem_active_page, cpu_speed, pending_cpu_speed, contention_disable/_shadow, port_7ffd_io_en) — VHDL :5137-5145 + :4489-4493; commit f5ec6d8 | — | pass | test/contention/contention_test.cpp:2668 |
-| FIX-CONTEND-NR03-INT-01 | Emulator::init(ZX48K) failed — would verify NR 0x03 dispatcher drives both axes | — | pass | test/contention/contention_test.cpp:2703 |
-| FIX-CONTEND-7FFD-01 | 128K + port 0x7FFD: port_contend gated on port_7ffd_io_en (NR 0x82 b1) — VHDL :4496/:2594/:2593; commit f5ec6d8 | zxnext.vhd:4496,2594,2593 | pass | test/contention/contention_test.cpp:2757 |
-| FIX-CONTEND-7FFD-02 | 48K + port 0x7FFD + io_en=1: port_contend=0 (s128/p3 timing gates off) — VHDL zxnext.vhd:2594; commit f5ec6d8 | zxnext.vhd:2594 | pass | test/contention/contention_test.cpp:2775 |
-| FIX-CONTEND-7FFD-03 | +3 + port 0x7FFD + io_en=1: port_contend=1 — VHDL zxnext.vhd:2593-2594; commit f5ec6d8 | zxnext.vhd:2593-2594 | pass | test/contention/contention_test.cpp:2793 |
-| FIX-MEMACTIVE-PAGE-01 | Emulator::init failed — would verify Mmu::get_page returns 0xFF sentinel for ROM slots 0/1 on 128K [zxnext.vhd:2949-2956,4489] | zxnext.vhd:2949-2956,4489 | pass | test/contention/contention_test.cpp:2827 |
-| FIX-MEMACTIVE-PAGE-INT-01 | Emulator::init failed — would verify CPU mem_active_page_for calls Mmu::get_page (NOT get_effective_page) | — | pass | test/contention/contention_test.cpp:2873 |
-| V15-CPU-NIT-03-01 | ZX128K, NR 0x85 b0=1, IORQ@$BF3B, default param port_ulap_io_en=false → contention_tick stretches > 0 (zxnext.vhd:2439,2685,4496; reviewer-promoted V15-CPU-NIT-03) | zxnext.vhd:2439,2685,4496 | pass | test/contention/contention_test.cpp:2978 |
-| V15-CPU-NIT-03-02 | ZX128K, NR 0x85 b0=1, IORQ@$FF3B, default param port_ulap_io_en=false → contention_tick stretches > 0 (zxnext.vhd:2439,2686,4496) | zxnext.vhd:2439,2686,4496 | pass | test/contention/contention_test.cpp:2996 |
-| V15-CPU-NIT-03-03 | ZX128K, NR 0x85 b0=0, IORQ@$BF3B → contention_tick stretch == 0 (gate disabled; zxnext.vhd:2685+4496) | zxnext.vhd:2685 | pass | test/contention/contention_test.cpp:3017 |
-| V15-CPU-NIT-03-04 | set_port_ulap_io_en(true) → port_ulap_io_en()==true; set_port_ulap_io_en(false) → port_ulap_io_en()==false (round-trip; mirrors port_7ffd_io_en pattern) | — | pass | test/contention/contention_test.cpp:3033 |
-| V15-CPU-NIT-03-05 | port_contend(0xBF3B, port_ulap_io_en=true) returns true regardless of shadow state (parameter override; zxnext.vhd:2685+4496) | zxnext.vhd:2685 | pass | test/contention/contention_test.cpp:3054 |
-| D3-CONTENTION-01 | tim_sel=128 / typ_sel=48 / page=0x02 — pre-fix follows typ_sel (48: bank-5 only → false); post-fix follows tim_sel (128: odd banks → true) per VHDL zxnext.vhd:4491,5761-5777 | zxnext.vhd:4491,5761-5777 | pass | test/contention/contention_test.cpp:3109 |
-| D3-CONTENTION-02 | tim_sel=+3 / typ_sel=128 / page=0x08 — pre-fix follows typ_sel (128: odd banks → false); post-fix follows tim_sel (+3: banks>=4 → true) per VHDL zxnext.vhd:4492,5761-5777 | zxnext.vhd:4492,5761-5777 | pass | test/contention/contention_test.cpp:3130 |
-| D3-CONTENTION-03 | video-frame deferred-commit latch — set_pending defers the new tim_sel until commit_pending_machine_timing() at the frame edge; pre-commit retains old effective value (VHDL zxnext.vhd:6694-6703) | zxnext.vhd:6694-6703 | pass | test/contention/contention_test.cpp:3167 |
-| D3-CONTENTION-04 | Emulator::init(ZX128K) failed | zxnext.vhd:4490-4492 | pass | test/contention/contention_test.cpp:3240 |
-| D3-CONTENTION-05 | Emulator::init(ZX128K) failed — Mmu::machine_timing_ axis storage + commit probe | — | pass | test/contention/contention_test.cpp:3410 |
-| D3-CONTENTION-06 | tim_sel=Pentagon disables contention regardless of typ_sel (VHDL zxnext.vhd:4481 — i_contention_en gates on NOT machine_timing_pentagon) | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:3468 |
-| D3-CONTENTION-NIT-01 | Emulator::init(ZX48K) failed — would verify load_state preserves machine_timing pair from Mmu schema | — | pass | test/contention/contention_test.cpp:3510 |
-| T50-01 | 48K, read $4000 at raw vc=10 (TOP BORDER, above c_min_vactive=64) on an hc phase that DOES contend in raw coordinates → NO contention (zxula.vhd:414 border_active_v is keyed on the ULA display-relative i_vc, reset at c_min_vactive per zxula_timing.vhd:441-452) | zxula.vhd:414, zxula_timing.vhd:441-452 | pass | test/contention/contention_test.cpp:3709 |
-| T50-02 | 48K, read $4000 at raw vc=64 (FIRST display line) → contends (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3720 |
-| T50-03 | 48K, read $4000 at raw vc=200 (BOTTOM display third, still within 64..255) → contends; pre-fix the raw vc tripped border_active_v and silently stopped contending (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3732 |
-| T50-04 | 48K, read $4000: raw vc=255 (LAST display line) contends, raw vc=256 (BOTTOM BORDER) does not — the window closes at exactly 192 ULA lines (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3743 |
-| T50-05 | 48K, read $4000 on a display line but at hc=4 (LEFT BORDER, before ula_min_hactive=c_min_hactive-12=116) → NO contention (zxula.vhd:416 border_active_ula = i_hc(8) or border_active_v; zxula_timing.vhd:423) | zxula.vhd:416, zxula_timing.vhd:423 | pass | test/contention/contention_test.cpp:3757 |
-| T50-06 | 128K (c_min_hactive=136, 228 T/line): top border does not contend and a display line does — proves the ULA counter origins are taken per-machine from VideoTiming, not hardcoded to the 48K values (zxula_timing.vhd:195,203) | zxula_timing.vhd:195,203 | pass | test/contention/contention_test.cpp:3785 |
-| PFXCH-13 | Emulator::init failed (Next machine) | zxnext.vhd:3171-3181, t80n_mcode.vhd:231-235 | pass | test/contention/contention_test.cpp:3925 |
-| PFXCH-16 | Emulator::init failed (48K machine) | t80n_mcode.vhd:231-235 | pass | test/contention/contention_test.cpp:3959 |
-| CT-SW28-33 | Emulator::init failed (Next machine) | divmmc.vhd:148, zxnext.vhd:3084-3099,3037-3043 | pass | test/contention/contention_test.cpp:4961 |
-| CT-SW28-34 | Emulator::init failed (Next machine) | divmmc.vhd:128-131,141, zxnext.vhd:3084-3099,3037-3043 | pass | test/contention/contention_test.cpp:4990 |
-| CT-SW28-35 | Emulator::init failed (Next machine) | multiface.vhd:169,186, zxnext.vhd:3029-3036,3037-3043 | pass | test/contention/contention_test.cpp:5019 |
-| CT-SW28-36 | Emulator::init failed (Next machine) | divmmc.vhd:128-148, zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:5044 |
-| CT-SW28-37 | Emulator::init failed (Next machine) | divmmc.vhd:128-148, zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:5067 |
-| C303-17 | ED C7 n with its operand in contended RAM takes 4 T less than ED 92 n from the same start, and more than its 13 T | — | pass | test/contention/contention_test.cpp:5458 |
-| C303-18 | a contended IN before NEXTREG A,n does not move the sample point of a time-sampled register: 13 T into the instruction | — | pass | test/contention/contention_test.cpp:5481 |
-| CT-P3PH-01 | 128K LD E,(HL) twice on bank 5, from all 8 start phases: the next instruction starts at hc_ula = 6 (mod 16) (clock stop decided at T1: zxula.vhd:582-595) | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:5755 |
-| CT-P3PH-02 | +3 LD E,(HL) twice on bank 5, from all 8 start phases: the next instruction starts at hc_ula = 8 (mod 16), jnext's T1 placement of the wait (contention.cpp kPatP3 at T1; the VHDL sample at the end of T2 would give 6, T3 4) | — | pass | test/contention/contention_test.cpp:5758 |
-| PENT-07 | --machine pentagon: a bank-5 access is not contended (machine_timing_pentagon gates i_contention_en off); the same access on ZX128K is [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:5973 |
-| PENT-25 | default_machine_timing_for(PENTAGON) is TimingPentagon, the 128K's is Timing128 [zxnext.vhd:5769-5770] | zxnext.vhd:5769-5770 | pass | test/contention/contention_test.cpp:5982 |
+| CT-GATE-01 | ZX48K, mem_active_page=0x0A → is_contended_access()==true [zxnext.vhd:4481,4490] | zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:123 |
+| CT-GATE-02 | ZX48K, page=0x0A, set_contention_disable(true) → false [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:136 |
+| CT-GATE-03 | ZX48K, page=0x0A, set_cpu_speed(1) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:149 |
+| CT-GATE-04 | ZX48K, page=0x0A, set_cpu_speed(2) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:161 |
+| CT-GATE-05 | ZX48K, page=0x0A, set_cpu_speed(3) → false [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:173 |
+| CT-GATE-07 | ZX48K, all gates off, page=0x0A → true [zxnext.vhd:4481,4490] | zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:194 |
+| CT-GATE-08 | Default-constructed model (no build()) honours VHDL :1099/:1377 power-on TimingPlus3 default — page=0x02 (bit3=0) → false; page=0x0A (bit3=1) → true [V24-MEM-01 fix; zxnext.vhd:4492,5761-5777] | zxnext.vhd:4492,5761-5777 | pass | test/contention/contention_test.cpp:220 |
+| CT-M48-01 | 48K, page=0x0A (bank 5, bits(3:1)=101) → contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:245 |
+| CT-M48-03 | 48K, page=0x00 (bank 0, bits(3:1)=000) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:256 |
+| CT-M48-05 | 48K, page=0x0E (bank 7, bits(3:1)=111) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:267 |
+| CT-M48-06 | 48K, page=0x10 (high nibble != 0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:279 |
+| CT-M48-08 | 48K, page=0xFF (floating-bus sentinel) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:291 |
+| CT-M128-01 | 128K, page=0x02 (bank 1, bit(1)=1) → contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:311 |
+| CT-M128-03 | 128K, page=0x04 (bank 2, bit(1)=0) → not contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:322 |
+| CT-M128-08 | 128K, page=0x10 (high nibble != 0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:333 |
+| CT-MP3-01 | +3, page=0x08 (bank 4, bit(3)=1) → contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:353 |
+| CT-MP3-05 | +3, page=0x00 (bank 0, bit(3)=0) → not contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:364 |
+| CT-MP3-08 | +3, ROM access (page >= 0xF0) → not contended [zxnext.vhd:4489] | zxnext.vhd:4489 | pass | test/contention/contention_test.cpp:376 |
+| CT-IO-01 | 48K, cpu_a=0xFE (even port, ULA) → port_contend=1 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:402 |
+| CT-IO-02 | 48K, cpu_a=0xFF (odd port, non-ULA) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:410 |
+| CT-IO-03 | 48K, cpu_a=0x00 (even, lowest) → port_contend=1 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:418 |
+| CT-IO-04 | 48K, cpu_a=0x01 (odd, lowest) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:426 |
+| CT-IO-05 | 128K, cpu_a=0x7FFD bare-class port_contend → false today; Branch-A wires port_7ffd_active term [zxnext.vhd:4496,2594; contention.h:73-83 bare-class limitation] | zxnext.vhd:4496,2594 | pass | test/contention/contention_test.cpp:452 |
+| CT-IO-06 | 48K, cpu_a=0x7FFD (port_7ffd_active always 0 on 48K) → port_contend=0 [zxnext.vhd:4496,2594] | zxnext.vhd:4496,2594 | pass | test/contention/contention_test.cpp:464 |
+| CT-IO-07 | Any timing, cpu_a=0xBF3B (ULA+ index, port_bf3b OR-term) → 1 [zxnext.vhd:4496,2685] | zxnext.vhd:4496,2685 | pass | test/contention/contention_test.cpp:475 |
+| CT-IO-08 | Any timing, cpu_a=0xFF3B (ULA+ data, port_ff3b OR-term) → 1 [zxnext.vhd:4496,2686] | zxnext.vhd:4496,2686 | pass | test/contention/contention_test.cpp:483 |
+| CT-IO-09 | Any timing, cpu_a=0xBF3B, port_ulap_io_en=0 → port_contend=0 [zxnext.vhd:4496,2685] | zxnext.vhd:4496,2685 | pass | test/contention/contention_test.cpp:491 |
+| CT-WIN-01 | 48K, hc=0, vc=0 (hc_adj(3:2)=00 AND vc<64 border) → delay=0 [zxula.vhd:582-583; src/memory/contention.cpp:37-46] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:519 |
+| CT-WIN-02 | 48K, hc=3, vc=100 (hc_adj=4, (3:2)=01, first held tick) → delay=6 [zxula.vhd:582-583; Task 54 hc(3:0) table] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:535 |
+| CT-WIN-03 | 48K, hc=15, vc=100 (hc_adj=0 after 4-bit wrap) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:547 |
+| CT-WIN-04 | 48K, hc=255, vc=100 (last display col, hc_adj=0 wrap) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:559 |
+| CT-WIN-05 | 48K, hc=256, vc=100 (hc(8)=1 window gate off) → delay=0 [zxula.vhd:583; build()-loop bounds hc<=255] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:570 |
+| CT-WIN-06 | 48K, hc=100, vc=192 (border_active_v=1) → delay=0 [zxula.vhd:414,583] | zxula.vhd:414,583 | pass | test/contention/contention_test.cpp:585 |
+| CT-WIN-07 | 48K, hc=0..255 sweep at vc=100: per-phase LUT == inline VHDL-derived hc(3:0) table {0,0,0,6,6,5,5,4,4,3,3,2,2,1,1,0} (period 16 ticks = 8 T-states) [zxula.vhd:582-583; Task 54] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:622 |
+| CT-WIN-08 | +3 vs 48K, hc=15, vc=100: +3 clause-2 wait_s=1 → delay=1; 48K clause-2 absent → delay=0 [zxula.vhd:582-583; Task 54 hc(3:0) tables] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:647 |
+| CT-WIN-09 | 48K, hc=16, vc=100 (hc&0xF=0, hc_adj=1, (3:2)=00) → delay=0 [zxula.vhd:178,582-583] | zxula.vhd:178,582-583 | pass | test/contention/contention_test.cpp:663 |
+| CT-WIN-10 | 48K, hc=7, vc=100 (hc_adj=8 ⇒ wait_s=1, held 7..14) → delay=4 [zxula.vhd:582-583; Task 54 hc(3:0) table] | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:679 |
+| CT-S48-01 | 48K bank-5 (page 0x0A) display+stretched (hc=4,vc=100) → gate=1 AND delay=6 [zxula.vhd:582-595; Task 54 table] | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:714 |
+| CT-S48-02 | 48K bank-5 display+NON-stretched (hc=0,vc=100) → gate=1 BUT delay=0 (hc_adj(3:2)=00) [zxula.vhd:582-595] | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:730 |
+| CT-S48-03 | 48K bank-0 (page 0x00, bits(3:1)=000) → not contended [zxnext.vhd:4490] | zxnext.vhd:4490 | pass | test/contention/contention_test.cpp:744 |
+| CT-S48-04 | 128K bank-1 (page 0x02) display+stretched (hc=4,vc=100) → gate=1 AND delay=6 (Task 54 hc(3:0) table, {3,4}->6) [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:757 |
+| CT-S48-05 | 128K bank-4 (page 0x08, bit(1)=0) → not contended [zxnext.vhd:4491] | zxnext.vhd:4491 | pass | test/contention/contention_test.cpp:772 |
+| CT-S48-06 | 48K port=0xFE, hc=4, vc=100 → port_contend=1 AND delay=6 (port stretched; Task 54 hc(3:0) table) [zxula.vhd:587-595; zxnext.vhd:4496] | zxula.vhd:587-595, zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:787 |
+| CT-S48-07 | 48K port=0xFF (odd, no ULA+, no 7FFD) → port_contend=0 [zxnext.vhd:4496] | zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:802 |
+| CT-S48-08 | 48K bank-5 outside display window (vc=300) → gate=1 BUT delay=0 (border_active_v=1) [zxula.vhd:583] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:816 |
+| CT-SP3-01 | +3 bank-4 (page 0x08) display+stretched (hc=4,vc=100) → gate=1 AND delay=7 (+3 window covers 15,0; Task 54 table) [zxula.vhd:600; zxnext.vhd:4492] | zxula.vhd:600, zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:846 |
+| CT-SP3-02 | +3 bank-7 (page 0x0E) display+stretched (hc=4,vc=100) → gate=1 AND delay=7 (+3 window covers 15,0; Task 54 table) [zxula.vhd:600; zxnext.vhd:4492] | zxula.vhd:600, zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:864 |
+| CT-SP3-03 | +3 bank-0 (page 0x00, bit(3)=0) → not contended [zxnext.vhd:4492] | zxnext.vhd:4492 | pass | test/contention/contention_test.cpp:878 |
+| CT-SP3-04 | +3 bank-4 outside display window (vc=300) → gate=1 BUT delay=0 (border) [zxula.vhd:583,600] | zxula.vhd:583,600 | pass | test/contention/contention_test.cpp:892 |
+| CT-SP3-05 | +3 bank-4 with contention_disable=1 → not contended (enable gate off) [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:906 |
+| CT-SP3-06 | +3 port=0xFE bare port_contend=1; +3 WAIT_n is memory-only so Branch-A tick does NOT stall on I/O [zxula.vhd:599-600 commented OR-with-iorq clause] | zxula.vhd:599-600 | pass | test/contention/contention_test.cpp:926 |
+| CT-SP3-07 | +3 port=0xFE with contended MMU bank → port_contend=1 (memory-bank state does NOT enter port_contend decode) [zxula.vhd:599-600; zxnext.vhd:4496] | zxula.vhd:599-600, zxnext.vhd:4496 | pass | test/contention/contention_test.cpp:943 |
+| CT-SP3-08 | +3 hc=15 hc_adj=0 (3:1)=000 clause-2 wait_s=1 with bank 4: delay=1 (+3 wrap phase); 48K same hc=15 delay=0 (clause-1 fails) [zxula.vhd:582-583,600; Task 54 tables] | zxula.vhd:582-583,600 | pass | test/contention/contention_test.cpp:966 |
+| CT-TURBO-01 | 48K, cpu_speed=1 (7 MHz), page=0x0A → not contended (gate off) [zxnext.vhd:4481,5817] | zxnext.vhd:4481,5817 | pass | test/contention/contention_test.cpp:1005 |
+| CT-TURBO-04 | Emulator::init failed (likely missing 48K ROM) — row would otherwise verify NR 0x07=0x01 → cpu_speed=7 MHz → contention gate off [zxnext.vhd:5787-5790,5817] | zxnext.vhd:5787-5790,5817 | pass | test/contention/contention_test.cpp:1029 |
+| CT-TURBO-05 | Emulator::init failed — would verify NR 0x08 bit 6 → contention_disable [zxnext.vhd:4481,5823] | zxnext.vhd:4481,5823 | pass | test/contention/contention_test.cpp:1079 |
+| CT-TURBO-06 | NR 0x08 bit 6 shadow latches on hc(8) rising edge: shadow alone does not affect gate; hc<256 does not commit; hc>=256 commits [zxnext.vhd:5822-5823] | zxnext.vhd:5822-5823 | pass | test/contention/contention_test.cpp:1144 |
+| CT-TURBO-07 | NR 0x07 cpu_speed shadow → effective commits only on bus-idle (mreq_n & iorq_n & m1_n & not dma_holds_bus): shadow alone does not affect gate; bus_idle=0 does not commit; dma_holds_bus=1 does not commit; bus_idle=1 AND dma_holds_bus=0 commits [zxnext.vhd:5796-5828] | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:1211 |
+| CT-TURBO-09 | NR 0x07=0/1/2/3 → Clock divisor 8/4/2/1 and the CPU is granted exactly master_cycles_per_frame/divisor T-states in one run_frame() (overshoot <= one instruction). Pins the 28 MHz-master ÷ NR 0x07 CPU clock end-to-end, not just the divisor value [zxnext.vhd:5787-5790,5809,5817; GH #165] | zxnext.vhd:5787-5790,5809,5817 | pass | test/contention/contention_test.cpp:2445 |
+| CT-TURBO-10 | Uncontended self-looping LDIR: iterations retired in one frame == (master_cycles_per_frame/divisor - setup)/21 at NR 0x07=0/1/2, and 14 MHz retires exactly 4x the 3.5 MHz count. Pins per-instruction T-state charging against the frame budget — the composition GH #165 claimed was 590x wrong [zxnext.vhd:4481,5787-5790,5809,5817; GH #165] | zxnext.vhd:4481,5787-5790,5809,5817 | pass | test/contention/contention_test.cpp:2500 |
+| CT-TURBO-11 | Emulator::init failed (likely missing 48K ROM) — row would otherwise verify NR 0x07=0x02 disables the runtime contention path [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:2536 |
+| CT-FB-01 | Emulator::init failed (likely missing +3 ROMs) — would verify p3_floating_bus_dat captures bank-4 read [zxnext.vhd:4498-4505] | zxnext.vhd:4498-4505 | pass | test/contention/contention_test.cpp:1255 |
+| CT-FB-02 | Emulator::init failed — would verify mem write capture [zxnext.vhd:4498-4508] | zxnext.vhd:4498-4508 | pass | test/contention/contention_test.cpp:1285 |
+| CT-FB-03 | Emulator::init failed — would verify latch hold on non-contended access [zxnext.vhd:4498-4501] | zxnext.vhd:4498-4501 | pass | test/contention/contention_test.cpp:1311 |
+| CT-FB-04 | Emulator::init failed — would verify I/O bypasses latch [zxnext.vhd:4501] | zxnext.vhd:4501 | pass | test/contention/contention_test.cpp:1340 |
+| CT-INT-01 | Emulator::init failed — would verify 48K contention-ON adds non-zero T-states [zxula.vhd:582-595; zxula_timing.vhd] | zxula.vhd:582-595, zxula_timing.vhd | pass | test/contention/contention_test.cpp:1386 |
+| CT-INT-02 | Emulator::init failed — would verify 48K contention-OFF matches baseline [zxnext.vhd:4481,5823] | zxnext.vhd:4481,5823 | pass | test/contention/contention_test.cpp:1420 |
+| CT-INT-03 | Regression suite plumbing: floating-bus reference PNG exists AND regression_tests.conf includes a `floating-bus` entry — contention regressions land via test/00regression/regression.sh [test/00regression/img/floating-bus-reference.png; test/00regression/regression_tests.conf] | — | pass | test/contention/contention_test.cpp:1499 |
+| CT-FUSE-01 | Emulator::init failed — would verify M1 fetch contention [zxula.vhd:583; zxnext.vhd:4481,4490] | zxula.vhd:583, zxnext.vhd:4481,4490 | pass | test/contention/contention_test.cpp:1978 |
+| CT-FUSE-02 | Emulator::init failed — would verify LDIR no-MREQ tail contention [zxula.vhd:583,595; z80_ed.c:418-433] | zxula.vhd:583,595 | pass | test/contention/contention_test.cpp:2056 |
+| CT-FUSE-03 | OUT (0xFE),A from an uncontended code page stretches the port cycle (on > off, delta within the 6-T wait_s envelope) while the same loop on odd port 0x00FF is untouched (on == off) [zxnext.vhd:4496 port_contend = not cpu_a(0); zxula.vhd:583 wait_s pattern, :600 one-clock gate] | zxnext.vhd:4496, zxula.vhd:583 | pass | test/contention/contention_test.cpp:2146 |
+| CT-FUSE-04 | IN A,(0xFE) from an uncontended code page stretches the port cycle (on > off, delta within the 6-T wait_s envelope) while the same loop on odd port 0x00FF is untouched (on == off) [zxnext.vhd:4496 port_contend = not cpu_a(0); zxula.vhd:600 keys on iorq_n alone, no rd/wr term] | zxnext.vhd:4496, zxula.vhd:600 | pass | test/contention/contention_test.cpp:2180 |
+| T51-INT-01 | Emulator::init(ZX128K) failed — Task 51 video-timing re-push probe | zxula_timing.vhd:147-280, zxnext.vhd:6694-6703 | pass | test/contention/contention_test.cpp:3309 |
+| T56-INT-01 | Emulator::init(ZX128K) failed — Task 56 50/60 Hz frame-edge commit probe | zxnext.vhd:6697-6703, zxula_timing.vhd:282-298 | pass | test/contention/contention_test.cpp:3386 |
+| CT-SW28-01 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4306 |
+| CT-SW28-02 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4307 |
+| CT-SW28-03 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4308 |
+| CT-SW28-04 | Emulator::init failed (Next machine) | zxnext.vhd:3154,3167,3171-3181 | pass | test/contention/contention_test.cpp:4309 |
+| CT-SW28-05 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4343 |
+| CT-SW28-06 | Emulator::init failed (Next machine) | zxnext.vhd:3171-3181 | pass | test/contention/contention_test.cpp:4347 |
+| CT-SW28-07 | Emulator::init failed (Next machine) | zxnext.vhd:3154,3167,3175 | pass | test/contention/contention_test.cpp:4350 |
+| CT-SW28-08 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4354 |
+| CT-SW28-09 | Emulator::init failed (Next machine) | zxnext.vhd:3144 | pass | test/contention/contention_test.cpp:4358 |
+| CT-SW28-10 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4365 |
+| CT-SW28-11 | Emulator::init failed (Next machine) | zxnext.vhd:3144,3175 | pass | test/contention/contention_test.cpp:4371 |
+| CT-SW28-12 | Emulator::init failed (Next machine) | zxnext.vhd:3144 | pass | test/contention/contention_test.cpp:4375 |
+| CT-SW28-13 | Emulator::init failed (Next machine) | zxnext.vhd:6592,3175 | pass | test/contention/contention_test.cpp:4408 |
+| CT-SW28-14 | Emulator::init failed (Next machine) | zxnext.vhd:6670-6685 | pass | test/contention/contention_test.cpp:4435 |
+| CT-SW28-15 | Emulator::init failed (Next machine) | zxnext.vhd:2964,3061, zxnext.vhd:1864-1865 | pass | test/contention/contention_test.cpp:4465 |
+| CT-SW28-16 | Emulator::init failed (Next machine) | zxnext.vhd:1856 | pass | test/contention/contention_test.cpp:4504 |
+| CT-SW28-17 | Emulator::init failed (Next machine) | zxnext.vhd:3052-3053 | pass | test/contention/contention_test.cpp:4516 |
+| CT-SW28-18 | Emulator::init failed (Next machine) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4541 |
+| CT-SW28-19 | Emulator::init failed (Next machine) | zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:4574 |
+| CT-SW28-20 | Emulator::init failed (Next machine) | zxnext.vhd:3028-3035 | pass | test/contention/contention_test.cpp:4613 |
+| CT-SW28-21 | Emulator::init failed (Next machine) | zxnext.vhd:3077 | pass | test/contention/contention_test.cpp:4649 |
+| CT-SW28-22 | Emulator::init failed (Next machine) | zxnext.vhd:3037-3043 | pass | test/contention/contention_test.cpp:4678 |
+| CT-SW28-23 | Emulator::init failed (Next machine) | zxnext.vhd:3037-3043 | pass | test/contention/contention_test.cpp:4701 |
+| CT-SW28-24 | Emulator::init failed (Next machine) | zxnext.vhd:3042,3049,3092-3099 | pass | test/contention/contention_test.cpp:4726 |
+| CT-SW28-25 | Emulator::init failed (Next machine) | zxnext.vhd:3029-3036 | pass | test/contention/contention_test.cpp:4756 |
+| CT-SW28-26 | Emulator::init failed (Next machine) | zxnext.vhd:3065,3077 | pass | test/contention/contention_test.cpp:4782 |
+| CT-SW28-27 | Emulator::init failed (Next machine) | zxnext.vhd:2969-2971,3100-3107 | pass | test/contention/contention_test.cpp:4811 |
+| CT-SW28-28 | Emulator::init failed (Next machine) | zxnext.vhd | pass | test/contention/contention_test.cpp:4836 |
+| CT-SW28-29 | Emulator::init failed (Next machine) | zxnext.vhd:2969-2971,3100-3107 | pass | test/contention/contention_test.cpp:4861 |
+| CT-SW28-30 | Emulator::init failed (Next machine) | zxnext.vhd:2966-2971 | pass | test/contention/contention_test.cpp:4881 |
+| CT-SW28-31 | Emulator::init failed (Next machine) | zxnext.vhd:2967,3922 | pass | test/contention/contention_test.cpp:4902 |
+| CT-SW28-32 | Emulator::init failed (Next machine) | zxnext.vhd:2968,3919 | pass | test/contention/contention_test.cpp:4923 |
+| CT-SW28X-01 | LD A,(HL) from SRAM at 28 MHz with the experimental core = 7 T (3.02.03: 9): fetch and data read do not wait (zxnext.vhd:3171-3181 off; ASSUMPTION A1, GH #631) | — | pass | test/contention/contention_test.cpp:3994 |
+| CT-SW28X-02 | NOP at 28 MHz with the experimental core = 4 T (3.02.03: 5): the M1 read does not wait (A1) | — | pass | test/contention/contention_test.cpp:3997 |
+| CT-SW28X-03 | LD HL,nn at 28 MHz with the experimental core = 10 T (3.02.03: 13): M1 and both operand reads do not wait (A1) | — | pass | test/contention/contention_test.cpp:3999 |
+| CT-SW28X-04 | LD IX,nn at 28 MHz with the experimental core = 14 T (3.02.03: 18): prefix and opcode M1s and both operand reads do not wait (A1) | — | pass | test/contention/contention_test.cpp:4002 |
+| CT-SW28X-05 | DJNZ not taken at 28 MHz with the experimental core = 8 T (3.02.03: 10): the displacement read does not wait (A1) | — | pass | test/contention/contention_test.cpp:4005 |
+| CT-SW28X-06 | DJNZ taken at 28 MHz with the experimental core = 13 T (3.02.03: 15) (A1) | — | pass | test/contention/contention_test.cpp:4008 |
+| CT-SW28X-07 | LD (HL),A at 28 MHz with the experimental core = 7 T (3.02.03: 8): writes never waited; only the M1 changes (A4) | — | pass | test/contention/contention_test.cpp:4010 |
+| CT-SW28X-08 | IN A,(n) at 28 MHz with the experimental core = 11 T (3.02.03: 13): the I/O cycle never waited, the M1 and the operand read no longer do (A4) | — | pass | test/contention/contention_test.cpp:4013 |
+| CT-SW28X-09 | LD A,(HL) from bank-5 BRAM (page 0x0A) at 28 MHz with the experimental core = 7 T (3.02.03: 9): the cpu_bank5_sched term of the wait expression is off too (zxnext.vhd:3175; ASSUMPTION A2) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4033 |
+| CT-SW28X-10 | LD A,(HL) from bank-7 BRAM (page 0x0E) at 28 MHz with the experimental core = 7 T (3.02.03: 8) and reads the BRAM byte (zxnext.vhd:6670-6685; A1) | zxnext.vhd:6670-6685 | pass | test/contention/contention_test.cpp:4050 |
+| CT-SW28X-11 | LD A,(HL) from slot-0 ROM (bootrom off) at 28 MHz with the experimental core = 7 T (3.02.03: 9) (zxnext.vhd:3052-3053; A1) | zxnext.vhd:3052-3053 | pass | test/contention/contention_test.cpp:4077 |
+| CT-SW28X-12 | Emulator::init failed (Next machine) | zxnext.vhd:1856,3051-3057 | pass | test/contention/contention_test.cpp:4070 |
+| CT-SW28X-13 | DivMMC ROM and RAM window reads at 28 MHz with the experimental core = 7 T each (3.02.03: 9), RAM marker read back (zxnext.vhd:3084-3099; A1) | zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:4094 |
+| CT-SW28X-14 | Multiface ROM and RAM half reads at 28 MHz with the experimental core = 7 T each (3.02.03: 9), RAM marker read back (zxnext.vhd:3028-3035; A1) | zxnext.vhd:3028-3035 | pass | test/contention/contention_test.cpp:4115 |
+| CT-SW28X-15 | Layer 2 read-over read at 28 MHz with the experimental core = 7 T (3.02.03: 9) with the L2 marker read back (zxnext.vhd:3077, :3100-3107; A1) | zxnext.vhd:3077,3100-3107 | pass | test/contention/contention_test.cpp:4133 |
+| CT-SW28X-16 | 70 DD then NOP at 28 MHz with the experimental core = 71 x 4 T over 2 slots (3.02.03: 71 x 5): no M1 of the chain waits, each M1 read as it is fetched into the fetch buffer (zxnext.vhd:3171-3181; A1) | zxnext.vhd:3171-3181 | pass | test/contention/contention_test.cpp:4160 |
+| CT-SW28X-17 | LD A,(HL) with the experimental core at cpu_speed 0, 1 and 2 = 7 T each: the option changes only the 28 MHz wait (A4) | — | pass | test/contention/contention_test.cpp:4181 |
+| CT-SW28X-18 | 71 NOPs from contended bank 5 on a 48K take the same T-states with the experimental core as without, and more than 71 x 4: ULA contention is untouched (A4) | — | pass | test/contention/contention_test.cpp:4212 |
+| CT-SW28X-19 | LD A,(HL) at 28 MHz after a soft reset with the experimental core = 7 T: init() re-seeds the mode from the configuration | — | pass | test/contention/contention_test.cpp:4222 |
+| CT-SW28X-20 | Emulator::init failed (Next machine) | — | pass | test/contention/contention_test.cpp:4239 |
+| CT-SW28X-21 | ContentionModel::sram_wait28_armed() is true only at cpu_speed 3 with zero_wait28 off (the cpu_speed="11" term of zxnext.vhd:3175, switched off by the option) | zxnext.vhd:3175 | pass | test/contention/contention_test.cpp:4276 |
+| CT-SW28X-22 | ContentionModel::build() clears zero_wait28; rebuild_for_type() leaves it alone | — | pass | test/contention/contention_test.cpp:4292 |
+| CT-GH183-01 | 48K: `contention_tick()` identical at both ticks of every T-state pair `{hc-1, hc}` over the contended span | zxula.vhd:582-583, zxula_timing.vhd:344,423-436 | pass | test/contention/contention_test.cpp:5226 |
+| CT-GH183-02 | 128K: same pair invariance | zxula.vhd:582-583, zxula_timing.vhd:344,423-436 | pass | test/contention/contention_test.cpp:5226 |
+| CT-GH183-03 | 48K: swapping jnext's independent (hc-12, vc) rebase for the VHDL-exact linear counter pair (hc-11) changes the contention delay at ZERO T-states of a full frame — the -12 in ula_prefetch_origin_hc() is unobservable here [zxula_timing.vhd:423-451] | zxula_timing.vhd:423-451 | pass | test/contention/contention_test.cpp:5249 |
+| CT-GH183-04 | 128K: same whole-frame VHDL-exact rebase comparison — zero differing T-states, identical per-frame contention total [zxula_timing.vhd:423-451] | zxula_timing.vhd:423-451 | pass | test/contention/contention_test.cpp:5261 |
+| CT-GH183-05 | +3: the hc_adj(3:1)=000 wait_s extension puts index pair {15,0} astride the i_hc(8) window edge, so the -12 vs -11 rebase relocates exactly 2 T-states per display line (384/frame) with an IDENTICAL per-frame contention total — a sub-T-state blip, not a delay change [zxula.vhd:583] | zxula.vhd:583 | pass | test/contention/contention_test.cpp:5284 |
+| CT-GH183-06 | Emulator::init failed — would verify end-to-end origin invariance [zxula_timing.vhd:423-436] | zxula_timing.vhd:423-436 | pass | test/contention/contention_test.cpp:5307 |
+| CT-GH265-01 | 48K port-contended IN A,(C): the port handler runs after the I/O cycle's stretch, in its last clock (zxnext.vhd:4496; zxula.vhd:587-595; t80na.vhd:214-222) | zxnext.vhd:4496, zxula.vhd:587-595, t80na.vhd:214-222 | pass | test/contention/contention_test.cpp:5405 |
+| CT-GH265-02 | 48K IN A,(C) in the top border: no stretch, 12 T, handler at 11 T (zxula.vhd:414,583) | zxula.vhd:414,583 | pass | test/contention/contention_test.cpp:5421 |
+| CT-OVS-01 | Every IN of a 31-T loop over 4 frames finds the contention counter at clock - frame start: the frame start carries the overshoot (zxula.vhd:582-583 via derive_hc_vc) | zxula.vhd:582-583 | pass | test/contention/contention_test.cpp:5890 |
+| CT-OVS-02 | A DMA step moves the contention counter with the clock (dma_holds_bus: no CPU cycle, zxnext.vhd:1828-1844) | zxnext.vhd:1828-1844 | pass | test/contention/contention_test.cpp:5917 |
+| CT-OVS-03 | A parked frame advances the contention counter with the clock | — | pass | test/contention/contention_test.cpp:5939 |
+| CT-OVS-04 | After a 7 MHz -> 3.5 MHz switch mid-frame every IN finds the contention counter at clock - frame start (zxnext.vhd:5796-5828 commit) | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:5967 |
+| CT-OVS-05 | A tape-trap frame advances the contention counter with the clock | — | pass | test/contention/contention_test.cpp:6015 |
+| CT-IOC-01 | 48K IN A,(C) of 0x00FE (even port, uncontended page, N:1,C:3) matches FUSE 1.6 in all 8 phases (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5588 |
+| CT-IOC-02 | 48K IN A,(C) of 0x40FE (even port, contended page, C:1,C:3) matches FUSE 1.6 (zxula.vhd:587-595; zxnext.vhd:4489-4496) | zxula.vhd:587-595, zxnext.vhd:4489-4496 | pass | test/contention/contention_test.cpp:5591 |
+| CT-IOC-03 | 48K IN A,(C) of 0x40FF (odd port, contended page, C:1 x4) matches FUSE 1.6 (zxula.vhd:587-595; zxnext.vhd:4489-4493) | zxula.vhd:587-595, zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5594 |
+| CT-IOC-04 | 48K IN A,(C) of 0x00FF (odd port, uncontended page, N:4) takes 12 T in every phase, as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5597 |
+| CT-IOC-05 | 48K IN A,(C) of 0x7FFD: no port_7ffd_active on 48K timing, so an odd port in bank 5's page (C:1 x4), as FUSE 1.6 (zxnext.vhd:2594,4489-4496) | zxnext.vhd:2594,4489-4496 | pass | test/contention/contention_test.cpp:5600 |
+| CT-IOC-06 | 48K OUT (C),A to 0x00FE matches FUSE 1.6 (N:1,C:3) (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5604 |
+| CT-IOC-07 | 48K OUT (C),A to 0x40FE matches FUSE 1.6 (C:1,C:3) (zxula.vhd:587-595; zxnext.vhd:4489-4496) | zxula.vhd:587-595, zxnext.vhd:4489-4496 | pass | test/contention/contention_test.cpp:5607 |
+| CT-IOC-08 | 48K OUT (C),A to 0x40FF matches FUSE 1.6 (C:1 x4) (zxula.vhd:587-595; zxnext.vhd:4489-4493) | zxula.vhd:587-595, zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5610 |
+| CT-IOC-09 | 48K OUT (C),A to 0x00FF takes 12 T in every phase (N:4), as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5613 |
+| CT-IOC-10 | 48K IN A,(0xFF) with A=0x40 (port 0x40FF, contended page) matches FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5618 |
+| CT-IOC-11 | 48K IN A,(0xFF) with A=0x80 (port 0x80FF, bank 2 page) is never stretched, 11 T, as FUSE 1.6 (zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5622 |
+| CT-IOC-12 | 128K IN A,(C) of 0xC0FF with bank 1 at 0xC000 (odd page, contended) matches FUSE 1.6 (C:1 x4; zxnext.vhd:4489-4493) | zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5626 |
+| CT-IOC-13 | 128K IN A,(C) of 0xC0FE with bank 1 at 0xC000 matches FUSE 1.6 (C:1,C:3; zxula.vhd:587-595) | zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5630 |
+| CT-IOC-14 | 128K OUT (C),A to 0xC0FF with bank 1 at 0xC000 matches FUSE 1.6 (C:1 x4) | zxnext.vhd:4489-4493 | pass | test/contention/contention_test.cpp:5634 |
+| CT-IOC-15 | 128K IN A,(C) of 0x40FF (bank 5) matches FUSE 1.6 (C:1 x4) | — | pass | test/contention/contention_test.cpp:5638 |
+| CT-IOC-16 | 128K IN A,(C) of 0x80FF (bank 2) takes 12 T in every phase, as FUSE 1.6 (N:4) | — | pass | test/contention/contention_test.cpp:5641 |
+| CT-IOC-17 | 128K IN A,(C) of 0x7FFE (keyboard half-row, even, bank 5) matches FUSE 1.6 (C:1,C:3) | — | pass | test/contention/contention_test.cpp:5644 |
+| CT-IOC-18 | 128K OUT (C),A to 0x7FFD: port_7ffd_active makes it a contended port in a contended page, C:1,C:3 (VHDL; FUSE differs) (zxnext.vhd:2594,4496; zxula.vhd:587-595) | zxnext.vhd:2594,4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5653 |
+| CT-IOC-19 | 128K OUT (C),A to 0xBF3B (ULA+ on, bank 2 page): a contended port in an uncontended page, N:1,C:3 (zxnext.vhd:2685,4496; zxula.vhd:587-595) | zxnext.vhd:2685,4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5659 |
+| CT-IOC-20 | 128K OUT (C),A to 0xFF3B (ULA+ on) with bank 1 at 0xC000: contended port and page, C:1,C:3 (zxnext.vhd:2686,4489-4496; zxula.vhd:587-595) | zxnext.vhd:2686,4489-4496, zxula.vhd:587-595 | pass | test/contention/contention_test.cpp:5663 |
+| CT-IOC-21 | 128K OUT (C),A to 0xFF3B with ULA+ off (NR 0x85 b0=0), bank 1 at 0xC000: just an odd port in a contended page, C:1 x4 (zxnext.vhd:2439,2686,4496) | zxnext.vhd:2439,2686,4496 | pass | test/contention/contention_test.cpp:5668 |
+| CT-IOC-22 | 48K timing, MMU7 = page 10 (bank 5): IN A,(C) of 0xE0FF is in a contended page, C:1 x4 (zxnext.vhd:2952,4489-4493) | zxnext.vhd:2952,4489-4493 | pass | test/contention/contention_test.cpp:5678 |
+| CT-IOC-23 | 48K timing, MMU2 = page 4 (bank 2): IN A,(C) of 0x40FF is NOT in a contended page, N:4 (zxnext.vhd:2952,4489-4493) | zxnext.vhd:2952,4489-4493 | pass | test/contention/contention_test.cpp:5683 |
+| CT-IOC-24 | +3 timing: IN A,(C) of 0x40FE and 0x40FF are never stretched, 12 T in every phase (zxula.vhd:599-600) | zxula.vhd:599-600 | pass | test/contention/contention_test.cpp:5699 |
+| CT-DELAY-01 | Emulator::init failed for one or more machines — would verify per-frame contention drift bound across 48K/128K/+3 [zxula.vhd:582-595; zxnext.vhd:4481] | zxula.vhd:582-595, zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:1604 |
+| CT-FUSE-05 | Emulator::init failed — would verify single-contention-path invariant [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:2234 |
+| CT-TURBO-08 | Combined mid-line NR 0x07 + NR 0x08 b6 writes: each shadow commits on its OWN edge (NR 0x07 on bus-idle CLK_CPU; NR 0x08 b6 on bus-idle CLK_CPU AND hc(8)='1'); independent — one edge satisfied does not commit the other [zxnext.vhd:5796-5828] | zxnext.vhd:5796-5828 | pass | test/contention/contention_test.cpp:2358 |
+| FIX-CONTEND-NR03-01 | ContentionModel::rebuild_for_type updates type/LUT and preserves ALL 5 dynamic gate fields (mem_active_page, cpu_speed, pending_cpu_speed, contention_disable/_shadow, port_7ffd_io_en) — VHDL :5137-5145 + :4489-4493; commit f5ec6d8 | — | pass | test/contention/contention_test.cpp:2671 |
+| FIX-CONTEND-NR03-INT-01 | Emulator::init(ZX48K) failed — would verify NR 0x03 dispatcher drives both axes | — | pass | test/contention/contention_test.cpp:2706 |
+| FIX-CONTEND-7FFD-01 | 128K + port 0x7FFD: port_contend gated on port_7ffd_io_en (NR 0x82 b1) — VHDL :4496/:2594/:2593; commit f5ec6d8 | zxnext.vhd:4496,2594,2593 | pass | test/contention/contention_test.cpp:2760 |
+| FIX-CONTEND-7FFD-02 | 48K + port 0x7FFD + io_en=1: port_contend=0 (s128/p3 timing gates off) — VHDL zxnext.vhd:2594; commit f5ec6d8 | zxnext.vhd:2594 | pass | test/contention/contention_test.cpp:2778 |
+| FIX-CONTEND-7FFD-03 | +3 + port 0x7FFD + io_en=1: port_contend=1 — VHDL zxnext.vhd:2593-2594; commit f5ec6d8 | zxnext.vhd:2593-2594 | pass | test/contention/contention_test.cpp:2796 |
+| FIX-MEMACTIVE-PAGE-01 | Emulator::init failed — would verify Mmu::get_page returns 0xFF sentinel for ROM slots 0/1 on 128K [zxnext.vhd:2949-2956,4489] | zxnext.vhd:2949-2956,4489 | pass | test/contention/contention_test.cpp:2830 |
+| FIX-MEMACTIVE-PAGE-INT-01 | Emulator::init failed — would verify CPU mem_active_page_for calls Mmu::get_page (NOT get_effective_page) | — | pass | test/contention/contention_test.cpp:2876 |
+| V15-CPU-NIT-03-01 | ZX128K, NR 0x85 b0=1, IORQ@$BF3B, default param port_ulap_io_en=false → contention_tick stretches > 0 (zxnext.vhd:2439,2685,4496; reviewer-promoted V15-CPU-NIT-03) | zxnext.vhd:2439,2685,4496 | pass | test/contention/contention_test.cpp:2981 |
+| V15-CPU-NIT-03-02 | ZX128K, NR 0x85 b0=1, IORQ@$FF3B, default param port_ulap_io_en=false → contention_tick stretches > 0 (zxnext.vhd:2439,2686,4496) | zxnext.vhd:2439,2686,4496 | pass | test/contention/contention_test.cpp:2999 |
+| V15-CPU-NIT-03-03 | ZX128K, NR 0x85 b0=0, IORQ@$BF3B → contention_tick stretch == 0 (gate disabled; zxnext.vhd:2685+4496) | zxnext.vhd:2685 | pass | test/contention/contention_test.cpp:3020 |
+| V15-CPU-NIT-03-04 | set_port_ulap_io_en(true) → port_ulap_io_en()==true; set_port_ulap_io_en(false) → port_ulap_io_en()==false (round-trip; mirrors port_7ffd_io_en pattern) | — | pass | test/contention/contention_test.cpp:3036 |
+| V15-CPU-NIT-03-05 | port_contend(0xBF3B, port_ulap_io_en=true) returns true regardless of shadow state (parameter override; zxnext.vhd:2685+4496) | zxnext.vhd:2685 | pass | test/contention/contention_test.cpp:3057 |
+| D3-CONTENTION-01 | tim_sel=128 / typ_sel=48 / page=0x02 — pre-fix follows typ_sel (48: bank-5 only → false); post-fix follows tim_sel (128: odd banks → true) per VHDL zxnext.vhd:4491,5761-5777 | zxnext.vhd:4491,5761-5777 | pass | test/contention/contention_test.cpp:3112 |
+| D3-CONTENTION-02 | tim_sel=+3 / typ_sel=128 / page=0x08 — pre-fix follows typ_sel (128: odd banks → false); post-fix follows tim_sel (+3: banks>=4 → true) per VHDL zxnext.vhd:4492,5761-5777 | zxnext.vhd:4492,5761-5777 | pass | test/contention/contention_test.cpp:3133 |
+| D3-CONTENTION-03 | video-frame deferred-commit latch — set_pending defers the new tim_sel until commit_pending_machine_timing() at the frame edge; pre-commit retains old effective value (VHDL zxnext.vhd:6694-6703) | zxnext.vhd:6694-6703 | pass | test/contention/contention_test.cpp:3170 |
+| D3-CONTENTION-04 | Emulator::init(ZX128K) failed | zxnext.vhd:4490-4492 | pass | test/contention/contention_test.cpp:3243 |
+| D3-CONTENTION-05 | Emulator::init(ZX128K) failed — Mmu::machine_timing_ axis storage + commit probe | — | pass | test/contention/contention_test.cpp:3413 |
+| D3-CONTENTION-06 | tim_sel=Pentagon disables contention regardless of typ_sel (VHDL zxnext.vhd:4481 — i_contention_en gates on NOT machine_timing_pentagon) | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:3471 |
+| D3-CONTENTION-NIT-01 | Emulator::init(ZX48K) failed — would verify load_state preserves machine_timing pair from Mmu schema | — | pass | test/contention/contention_test.cpp:3513 |
+| T50-01 | 48K, read $4000 at raw vc=10 (TOP BORDER, above c_min_vactive=64) on an hc phase that DOES contend in raw coordinates → NO contention (zxula.vhd:414 border_active_v is keyed on the ULA display-relative i_vc, reset at c_min_vactive per zxula_timing.vhd:441-452) | zxula.vhd:414, zxula_timing.vhd:441-452 | pass | test/contention/contention_test.cpp:3712 |
+| T50-02 | 48K, read $4000 at raw vc=64 (FIRST display line) → contends (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3723 |
+| T50-03 | 48K, read $4000 at raw vc=200 (BOTTOM display third, still within 64..255) → contends; pre-fix the raw vc tripped border_active_v and silently stopped contending (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3735 |
+| T50-04 | 48K, read $4000: raw vc=255 (LAST display line) contends, raw vc=256 (BOTTOM BORDER) does not — the window closes at exactly 192 ULA lines (zxula.vhd:414) | zxula.vhd:414 | pass | test/contention/contention_test.cpp:3746 |
+| T50-05 | 48K, read $4000 on a display line but at hc=4 (LEFT BORDER, before ula_min_hactive=c_min_hactive-12=116) → NO contention (zxula.vhd:416 border_active_ula = i_hc(8) or border_active_v; zxula_timing.vhd:423) | zxula.vhd:416, zxula_timing.vhd:423 | pass | test/contention/contention_test.cpp:3760 |
+| T50-06 | 128K (c_min_hactive=136, 228 T/line): top border does not contend and a display line does — proves the ULA counter origins are taken per-machine from VideoTiming, not hardcoded to the 48K values (zxula_timing.vhd:195,203) | zxula_timing.vhd:195,203 | pass | test/contention/contention_test.cpp:3788 |
+| PFXCH-13 | Emulator::init failed (Next machine) | zxnext.vhd:3171-3181, t80n_mcode.vhd:231-235 | pass | test/contention/contention_test.cpp:3928 |
+| PFXCH-16 | Emulator::init failed (48K machine) | t80n_mcode.vhd:231-235 | pass | test/contention/contention_test.cpp:3962 |
+| CT-SW28-33 | Emulator::init failed (Next machine) | divmmc.vhd:148, zxnext.vhd:3084-3099,3037-3043 | pass | test/contention/contention_test.cpp:4964 |
+| CT-SW28-34 | Emulator::init failed (Next machine) | divmmc.vhd:128-131,141, zxnext.vhd:3084-3099,3037-3043 | pass | test/contention/contention_test.cpp:4993 |
+| CT-SW28-35 | Emulator::init failed (Next machine) | multiface.vhd:169,186, zxnext.vhd:3029-3036,3037-3043 | pass | test/contention/contention_test.cpp:5022 |
+| CT-SW28-36 | Emulator::init failed (Next machine) | divmmc.vhd:128-148, zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:5047 |
+| CT-SW28-37 | Emulator::init failed (Next machine) | divmmc.vhd:128-148, zxnext.vhd:3084-3099 | pass | test/contention/contention_test.cpp:5070 |
+| C303-17 | ED C7 n with its operand in contended RAM takes 4 T less than ED 92 n from the same start, and more than its 13 T | — | pass | test/contention/contention_test.cpp:5461 |
+| C303-18 | a contended IN before NEXTREG A,n does not move the sample point of a time-sampled register: 13 T into the instruction | — | pass | test/contention/contention_test.cpp:5484 |
+| CT-P3PH-01 | 128K LD E,(HL) twice on bank 5, from all 8 start phases: the next instruction starts at hc_ula = 6 (mod 16) (clock stop decided at T1: zxula.vhd:582-595) | zxula.vhd:582-595 | pass | test/contention/contention_test.cpp:5778 |
+| CT-P3PH-02 | +3 LD E,(HL) twice on bank 5, from all 8 start phases: the next instruction starts at hc_ula = 6 (mod 16): the wait is sampled at the end of T2 with the old hc (t80n.vhd:1741, zxula.vhd:600; a Next measured D = 0; T1 would give 8, T3 4) | t80n.vhd:1741, zxula.vhd:600 | pass | test/contention/contention_test.cpp:5781 |
+| CT-P3NM-01 | +3 INC (HL) on bank 5: its internal no-MREQ T never waits, 15 + P(p+5) (FUSE 1.6 specplus3.c:121 'none'; zxula.vhd:600 needs MREQ low; read and write at T2) | zxula.vhd:600 | pass | test/contention/contention_test.cpp:5792 |
+| CT-P3NM-02 | 128K INC (HL) on bank 5: the no-MREQ T still contends through the registered MREQ (FUSE 1.6 128K '65432100' for both; zxula.vhd:590,595) | zxula.vhd:590,595 | pass | test/contention/contention_test.cpp:5795 |
+| CT-P3NM-03 | +3 JR $+2 run from bank 5: the 5 T tail never waits, 16 + P(p+1) (FUSE 1.6 JR() z80_macros.h:297-302 with no-MREQ 'none'; zxula.vhd:600) | zxula.vhd:600 | pass | test/contention/contention_test.cpp:5798 |
+| CT-P3NM-04 | +3 EX (SP),HL with SP in bank 5: the internal T and the two write tails never wait (FUSE 1.6 specplus3.c:121 'none'; zxula.vhd:600) | zxula.vhd:600 | pass | test/contention/contention_test.cpp:5807 |
+| CT-P3NM-05 | +3 LDI with HL and DE in bank 5: the two write tails never wait (FUSE 1.6 specplus3.c:121 'none'; zxula.vhd:600) | zxula.vhd:600 | pass | test/contention/contention_test.cpp:5810 |
+| CT-OVS-06 | A 28 MHz prelude ending off the 3.5 MHz grid: the CPU idles to the next clock edge, every IN finds counter * 8 == clock - frame start (zxnext_top_issue4.vhd:994-1029 CLK_3M5_CONT) | zxnext_top_issue4.vhd:994-1029 | pass | test/contention/contention_test.cpp:6060 |
+| CT-OVS-07 | The same into 7 MHz: counter * 4 == clock - frame start (CLK_CPU = CLK_7, zxnext_top_issue4.vhd:1005-1012) | zxnext_top_issue4.vhd:1005-1012 | pass | test/contention/contention_test.cpp:6064 |
+| CT-OVS-09 | The pad is time the devices on the master clock see once: at every IN of the 3.5 MHz loop a CTC timer is where a reference CTC ticked for every CLK_28 edge is (ctc.vhd prescaler on i_CLK_28) | ctc.vhd | pass | test/contention/contention_test.cpp:6077 |
+| CT-OVS-10 | The pad is time the Copper sees once: at every IN of the 3.5 MHz loop a running Copper is at the PC of a reference Copper stepped once per CLK_28 edge (copper.vhd, one step per i_CLK_28) | copper.vhd | pass | test/contention/contention_test.cpp:6093 |
+| CT-OVS-08 | A soft reset at 28 MHz, 169 master cycles into the frame (off the 3.5 MHz grid): the CPU resumes on the next edge (176) and every IN finds counter * 8 == clock - frame start (zxnext.vhd:1300) | zxnext.vhd:1300 | pass | test/contention/contention_test.cpp:6131 |
+| PENT-07 | --machine pentagon: a bank-5 access is not contended (machine_timing_pentagon gates i_contention_en off); the same access on ZX128K is [zxnext.vhd:4481] | zxnext.vhd:4481 | pass | test/contention/contention_test.cpp:6157 |
+| PENT-25 | default_machine_timing_for(PENTAGON) is TimingPentagon, the 128K's is Timing128 [zxnext.vhd:5769-5770] | zxnext.vhd:5769-5770 | pass | test/contention/contention_test.cpp:6166 |
+| CT-T303-01 | — | — | pass | test/contention/contention_test.cpp:6248 |
+| CT-T303-02 | — | — | pass | test/contention/contention_test.cpp:6249 |
+| CT-T303-03 | — | — | pass | test/contention/contention_test.cpp:6250 |
+| CT-T303-04 | — | — | pass | test/contention/contention_test.cpp:6251 |
+| CT-T303-05 | — | — | pass | test/contention/contention_test.cpp:6252 |
+| CT-T303-06 | — | — | pass | test/contention/contention_test.cpp:6253 |
+| CT-T303-07 | — | — | pass | test/contention/contention_test.cpp:6254 |
+| CT-T303-08 | — | — | pass | test/contention/contention_test.cpp:6255 |
+| CT-T303-09 | — | — | pass | test/contention/contention_test.cpp:6256 |
+| CT-T303-10 | — | — | pass | test/contention/contention_test.cpp:6257 |
+| CT-T303-11 | — | — | pass | test/contention/contention_test.cpp:6258 |
+| CT-T303-12 | — | — | pass | test/contention/contention_test.cpp:6259 |
+| CT-T303-13 | — | — | pass | test/contention/contention_test.cpp:6260 |
+| CT-T303-14 | — | — | pass | test/contention/contention_test.cpp:6261 |
+| CT-T303-15 | — | — | pass | test/contention/contention_test.cpp:6262 |
+| CT-T303-16 | — | — | pass | test/contention/contention_test.cpp:6263 |
+| CT-T303-17 | — | — | pass | test/contention/contention_test.cpp:6264 |
+| CT-T303-18 | — | — | pass | test/contention/contention_test.cpp:6265 |
+| CT-T303-19 | — | — | pass | test/contention/contention_test.cpp:6266 |
+| CT-T303-20 | — | — | pass | test/contention/contention_test.cpp:6267 |
+| CT-T303-21 | — | — | pass | test/contention/contention_test.cpp:6268 |
+| CT-T303-22 | — | — | pass | test/contention/contention_test.cpp:6269 |
+| CT-T303-23 | — | — | pass | test/contention/contention_test.cpp:6270 |
+| CT-T303-24 | — | — | pass | test/contention/contention_test.cpp:6271 |
+| CT-T303-25 | — | — | pass | test/contention/contention_test.cpp:6272 |
+| CT-T303-26 | — | — | pass | test/contention/contention_test.cpp:6273 |
+| CT-T303-27 | — | — | pass | test/contention/contention_test.cpp:6274 |
+| CT-T303-28 | — | — | pass | test/contention/contention_test.cpp:6275 |
+| CT-T303-29 | — | — | pass | test/contention/contention_test.cpp:6276 |
+| CT-T303-30 | — | — | pass | test/contention/contention_test.cpp:6277 |
+| CT-T303-31 | — | — | pass | test/contention/contention_test.cpp:6278 |
+| CT-T303-32 | — | — | pass | test/contention/contention_test.cpp:6279 |
+| CT-T303-33 | — | — | pass | test/contention/contention_test.cpp:6280 |
+| CT-T303-34 | — | — | pass | test/contention/contention_test.cpp:6281 |
+| CT-T303-35 | — | — | pass | test/contention/contention_test.cpp:6282 |
+| CT-T303-36 | — | — | pass | test/contention/contention_test.cpp:6283 |
+| CT-T303-C01 | — | — | pass | test/contention/contention_test.cpp:6291 |
+| CT-T303-C02 | — | — | pass | test/contention/contention_test.cpp:6292 |
+| CT-T303-C03 | — | — | pass | test/contention/contention_test.cpp:6293 |
+| CT-T303-C04 | — | — | pass | test/contention/contention_test.cpp:6294 |
+| CT-T303-C05 | — | — | pass | test/contention/contention_test.cpp:6295 |
+| CT-T303-C06 | — | — | pass | test/contention/contention_test.cpp:6296 |
+| CT-T303-C07 | — | — | pass | test/contention/contention_test.cpp:6297 |
+| CT-T303-C08 | — | — | pass | test/contention/contention_test.cpp:6298 |
+| CT-T303-C09 | — | — | pass | test/contention/contention_test.cpp:6299 |
+| CT-T303-C10 | — | — | pass | test/contention/contention_test.cpp:6300 |
+| CT-T303-C11 | — | — | pass | test/contention/contention_test.cpp:6301 |
+| CT-T303-C12 | — | — | pass | test/contention/contention_test.cpp:6302 |
+| CT-T303-C13 | — | — | pass | test/contention/contention_test.cpp:6303 |
+| CT-T303-C14 | — | — | pass | test/contention/contention_test.cpp:6304 |
+| CT-T303-C15 | — | — | pass | test/contention/contention_test.cpp:6305 |
+| CT-T303-C16 | — | — | pass | test/contention/contention_test.cpp:6306 |
+| CT-T303-C17 | — | — | pass | test/contention/contention_test.cpp:6307 |
+| CT-T303-C18 | — | — | pass | test/contention/contention_test.cpp:6308 |
+| CT-T303-C19 | — | — | pass | test/contention/contention_test.cpp:6309 |
+| CT-T303-C20 | — | — | pass | test/contention/contention_test.cpp:6310 |
+| CT-T303-C21 | — | — | pass | test/contention/contention_test.cpp:6311 |
+| CT-T303-C22 | — | — | pass | test/contention/contention_test.cpp:6312 |
+| CT-T303-C23 | — | — | pass | test/contention/contention_test.cpp:6313 |
+| CT-T303-C24 | — | — | pass | test/contention/contention_test.cpp:6314 |
+| CT-T303-C25 | — | — | pass | test/contention/contention_test.cpp:6315 |
+| CT-T303-C26 | — | — | pass | test/contention/contention_test.cpp:6316 |
+| CT-T303-C27 | — | — | pass | test/contention/contention_test.cpp:6317 |
+| CT-T303-C28 | — | — | pass | test/contention/contention_test.cpp:6318 |
+| CT-T303-C29 | — | — | pass | test/contention/contention_test.cpp:6319 |
+| CT-T303-C30 | — | — | pass | test/contention/contention_test.cpp:6320 |
+| CT-T303-C31 | — | — | pass | test/contention/contention_test.cpp:6321 |
+| CT-T303-C32 | — | — | pass | test/contention/contention_test.cpp:6322 |
+| CT-T303-41 | — | — | pass | test/contention/contention_test.cpp:6332 |
+| CT-T303-42 | — | — | pass | test/contention/contention_test.cpp:6333 |
+| CT-T303-43 | — | — | pass | test/contention/contention_test.cpp:6334 |
+| CT-T303-44 | — | — | pass | test/contention/contention_test.cpp:6335 |
+| CT-T303-45 | — | — | pass | test/contention/contention_test.cpp:6336 |
+| CT-T303-46 | — | — | pass | test/contention/contention_test.cpp:6337 |
+| CT-T303-47 | — | — | pass | test/contention/contention_test.cpp:6338 |
+| CT-T303-48 | — | — | pass | test/contention/contention_test.cpp:6339 |
+| CT-T303-49 | — | — | pass | test/contention/contention_test.cpp:6340 |
+| CT-T303-50 | — | — | pass | test/contention/contention_test.cpp:6341 |
+| CT-T303-51 | — | — | pass | test/contention/contention_test.cpp:6342 |
+| CT-T303-52 | — | — | pass | test/contention/contention_test.cpp:6343 |
+| CT-T303-53 | — | — | pass | test/contention/contention_test.cpp:6344 |
+| CT-T303-54 | — | — | pass | test/contention/contention_test.cpp:6345 |
+| CT-T303-55 | — | — | pass | test/contention/contention_test.cpp:6346 |
+| CT-T303-56 | — | — | pass | test/contention/contention_test.cpp:6347 |
+| CT-T303-60 | — | — | pass | test/contention/contention_test.cpp:6359 |
+| CT-T303-61 | — | — | pass | test/contention/contention_test.cpp:6360 |
+| CT-T303-62 | — | — | pass | test/contention/contention_test.cpp:6361 |
+| CT-T303-63 | — | — | pass | test/contention/contention_test.cpp:6362 |
+| CT-T303-64 | — | — | pass | test/contention/contention_test.cpp:6363 |
+| CT-T303-65 | — | — | pass | test/contention/contention_test.cpp:6364 |
+| CT-T303-66 | — | — | pass | test/contention/contention_test.cpp:6365 |
+| CT-T303-67 | — | — | pass | test/contention/contention_test.cpp:6366 |
+| CT-T303-68 | — | — | pass | test/contention/contention_test.cpp:6367 |
+| CT-T303-69 | — | — | pass | test/contention/contention_test.cpp:6368 |
+| CT-T303-70 | — | — | pass | test/contention/contention_test.cpp:6369 |
+| CT-T303-71 | — | — | pass | test/contention/contention_test.cpp:6370 |
+| CT-T303-72 | — | — | pass | test/contention/contention_test.cpp:6371 |
+| CT-T303-73 | — | — | pass | test/contention/contention_test.cpp:6372 |
+| CT-T303-74 | — | — | pass | test/contention/contention_test.cpp:6373 |
+| CT-T303-75 | — | — | pass | test/contention/contention_test.cpp:6374 |
+| CT-T303-80 | NR 0x07 = %110 (14 MHz, turbo bit set): INC BC = 6 T, turbo acts at a committed 28 MHz only; T6 | — | pass | test/contention/contention_test.cpp:6387 |
+| CT-T303-81 | Emulator::init failed (Next machine) | zxnext.vhd:5789,3171-3181 | pass | test/contention/contention_test.cpp:6400 |
+| CT-T303-82 | option ON, NR 0x07 = %011 (28 MHz, no turbo): INC BC = 6 T; T1 | — | pass | test/contention/contention_test.cpp:6408 |
+| CT-T303-83 | a state saved with turbo on and loaded into a fresh option-on machine: INC BC = 4 T (turbo is re-derived from NR 0x07); T6 | — | pass | test/contention/contention_test.cpp:6417 |
+| CT-T303-84 | NR 0x07 = %111, soft reset, then a committed 28 MHz with no NR 0x07 write: INC BC = 6 T (the reset cleared turbo with the speed; zxnext.vhd:5785-5786); T6 | zxnext.vhd:5785-5786 | pass | test/contention/contention_test.cpp:6440 |
+| CT-T303-86 | option OFF: a state saved with NR 0x07 = %111 and loaded into a fresh option-off machine: INC BC = 7 T at 28 MHz (3.02.03: the M1 read waits, bit 2 never arms turbo); T1 | — | pass | test/contention/contention_test.cpp:6461 |
+| CT-T303-85 | hardware anchor: 1000 iterations of dec bc; ld a,b; or c; jr nz take 26*999+21 T without turbo and 22*999+19 with, ratio inside KS3's [0.8455, 0.8475] | — | pass | test/contention/contention_test.cpp:6477 |
 
 ## LoRes — `test/lores/lores_test.cpp`
 
@@ -6796,57 +6911,97 @@ Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIG
 
 | Test ID | Description | VHDL file:line | Status | Test file:line |
 |---------|-------------|----------------|--------|----------------|
-| UDIS-01 | NR 0x68 bit 7 toggles ULA transparency → display pixel switches between ULA ink and NR 0x4A fallback (zxnext.vhd:7103; emulator.cpp:816-825; renderer.cpp:83-85) | zxnext.vhd:7103 | pass | test/compositor/compositor_integration_test.cpp:279 |
-| UDIS-02 | Copper mid-frame MOVE NR 0x68,0x80 flips ULA-enable at line 100 → pre-rows show ULA, post-rows show NR 0x4A fallback (zxnext.vhd:7103,6809; copper.cpp:75-154; emulator.cpp:2609-2616) | zxnext.vhd:7103,6809 | pass | test/compositor/compositor_integration_test.cpp:398 |
-| PSCAN-VBLANK-COALESCE-01 | Copper MOVE NR 0x68,0x80 at WAIT vpos=258 (raw vc=10, pre-display vblank) → first display row already shows NR 0x4A fallback (G164v2 vblank coalesce-to-0 + snapshot indexing fixes). | — | pass | test/compositor/compositor_integration_test.cpp:500 |
-| PFF-G108-01 | NR 0x69 b5:0 fans into port_ff_reg(5:0); bits 7:6 unchanged (zxnext.vhd:3617-3618) | zxnext.vhd:3617-3618 | pass | test/compositor/compositor_integration_test.cpp:541 |
-| PFF-G108-02 | NR 0x22 b2 fans into port_ff_reg(6) (zxnext.vhd:3619-3620) | zxnext.vhd:3619-3620 | pass | test/compositor/compositor_integration_test.cpp:560 |
-| PFF-G108-02b | NR 0x22 b2=0 clears port_ff_reg(6) (zxnext.vhd:3620) | zxnext.vhd:3620 | pass | test/compositor/compositor_integration_test.cpp:569 |
-| PFF-G108-03 | NR 0xC4 b0 fans into port_ff_reg(6) with inverted polarity (zxnext.vhd:3621-3622) | zxnext.vhd:3621-3622 | pass | test/compositor/compositor_integration_test.cpp:598 |
-| PFF-G108-04 | Port 0xFF write latches the entire byte, beating any subsequent NR-side fan-out (zxnext.vhd:3615-3616) | zxnext.vhd:3615-3616 | pass | test/compositor/compositor_integration_test.cpp:624 |
-| PSCAN-G04-02 | Copper MOVE NR 0x4B mid-frame: the sprite appears from the split row, not the whole frame (sprites.vhd:971-972; zxnext.vhd:4339) | sprites.vhd:971-972, zxnext.vhd:4339 | pass | test/compositor/compositor_integration_test.cpp:763 |
-| PLRS-SPR-01 | Copper re-clip via NR 0x19 mid-frame clips the sprite from the split row only (sprites.vhd:1037-1067; zxnext.vhd:4366-4369) | sprites.vhd:1037-1067, zxnext.vhd:4366-4369 | pass | test/compositor/compositor_integration_test.cpp:780 |
-| PLRS-SPR-02 | Copper clears NR 0x15 b1 mid-frame: the border sprite is clipped from the split row only (sprites.vhd:1043-1067; zxnext.vhd:4336) | sprites.vhd:1043-1067, zxnext.vhd:4336 | pass | test/compositor/compositor_integration_test.cpp:796 |
-| PLRS-SPR-03 | Copper sets NR 0x15 b5 mid-frame: the clip window applies from the split row only (sprites.vhd:1043-1050; zxnext.vhd:4335) | sprites.vhd:1043-1050, zxnext.vhd:4335 | pass | test/compositor/compositor_integration_test.cpp:817 |
-| PLRS-SPR-04 | Copper sets NR 0x15 b6 mid-frame: sprite 0 goes on top from the split row only (sprites.vhd:972; zxnext.vhd:4334) | sprites.vhd:972, zxnext.vhd:4334 | pass | test/compositor/compositor_integration_test.cpp:836 |
-| PLRS-ULA-01 | Copper sets NR 0x43 b0 mid-frame: ULAnext colours apply from the split row only (zxnext.vhd:6804-6815; zxula.vhd:485-529) | zxnext.vhd:6804-6815, zxula.vhd:485-529 | pass | test/compositor/compositor_integration_test.cpp:854 |
-| PLRS-ULA-02 | Copper changes NR 0x42 mid-frame: the new ULAnext format applies from the split row only (zxnext.vhd:6814; zxula.vhd:506-529) | zxnext.vhd:6814, zxula.vhd:506-529 | pass | test/compositor/compositor_integration_test.cpp:873 |
-| PLRS-ULA-03 | Copper sets NR 0x68 b3 mid-frame: ULA+ colours apply from the split row only (zxnext.vhd:4550-4551,6815; zxula.vhd:531-541) | zxnext.vhd:4550-4551,6815, zxula.vhd:531-541 | pass | test/compositor/compositor_integration_test.cpp:892 |
-| PLRS-ULA-04 | Copper sets NR 0x69 b6 mid-frame: the ULA shows bank 7 from the split row only (zxnext.vhd:3660,3768,6647-6658; zxula.vhd:191) | zxnext.vhd:3660,3768,6647-6658, zxula.vhd:191 | pass | test/compositor/compositor_integration_test.cpp:914 |
-| PLRS-ULA-05 | LoRes Radastan follows the row's ULA+ and ULAnext enables, not the frame's last (zxnext.vhd:4246; lores.vhd:107) | zxnext.vhd:4246, lores.vhd:107 | pass | test/compositor/compositor_integration_test.cpp:944 |
-| PLRS-CMP-01 | Copper clears NR 0x6B b7 mid-frame: the stencil AND holds until the split row (zxnext.vhd:6820,6909-6910,7069,7130) | zxnext.vhd:6820,6909-6910,7069,7130 | pass | test/compositor/compositor_integration_test.cpp:974 |
-| PLRS-PAL-01 | NR 0xFF palette pokes made during a frame reach the screen, each from its own row (zxnext.vhd:4906,4919,6957-6958) | zxnext.vhd:4906,4919,6957-6958 | pass | test/compositor/compositor_integration_test.cpp:1017 |
-| EOF255-01 | NR 0x4A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6823; zxula_timing.vhd:195-204) | zxnext.vhd:6823, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1095 |
-| EOF255-02 | NR 0x68 b7 cleared below the display at 50 Hz: row 255 still shows the ULA border (zxnext.vhd:6809,7103; zxula_timing.vhd:195-204) | zxnext.vhd:6809,7103, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1117 |
-| EOF255-03 | NR 0x68 b0 (stencil) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6810; zxula_timing.vhd:195-204) | zxnext.vhd:6810, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1133 |
-| EOF255-04 | NR 0x68 b6:5 (blend) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6811; zxula_timing.vhd:195-204) | zxnext.vhd:6811, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1148 |
-| EOF255-05 | NR 0x6B b7 written below the display at 50 Hz does not reach row 255's stencil gate (zxnext.vhd:6820; zxula_timing.vhd:195-204) | zxnext.vhd:6820, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1163 |
-| EOF255-06 | NR 0x14 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6822; zxula_timing.vhd:195-204) | zxnext.vhd:6822, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1179 |
-| EOF255-07 | NR 0x1A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6775-6783; zxula_timing.vhd:195-204) | zxnext.vhd:6775-6783, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1197 |
-| EOF255-08 | NR 0x32 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6772; zxula_timing.vhd:195-204) | zxnext.vhd:6772, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1216 |
-| EOF255-09 | Port 0xFE written below the display at 50 Hz does not recolour row 255's border (zxnext.vhd:3587-3605; zxula_timing.vhd:195-204) | zxnext.vhd:3587-3605, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1237 |
-| EOF255-10 | NR 0x15 b1 cleared below the display at 50 Hz: row 255 still shows the border sprite (sprites.vhd:1043-1067; zxnext.vhd:4336; zxula_timing.vhd:195-204) | sprites.vhd:1043-1067, zxnext.vhd:4336, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1258 |
-| EOF255-11 | NR 0x43 b0 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6813; zxula_timing.vhd:195-204) | zxnext.vhd:6813, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1274 |
-| EOF255-12 | 60 Hz: row 255 (raw line 263, the frame's last) carries every lane's value written higher up the frame (zxula_timing.vhd:229-238; zxnext.vhd:6767-6830) | zxula_timing.vhd:229-238, zxnext.vhd:6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1318 |
-| SRST-01 | L2 palette entry written in the frame survives a soft reset in the same frame: the restarted program reads it back, and it holds after the render (zxnext.vhd:6370,7013-7024; dpram2.vhd:41-46) | zxnext.vhd:6370,7013-7024, dpram2.vhd:41-46 | pass | test/compositor/compositor_integration_test.cpp:1446 |
-| SRST-02 | A soft reset keeps all eight palette RAMs and the L2 priority bit, and resets the palette flip-flops (zxnext.vhd:4946,4999-5018,6960-6965,7013-7024) | zxnext.vhd:4946,4999-5018,6960-6965,7013-7024 | pass | test/compositor/compositor_integration_test.cpp:1502 |
-| SRST-03 | Layer 2 shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:3906-3913,6370) | zxnext.vhd:3906-3913,6370 | pass | test/compositor/compositor_integration_test.cpp:1526 |
-| SRST-04 | A sprite shows on the rows drawn before a mid-frame soft reset and not from the reset row (zxnext.vhd:4948-4953,6370; sprites.vhd:327-449) | zxnext.vhd:4948-4953,6370, sprites.vhd:327-449 | pass | test/compositor/compositor_integration_test.cpp:1548 |
-| SRST-05 | Sprite attribute and pattern RAM survive a soft reset (sprites.vhd:327-449,561-572 — no reset port) | sprites.vhd:327-449,561-572 | pass | test/compositor/compositor_integration_test.cpp:1575 |
-| SRST-06 | The tilemap shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:5036-5045,6370) | zxnext.vhd:5036-5045,6370 | pass | test/compositor/compositor_integration_test.cpp:1605 |
-| SRST-07 | Port 0xFF's alternate display file shows above a mid-frame soft reset and the primary one from the reset row (zxnext.vhd:3613-3614,6370; zxula.vhd:191,218) | zxnext.vhd:3613-3614,6370, zxula.vhd:191,218 | pass | test/compositor/compositor_integration_test.cpp:1626 |
-| SRST-08 | The ULA X scroll holds on the rows drawn before a mid-frame soft reset and is 0 from the reset row (zxnext.vhd:4987,6370; zxula.vhd:199) | zxnext.vhd:4987,6370, zxula.vhd:199 | pass | test/compositor/compositor_integration_test.cpp:1649 |
-| SRST-09 | The NR 0x43 ULA palette select holds on the rows drawn before a mid-frame soft reset and reverts from the reset row (zxnext.vhd:5008,6825,6370) | zxnext.vhd:5008,6825,6370 | pass | test/compositor/compositor_integration_test.cpp:1666 |
-| SRST-10 | The border colour of the rows drawn before a mid-frame soft reset survives it; from the reset row the border is black, port_fe_reg's reset value (zxnext.vhd:3587-3605,6370) | zxnext.vhd:3587-3605,6370 | pass | test/compositor/compositor_integration_test.cpp:1695 |
-| SRST-11 | NR 0x4A / NR 0x68 b7 hold on the rows drawn before a mid-frame soft reset and take their reset values from the reset row (zxnext.vhd:5014,5026,6809,6823,6370) | zxnext.vhd:5014,5026,6809,6823,6370 | pass | test/compositor/compositor_integration_test.cpp:1716 |
-| SRST-12 | The NR 0x15 layer priority holds on the rows drawn before a mid-frame soft reset, and reads back its reset value after the frame (zxnext.vhd:4948-4953,6799,6370) | zxnext.vhd:4948-4953,6799,6370 | pass | test/compositor/compositor_integration_test.cpp:1742 |
-| SRST-13 | Every per-line lane keeps its pre-reset value on the rows drawn before a mid-frame soft reset and its reset value from the reset row (zxnext.vhd:4946-5034,6767-6830) | zxnext.vhd:4946-5034,6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1779 |
-| SRST-14 | Pausing right after a mid-frame soft reset and resuming does not restart the frame: the rows above the reset keep their history (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1810 |
-| SRST-15 | A mid-frame soft reset at 60 Hz keeps the 60 Hz geometry: the split lands on the reset row and the frame stays 264 lines (zxnext.vhd:6696-6703; zxula_timing.vhd:229-238) | zxnext.vhd:6696-6703, zxula_timing.vhd:229-238 | pass | test/compositor/compositor_integration_test.cpp:1833 |
-| SRST-16 | Attribute writes made after a mid-frame soft reset land on the rows drawn after them, not on rows drawn before the reset (zxula.vhd:218-263; zxnext.vhd:6370) | zxula.vhd:218-263, zxnext.vhd:6370 | pass | test/compositor/compositor_integration_test.cpp:1869 |
-| SRST-17 | A soft reset leaves the FLASH phase running: frames 20..30 after a reset at frame 20 stay swapped, frame 31 is not (zxula.vhd:470,474-480 — no reset) | zxula.vhd:470,474-480 | pass | test/compositor/compositor_integration_test.cpp:1901 |
-| SRST-18 | A soft reset does not blank the picture: after a guest reset the debugger stops on, and after F4 while paused, the screen still shows the last frame drawn (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1944 |
-| TRB-01 | NR 0x14=0x02 with ULA paper and text-mode tile both palette colour 0x02 (9-bit 0x005): both transparent, Layer 2 white shows (zxnext.vhd:7100,7109,7121) | zxnext.vhd:7100,7109,7121 | pass | test/compositor/compositor_integration_test.cpp:1996 |
+| UDIS-01 | NR 0x68 bit 7 toggles ULA transparency → display pixel switches between ULA ink and NR 0x4A fallback (zxnext.vhd:7103; emulator.cpp:816-825; renderer.cpp:83-85) | zxnext.vhd:7103 | pass | test/compositor/compositor_integration_test.cpp:281 |
+| UDIS-02 | Copper mid-frame MOVE NR 0x68,0x80 flips ULA-enable at line 100 → pre-rows show ULA, post-rows show NR 0x4A fallback (zxnext.vhd:7103,6809; copper.cpp:75-154; emulator.cpp:2609-2616) | zxnext.vhd:7103,6809 | pass | test/compositor/compositor_integration_test.cpp:400 |
+| PSCAN-VBLANK-COALESCE-01 | Copper MOVE NR 0x68,0x80 at WAIT vpos=258 (raw vc=10, pre-display vblank) → first display row already shows NR 0x4A fallback (G164v2 vblank coalesce-to-0 + snapshot indexing fixes). | — | pass | test/compositor/compositor_integration_test.cpp:502 |
+| PFF-G108-01 | NR 0x69 b5:0 fans into port_ff_reg(5:0); bits 7:6 unchanged (zxnext.vhd:3617-3618) | zxnext.vhd:3617-3618 | pass | test/compositor/compositor_integration_test.cpp:543 |
+| PFF-G108-02 | NR 0x22 b2 fans into port_ff_reg(6) (zxnext.vhd:3619-3620) | zxnext.vhd:3619-3620 | pass | test/compositor/compositor_integration_test.cpp:562 |
+| PFF-G108-02b | NR 0x22 b2=0 clears port_ff_reg(6) (zxnext.vhd:3620) | zxnext.vhd:3620 | pass | test/compositor/compositor_integration_test.cpp:571 |
+| PFF-G108-03 | NR 0xC4 b0 fans into port_ff_reg(6) with inverted polarity (zxnext.vhd:3621-3622) | zxnext.vhd:3621-3622 | pass | test/compositor/compositor_integration_test.cpp:600 |
+| PFF-G108-04 | Port 0xFF write latches the entire byte, beating any subsequent NR-side fan-out (zxnext.vhd:3615-3616) | zxnext.vhd:3615-3616 | pass | test/compositor/compositor_integration_test.cpp:626 |
+| PSCAN-G04-02 | Copper MOVE NR 0x4B mid-frame: the sprite appears from the split row, not the whole frame (sprites.vhd:971-972; zxnext.vhd:4339) | sprites.vhd:971-972, zxnext.vhd:4339 | pass | test/compositor/compositor_integration_test.cpp:765 |
+| PLRS-SPR-01 | Copper re-clip via NR 0x19 mid-frame clips the sprite from the split row only (sprites.vhd:1037-1067; zxnext.vhd:4366-4369) | sprites.vhd:1037-1067, zxnext.vhd:4366-4369 | pass | test/compositor/compositor_integration_test.cpp:782 |
+| PLRS-SPR-02 | Copper clears NR 0x15 b1 mid-frame: the border sprite is clipped from the split row only (sprites.vhd:1043-1067; zxnext.vhd:4336) | sprites.vhd:1043-1067, zxnext.vhd:4336 | pass | test/compositor/compositor_integration_test.cpp:798 |
+| PLRS-SPR-03 | Copper sets NR 0x15 b5 mid-frame: the clip window applies from the split row only (sprites.vhd:1043-1050; zxnext.vhd:4335) | sprites.vhd:1043-1050, zxnext.vhd:4335 | pass | test/compositor/compositor_integration_test.cpp:819 |
+| PLRS-SPR-04 | Copper sets NR 0x15 b6 mid-frame: sprite 0 goes on top from the split row only (sprites.vhd:972; zxnext.vhd:4334) | sprites.vhd:972, zxnext.vhd:4334 | pass | test/compositor/compositor_integration_test.cpp:838 |
+| PLRS-ULA-01 | Copper sets NR 0x43 b0 mid-frame: ULAnext colours apply from the split row only (zxnext.vhd:6804-6815; zxula.vhd:485-529) | zxnext.vhd:6804-6815, zxula.vhd:485-529 | pass | test/compositor/compositor_integration_test.cpp:856 |
+| PLRS-ULA-02 | Copper changes NR 0x42 mid-frame: the new ULAnext format applies from the split row only (zxnext.vhd:6814; zxula.vhd:506-529) | zxnext.vhd:6814, zxula.vhd:506-529 | pass | test/compositor/compositor_integration_test.cpp:875 |
+| PLRS-ULA-03 | Copper sets NR 0x68 b3 mid-frame: ULA+ colours apply from the split row only (zxnext.vhd:4550-4551,6815; zxula.vhd:531-541) | zxnext.vhd:4550-4551,6815, zxula.vhd:531-541 | pass | test/compositor/compositor_integration_test.cpp:894 |
+| PLRS-ULA-04 | Copper sets NR 0x69 b6 mid-frame: the ULA shows bank 7 from the split row only (zxnext.vhd:3660,3768,6647-6658; zxula.vhd:191) | zxnext.vhd:3660,3768,6647-6658, zxula.vhd:191 | pass | test/compositor/compositor_integration_test.cpp:916 |
+| PLRS-ULA-05 | LoRes Radastan follows the row's ULA+ and ULAnext enables, not the frame's last (zxnext.vhd:4246; lores.vhd:107) | zxnext.vhd:4246, lores.vhd:107 | pass | test/compositor/compositor_integration_test.cpp:946 |
+| PLRS-CMP-01 | Copper clears NR 0x6B b7 mid-frame: the stencil AND holds until the split row (zxnext.vhd:6820,6909-6910,7069,7130) | zxnext.vhd:6820,6909-6910,7069,7130 | pass | test/compositor/compositor_integration_test.cpp:976 |
+| PLRS-PAL-01 | NR 0xFF palette pokes made during a frame reach the screen, each from its own row (zxnext.vhd:4906,4919,6957-6958) | zxnext.vhd:4906,4919,6957-6958 | pass | test/compositor/compositor_integration_test.cpp:1019 |
+| EOF255-01 | NR 0x4A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6823; zxula_timing.vhd:195-204) | zxnext.vhd:6823, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1097 |
+| EOF255-02 | NR 0x68 b7 cleared below the display at 50 Hz: row 255 still shows the ULA border (zxnext.vhd:6809,7103; zxula_timing.vhd:195-204) | zxnext.vhd:6809,7103, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1119 |
+| EOF255-03 | NR 0x68 b0 (stencil) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6810; zxula_timing.vhd:195-204) | zxnext.vhd:6810, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1135 |
+| EOF255-04 | NR 0x68 b6:5 (blend) written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6811; zxula_timing.vhd:195-204) | zxnext.vhd:6811, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1150 |
+| EOF255-05 | NR 0x6B b7 written below the display at 50 Hz does not reach row 255's stencil gate (zxnext.vhd:6820; zxula_timing.vhd:195-204) | zxnext.vhd:6820, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1165 |
+| EOF255-06 | NR 0x14 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6822; zxula_timing.vhd:195-204) | zxnext.vhd:6822, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1181 |
+| EOF255-07 | NR 0x1A written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6775-6783; zxula_timing.vhd:195-204) | zxnext.vhd:6775-6783, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1199 |
+| EOF255-08 | NR 0x32 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6772; zxula_timing.vhd:195-204) | zxnext.vhd:6772, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1218 |
+| EOF255-09 | Port 0xFE written below the display at 50 Hz does not recolour row 255's border (zxnext.vhd:3587-3605; zxula_timing.vhd:195-204) | zxnext.vhd:3587-3605, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1239 |
+| EOF255-10 | NR 0x15 b1 cleared below the display at 50 Hz: row 255 still shows the border sprite (sprites.vhd:1043-1067; zxnext.vhd:4336; zxula_timing.vhd:195-204) | sprites.vhd:1043-1067, zxnext.vhd:4336, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1260 |
+| EOF255-11 | NR 0x43 b0 written below the display at 50 Hz does not reach row 255 (zxnext.vhd:6813; zxula_timing.vhd:195-204) | zxnext.vhd:6813, zxula_timing.vhd:195-204 | pass | test/compositor/compositor_integration_test.cpp:1276 |
+| EOF255-12 | 60 Hz: row 255 (raw line 263, the frame's last) carries every lane's value written higher up the frame (zxula_timing.vhd:229-238; zxnext.vhd:6767-6830) | zxula_timing.vhd:229-238, zxnext.vhd:6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1320 |
+| SRST-01 | L2 palette entry written in the frame survives a soft reset in the same frame: the restarted program reads it back, and it holds after the render (zxnext.vhd:6370,7013-7024; dpram2.vhd:41-46) | zxnext.vhd:6370,7013-7024, dpram2.vhd:41-46 | pass | test/compositor/compositor_integration_test.cpp:1448 |
+| SRST-02 | A soft reset keeps all eight palette RAMs and the L2 priority bit, and resets the palette flip-flops (zxnext.vhd:4946,4999-5018,6960-6965,7013-7024) | zxnext.vhd:4946,4999-5018,6960-6965,7013-7024 | pass | test/compositor/compositor_integration_test.cpp:1504 |
+| SRST-03 | Layer 2 shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:3906-3913,6370) | zxnext.vhd:3906-3913,6370 | pass | test/compositor/compositor_integration_test.cpp:1528 |
+| SRST-04 | A sprite shows on the rows drawn before a mid-frame soft reset and not from the reset row (zxnext.vhd:4948-4953,6370; sprites.vhd:327-449) | zxnext.vhd:4948-4953,6370, sprites.vhd:327-449 | pass | test/compositor/compositor_integration_test.cpp:1550 |
+| SRST-05 | Sprite attribute and pattern RAM survive a soft reset (sprites.vhd:327-449,561-572 — no reset port) | sprites.vhd:327-449,561-572 | pass | test/compositor/compositor_integration_test.cpp:1577 |
+| SRST-06 | The tilemap shows on the rows drawn before a mid-frame soft reset and is off from the reset row (zxnext.vhd:5036-5045,6370) | zxnext.vhd:5036-5045,6370 | pass | test/compositor/compositor_integration_test.cpp:1607 |
+| SRST-07 | Port 0xFF's alternate display file shows above a mid-frame soft reset and the primary one from the reset row (zxnext.vhd:3613-3614,6370; zxula.vhd:191,218) | zxnext.vhd:3613-3614,6370, zxula.vhd:191,218 | pass | test/compositor/compositor_integration_test.cpp:1628 |
+| SRST-08 | The ULA X scroll holds on the rows drawn before a mid-frame soft reset and is 0 from the reset row (zxnext.vhd:4987,6370; zxula.vhd:199) | zxnext.vhd:4987,6370, zxula.vhd:199 | pass | test/compositor/compositor_integration_test.cpp:1651 |
+| SRST-09 | The NR 0x43 ULA palette select holds on the rows drawn before a mid-frame soft reset and reverts from the reset row (zxnext.vhd:5008,6825,6370) | zxnext.vhd:5008,6825,6370 | pass | test/compositor/compositor_integration_test.cpp:1668 |
+| SRST-10 | The border colour of the rows drawn before a mid-frame soft reset survives it; from the reset row the border is black, port_fe_reg's reset value (zxnext.vhd:3587-3605,6370) | zxnext.vhd:3587-3605,6370 | pass | test/compositor/compositor_integration_test.cpp:1697 |
+| SRST-11 | NR 0x4A / NR 0x68 b7 hold on the rows drawn before a mid-frame soft reset and take their reset values from the reset row (zxnext.vhd:5014,5026,6809,6823,6370) | zxnext.vhd:5014,5026,6809,6823,6370 | pass | test/compositor/compositor_integration_test.cpp:1718 |
+| SRST-12 | The NR 0x15 layer priority holds on the rows drawn before a mid-frame soft reset, and reads back its reset value after the frame (zxnext.vhd:4948-4953,6799,6370) | zxnext.vhd:4948-4953,6799,6370 | pass | test/compositor/compositor_integration_test.cpp:1744 |
+| SRST-13 | Every per-line lane keeps its pre-reset value on the rows drawn before a mid-frame soft reset and its reset value from the reset row (zxnext.vhd:4946-5034,6767-6830) | zxnext.vhd:4946-5034,6767-6830 | pass | test/compositor/compositor_integration_test.cpp:1781 |
+| SRST-14 | Pausing right after a mid-frame soft reset and resuming does not restart the frame: the rows above the reset keep their history (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1812 |
+| SRST-15 | A mid-frame soft reset at 60 Hz keeps the 60 Hz geometry: the split lands on the reset row and the frame stays 264 lines (zxnext.vhd:6696-6703; zxula_timing.vhd:229-238) | zxnext.vhd:6696-6703, zxula_timing.vhd:229-238 | pass | test/compositor/compositor_integration_test.cpp:1835 |
+| SRST-16 | Attribute writes made after a mid-frame soft reset land on the rows drawn after them, not on rows drawn before the reset (zxula.vhd:218-263; zxnext.vhd:6370) | zxula.vhd:218-263, zxnext.vhd:6370 | pass | test/compositor/compositor_integration_test.cpp:1871 |
+| SRST-17 | A soft reset leaves the FLASH phase running: frames 20..30 after a reset at frame 20 stay swapped, frame 31 is not (zxula.vhd:470,474-480 — no reset) | zxula.vhd:470,474-480 | pass | test/compositor/compositor_integration_test.cpp:1903 |
+| SRST-18 | A soft reset does not blank the picture: after a guest reset the debugger stops on, and after F4 while paused, the screen still shows the last frame drawn (zxnext.vhd:6370; zxula_timing.vhd — no reset) | zxnext.vhd:6370, zxula_timing.vhd | pass | test/compositor/compositor_integration_test.cpp:1946 |
+| TRB-01 | NR 0x14=0x02 with ULA paper and text-mode tile both palette colour 0x02 (9-bit 0x005): both transparent, Layer 2 white shows (zxnext.vhd:7100,7109,7121) | zxnext.vhd:7100,7109,7121 | pass | test/compositor/compositor_integration_test.cpp:1998 |
+| FBRD-01 | border colour 2: full-border picture is 720x288, every row's left and right strip is the ULA palette entry for border 2 and equals the framebuffer's border pixel (zxula.vhd:418,543-553; zxnext.vhd:7103) | zxula.vhd:418,543-553, zxnext.vhd:7103 | pass | test/compositor/compositor_integration_test.cpp:2064 |
+| FBRD-02 | ULA off, Copper restarting at cvc 0 with the old colour and moving the new one at cvc 100: the strip equals the framebuffer pixel on every row, old on the 100 rows cvc 0..99 and new on the others (zxnext.vhd:7103; copper timing) | zxnext.vhd:7103 | pass | test/compositor/compositor_integration_test.cpp:2096 |
+| FBRD-03 | ULA off, Copper MOVE NR 0x4A at raw line 24 (cvc 271): the top strip is the old colour on raw lines 16..23 and the new one from line 24 (zxnext.vhd:7103; zxula_timing.vhd:455-466) | zxnext.vhd:7103, zxula_timing.vhd:455-466 | pass | test/compositor/compositor_integration_test.cpp:2118 |
+| FBRD-04 | ULA off, Copper MOVE NR 0x4A at raw line 296 (cvc 232): the bottom strip is the old colour on raw lines 288..295 and the new one from line 296 (zxnext.vhd:7103; zxula_timing.vhd:455-466) | zxnext.vhd:7103, zxula_timing.vhd:455-466 | pass | test/compositor/compositor_integration_test.cpp:2138 |
+| FBRD-05 | the strip equals the real compositor's border pixel for every NR 0x15 priority x NR 0x68 blend x stencil x ULA enable x NR 0x14 match x tilemap enable x tiles layer mask, both outcomes occurring (zxnext.vhd:7100-7352) | zxnext.vhd:7100-7352 | pass | test/compositor/compositor_integration_test.cpp:2183 |
+| FBRD-06 | load_state() then a render: every strip row is the loaded border, not the colour the frame before the load ended with (the refill the load performs) | — | pass | test/compositor/compositor_integration_test.cpp:2213 |
+| FBRD-07 | a frame run with rendering off leaves the strip as the last rendered frame had it; the next rendered frame shows the new border | — | pass | test/compositor/compositor_integration_test.cpp:2233 |
+| FBRD-08 | ULAnext with format 0xFF: the strip is the NR 0x4A fallback, like the framebuffer's border (zxula.vhd:498-502; zxnext.vhd:6987-6991) | zxula.vhd:498-502, zxnext.vhd:6987-6991 | pass | test/compositor/compositor_integration_test.cpp:2249 |
+| FBRD-09 | Timex hi-res paper 3: the strip is ULA palette entry 0x1C (zxula.vhd:419,543-553) and equals the framebuffer's border pixel | zxula.vhd:419,543-553 | pass | test/compositor/compositor_integration_test.cpp:2269 |
+| FBRD-10 | layer mask without the ULA: the strip is the NR 0x4A fallback, as the framebuffer's border is; with the mask lifted it is the border again (renderer.h LayerMask) | — | pass | test/compositor/compositor_integration_test.cpp:2289 |
+| FBRD-11 | Timex standard / hi-colour / hi-res x standard / ULA+ / ULAnext encoders: the framebuffer's left border pixel of a display row, the strip and the ULA's border colour agree (zxula.vhd:414-419,492-553) | zxula.vhd:414-419,492-553 | pass | test/compositor/compositor_integration_test.cpp:2323 |
+| FBRD-13 | set_full_border() advances the framebuffer generation on each toggle, and on / off / on with the fallback colour changed in between and no frame run shows the new live colour | — | pass | test/compositor/compositor_integration_test.cpp:2349 |
+| FBRD-12 | with the full border off the shown picture is the plain 640x256 framebuffer and no strip is tracked: switching it on shows one live colour on every row, and the next frame records the split | — | pass | test/compositor/compositor_integration_test.cpp:2377 |
+| BRAS-40 | zxula.vhd:368-380,421-431 - Next 3.5 MHz, one OUT per run in top border row 10, swept a cell at a time: the picture shows it from the oracle's cell and every other row is unchanged | zxula.vhd:368-380,421-431 | pass | test/compositor/compositor_integration_test.cpp:2525 |
+| BRAS-41 | zxnext.vhd:3601-3605 - the same sweep shifted by 6 T-states: still the oracle's cell | zxnext.vhd:3601-3605 | pass | test/compositor/compositor_integration_test.cpp:2535 |
+| BRAS-42 | zxula.vhd:368-380,421-431 - OUT in display row 100's own time: left strip old up to the cell, right strip new from it, the paper area untouched | zxula.vhd:368-380,421-431 | pass | test/compositor/compositor_integration_test.cpp:2543 |
+| BRAS-43 | zxula.vhd:368-380 - a write after the row's last sample: that row keeps the old colour, the next one starts with the new (it used to recolour its own row) | zxula.vhd:368-380 | pass | test/compositor/compositor_integration_test.cpp:2563 |
+| BRAS-44 | zxnext.vhd:3601-3605 - Next 28 MHz (D = 1): two OUTs a few T-states apart in one row give the oracle's splits (a cell apart or in one cell) | zxnext.vhd:3601-3605 | pass | test/compositor/compositor_integration_test.cpp:2599 |
+| BRAS-45 | zxula.vhd:443-448 - Pentagon timing samples every CLK_14 edge: the split lands on a column that is not a multiple of 16 | zxula.vhd:443-448 | pass | test/compositor/compositor_integration_test.cpp:2610 |
+| BRAS-46 | zxnext.vhd:1829,1834,3587-3594 - a prescaled DMA burst to port 0xFE: four writes, each placed at its own time in the burst (strictly later each), the picture matching the oracle | zxnext.vhd:1829,1834,3587-3594 | pass | test/compositor/compositor_integration_test.cpp:2664 |
+| BRAS-50 | zxnext.vhd:1829,1834,3587-3594 - an unprescaled continuous-mode and burst-mode DMA transfer to port 0xFE: four writes at distinct strictly increasing times (at least one CPU clock apart), picture as the oracle | zxnext.vhd:1829,1834,3587-3594 | pass | test/compositor/compositor_integration_test.cpp:2675 |
+| BRAS-51 | zxnext.vhd:1829,1834,3587-3594 - 4096 alternating bytes in one unprescaled continuous-mode DMA transfer to port 0xFE: every write has its own, strictly later time | zxnext.vhd:1829,1834,3587-3594 | pass | test/compositor/compositor_integration_test.cpp:2686 |
+| BRAS-47 | load_state() then a render: rows keep their start colours and no split of the saved frame survives (row 10 is one colour) | — | pass | test/compositor/compositor_integration_test.cpp:2711 |
+| BRAS-52 | zxula.vhd:368-380 - the serialised row start colours are framebuffer rows 0..255: a fresh Emulator loading a saved state gets rows 0, 224..255 back with their colours | zxula.vhd:368-380 | pass | test/compositor/compositor_integration_test.cpp:2752 |
+| BRAS-49 | zxula.vhd:368-380 - the frame start re-baselines the border: the splits of the previous frame are gone, row 10 of a frame with no write is the live colour end to end | zxula.vhd:368-380 | pass | test/compositor/compositor_integration_test.cpp:2773 |
+| BRAS-48 | zxula.vhd:368-380 - full border on: the strip rows above the framebuffer and the left strip of a framebuffer row follow the splits like the oracle; the in-window pixels are the framebuffer's | zxula.vhd:368-380 | pass | test/compositor/compositor_integration_test.cpp:2818 |
+
+### Companion suite — `test/compositor/full_border_test.cpp`
+
+Notes and rationale: [COMPOSITOR-TEST-PLAN-DESIGN.md](COMPOSITOR-TEST-PLAN-DESIGN.md).
+
+| Test ID | Description | VHDL file:line | Status | Test file:line |
+|---------|-------------|----------------|--------|----------------|
+| FBC-01 | the 50 Hz window gives a 720x288 picture, the 60 Hz one 720x240, Pentagon 720x288 | — | pass | test/compositor/full_border_test.cpp:79 |
+| FBC-02 | 50 Hz: framebuffer (0,0) lands at output (32,16); columns 0..31 and 672..719 of each framebuffer row are that row's strip colour | — | pass | test/compositor/full_border_test.cpp:94 |
+| FBC-03 | 60 Hz: 720x240, output row 0 is framebuffer row 8 and the last row is framebuffer row 247 (8 rows cropped each side) | — | pass | test/compositor/full_border_test.cpp:105 |
+| FBC-04 | 50 Hz: output rows 0..15 and 272..287 are uniformly that row's own strip colour, distinct per row | — | pass | test/compositor/full_border_test.cpp:117 |
+| FBC-05 | Pentagon (20/20, 24/8): framebuffer (0,0) lands at output (40,24) and the picture is 720x288 | — | pass | test/compositor/full_border_test.cpp:124 |
+| FBC-06 | a hidden picture (fast boot, GH #544) is black everywhere, strips included | — | pass | test/compositor/full_border_test.cpp:134 |
+| FBC-07 | 50 Hz: the framebuffer area of the picture is the framebuffer, byte for byte | — | pass | test/compositor/full_border_test.cpp:143 |
 
 ### Companion integration suite — `test/copper/copper_integration_test.cpp`
 
@@ -6969,77 +7124,76 @@ Notes and rationale: [CTC-INTERRUPTS-TEST-PLAN-DESIGN.md](CTC-INTERRUPTS-TEST-PL
 | ISC-10 | NR 0x22 read bit 7 = NOT pulse_int_n (reset: 0x00) [zxnext.vhd:5991-5992 — NR 0x22 read_handler missing in jnext; reset-state invariant only] | zxnext.vhd:5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:975 |
 | IM2C-G87-01 | RETI (ED 4D) advances IM2 FSM and pulses o_reti_seen [VHDL im2_control.vhd:158-209,234] | im2_control.vhd:158-209,234 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1030 |
 | IM2C-G87-02 | RETN (ED 45) advances IM2 FSM and pulses o_retn_seen [VHDL im2_control.vhd:233-238] | im2_control.vhd:233-238 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1054 |
-| IM2C-HU-03 | EI; RETI handlers of CTC0 and CTC1 at every relative phase: no RETI is lost [VHDL im2_control.vhd:181-192, im2_device.vhd:123-128] | im2_control.vhd:181-192, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1093 |
-| NR-C2-01 | NR 0xC2 mirrors NMI return-address LSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6232] | zxnext.vhd:2050-2085,6232 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1125 |
-| NR-C3-01 | NR 0xC3 mirrors NMI return-address MSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6236] | zxnext.vhd:2050-2085,6236 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1130 |
-| PULSE-G89-01 | LDIRX (ED B4) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2095-2138] | t80n_mcode.vhd:2095-2138 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1179 |
-| PULSE-G89-02 | LDDRX (ED BC) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2230-2256] | t80n_mcode.vhd:2230-2256 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1220 |
-| PULSE-G89-03 | LDPIRX (ED B7) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0; HL stays fixed [VHDL t80n_mcode.vhd:1953-1991] | t80n_mcode.vhd:1953-1991 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1261 |
-| PULSE-G89-04 | LDIRSCALE (ED B6) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2188-2226] | t80n_mcode.vhd:2188-2226 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1300 |
-| PULSE-G89-INT | LDIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2095-2138 + zxnext.vhd INT path] | t80n_mcode.vhd:2095-2138, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1390 |
-| PULSE-G89-INT-02 | LDDRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2230-2256 + zxnext.vhd INT path] | t80n_mcode.vhd:2230-2256, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1399 |
-| PULSE-G89-INT-03 | LDPIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:1953-1991 + zxnext.vhd INT path] | t80n_mcode.vhd:1953-1991, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1408 |
-| PULSE-G89-INT-04 | LDIRSCALE inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2188-2226 + zxnext.vhd INT path] | t80n_mcode.vhd:2188-2226, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1417 |
-| SSTEP-01 | Pulse-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840; im2_peripheral.vhd:186-194] | zxnext.vhd:1840, im2_peripheral.vhd:186-194 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1490 |
-| SSTEP-02 | IM2-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840, :1999 ack vector composition] | zxnext.vhd:1840,1999 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1536 |
-| SSTEP-03 | Trace log records one entry per debugger single-step (parity with run_frame's per-instruction record) | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1564 |
-| SSTEP-04 | MD6 FSM latches raw inputs during debugger single-step [md6_joystick_connector_x2.vhd:103-114, :151-152] | md6_joystick_connector_x2.vhd:103-114,151-152 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1595 |
-| SSTEP-05 | ULA frame INT is scheduled and delivered during debugger single-step [zxula_timing.vhd:551; zxnext.vhd:1840] | zxula_timing.vhd:551, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1667 |
-| SSTEP-06 | A debugger Step at a HALT leaves the halt into the ISR [t80n.vhd:496, :502-503, :1727] | t80n.vhd:496,502-503,1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1701 |
-| SSTEP-07 | Frames keep turning over while stepping — a second HALT is also left [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1751 |
-| SSTEP-08 | A Step at a DI'd HALT is bounded and reports no progress [t80n.vhd:1727 — Halt_FF clears only on IntCycle/NMICycle] | t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1788 |
-| SSTEP-09 | A Step consumes the data-breakpoint latch, so a watchpoint firing inside a halt cannot freeze every later Step [t80n.vhd:502-503 — the halted core re-fetches every slot] | t80n.vhd:502-503 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1846 |
-| SSTEP-10 | A halt-run crossing a frame boundary takes the frame's rewind snapshot and leaves the machine rewindable [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1911 |
-| CIM2-QUIESCE-01 | pulse mode: quiescent ticks are serialized no-ops; pulse after stretch keeps exact 36-cycle width [zxnext.vhd:2033-2044] and edge detect is not masked by a stale int_req_d [im2_peripheral.vhd:98-101] | zxnext.vhd:2033-2044, im2_peripheral.vhd:98-101 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2002 |
-| CIM2-QUIESCE-02 | im2 mode: S_REQ/S_ISR stable across quiescent stretches (serialized no-ops); ACK vector [zxnext.vhd:1999] and RETI clear via tick [im2_device.vhd:123-128] still exact after skipped stretches | zxnext.vhd:1999, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2073 |
-| CTC-C1-ACC-01 | timer /16 TC=3: single tick(150) span fires exactly the 3 ZC/TO at 49/97/145 [ctc_chan.vhd:214-226,143-146,:162-170]; prescaler phase survives the closed-form jump (4th ZC/TO exactly at 193) | ctc_chan.vhd:214-226,143-146,162-170 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2131 |
-| CTC-C1-ACC-02 | ch0 timer /16 TC=3 chained into ch1 counter TC=2 [zxnext.vhd:4084]: one tick(200) equals 200 tick(1) calls — sequence 0,0,1,0,0,1 and identical counters | zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2183 |
-| CTC-C1-ACC-03 | timer ch1 armed by D3=1 started by ch0's ZC/TO at 17 through clk_trg_d, fires at 35 [ctc_chan.vhd:115-127,219-226,134-139; zxnext.vhd:4084]; tick(35) == 35x tick(1) | ctc_chan.vhd:115-127,219-226,134-139, zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2230 |
-| PW-48K-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2346 |
-| PW-48K-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2346 |
-| PW-48K-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2346 |
-| PW-NEXT-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2348 |
-| PW-NEXT-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2348 |
-| PW-NEXT-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2348 |
-| PW-128K-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2355 |
-| PW-128K-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2355 |
-| PW-128K-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2355 |
-| PW-GH237-128K-SOFT | 128K keeps the 36-cycle /INT pulse width across RESET_SOFT — tim_sel "010" survives the reset, so machine_timing_128 is still the one-hot and the terminal still needs pulse_count(2) [zxnext.vhd:2033; :1099 + :4926-5111 no reset clause] | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2412 |
-| CTC-CW-INTEN-01 | CTC control word D7=1 enables that channel's IM2 interrupt even when NR 0xC5 left it masked [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2493 |
-| CTC-CW-INTEN-02 | CTC control word D7=0 disables that channel's IM2 interrupt even when NR 0xC5 had enabled it [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2526 |
-| CTC-CW-INTEN-03 | a control word enables exactly its own channel, leaves the others' enables intact, and never enables CTC4..7 [ctc_chan.vhd:269,276 + zxnext.vhd:4067,4093] | ctc_chan.vhd:269,276, zxnext.vhd:4067,4093 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2572 |
-| NR-C0-02 | NR 0xC0 bit 3 selects the stackless NMI acknowledge: set, the two acknowledge writes leave RAM untouched and arm the RETN substitution; clear, the interrupted PC is written to the stack and no substitution is armed (SP -= 2 either way) [zxnext.vhd:5598, :2075-2085; t80n.vhd:1765-1767] | zxnext.vhd:5598,2075-2085, t80n.vhd:1765-1767 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2664 |
-| NR-C5-02 | NR 0xC5 read returns the live per-channel ctc_int_en with bits 7:4 hardwired 0 — only nr_wr_dat(3:0) reaches the CTC on a write, and a control word's D7 moves the same bit [zxnext.vhd:6242, :4079, :4089, :4093; ctc_chan.vhd:269,276] | zxnext.vhd:6242,4079,4089,4093, ctc_chan.vhd:269,276 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2708 |
-| CTC-JOY-01 | in NR 0x0B iomode "01" each CTC channel-3 ZC/TO toggles joy_iomode_pin7, and a channel-0 ZC/TO does not [zxnext.vhd:3518-3524, :4088] | zxnext.vhd:3518-3524,4088 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2752 |
-| CTC-JOY-02 | the pin-7 toggle is conditioned on (nr_0b_joy_iomode_0='1' OR joy_iomode_pin7='0'): with NR 0x0B bit 0 clear a ZC/TO moves pin7 only from '0' to '1' and never back [zxnext.vhd:3519-3524] | zxnext.vhd:3519-3524 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2793 |
-| INT-GH265-01 | 48K pulse-mode INT taken at the first boundary whose last T-state starts on a CPU edge that samples the pulse low (zxula_timing.vhd:548-557; im2_peripheral.vhd:90-101,184-194; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:548-557, im2_peripheral.vhd:90-101,184-194, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2960 |
-| INT-GH265-02 | 128K pulse-mode INT taken at the first boundary >= 294 T (zxula_timing.vhd:187,199,548-557; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:187,199,548-557, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2982 |
-| INT-GH265-03 | hardware-IM2 INT: S_REQ on the first CPU edge after im2_int_req with M1_n high, INT_s one edge later (im2_peripheral.vhd:167-178; im2_device.vhd:91-107,150; t80n.vhd:1729-1731,1761,1788) | im2_peripheral.vhd:167-178, im2_device.vhd:91-107,150, t80n.vhd:1729-1731,1761,1788 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3006 |
-| INT-GH265-04 | 48K pulse: 32 CPU edges sample it low, the last at E_1 + 31*8; the boundary after that edge is the last taken (zxnext.vhd:2033-2044; t80n.vhd:1664,1742-1772) | zxnext.vhd:2033-2044, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3025 |
-| INT-GH265-05 | 128K pulse: 36 CPU edges, last boundary E_1 + 36*8 (zxnext.vhd:2033 pulse_count(5) and pulse_count(2)) | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3041 |
-| INT-GH265-06 | a pulse straddling the frame edge is still taken after it (zxnext.vhd:2017-2044 has no frame term) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3081 |
-| INT-GH265-10 | a pulse straddling the frame edge survives a snapshot taken there (zxnext.vhd:2017-2044) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3126 |
-| INT-GH265-11 | a pulse pending across a CPU-speed change lasts its remaining CPU edges at the new speed (zxnext.vhd:2035-2044) | zxnext.vhd:2035-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3174 |
-| INT-GH265-12 | EI grace survives a snapshot taken straight after the EI (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3227 |
-| INT-GH265-07 | EI grace across the frame edge (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3270 |
-| INT-GH265-08 | IM2 hardware mode, CPU in IM 1: the ULA's exception pulse is taken (im2_peripheral.vhd:192; zxnext.vhd:1840) | im2_peripheral.vhd:192, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3295 |
-| INT-GH265-09 | NR 0x20 unqualified request taken at the boundary after the OUT that writes it (zxnext.vhd:1946-1947,4747-4777; t80n.vhd:1664,1742-1772) | zxnext.vhd:1946-1947,4747-4777, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3323 |
-| ISC-GH265-01 | NR 0xC8 read by IN A,(C) sees a status set before the port_253b_dat load 83 cycles in, not one set on it (zxnext.vhd:5871-5882,6247-6248; im2_peripheral.vhd:154-162) | zxnext.vhd:5871-5882,6247-6248, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3363 |
-| ISC-GH265-02 | polling NR 0xC8 for the frame interrupt: an IN starting at 49 T sees it, one at 48 T does not (zxula_timing.vhd:548-557; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882,6247-6248) | zxula_timing.vhd:548-557, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882,6247-6248 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3405 |
-| ISC-GH265-03 | NR 0x22 bit 7 sees pulse_int_n fall on the CLK_28 falling edge after the request (zxnext.vhd:2017-2031,5991-5992) | zxnext.vhd:2017-2031,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3432 |
-| ISC-GH265-04 | NR 0x22 bit 7 clears on the load edge after the 32nd CPU edge of the pulse (zxnext.vhd:2033-2044,5991-5992) | zxnext.vhd:2033-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3460 |
-| ISC-GH265-05 | NR 0xC8 clear commits on its edge: a request set before it is cleared, one set on it survives (im2_peripheral.vhd:160; zxnext.vhd:1952-1955,4747-4777) | im2_peripheral.vhd:160, zxnext.vhd:1952-1955,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3491 |
-| ISC-GH265-06 | NR 0xC5 enable commits on its edge: a ZC/TO before it is not latched, one on it is (im2_peripheral.vhd:167-178; zxnext.vhd:1949,4747-4777) | im2_peripheral.vhd:167-178, zxnext.vhd:1949,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3527 |
-| ISC-GH265-07 | NR 0xC8 bit 1 sees the line interrupt from its registered int_line, one pixel after the hc_ula = 255 compare (zxula_timing.vhd:423-436,455-472,566-583; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882) | zxula_timing.vhd:423-436,455-472,566-583, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3555 |
-| ISC-GH265-08 | a request reaching the pulse fabric before pulse_int_n has returned to '1' is lost; one after it starts a new pulse (zxnext.vhd:2017-2044,5991-5992) | zxnext.vhd:2017-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3588 |
-| CTC-RD-GH265-01 | CTC programmed and read by OUT/IN: written on its commit edge, read at the port_ctc_dat reload (zxnext.vhd:4095-4100; ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150,214-222) | zxnext.vhd:4095-4100, ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150,214-222 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3631 |
-| CTC-RD-GH265-02 | IN of a CTC port latches t_count as of the edge before the port_ctc_dat reload 83 cycles in (zxnext.vhd:4095-4100) | zxnext.vhd:4095-4100 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3662 |
-| CTC-WR-GH265-01 | a CTC constant written by OUT is taken on its commit edge: its first count 17 edges on, its ZC/TO 16 per count after (ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150; im2_peripheral.vhd:154-162) | ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3700 |
-| CTCI-556-01 | hw IM2, line handler `EI ; RETI`, CTC handlers `EI ; RETI`: the CTC count rises in every 10-frame window for 100 frames (the line device never sticks in S_ISR; im2_control.vhd:181-192, im2_device.vhd:122-127) | im2_control.vhd:181-192, im2_device.vhd:122-127 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3811 |
-| CTCI-556-02 | same with NR CC=03/CD=07 and a 1152-byte DMA to port 0x5B started in a loop: transfers keep completing in every window (the DMA is not held for ever by CTCs stuck in S_REQ; im2_device.vhd:151) | im2_device.vhd:151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3821 |
-| CTCI-556-03 | line handler `NOP ; EI ; RETI` (the ED is the 3rd fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3830 |
-| CTCI-556-05 | line handler is a bare RETI (ED 4D, the ED being the first fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3841 |
-| CTCI-556-04 | CTC0 request latched, then NR C5 bit 0 cleared before the acknowledge: still acknowledged exactly once, held the DMA until then, no further CTC0 interrupts (im2_peripheral.vhd:167-178, im2_device.vhd:148/:151) | im2_peripheral.vhd:167-178, im2_device.vhd:148/151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3861 |
+| NR-C2-01 | NR 0xC2 mirrors NMI return-address LSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6232] | zxnext.vhd:2050-2085,6232 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1088 |
+| NR-C3-01 | NR 0xC3 mirrors NMI return-address MSB after Z80 services /NMI [VHDL zxnext.vhd:2050-2085,6236] | zxnext.vhd:2050-2085,6236 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1093 |
+| PULSE-G89-01 | LDIRX (ED B4) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2095-2138] | t80n_mcode.vhd:2095-2138 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1142 |
+| PULSE-G89-02 | LDDRX (ED BC) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2230-2256] | t80n_mcode.vhd:2230-2256 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1183 |
+| PULSE-G89-03 | LDPIRX (ED B7) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0; HL stays fixed [VHDL t80n_mcode.vhd:1953-1991] | t80n_mcode.vhd:1953-1991 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1224 |
+| PULSE-G89-04 | LDIRSCALE (ED B6) runs ONE iteration per execute() and rewinds PC by 2 if BC!=0 [VHDL t80n_mcode.vhd:2188-2226] | t80n_mcode.vhd:2188-2226 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1263 |
+| PULSE-G89-INT | LDIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2095-2138 + zxnext.vhd INT path] | t80n_mcode.vhd:2095-2138, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1353 |
+| PULSE-G89-INT-02 | LDDRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2230-2256 + zxnext.vhd INT path] | t80n_mcode.vhd:2230-2256, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1362 |
+| PULSE-G89-INT-03 | LDPIRX inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:1953-1991 + zxnext.vhd INT path] | t80n_mcode.vhd:1953-1991, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1371 |
+| PULSE-G89-INT-04 | LDIRSCALE inter-iteration INT sampling: pending /INT serviced between iterations (BC unchanged across the INT) [VHDL t80n_mcode.vhd:2188-2226 + zxnext.vhd INT path] | t80n_mcode.vhd:2188-2226, zxnext.vhd | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1380 |
+| SSTEP-01 | Pulse-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840; im2_peripheral.vhd:186-194] | zxnext.vhd:1840, im2_peripheral.vhd:186-194 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1453 |
+| SSTEP-02 | IM2-mode CTC INT delivered during debugger single-step [zxnext.vhd:1840, :1999 ack vector composition] | zxnext.vhd:1840,1999 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1499 |
+| SSTEP-03 | Trace log records one entry per debugger single-step (parity with run_frame's per-instruction record) | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1527 |
+| SSTEP-04 | MD6 FSM latches raw inputs during debugger single-step [md6_joystick_connector_x2.vhd:103-114, :151-152] | md6_joystick_connector_x2.vhd:103-114,151-152 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1558 |
+| SSTEP-05 | ULA frame INT is scheduled and delivered during debugger single-step [zxula_timing.vhd:551; zxnext.vhd:1840] | zxula_timing.vhd:551, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1630 |
+| SSTEP-06 | A debugger Step at a HALT leaves the halt into the ISR [t80n.vhd:496, :502-503, :1727] | t80n.vhd:496,502-503,1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1664 |
+| SSTEP-07 | Frames keep turning over while stepping — a second HALT is also left [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1714 |
+| SSTEP-08 | A Step at a DI'd HALT is bounded and reports no progress [t80n.vhd:1727 — Halt_FF clears only on IntCycle/NMICycle] | t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1751 |
+| SSTEP-09 | A Step consumes the data-breakpoint latch, so a watchpoint firing inside a halt cannot freeze every later Step [t80n.vhd:502-503 — the halted core re-fetches every slot] | t80n.vhd:502-503 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1809 |
+| SSTEP-10 | A halt-run crossing a frame boundary takes the frame's rewind snapshot and leaves the machine rewindable [zxula_timing.vhd:551; t80n.vhd:1727] | zxula_timing.vhd:551, t80n.vhd:1727 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1874 |
+| CIM2-QUIESCE-01 | pulse mode: quiescent ticks are serialized no-ops; pulse after stretch keeps exact 36-cycle width [zxnext.vhd:2033-2044] and edge detect is not masked by a stale int_req_d [im2_peripheral.vhd:98-101] | zxnext.vhd:2033-2044, im2_peripheral.vhd:98-101 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:1965 |
+| CIM2-QUIESCE-02 | im2 mode: S_REQ/S_ISR stable across quiescent stretches (serialized no-ops); ACK vector [zxnext.vhd:1999] and RETI clear via tick [im2_device.vhd:123-128] still exact after skipped stretches | zxnext.vhd:1999, im2_device.vhd:123-128 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2036 |
+| CTC-C1-ACC-01 | timer /16 TC=3: single tick(150) span fires exactly the 3 ZC/TO at 49/97/145 [ctc_chan.vhd:214-226,143-146,:162-170]; prescaler phase survives the closed-form jump (4th ZC/TO exactly at 193) | ctc_chan.vhd:214-226,143-146,162-170 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2094 |
+| CTC-C1-ACC-02 | ch0 timer /16 TC=3 chained into ch1 counter TC=2 [zxnext.vhd:4084]: one tick(200) equals 200 tick(1) calls — sequence 0,0,1,0,0,1 and identical counters | zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2146 |
+| CTC-C1-ACC-03 | timer ch1 armed by D3=1 started by ch0's ZC/TO at 17 through clk_trg_d, fires at 35 [ctc_chan.vhd:115-127,219-226,134-139; zxnext.vhd:4084]; tick(35) == 35x tick(1) | ctc_chan.vhd:115-127,219-226,134-139, zxnext.vhd:4084 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2193 |
+| PW-48K-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2309 |
+| PW-48K-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2309 |
+| PW-48K-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2309 |
+| PW-NEXT-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2311 |
+| PW-NEXT-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2311 |
+| PW-NEXT-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2311 |
+| PW-128K-28 | pulse LOW width at 28 MHz == terminal CPU T-states [zxnext.vhd:2035-2044] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2318 |
+| PW-128K-35 | pulse LOW width at 3.5 MHz == terminal CPU T-states [zxnext.vhd:2035-2044,2014-2015,2033] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2318 |
+| PW-128K-INV | pulse LOW width is CPU-speed invariant [zxnext.vhd:2035-2044 i_CLK_CPU domain] | zxnext.vhd:2035-2044,2014-2015,2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2318 |
+| PW-GH237-128K-SOFT | 128K keeps the 36-cycle /INT pulse width across RESET_SOFT — tim_sel "010" survives the reset, so machine_timing_128 is still the one-hot and the terminal still needs pulse_count(2) [zxnext.vhd:2033; :1099 + :4926-5111 no reset clause] | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2375 |
+| CTC-CW-INTEN-01 | CTC control word D7=1 enables that channel's IM2 interrupt even when NR 0xC5 left it masked [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2456 |
+| CTC-CW-INTEN-02 | CTC control word D7=0 disables that channel's IM2 interrupt even when NR 0xC5 had enabled it [ctc_chan.vhd:269,276 + zxnext.vhd:1949] | ctc_chan.vhd:269,276, zxnext.vhd:1949 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2489 |
+| CTC-CW-INTEN-03 | a control word enables exactly its own channel, leaves the others' enables intact, and never enables CTC4..7 [ctc_chan.vhd:269,276 + zxnext.vhd:4067,4093] | ctc_chan.vhd:269,276, zxnext.vhd:4067,4093 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2535 |
+| NR-C0-02 | NR 0xC0 bit 3 selects the stackless NMI acknowledge: set, the two acknowledge writes leave RAM untouched and arm the RETN substitution; clear, the interrupted PC is written to the stack and no substitution is armed (SP -= 2 either way) [zxnext.vhd:5598, :2075-2085; t80n.vhd:1765-1767] | zxnext.vhd:5598,2075-2085, t80n.vhd:1765-1767 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2627 |
+| NR-C5-02 | NR 0xC5 read returns the live per-channel ctc_int_en with bits 7:4 hardwired 0 — only nr_wr_dat(3:0) reaches the CTC on a write, and a control word's D7 moves the same bit [zxnext.vhd:6242, :4079, :4089, :4093; ctc_chan.vhd:269,276] | zxnext.vhd:6242,4079,4089,4093, ctc_chan.vhd:269,276 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2671 |
+| CTC-JOY-01 | in NR 0x0B iomode "01" each CTC channel-3 ZC/TO toggles joy_iomode_pin7, and a channel-0 ZC/TO does not [zxnext.vhd:3518-3524, :4088] | zxnext.vhd:3518-3524,4088 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2715 |
+| CTC-JOY-02 | the pin-7 toggle is conditioned on (nr_0b_joy_iomode_0='1' OR joy_iomode_pin7='0'): with NR 0x0B bit 0 clear a ZC/TO moves pin7 only from '0' to '1' and never back [zxnext.vhd:3519-3524] | zxnext.vhd:3519-3524 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2756 |
+| INT-GH265-01 | 48K pulse-mode INT taken at the first boundary whose last T-state starts on a CPU edge that samples the pulse low (zxula_timing.vhd:548-557; im2_peripheral.vhd:90-101,184-194; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:548-557, im2_peripheral.vhd:90-101,184-194, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2923 |
+| INT-GH265-02 | 128K pulse-mode INT taken at the first boundary >= 294 T (zxula_timing.vhd:187,199,548-557; zxnext.vhd:2017-2031; t80n.vhd:1664,1742-1772) | zxula_timing.vhd:187,199,548-557, zxnext.vhd:2017-2031, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2945 |
+| INT-GH265-03 | hardware-IM2 INT: S_REQ on the first CPU edge after im2_int_req with M1_n high, INT_s one edge later (im2_peripheral.vhd:167-178; im2_device.vhd:91-107,150; t80n.vhd:1729-1731,1761,1788) | im2_peripheral.vhd:167-178, im2_device.vhd:91-107,150, t80n.vhd:1729-1731,1761,1788 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2969 |
+| INT-GH265-04 | 48K pulse: 32 CPU edges sample it low, the last at E_1 + 31*8; the boundary after that edge is the last taken (zxnext.vhd:2033-2044; t80n.vhd:1664,1742-1772) | zxnext.vhd:2033-2044, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:2988 |
+| INT-GH265-05 | 128K pulse: 36 CPU edges, last boundary E_1 + 36*8 (zxnext.vhd:2033 pulse_count(5) and pulse_count(2)) | zxnext.vhd:2033 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3004 |
+| INT-GH265-06 | a pulse straddling the frame edge is still taken after it (zxnext.vhd:2017-2044 has no frame term) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3044 |
+| INT-GH265-10 | a pulse straddling the frame edge survives a snapshot taken there (zxnext.vhd:2017-2044) | zxnext.vhd:2017-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3089 |
+| INT-GH265-11 | a pulse pending across a CPU-speed change lasts its remaining CPU edges at the new speed (zxnext.vhd:2035-2044) | zxnext.vhd:2035-2044 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3137 |
+| INT-GH265-12 | EI grace survives a snapshot taken straight after the EI (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3190 |
+| INT-GH265-07 | EI grace across the frame edge (t80n.vhd:1768 SetEI = '0') | t80n.vhd:1768 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3233 |
+| INT-GH265-08 | IM2 hardware mode, CPU in IM 1: the ULA's exception pulse is taken (im2_peripheral.vhd:192; zxnext.vhd:1840) | im2_peripheral.vhd:192, zxnext.vhd:1840 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3258 |
+| INT-GH265-09 | NR 0x20 unqualified request taken at the boundary after the OUT that writes it (zxnext.vhd:1946-1947,4747-4777; t80n.vhd:1664,1742-1772) | zxnext.vhd:1946-1947,4747-4777, t80n.vhd:1664,1742-1772 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3286 |
+| ISC-GH265-01 | NR 0xC8 read by IN A,(C) sees a status set before the port_253b_dat load 83 cycles in, not one set on it (zxnext.vhd:5871-5882,6247-6248; im2_peripheral.vhd:154-162) | zxnext.vhd:5871-5882,6247-6248, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3326 |
+| ISC-GH265-02 | polling NR 0xC8 for the frame interrupt: an IN starting at 49 T sees it, one at 48 T does not (zxula_timing.vhd:548-557; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882,6247-6248) | zxula_timing.vhd:548-557, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882,6247-6248 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3368 |
+| ISC-GH265-03 | NR 0x22 bit 7 sees pulse_int_n fall on the CLK_28 falling edge after the request (zxnext.vhd:2017-2031,5991-5992) | zxnext.vhd:2017-2031,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3395 |
+| ISC-GH265-04 | NR 0x22 bit 7 clears on the load edge after the 32nd CPU edge of the pulse (zxnext.vhd:2033-2044,5991-5992) | zxnext.vhd:2033-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3423 |
+| ISC-GH265-05 | NR 0xC8 clear commits on its edge: a request set before it is cleared, one set on it survives (im2_peripheral.vhd:160; zxnext.vhd:1952-1955,4747-4777) | im2_peripheral.vhd:160, zxnext.vhd:1952-1955,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3454 |
+| ISC-GH265-06 | NR 0xC5 enable commits on its edge: a ZC/TO before it is not latched, one on it is (im2_peripheral.vhd:167-178; zxnext.vhd:1949,4747-4777) | im2_peripheral.vhd:167-178, zxnext.vhd:1949,4747-4777 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3490 |
+| ISC-GH265-07 | NR 0xC8 bit 1 sees the line interrupt from its registered int_line, one pixel after the hc_ula = 255 compare (zxula_timing.vhd:423-436,455-472,566-583; im2_peripheral.vhd:154-162; zxnext.vhd:5871-5882) | zxula_timing.vhd:423-436,455-472,566-583, im2_peripheral.vhd:154-162, zxnext.vhd:5871-5882 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3518 |
+| ISC-GH265-08 | a request reaching the pulse fabric before pulse_int_n has returned to '1' is lost; one after it starts a new pulse (zxnext.vhd:2017-2044,5991-5992) | zxnext.vhd:2017-2044,5991-5992 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3551 |
+| CTC-RD-GH265-01 | CTC programmed and read by OUT/IN: written on its commit edge, read at the port_ctc_dat reload (zxnext.vhd:4095-4100; ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150,214-222) | zxnext.vhd:4095-4100, ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150,214-222 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3594 |
+| CTC-RD-GH265-02 | IN of a CTC port latches t_count as of the edge before the port_ctc_dat reload 83 cycles in (zxnext.vhd:4095-4100) | zxnext.vhd:4095-4100 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3625 |
+| CTC-WR-GH265-01 | a CTC constant written by OUT is taken on its commit edge: its first count 17 edges on, its ZC/TO 16 per count after (ctc_chan.vhd:214-226,246-254; t80na.vhd:148-150; im2_peripheral.vhd:154-162) | ctc_chan.vhd:214-226,246-254, t80na.vhd:148-150, im2_peripheral.vhd:154-162 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3663 |
+| CTCI-556-01 | hw IM2, line handler `EI ; RETI`, CTC handlers `EI ; RETI`: the CTC count rises in every 10-frame window for 100 frames (the line device never sticks in S_ISR; im2_control.vhd:181-192, im2_device.vhd:122-127) | im2_control.vhd:181-192, im2_device.vhd:122-127 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3774 |
+| CTCI-556-02 | same with NR CC=03/CD=07 and a 1152-byte DMA to port 0x5B started in a loop: transfers keep completing in every window (the DMA is not held for ever by CTCs stuck in S_REQ; im2_device.vhd:151) | im2_device.vhd:151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3784 |
+| CTCI-556-03 | line handler `NOP ; EI ; RETI` (the ED is the 3rd fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3793 |
+| CTCI-556-05 | line handler is a bare RETI (ED 4D, the ED being the first fetch after the CTC handler's RETI): still serviced for 100 frames | — | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3804 |
+| CTCI-556-04 | CTC0 request latched, then NR C5 bit 0 cleared before the acknowledge: still acknowledged exactly once, held the DMA until then, no further CTC0 interrupts (im2_peripheral.vhd:167-178, im2_device.vhd:148/:151) | im2_peripheral.vhd:167-178, im2_device.vhd:148/151 | pass | test/ctc_interrupts/ctc_interrupts_test.cpp:3824 |
 
 ### Companion integration suite — `test/nextreg/nextreg_integration_test.cpp`
 
@@ -7443,6 +7597,9 @@ Notes and rationale: [NEXTREG-TEST-PLAN-DESIGN.md](NEXTREG-TEST-PLAN-DESIGN.md).
 | C303-15 | option ON: DD ED C7 n is NEXTREG A,n behind one extra M1 prefix (4 bytes, 17 T; 3.02.03 t80n.vhd:521-526) | t80n.vhd:521-526 | pass | test/nextreg/nextreg_integration_test.cpp:8667 |
 | C303-16 | option ON: NEXTREG A,n leaves Q = 0, so a following SCF takes X/Y from A \| F (bits 5 and 3 set from F=FF) | — | pass | test/nextreg/nextreg_integration_test.cpp:8679 |
 | C303-D04 | Emulator::init sets the debugger decode mode from the option: ED C7 n is 3 bytes with it, 2 without, and the last init wins | — | pass | test/nextreg/nextreg_integration_test.cpp:8687 |
+| C303-19 | option ON: NR 0x07 = %111 reads back $37 (turbo bit 2 stored; interim, assumption T1) | — | pass | test/nextreg/nextreg_integration_test.cpp:8703 |
+| C303-20 | option ON: NR 0x07 = %100 reads back $04 (bit 2 alone; speed bits 0; assumption T1) | — | pass | test/nextreg/nextreg_integration_test.cpp:8710 |
+| C303-21 | option ON: a soft reset clears NR 0x07 and with it the turbo bit (zxnext.vhd:5785-5786; assumption T6) | zxnext.vhd:5785-5786 | pass | test/nextreg/nextreg_integration_test.cpp:8717 |
 
 ### Companion integration suite — `test/nmi/nmi_integration_test.cpp`
 

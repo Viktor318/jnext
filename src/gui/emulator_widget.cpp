@@ -132,7 +132,7 @@ void EmulatorWidget::set_scale_x2(int halves) {
 
     // Widget size is in Qt logical pixels.  On Hi-DPI (Wayland, etc.) Qt
     // multiplies by devicePixelRatio to get physical pixels.  We want the
-    // *physical* size to be exactly NATIVE_W*factor × DISPLAY_H*factor, so
+    // *physical* size to be exactly frame_w_*factor × 2*frame_h_*factor, so
     // the logical size must be divided by the DPR. DISPLAY_H = NATIVE_H * 2
     // gives the vertical 2× scaling that turns the 640×256 in-memory
     // framebuffer into a square-pixel 640×512 viewport (G104 Phase 7).
@@ -141,8 +141,8 @@ void EmulatorWidget::set_scale_x2(int halves) {
     // only remembered (it is the one F2 and the menu leave Custom size from).
     if (!fill_mode_) {
         const qreal dpr = devicePixelRatioF();
-        const int lw = qRound(NATIVE_W * halves / 2.0 / dpr);
-        const int lh = qRound(DISPLAY_H * halves / 2.0 / dpr);
+        const int lw = qRound(frame_w_ * halves / 2.0 / dpr);
+        const int lh = qRound(frame_h_ * 2 * halves / 2.0 / dpr);
         setFixedSize(lw, lh);
     }
 
@@ -157,6 +157,25 @@ void EmulatorWidget::set_crt_filter(bool enabled) {
         crt_filter_ = enabled;
         update();             // the scanline mode is always the software overlay (paintEvent)
     }
+}
+
+void EmulatorWidget::set_frame_size(int w, int h) {
+    if (w <= 0 || h <= 0 || (w == frame_w_ && h == frame_h_)) return;
+    frame_w_ = w;
+    frame_h_ = h;
+    // In a window the widget is re-fitted around the new picture; in
+    // fullscreen it keeps the screen and only the picture moves (prescale()).
+    // hungarian-ui: in Custom size the window keeps its size too.
+    if (fill_mode_) layout_crt_overlay();
+    else if (!fullscreen_mode_) set_scale_x2(scale_x2_);
+    emit scale_changed();
+}
+
+void EmulatorWidget::set_fullscreen_fit(bool fit) {
+    if (fullscreen_fit_ == fit) return;
+    fullscreen_fit_ = fit;
+    layout_crt_overlay();
+    if (fullscreen_mode_ && !native_.isNull()) { prescale(); update(); }
 }
 
 void EmulatorWidget::set_fullscreen_mode(bool fs) {
@@ -191,13 +210,13 @@ QRect EmulatorWidget::picture_rect() const {
     const int pw = qRound(width() * dpr);
     const int ph = qRound(height() * dpr);
     if (fill_mode_) {
-        const window_fit::Rect r = window_fit::fill_rect(pw, ph);
+        const window_fit::Rect r = window_fit::fill_rect(pw, ph, {frame_w_, frame_h_ * 2});
         return QRect(qRound(r.x / dpr), qRound(r.y / dpr), qRound(r.w / dpr), qRound(r.h / dpr));
     }
     if (fullscreen_mode_) {
-        const int s = crt_shader::fullscreen_scale(pw, ph, NATIVE_W, DISPLAY_H);
-        const int tw = NATIVE_W * s;
-        const int th = DISPLAY_H * s;
+        const crt_shader::FsRect fr = crt_shader::fullscreen_rect(pw, ph, frame_w_, frame_h_ * 2, fullscreen_fit_);
+        const int tw = fr.w;
+        const int th = fr.h;
         return QRect(qRound((pw - tw) / (2.0 * dpr)), qRound((ph - th) / (2.0 * dpr)),
                      qRound(tw / dpr), qRound(th / dpr));
     }
@@ -346,9 +365,9 @@ void EmulatorWidget::prescale() {
     int target_w, target_h;
 
     if (fill_mode_) {
-        // hungarian-ui - Custom size (window or full screen): the largest 640:512
-        // rectangle, centred; drawn with sharp smoothing below.
-        const window_fit::Rect r = window_fit::fill_rect(pw, ph);
+        // hungarian-ui - Custom size (window or full screen): the largest
+        // rectangle of the picture's shape, centred; drawn with sharp smoothing below.
+        const window_fit::Rect r = window_fit::fill_rect(pw, ph, {frame_w_, frame_h_ * 2});
         target_w = r.w;
         target_h = r.h;
         fs_offset_ = QPoint(qRound(r.x / dpr), qRound(r.y / dpr));
@@ -359,9 +378,9 @@ void EmulatorWidget::prescale() {
         // Phase 7). The source image is still NATIVE_H rows tall; the
         // generic nearest-neighbour scaling loop below handles the
         // nh→target_h vertical stretch (typically 2× per fs_scale step).
-        const int fs_scale = crt_shader::fullscreen_scale(pw, ph, NATIVE_W, DISPLAY_H);
-        target_w = NATIVE_W * fs_scale;
-        target_h = DISPLAY_H * fs_scale;
+        const crt_shader::FsRect fr = crt_shader::fullscreen_rect(pw, ph, frame_w_, frame_h_ * 2, fullscreen_fit_);
+        target_w = fr.w;
+        target_h = fr.h;
         // Offset to center the image (in logical pixels for paintEvent).
         fs_offset_ = QPoint(qRound((pw - target_w) / (2.0 * dpr)),
                             qRound((ph - target_h) / (2.0 * dpr)));

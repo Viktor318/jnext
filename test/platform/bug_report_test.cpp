@@ -1400,6 +1400,8 @@ int main() {
             "startup.fast_boot_seconds", "startup.fast_boot_hide_screen", "startup.language",
             "startup.check_for_updates", "startup.window_position", "startup.window_size",
             "startup.window_maximized",
+            "startup.full_border", "startup.fullscreen_fit",
+            "startup.reload_on_change",
             "audio.gain_db", "audio.gain_beeper_db", "audio.gain_ay0_db", "audio.gain_ay1_db",
             "audio.gain_ay2_db", "audio.gain_dac_db", "audio.oversample",
             "audio.dac_a_gain_db", "audio.dac_b_gain_db", "audio.dac_c_gain_db", "audio.dac_d_gain_db",

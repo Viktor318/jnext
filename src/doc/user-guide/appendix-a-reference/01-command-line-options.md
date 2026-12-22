@@ -133,13 +133,17 @@ with status 1.
     higher addresses wrap), 2D transfers, a fill mode, a transparent
     byte and a Layer 2 X,Y destination, through new commands on port
     0x6B (not 0x0B), and the **NEXTREG A,n** read instruction
-    (`ED C7 n`: A = NextReg n). NextReg 0x01 and 0x0E then report
-    3.03.03, and the warm-start cache and the NEX core check follow. The
-    behaviour is unsupported and follows the 3.03.03 release notes, the
-    card’s zxnDDMA guide and measurements published on real hardware,
-    not the VHDL (none is published). Without this option jnext behaves
-    as core 3.02.03 and ignores those commands and runs `ED C7 n` as a
-    NOP. The option is not saved in preferences.
+    (`ED C7 n`: A = NextReg n), and the **turbo** bit of NextReg 0x07
+    (bit 2): at 28 MHz the instructions whose shorter timings are
+    published run faster (an interim description from measurements; the
+    I/O block instructions and the DD/FD forms of their own (INC IX, ADD
+    IX,rr and the like) keep their timings). NextReg 0x01 and 0x0E then
+    report 3.03.03, and the warm-start cache and the NEX core check
+    follow. The behaviour is unsupported and follows the 3.03.03 release
+    notes, the card’s zxnDDMA guide and measurements published on real
+    hardware, not the VHDL (none is published). Without this option
+    jnext behaves as core 3.02.03 and ignores those commands and runs
+    `ED C7 n` as a NOP. The option is not saved in preferences.
 
 **--sdcard** *FILE*
 :   Mount SD-card image *FILE* (`.img` or `.mmc`). Optional; see [Why
@@ -333,6 +337,20 @@ with status 1.
     card (and **--sdcard2-writes**), never both cards. See **GETTING
     YOUR FILES OUT**.
 
+**--sdcard-create** *FILE* *SIZE*
+:   Create *FILE*, a new **empty** SD card image of *SIZE*, and **exit
+    without starting emulation**. *SIZE* is a whole number and a unit,
+    `M` or `G` (also `MB`, `MiB`, `GB`, `GiB`; binary multiples), from
+    `64M` to `32G`. The card has the distribution’s partition table and
+    one empty FAT32 volume, and is stored **sparse** where the host
+    filesystem has holes (Linux, macOS and Windows with NTFS): a 2G card
+    with 100 MB of files on it uses about 100 MB of disk. An existing
+    *FILE* is refused and left as it is. No card is resolved, downloaded
+    or mounted. Exits 0 when done, 1 on a usage error (given twice, with
+    another SD card command, **--load** or **--inject**), 3 for a size
+    or a path that cannot be used or a failure, 4 when *FILE* exists.
+    See **A NEW EMPTY CARD**.
+
 **--sdcard-writes-flatten** *OUT*
 :   Write *OUT*, a plain image of the card with the **--sdcard-writes**
     *FILE* laid over it (the card as the machine sees it), and **exit
@@ -470,6 +488,16 @@ with status 1.
     is **View \> Custom Size**: the window takes any size and the
     picture fills it. The same as `--set startup.window_scale`. Qt
     window only: elsewhere **jnext** warns and ignores it.
+
+**--full-border**
+:   Show the Next’s whole HDMI picture: the 640x256 screen plus the
+    border the HDMI output carries around it (360x288 pixels of the 7
+    MHz grid at 50 Hz, so 720x288 in the 640 grid, 720x576 in a
+    screenshot; 60 Hz crops 8 rows top and bottom). The border follows
+    the colour the hardware would draw there, row by row. The same as
+    `--set startup.full_border=true`. Screenshots follow it; a video
+    recording stays 640x512. The Qt window, the SDL-only build and
+    **--headless**.
 
 **--crt** *EFFECT*
 :   CRT effect for this run: `off`, `scanlines`, `soft`, `tv` or `pc`,
@@ -1779,6 +1807,16 @@ use the key: the Qt window, the SDL-only build (both interactive) or
 :   The window scale, or `custom` for Custom size; **--scale**. The Qt
     window.
 
+`startup.full_border` *true\|false*
+:   Show the whole HDMI picture, border included; **--full-border**.
+    View \> Full Border switches it while running. The Qt window, the
+    SDL-only build and **--headless**.
+
+`startup.fullscreen_fit` *true\|false*
+:   Fullscreen fills the screen on one axis at the picture’s own aspect
+    ratio instead of the largest whole-number scale (square pixels,
+    black bars). Default `false`. The Qt window.
+
 `startup.crt_filter` *true\|false*
 :   The software scanlines effect; **--crt scanlines**. The Qt window
     and the browser build.
@@ -1819,6 +1857,11 @@ use the key: the Qt window, the SDL-only build (both interactive) or
     say so in a dialog with a link to the releases page; silent when
     offline. Default false in the Hungarian build (hungarian-ui), which
     would otherwise point to the English releases. The Qt window only.
+
+`startup.reload_on_change` *true\|false*
+:   Reload the last loaded file (the newest File \> Recent Files entry:
+    a program, snapshot, tape, recording or archive) when it changes on
+    disk, as Reload Last File does. Default false. The Qt window only.
 
 `startup.when_slow_prefer` *audio\|video*
 :   What a host too slow for real time sacrifices;

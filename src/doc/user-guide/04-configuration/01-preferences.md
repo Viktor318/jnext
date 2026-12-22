@@ -17,9 +17,12 @@
 | Language | Automatic (system language), English, Magyar | The language of the menus, dialogs and the debugger; Automatic follows the system's display language. Takes effect on next launch only (`startup.language`) |
 | Window scale | 1x, 1.5x, 2x, 3x | 640×512, 960×768, 1280×1024 or 1920×1536 pixels; see [5.3](../05-running-programs/03-display.md) |
 | CRT effect | Off / Scanlines / Soft scanlines / TV / PC monitor | A pop-up; one choice, see [5.3](../05-running-programs/03-display.md). Soft scanlines, TV and PC monitor are drawn by the GPU and are absent from builds without GPU support |
+| Full border | on / off (default off) | Show the whole HDMI picture, border included; see [5.3](../05-running-programs/03-display.md). Applies at once; `--full-border` for one run |
+| Fullscreen fills the screen | on / off (default off) | Fullscreen scales to fill one axis instead of the largest whole-number scale; see [5.3](../05-running-programs/03-display.md) |
 | Start muted | on / off | Takes effect on next launch only |
 | Tape fast-load by default | on / off | See [5.5](../05-running-programs/05-recording-and-playback.md) |
 | Tape: automatic play/stop | on / off | The deck stops between blocks while no program listens; see [5.5](../05-running-programs/05-recording-and-playback.md) |
+| Reload the last file when it changes on disk | on / off (default off) | Reloads the newest File > Recent Files entry when its file changes, as Reload Last File does; see [5](../05-running-programs/index.md). `--set startup.reload_on_change=true\|false` gives it for one run |
 
 **Input** picks what drives each of the Next's two joystick connectors — the
 first free USB gamepad, a particular connected gamepad by name, the host cursor

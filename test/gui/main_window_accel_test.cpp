@@ -223,8 +223,8 @@ static void test_accelerators(MainWindow& w)
     // and for the same reason: every row above passes trivially against an
     // empty harvest, so the shape of the walk is pinned. Eight menus; fourteen
     // popups (File + Recent Files, Machine + Machine Type + CPU Speed + Emulator Speed, Input
-    // + Joy 1 + Joy 2, Tape, Debug, View, Settings, Help); fifty-four
-    // mnemonics; eighteen shortcuts — plus, in a debugger build, the two
+    // + Joy 1 + Joy 2, Tape, Debug, View, Settings, Help); fifty-seven
+    // mnemonics; twenty shortcuts — plus, in a debugger build, the two
     // View/Debug entries sharing one Alt+D. (GH #19 added one of each:
     // File > Quic&k Screenshot, Alt+K. GH #93 added a mnemonic: File > &Eject
     // SD Card. GH #89 added two: Tape > Start &Saving... and Stop Sa&ving.
@@ -238,7 +238,9 @@ static void test_accelerators(MainWindow& w)
     // GH #406 added a popup and two mnemonics: File > Recent &Files, and its
     // &Clear Recent Files; the numbered entries exist only once a file was loaded.
     // And a shortcut: File > Reload Last File, Alt+L. GH #593 added a mnemonic:
-    // Help > &User Guide. hungarian-ui added one of each: View > Picture &Only, Shift+F11.)
+    // Help > &User Guide. GH #617 added a mnemonic: Tape > &Browse Tape... GH #619 added one of each:
+    // Tape > &Play (S&top), Alt+Y.
+    // hungarian-ui added one of each: View > Picture &Only, Shift+F11.)
     //
     // ADDING OR REMOVING A MENU ENTRY MEANS UPDATING THESE NUMBERS, and that
     // edit is the point: it is the claim about how much of the menu tree is
@@ -252,15 +254,15 @@ static void test_accelerators(MainWindow& w)
         const bool as_expected =
                top.size()           == 8
             && popup_scopes.size()  == 14
-            && menu_accels.size()   == 55 + kDebuggerMnemonics
-            && key_accels.size()    == 19 + kDebuggerShortcuts;
+            && menu_accels.size()   == 57 + kDebuggerMnemonics
+            && key_accels.size()    == 20 + kDebuggerShortcuts;
         check("MA-05", "the harvest matches the pinned shape of the menu tree",
               as_expected,
               fmt("menus=%zu (want 8), popups=%zu (want 14), mnemonics=%zu (want %zu), "
                   "shortcuts=%zu (want %zu)",
                   top.size(), popup_scopes.size(),
-                  menu_accels.size(), 55 + kDebuggerMnemonics,
-                  key_accels.size(), 19 + kDebuggerShortcuts));
+                  menu_accels.size(), 57 + kDebuggerMnemonics,
+                  key_accels.size(), 20 + kDebuggerShortcuts));
     }
 }
 
@@ -321,16 +323,16 @@ static void test_accelerators_hu(MainWindow& w)
                bar->actions().size() == 8
             && top.size()           == 6
             && popup_scopes.size()  == 14
-            && menu_accels.size()   == 53 + kDebuggerMnemonics
-            && key_accels.size()    == 19 + kDebuggerShortcuts;
+            && menu_accels.size()   == 55 + kDebuggerMnemonics
+            && key_accels.size()    == 20 + kDebuggerShortcuts;
         check("MA-HU-05", "Hungarian: the same menu tree, every translated item keeping a mnemonic "
                           "(the menu bar: six of eight)",
               as_expected,
               fmt("menus=%zu (want 8), menu-bar mnemonics=%zu (want 6), popups=%zu (want 14), "
                   "mnemonics=%zu (want %zu), shortcuts=%zu (want %zu)",
                   static_cast<size_t>(bar->actions().size()), top.size(), popup_scopes.size(),
-                  menu_accels.size(), 53 + kDebuggerMnemonics,
-                  key_accels.size(), 19 + kDebuggerShortcuts));
+                  menu_accels.size(), 55 + kDebuggerMnemonics,
+                  key_accels.size(), 20 + kDebuggerShortcuts));
     }
 }
 

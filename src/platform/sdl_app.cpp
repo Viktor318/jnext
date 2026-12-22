@@ -183,6 +183,11 @@ bool SdlApp::init(int /*argc*/, char* /*argv*/[]) {
             case jnext::QuickChord::Load:
                 key_router_.on_host_action([this]() { quick_load_requested_ = true; });
                 return;
+            case jnext::QuickChord::TapePlay:   // GH #619: Alt+Y, Tape > Play/Stop
+                // The toggle is done in place (nothing saves or boots), so the barrier the Router
+                // raised for the action is lifted here; left up it queued every later key forever.
+                key_router_.on_host_action([this]() { emulator_.tape_toggle_play(); key_router_.action_done(); });
+                return;
             case jnext::QuickChord::Repeat: return;
             case jnext::QuickChord::None:   break;
             }
@@ -322,7 +327,8 @@ void SdlApp::set_pending_inject(const std::string& file, uint16_t org,
 }
 
 static_assert(jnext::kQuickSaveScancode == SDL_SCANCODE_F5 &&
-              jnext::kQuickLoadScancode == SDL_SCANCODE_F9,
+              jnext::kQuickLoadScancode == SDL_SCANCODE_F9 &&
+              jnext::kTapePlayScancode == SDL_SCANCODE_Y,
               "quick_snapshot_chord.h scancodes must match SDL");
 
 void SdlApp::set_pending_load(const std::string& file, int delay_frames) {
@@ -832,9 +838,9 @@ bool SdlApp::tick(uint32_t& sleep_ms) {
         audio_.push_from_mixer(emulator_.mixer(), /*hold_on_underrun=*/!speed_scaled);
     }
 
-    const uint32_t* fb = emulator_.get_framebuffer();
-    const int fb_w = emulator_.get_framebuffer_width();
-    const int fb_h = emulator_.get_framebuffer_height();
+    // GH #594: display_frame() is the 640x256 framebuffer, or the HDMI picture around it.
+    int fb_w = 0, fb_h = 0;
+    const uint32_t* fb = emulator_.display_frame(fb_w, fb_h);
     if (present_this_tick) {
         // GH #428 — a frame the display already shows is not drawn again:
         // a paused machine used to re-upload and present it every tick.

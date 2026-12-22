@@ -228,6 +228,22 @@ int main() {
         check("WFIT-10", "640x256 -> 640x512 is exactly the step path's nearest-neighbour row doubling", same);
     }
 
+    // WFIT-11
+    {
+        // GH #594's full border: 720x576 at 50 Hz, 720x480 at 60 Hz instead of 640x512.
+        const Size b50{720, 576}, b60{720, 480};
+        const Size s15 = step_size(3, b50), s2 = step_size(4, b60);
+        const Rect f50 = fill_rect(1920, 1080, b50), f60 = fill_rect(1920, 1080, b60);
+        const int n50 = nearest_step(1080, 864, Edge::Both, 3000, 3000, b50);    // exactly 1.5x
+        const int n60 = nearest_step(2160, 1440, Edge::Height, 2100, 3000, b60);  // 3x is too wide: 2x
+        check("WFIT-11", "with the full border the steps multiply 720x576 / 720x480 and the fill rectangle keeps that shape: "
+                         "1.5x = 1080x864, 2x = 1440x960; 1920x1080 holds 1350x1080 at x 285 and 1620x1080 at x 150",
+              s15.w == 1080 && s15.h == 864 && s2.w == 1440 && s2.h == 960 && n50 == 3 && n60 == 4
+              && f50.x == 285 && f50.y == 0 && f50.w == 1350 && f50.h == 1080
+              && f60.x == 150 && f60.y == 0 && f60.w == 1620 && f60.h == 1080,
+              "n50=" + std::to_string(n50) + " n60=" + std::to_string(n60));
+    }
+
     std::printf("\nTotal: %4d  Passed: %4d  Failed: %4d  Skipped: %4d\n", g_total, g_pass, g_fail, 0);
     return g_fail == 0 ? 0 : 1;
 }

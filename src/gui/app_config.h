@@ -76,6 +76,11 @@ struct AppConfigData {
     // The language of the window and the debugger (startup.language). A launch
     // setting: read before the first window exists (gui/ui_language.h).
     ui_language::Choice ui_language   = ui_language::Choice::Auto;
+    // GH #594 - the HDMI picture's border around the 320x256 area (live), and fullscreen
+    // that fills the screen at the picture's aspect instead of a whole-number scale.
+    bool        full_border            = false;
+    bool        fullscreen_fit         = false;
+    bool        reload_on_change       = false;  // GH #616: startup.reload_on_change
 
     // Host-side gain applied after the emulated hardware mix. Unlike
     // `silent`, this can be changed live from Preferences. The CLI option
@@ -238,7 +243,7 @@ inline T merge_cli_precedence(bool cli_provided, const T& cli_value, const T& sa
 }
 
 /// GH #417 - lay command-line `--set` / `--scale` / `--crt` values over `data`:
-/// the eight keys only the Qt window has a use for (window_scale, crt_filter,
+/// the keys only the Qt window has a use for (window_scale, fullscreen_fit, crt_filter,
 /// crt_shader, crt_shader_style, last_load_dir, screenshot_dir, quick_dir,
 /// quick_format), in order, so a later one of a key wins. Every other field is
 /// left alone. The texts are the CANONICAL ones config_keys::parse_assignment()
