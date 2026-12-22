@@ -107,3 +107,33 @@ A felület Viktorral rajzról rajzra készült (hat vázlat); a döntései: csat
   Viktor próbája után még ugrott: a legkisebb szélesség nem volt elég, Windowson a címke saját kért szélessége ennél kicsit nagyobb, így megint a szövegtől függött. Most **rögzített** szélesség: a legszélesebb érték + egy karakter (Viktor javaslata). Az SGP-HU-14 ezt is ellenőrzi (mind a 14 értékcímke rögzített és szélesebb a „+10 dB”-nél).
   Viktor kérésére a +1 karakter kikerült (nem volt szép): a szélesség most pontosan az, amennyit a címke a leghosszabb értékhez maga kér (Windowson ez a szövegnél egy hajszállal több; a Segoe UI számjegyei egyformák, így a „+10 dB” és a „+24 dB” egyforma, a „+” szélesebb a „-”-nál). Rögzített marad. Az SGP-HU-14 külön mérőcímkével méri (a rögzített címke kért mérete a rögzített szélesség, ezért önmagával mérve a teszt nem fogta volna meg a +1 karaktert).
   A csúszka és az érték közti rés a stílus alapértéke (Windowson kb. 6 képpont) helyett fél karakter (`value_gap()`), a hangerőknél és a panorámánál is (Viktor kérése). Teszt: SGP-HU-15, mutációval ellenőrizve.
+
+## A hátralévő lépések részletes terve (2026-12-22, Viktor kérésére; kód még nincs, Viktor döntésére vár)
+
+**Javasolt sorrend:** 1. állítható hangpuffer; 2. újrahallgatás, és csak ha még hiányzik, a „tévé” szűrő.
+
+### 1. Állítható hangpuffer
+
+- **Ma** (`src/platform/audio_pacing.h`): a kimeneti puffert a `frames_for_tick()` 40–90 ms között tartja (jellemzően kb. 65 ms), 120 ms fölött nem tölt; a gyűrű 250 ms (`audio_fill.h`). Ha a főszál ennél tovább áll, az utolsó szint tartva marad (`audio-fill`), és a kiesett idő elvész.
+- **Mért szünetek** (2026-11-22, Viktor gépén, 1.3.x; azóta nem mértük újra): hibakereső megnyitása 85–130 ms, Beállítások bezárása kb. 130 ms, fájlválasztó ismétlődve 100–900 ms, Beállítások megnyitása egyszer 980 ms.
+- **Három fokozat** (tervezett értékek, méréssel véglegesítendők):
+
+| fokozat | sáv | felső határ | mekkora szünetet hidal át | hangkésés a maihoz képest |
+|---|---|---|---|---|
+| Kicsi (alap, a mai) | 40–90 ms | 120 ms | kb. 65 ms | – |
+| Közepes | 175–225 ms | 255 ms | kb. 200 ms | kb. +135 ms |
+| Nagy | 375–425 ms | 455 ms | kb. 400 ms | kb. +335 ms |
+
+- **Szünet után:** a szabályzó ma is ütemenként legfeljebb két képkockát futtat, ha a puffer alacsony; a nagyobb sávval egy 200 ms-os szünetet kb. 0,2 s alatt hoz be. Ezalatt a kép kétszeres sebességgel fut, a hang magassága nem változik. Csak akkor működik, ha a gép a valós idő kétszeresét bírja.
+- **Amit nem old meg:** a 400 ms-nál hosszabb szünetet (a Beállítások 980 ms-os megnyitása, a fájlválasztó hosszabb szünetei); a kép ilyenkor mindhárom fokozatban megáll, csak a hang marad folyamatos.
+- **Kód:** a sáv állandói egy `Band` szerkezetbe (`BandState` mellé), a mai értékek az alapértelmezettek, így Kicsi fokozaton a viselkedés azonos; a gyűrű kapacitása 455 + 93 + 23 ms fölé, kb. 600 ms-ra; `sdl_audio.cpp` felső határa a sávból; Qt- és SDL-felület. A `browser_pacing.h` nem érintett.
+- **Beállítás:** `audio.buffer` = `small|medium|large` (`--set`, Beállítások > Hang, man page, fordítás, `bug_report`), menet közben váltható (feltöltés vagy leürítés kb. 0,2–0,4 s; csökkentéskor a kép ennyit áll).
+- **Tesztek:** az `audio_pacing_test` modelljében fokozatonként állandósult állapot (nincs beavatkozás), szünet áthidalása és visszatöltés, felső határ; `audio_fill_test` a nagyobb gyűrűre; kulcs- és Beállítások-sorok. Alapon a mai sorok változatlanul zöldek.
+- **Kockázat:** az upstream ugyanezt a fájlt hangolja, beolvasztáskor ütközhet; a gépi időzítést nem érinti (a felvételek is a keverőből mennek).
+- **Elvetett / későbbi változatok:** automatikus puffer (csak nyitott párbeszédablaknál nő): megmaradna a kis késés, de nyitáskor előre fel kellene tölteni, és az emulált gép ennyivel előreugrana; az emuláció külön szálra tétele túl nagy munka. A Beállítások lassú megnyitása külön felmérés lehet.
+
+### 2. „Tévé” szűrő
+
+- 100 Hz alatt és 10 kHz fölött vágó szűrő a keverő végén, `audio.tv_filter` (alapból ki), Beállítások > Hang; hatása: tompább, melegebb hang, kevesebb mély búgás.
+- Előbb újrahallgatás: Viktor „mélyebb és tisztább” megfigyelése a DMA-javítás, a RETI-javítás és a 4×-es túlmintavétel **előtti**; ezek a különbség egy részét megszüntethették. Összevetés: ugyanaz a dal a ZEsarUX-ban és a JNEXT-ben, a 4×-es hanggal.
+- Eldöntendő: a felvételekben is benne legyen-e (a túlmintavétel és a keverő ma benne van).
