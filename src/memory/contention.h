@@ -298,13 +298,17 @@ public:
     uint8_t cpu_speed()          const { return cpu_speed_; }
 
     /// The `cpu_speed = "11"` term of the 28 MHz read-wait generator
-    /// (zxnext.vhd:3171-3181; core 3.02.03). It also gates the DMA read wait,
-    /// which the same generator feeds (zxnext.vhd:1839,1844).
+    /// (zxnext.vhd:3171-3181; core 3.02.03). It also gates the zxnDDMA's
+    /// physical reads; the DMA's other reads have dma_read_wait28_armed().
     /// ASSUMPTION (GH #631, to be reconciled in GH #632): under
     /// --experimental-core-30303 (core 3.03.03, "zero wait state 28MHz") the
-    /// generator is off for every read: CPU, bank 5, boot ROM and DMA.
+    /// generator is off for every CPU read, bank 5 and the boot ROM included.
     /// Mmu::sram_read_wait28() stays pure routing; the callers ask this first.
     bool    sram_wait28_armed()  const { return cpu_speed_ == 3 && !zero_wait28_; }
+    /// hungarian-ui - the same gate for the DMA's reads through the CPU's
+    /// address space, at the speed alone: core 3.03.03 on a KS3 keeps their wait
+    /// (16384 bytes of 2+2 cycles take 45 lines, not 36; doc/hu/jnext-dma-meres.md).
+    bool    dma_read_wait28_armed() const { return cpu_speed_ == 3; }
     void    set_zero_wait28(bool on) { zero_wait28_ = on; }
     bool    zero_wait28()        const { return zero_wait28_; }
     uint8_t pending_cpu_speed()  const { return pending_cpu_speed_; }

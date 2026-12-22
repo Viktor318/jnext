@@ -4744,7 +4744,7 @@ there is no published hardware description for 3.03.03 to follow, so jnext
 follows the release notes, the zxnDDMA guide on the NextZXOS card (in
 <code>docs/zxnDDMA</code>) and the timings measured on real hardware.</p>
 <ul>
-<li>At 28 MHz, memory reads take no wait state, for the CPU and the DMA.</li>
+<li>At 28 MHz, the CPU's memory reads take no wait state. The DMA's keep theirs, as measured on a KS3.</li>
 <li>The DMA becomes the <strong>zxnDDMA</strong>: through port 0x6B it takes extended
   22-bit physical addresses (2 MB on the emulated board, higher ones wrap), 2D transfers with a stride on each side, a fill mode,
   a transparent byte, and a destination given as an X,Y position in Layer 2.

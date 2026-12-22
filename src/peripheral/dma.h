@@ -123,8 +123,8 @@ public:
     /// wait; it reaches the DMA via dma_wait_n <= z80_wait_n and spi_wait_n
     /// (zxnext.vhd:1839,1844). The emulator wires this to the same
     /// cpu_speed==3 gate + Mmu::sram_read_wait28() qualifier as the CPU
-    /// path (GH #92); the gate is ContentionModel::sram_wait28_armed(),
-    /// which is also false under --experimental-core-30303 (GH #631).
+    /// path (GH #92); the gate is ContentionModel::dma_read_wait28_armed(),
+    /// which --experimental-core-30303 leaves on (hungarian-ui, KS3 measurement).
     /// Null (test harness default) = no extra wait.
     /// It reports whether the target raises the one-clock wait pulse; Dma
     /// applies it to 2-cycle reads only (the pulse is gone before a 3- or

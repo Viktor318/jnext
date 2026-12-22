@@ -130,8 +130,8 @@ naming the option and the value, and exits with status 1.
 
 **\--experimental-core-30303**
 :   Experimental core **3.03.03** mode. Implemented so far: **28 MHz zero
-    wait states** (at 28 MHz, memory reads take no wait state, for the CPU and
-    the DMA), and the **zxnDDMA**: the zxnDMA gains extended addressing to
+    wait states** (at 28 MHz, the CPU's memory reads take no wait state; the
+    DMA's keep theirs, as measured on a KS3), and the **zxnDDMA**: the zxnDMA gains extended addressing to
     22-bit physical addresses (2 MB on the emulated board, higher addresses wrap), 2D transfers, a fill mode, a transparent byte and a Layer 2 X,Y
     destination, through new commands on port 0x6B (not 0x0B), and the
     **NEXTREG A,n** read instruction (`ED C7 n`: A = NextReg n), and the

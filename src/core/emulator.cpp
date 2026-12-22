@@ -7071,10 +7071,12 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // expression reads (zxnext.vhd:1828-1835); per-target qualification
     // (bank-7 BRAM and inactive pages do not wait; overlays resolve in
     // arbiter order; no boot-ROM exemption, GH #391) is
-    // Mmu::sram_read_wait28(). The gate is ContentionModel::sram_wait28_armed(),
-    // which is also false under --experimental-core-30303 (GH #631).
+    // Mmu::sram_read_wait28(). hungarian-ui: the gate is the speed alone,
+    // ContentionModel::dma_read_wait28_armed(), so the DMA keeps its wait under
+    // --experimental-core-30303: on a KS3 with core 3.03.03 a 2-cycle read
+    // still takes 3 clocks (doc/hu/jnext-dma-meres.md; main assumes none, GH #631).
     dma_.read_mem_wait_tstates = [this](uint16_t addr) -> uint8_t {
-        return contention_.sram_wait28_armed() ? mmu_.sram_read_wait28(addr)
+        return contention_.dma_read_wait28_armed() ? mmu_.sram_read_wait28(addr)
                                                : 0;
     };
 

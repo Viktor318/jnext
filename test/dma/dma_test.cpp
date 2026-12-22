@@ -3893,10 +3893,11 @@ void group23_sram_read_wait28() {
         }
     }
 
-    // 23.9-23.11 (GH #631) - --experimental-core-30303 turns the 28 MHz read wait off for DMA source
-    // reads too (zxnext.vhd:1839,1844 + :3171-3181 off; ASSUMPTION A3, and A2 for bank 5). Each burst
-    // is compared with the same burst at 14 MHz with the option on, so the rows stay valid if the
-    // per-byte charge changes; the read-wait accumulator is the absolute assertion.
+    // 23.9-23.11 (GH #631) - hungarian-ui: --experimental-core-30303 leaves the 28 MHz read wait ON for
+    // DMA source reads. Measured on a KS3 with core 3.03.03 (doc/hu/jnext-dma-meres.md): 16384 bytes of
+    // 2+2 cycles take 45 lines at 28 MHz, 5 clocks a byte, not the 36 of main's ASSUMPTION A3. SRAM is what
+    // was measured (23.9); Layer 2 and bank 5 follow the 3.02.03 rule. Each burst is compared with the
+    // same burst at 14 MHz with the option on; the read-wait accumulator is the absolute assertion.
     struct ZwRow {
         const char* id;
         uint8_t src_page;      // NR 0x52 page for the source slot (0x4000), 0 = leave plain SRAM
@@ -3905,14 +3906,14 @@ void group23_sram_read_wait28() {
     };
     const ZwRow zw_rows[] = {
         {"23.9", 0x20, false,
-         "8-byte mem->mem DMA burst from SRAM at 28 MHz with the experimental core: no source read waits "
-         "and the burst takes the T-states of the same burst at 14 MHz (3.02.03: 40 T vs 32 T); data copied"},
+         "8-byte mem->mem DMA burst from SRAM at 28 MHz with the experimental core: every source read "
+         "waits one clock, as on 3.02.03 and as measured on a KS3 with 3.03.03 (40 T vs 32 T at 14 MHz); data copied"},
         {"23.10", 0x0E, true,
          "8-byte DMA burst through a Layer 2 read mapping (seg 11) over a bank-7 slot at 28 MHz with the "
-         "experimental core: no wait, T-states of the 14 MHz burst; data copied (3.02.03: 40 T)"},
+         "experimental core: one clock of wait a byte, as on 3.02.03 (40 T); data copied"},
         {"23.11", 0x0A, false,
          "8-byte DMA burst sourced from bank 5 BRAM (page 0x0A) at 28 MHz with the experimental core: "
-         "no wait, T-states of the 14 MHz burst; data copied (ASSUMPTION A2+A3)"},
+         "one clock of wait a byte, as on 3.02.03 (40 T); data copied"},
     };
     for (const auto& row : zw_rows) {
         struct Out { int t; uint32_t waits; bool copied; bool ok; };
@@ -3946,7 +3947,8 @@ void group23_sram_read_wait28() {
         const Out at28 = run(3);
         const Out at14 = run(2);
         check(row.id, row.desc,
-              at28.ok && at14.ok && at28.waits == 0 && at28.t == at14.t && at28.copied && at14.copied,
+              at28.ok && at14.ok && at28.waits == 8 && at14.waits == 0 && at28.t == at14.t + 8
+                  && at28.copied && at14.copied,
               fmt("t28=%d t14=%d waits28=%u copied=%d/%d", at28.t, at14.t, at28.waits,
                   (int)at28.copied, (int)at14.copied));
     }
@@ -7144,7 +7146,7 @@ void group29_ddma_wait_sources() {
         check("ZDD-W09", "zxnDDMA loop at 7 MHz: contention only fires at 3.5 MHz (DWS-07: 48 T)",
               r.ok && r.t == 48, fmt("t=%d (want 48)", r.t));
     }
-    // The 28 MHz wait stays off under the experimental core for the flagged loop too (GH #631).
+    // hungarian-ui: the 28 MHz wait stays on under the experimental core for the flagged loop too, as in 23.9.
     {
         struct Out { int t; uint32_t waits; bool copied; bool ok; };
         auto run = [&](uint8_t speed) {
@@ -7169,9 +7171,9 @@ void group29_ddma_wait_sources() {
             return o;
         };
         const Out at28 = run(3), at14 = run(2);
-        check("ZDD-W18", "zxnDDMA loop, SRAM source at 28 MHz with the experimental core: no read wait, the T-states of "
-              "the same burst at 14 MHz (GH #631; 3.02.03 would take 40 T vs 32 T)",
-              at28.ok && at14.ok && at28.waits == 0 && at28.t == at14.t && at28.copied && at14.copied,
+        check("ZDD-W18", "zxnDDMA loop, SRAM source at 28 MHz with the experimental core: one clock of wait a "
+              "byte over the same burst at 14 MHz, as on 3.02.03 (40 T vs 32 T; 23.9)",
+              at28.ok && at14.ok && at28.waits == 8 && at14.waits == 0 && at28.t == at14.t + 8 && at28.copied && at14.copied,
               fmt("t28=%d t14=%d waits28=%u copied=%d/%d", at28.t, at14.t, at28.waits, (int)at28.copied, (int)at14.copied));
     }
     // DMA I/O reads sample where the DMA takes the byte (GH #634 N5), on the zxnDDMA loop too: DWS-34 with the flag.

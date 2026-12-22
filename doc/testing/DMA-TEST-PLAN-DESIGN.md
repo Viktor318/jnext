@@ -544,9 +544,9 @@ DMA-HU-04..06 pin the fork's own resume clocks after a prescaler wait
 | 23.6 | mem->I/O keeps the read-side wait | zxnext.vhd:3144,3175 | mem->I/O block: all 8 2-cycle source reads wait; I/O destination irrelevant |
 | 23.7 | ENABLE while a genuine IM2 device request is pending must not permanently stall the CPU, and the LIVE per-instruction `im2_.dma_delay()` resample must track it (GH #102 TX-1696 freeze, session 3; reboot regression, session 4) | zxnext.vhd `dma_holds_bus <= '1' when z80_busak_n = '0'`; dma.vhd:267-269 (`dma_delay_i` defer gate); zxnext.vhd:2001-2010 (`im2_dma_delay`, `rising_edge(i_CLK_CPU)`) | Full-Emulator: CTC0 raised to S_REQ with `dma_int_en` set, then ENABLE issued — DMA stays deferred (`state()==TRANSFERRING`, `dma_holds_bus()==false`) AND the CPU executes a normal instruction that step (PC advances); clearing CTC0's `dma_int_en` (servicing the pending cause) lets the transfer complete on the next step |
 | 23.8 | Layer 2 read mapping (seg 11) over a bank-7 slot waits | zxnext.vhd:3077,3100-3107,1828-1835,3175 | 8-byte burst sourced through the mapping at 28 MHz = 40 T (not 32 T from the slot flag); data copied (GH #391) |
-| 23.9 | Experimental core (`--experimental-core-30303`): SRAM source burst at 28 MHz | zxnext.vhd:1839,1844,3171-3181 (generator switched off; ASSUMPTION A3, GH #631) | 8-byte burst: `last_burst_read_wait_tstates()` = 0, same T-states as the 14 MHz burst with the option, data copied |
-| 23.10 | Experimental core: Layer 2 read mapping (seg 11) over a bank-7 slot | zxnext.vhd:3077,3100-3107 (GH #631) | no wait, T-states of the 14 MHz burst, data copied |
-| 23.11 | Experimental core: bank 5 BRAM (page 0x0A) source | zxnext.vhd:3175 `cpu_bank5_sched` term (ASSUMPTION A2+A3, GH #631) | no wait, T-states of the 14 MHz burst, data copied |
+| 23.9 | Experimental core (`--experimental-core-30303`): SRAM source burst at 28 MHz | zxnext.vhd:1839,1844,3171-3181 (hungarian-ui: the wait stays, KS3 with core 3.03.03, `doc/hu/jnext-dma-meres.md`; not main's A3) | 8-byte burst: `last_burst_read_wait_tstates()` = 8, 8 T more than the 14 MHz burst with the option, data copied |
+| 23.10 | Experimental core: Layer 2 read mapping (seg 11) over a bank-7 slot | zxnext.vhd:3077,3100-3107 (GH #631) | 8 waits, 8 T more than the 14 MHz burst, data copied |
+| 23.11 | Experimental core: bank 5 BRAM (page 0x0A) source | zxnext.vhd:3175 `cpu_bank5_sched` term (the 3.02.03 rule; not measured on 3.03.03) | 8 waits, 8 T more than the 14 MHz burst, data copied |
 | DMA-HU-01 | Reset timing (3+3) at 28 MHz: no read wait | dma.vhd:139-144,337-342; zxnext.vhd:3167,3171-3181 | 8-byte SRAM burst = 48 T: 6 T a byte, the 3-cycle read reaches READ_4 after the wait pulse (KS3 5.87 T/byte) |
 | DMA-HU-02 | 4+4 cycles at 3.5 MHz | dma.vhd:307-342,359-410 | 8-byte SRAM burst = 64 T, 8 T a byte (KS3 7.88 T/byte) |
 | DMA-HU-03 | B->A: read with port B's timing, write with port A's | dma.vhd:310-325,362-377 | R1 "00", R2 "10": (2 + 1 wait) + 4 = 7 T a byte at 28 MHz, 8 bytes = 56 T |
@@ -812,7 +812,7 @@ contention (OP-24 lists the two alternative readings).
 | ZDD-W15 | bare DDMA, all bytes transparent: the hook is asked for each write cycle, 12 clocks (DDMA-K-03) |
 | ZDD-W16 | bare DDMA with a stub hook: strobes after the write lead (12, 29, 46, 63), 68 clocks, contention sum 44 (DWS-23) |
 | ZDD-W17 | the DDMA slot's contention sum feeds the prescaler timer: step 12 T, timer 48 (DWS-20) |
-| ZDD-W18 | 28 MHz SRAM source with `--experimental-core-30303` on the flagged loop: no read wait, the 14 MHz T-states (GH #631) |
+| ZDD-W18 | 28 MHz SRAM source with `--experimental-core-30303` on the flagged loop: 8 waits, 8 T more than at 14 MHz (hungarian-ui, as 23.9) |
 | ZDD-W19 | physical source, prescaler wait: the held-bus idle clocks are not stopped, 6, 1, 1, 1 T (DWS-18) |
 | ZDD-W20 | physical flag with an I/O source at a contended page: not physical (OP-10), idle clocks stopped, 12, 5, 1, 7 T |
 | ZDD-W21 | bare DDMA, I/O source 2 cycles, memory destination 4: the hook gets 2 then 4 clocks |

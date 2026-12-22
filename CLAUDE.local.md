@@ -48,7 +48,7 @@ Alap: upstream 1.5.33 (2026-12-22). Kész a `hungarian-ui`-n:
 - Csak a kép / Shift+F11 (`c313eff`);
 - Windows-fordítás WSL-ből: `tools/hu/build-windows-cross.sh` (`a109030f6`);
 - a NextZXOS 26.11a az alapértelmezett letöltés (előbb saját beállítással, `a4ffecba6`; az 1.3.57 óta az upstreamben is);
-- upstream beolvasztva: 1.5.33 (2026-12-22; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a teljes keret próbája hátravan, `jnext-atadas.md`), 1.5.21 (2026-12-20; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a többi Windows-próba hátravan, `jnext-atadas.md` 6c; előtte 1.5.1, 1.5.0, 1.4.30, 1.4.15, 1.4.8, 1.4.1, 1.3.78, 1.3.72, 1.3.66, 1.3.57, 1.3.43);
+- upstream beolvasztva: 1.5.33 (2026-12-22; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a teljes keretet kipróbálta: működik, de valószínűleg nem használja), 1.5.21 (2026-12-20; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a többi Windows-próba hátravan, `jnext-atadas.md` 6c; előtte 1.5.1, 1.5.0, 1.4.30, 1.4.15, 1.4.8, 1.4.1, 1.3.78, 1.3.72, 1.3.66, 1.3.57, 1.3.43);
 - kézi GitHubos unit-teszt: `hu-tests.yml` (`77a02cb06`);
 - windowsos magyar billentyűzet (karakter szerinti gépelés, bal Alt + számjegy; `1263eb4`, `c743724`, `3f109af`), Viktor Windowson kipróbálta (2026-11-22);
 - a címsorra kattintás nem akasztja az emulációt (Windows, `gui/window_stalls.h`);
