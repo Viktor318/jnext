@@ -233,7 +233,7 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Window steps and Custom-size picture (hungarian-ui) |       11 |       11 |      0 |       0 |    100% | 🟢 All tests pass. |
 | GUI Preferences (AppConfig) |      205 |      205 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Audio gain configuration |       29 |       29 |      0 |       0 |    100% | 🟢 All tests pass. |
-| Audio gain Preferences |       27 |       27 |      0 |       0 |    100% | 🟢 All tests pass. |
+| Audio gain Preferences |       28 |       28 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Mouse Release Gesture (GH #365) |       28 |       28 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Present count (widget) |       27 |       27 |      0 |       0 |    100% | 🟢 All tests pass. |
 | GUI frame timer (single-shot, GH #155) |        6 |        6 |      0 |       0 |    100% | 🟢 All tests pass. |
@@ -288,6 +288,6 @@ VHDL-derived compliance test suite for the JNEXT ZX Spectrum Next emulator. All 
 | Debugger Verbs (GH #278) |      203 |      203 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Source panel |      301 |      301 |      0 |       0 |    100% | 🟢 All tests pass. |
 | Debugger Variables panel |       55 |       55 |      0 |       0 |    100% | 🟢 All tests pass. |
-| **Total**             | **20804**| **20804**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
+| **Total**             | **20805**| **20805**|  **0** |   **0** | **100%**| 🟢 All tests pass. |
 
 **SKIP:** A row its suite could not exercise on the host that ran it. A SKIP fails the run (owner, 2026-10-06). A planned row whose feature does not exist yet is PLANNED in its `*-TEST-PLAN-DESIGN.md`, not a SKIP.
