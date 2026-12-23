@@ -139,6 +139,7 @@ private:
     QSpinBox*  fast_boot_spin_   = nullptr;   // GH #499
     QComboBox* language_combo_   = nullptr;   // startup.language (hungarian-ui)
     QCheckBox* fast_boot_hide_check_ = nullptr;   // GH #544
+    QCheckBox* instant_boot_check_ = nullptr;     // GH #643
     QCheckBox* check_for_updates_check_ = nullptr;   // GH #593
     QCheckBox* full_border_check_ = nullptr;          // GH #594
     QCheckBox* fullscreen_fit_check_ = nullptr;       // GH #594

@@ -1398,6 +1398,7 @@ int main() {
             "startup.crt_filter", "startup.crt_shader", "startup.crt_shader_style", "startup.silent",
             "startup.tape_fast_load", "startup.tape_auto_play", "startup.when_slow_prefer",
             "startup.fast_boot_seconds", "startup.fast_boot_hide_screen", "startup.language",
+            "startup.instant_boot",
             "startup.check_for_updates", "startup.window_position", "startup.window_size",
             "startup.window_maximized",
             "startup.full_border", "startup.fullscreen_fit",
@@ -1422,6 +1423,29 @@ int main() {
         check("BR-35", "settings: no key of config_keys::KEYS carries a host path; the kept keys are exactly the listed ones",
               clean && r2.ok && missing.empty() && extra.empty(),
               fmtf("clean=%d missing: %s | unexpected: %s", clean, missing.c_str(), extra.c_str()));
+    }
+
+    // ---- BR-36 the trace "disasm" is the export's mnemonic (GH #648) ----------------------
+    {
+        Session s = nocard_session();
+        const uint8_t prog[] = { 0x3E, 0x42, 0xDD, 0xDD, 0x21, 0x34, 0x12 };   // LD A,$42; DD DD LD IX,$1234
+        for (size_t i = 0; i < sizeof(prog); ++i) s.emu->mmu().write(static_cast<uint16_t>(0x8100 + i), prog[i]);
+        auto regs = s.emu->cpu().get_registers();
+        regs.PC = 0x8100;
+        s.emu->cpu().set_registers(regs);
+        s.d->set_trace_enabled(true);
+        s.d->trace_clear();
+        s.emu->execute_single_instruction();
+        s.emu->execute_single_instruction();
+        const TraceLog& tl = s.emu->trace_log();
+        Report r = make_report(s);
+        const json es = r.js("debugger.json")["trace"]["entries"];
+        const bool two = tl.size() == 2 && es.size() == 2;
+        check("BR-36", "trace entries: 'disasm' is the trace export's mnemonic: LD A,$42, and '?' for a "
+                       "DD DD chain longer than the four recorded bytes",
+              r.ok && two && es[0]["disasm"] == trace_mnemonic(tl.at(0)) && es[0]["disasm"] == "LD A,$42" &&
+                  es[1]["disasm"] == trace_mnemonic(tl.at(1)) && es[1]["disasm"] == "?",
+              fmtf("ok=%d two=%d", r.ok, two));
     }
 
     std::error_code ec;

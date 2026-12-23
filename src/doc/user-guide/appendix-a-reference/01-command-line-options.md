@@ -407,7 +407,9 @@ with status 1.
 **--warm-start-regenerate**
 
 :   Discard the cached warm-start recording and take a fresh one on the
-    next **--load** of a `.nex` file.
+    next **--load** of a `.nex` file. With **--instant-boot** (or the
+    Preference) it also discards the boot recording and takes a fresh
+    one.
 
     A **--load** of a `.nex` on the ZX Spectrum Next runs the program on
     a RECORDING of a real firmware boot, not on the machine **jnext**
@@ -536,6 +538,31 @@ with status 1.
     screenshots, recordings and the debugger still see the real screen.
     **--headless** runs uncapped already, so there it has no effect, and
     **jnext** warns. The same as `--set startup.fast_boot_seconds`.
+
+**--instant-boot**
+:   Start a plain Next from a recording of the firmware boot, straight
+    into NextZXOS, instead of running the firmware (the splash, its
+    menu) first. The recording ends at the firmware’s handover to
+    NextZXOS, so NextZXOS’s own start-up, its `autoexec.bas` and the
+    menu run live as usual, and editing anything under `/NEXTZXOS/` on
+    the card keeps the recording valid. The first start, and one after a
+    change to a file the firmware reads or to the card’s size, boots the
+    firmware once to record it (about two seconds longer); the recording
+    is kept in `~/.jnext/warm-start/`. Off by default. Only the Next
+    machine with an SD card, never when a program is loaded at start
+    (**--load**, **--inject**, **--rzx-play**) and not in the browser
+    build; **jnext** warns when asked and declined. It applies to the
+    launch only: a hard reset, **F1** and a machine change boot the
+    firmware, which is how to reach its menu. The machine frame counter
+    is not rebased (the first frame shown is the recording’s), so
+    `on frame N` script rules and **--fast-boot** keep their meaning,
+    but the **--delayed-\*** options count from the launch and so land
+    about 486 machine frames later, and the starting CPU speed is
+    replaced by the one NextZXOS had set, breakpoints in the firmware do
+    not fire and frames below the handover (about 486) never run. The
+    same as `--set startup.instant_boot=true`;
+    `--set startup.instant_boot=false` turns the saved Preference off
+    for one run.
 
 **--when-slow-prefer** *WHAT*
 
@@ -761,22 +788,24 @@ with status 1.
     they talk to it. Until then the Pi’s bytes are lost on the wire and
     the guest’s never reach it, as on the real machine; the first such
     loss is logged once. While NR 0x0B gives UART 1 to the joystick
-    connector, the Pi cannot be heard either. Bytes cross only while
-    UART 1 is set to the Pi console’s 115200 baud, 8 data bits, no
-    parity, 1 stop bit (within a UART’s tolerance); at any other setting
-    they are lost both ways, as on a real Next, and the first such loss
-    is logged once. The Pi’s bytes arrive at its own 115200 whatever
-    UART 1 is set to. A rewind or an RZX playback holds the link inert,
-    and nothing about it is saved in a snapshot. A soft or hard reset
-    leaves the Pi running. A Pi asked for with this option that cannot
-    start (no QEMU, a failed download) is an error; declining the
-    download is not — jnext then starts without the Pi. On Linux and
-    macOS the link is a pair of FIFOs; on Windows (QEMU for Windows, its
-    folder on `PATH` or set in Preferences) it is a loopback TCP socket
-    QEMU listens on. **--nextpi** starts the Pi with any machine (the
-    header and UART 1 are there in every personality); the saved
-    preference starts it only when jnext starts the ZX Next. Changing
-    the machine while jnext runs neither starts nor stops it.
+    connector, the Pi cannot be heard either. The Pi starts at 115200
+    baud, 8 data bits, no parity, 1 stop bit and keeps the speed and
+    format NextPi’s software sets (jnext reads them from QEMU once per
+    frame). Bytes cross only while UART 1, at the clock of the current
+    video timing (NR 0x11), matches that line within a UART’s tolerance;
+    otherwise they are lost both ways, as on a real Next, and the first
+    such loss is logged once. The Pi’s bytes arrive at its own speed
+    whatever UART 1 is set to. A rewind or an RZX playback holds the
+    link inert, and nothing about it is saved in a snapshot. A soft or
+    hard reset leaves the Pi running. A Pi asked for with this option
+    that cannot start (no QEMU, a failed download) is an error;
+    declining the download is not — jnext then starts without the Pi. On
+    Linux and macOS the link is a pair of FIFOs; on Windows (QEMU for
+    Windows, its folder on `PATH` or set in Preferences) it is a
+    loopback TCP socket QEMU listens on. **--nextpi** starts the Pi with
+    any machine (the header and UART 1 are there in every personality);
+    the saved preference starts it only when jnext starts the ZX Next.
+    Changing the machine while jnext runs neither starts nor stops it.
 
 **--no-nextpi**
 :   Do not start NextPi this run, overriding a saved preference that
@@ -1754,6 +1783,14 @@ with status 1.
 :   Magic-port output mode: `hex` (default), `dec`, `ascii`, `line`.
     Requires **--magic-port**.
 
+**--magic-script-port** *PORT*
+:   Enable the magic script port at *PORT* (hex, `0x` prefix optional,
+    for example `0xBEEF`): a program writes a command line to it, byte
+    by byte, and `exit [N]` ends the run with status *N* (0 to 255,
+    default 0). Cannot share *PORT* with **--magic-port**. See [The
+    magic breakpoint and the magic
+    port](../06-debugger/functions/08-the-magic-breakpoint-and-the-magic-port.md).
+
 **--profile**
 :   Enable the CPU T-state profiler. It allocates an mmap’d histogram
     and accumulates one entry per executed instruction; on exit the
@@ -1843,6 +1880,11 @@ use the key: the Qt window, the SDL-only build (both interactive) or
 `startup.fast_boot_seconds` *0..60*
 :   Seconds of a plain Next start run at maximum speed, 0 = off;
     **--fast-boot**. The Qt window and the SDL-only build.
+
+`startup.instant_boot` *true\|false*
+:   Start a plain Next from a recording of the firmware boot;
+    **--instant-boot**. Default false. The Qt window, the SDL-only build
+    and **--headless**.
 
 `startup.fast_boot_hide_screen` *true\|false*
 :   Keep the window black while fast boot runs; any key, a pause or a

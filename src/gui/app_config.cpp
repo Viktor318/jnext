@@ -390,6 +390,8 @@ void AppConfig::load() {
             data_.fast_boot_seconds = fast_boot_s;
         data_.fast_boot_hide_screen = settings_.value(
             N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen).toBool();
+        data_.instant_boot = settings_.value(
+            N(KeyId::StartupInstantBoot), data_.instant_boot).toBool();
         data_.check_for_updates = settings_.value(
             N(KeyId::StartupCheckForUpdates), data_.check_for_updates).toBool();
         data_.window_position = window_position_from_value(settings_.value(N(KeyId::StartupWindowPosition)));
@@ -661,6 +663,7 @@ void AppConfig::save() const {
     settings_.setValue(N(KeyId::StartupFastBootSeconds), data_.fast_boot_seconds);
     settings_.setValue(N(KeyId::StartupLanguage), ui_language_to_key(data_.ui_language));
     settings_.setValue(N(KeyId::StartupFastBootHideScreen), data_.fast_boot_hide_screen);
+    settings_.setValue(N(KeyId::StartupInstantBoot), data_.instant_boot);
     settings_.setValue(N(KeyId::StartupCheckForUpdates), data_.check_for_updates);
     settings_.setValue(N(KeyId::StartupWindowScale), window_scale_key_of(data_));
     if (data_.window_position)

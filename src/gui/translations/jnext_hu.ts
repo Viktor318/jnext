@@ -4463,6 +4463,14 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <source>Watches the newest file of File &gt; Recent Files (a program, snapshot, tape, recording or archive) and, a moment after it changes, reloads it as File &gt; Reload Last File does. --set startup.reload_on_change=true|false sets it for one run.</source>
         <translation>Figyeli a Fájl &gt; Legutóbbi fájlok legújabb elemét (program, pillanatkép, kazetta, felvétel vagy archívum), és kevéssel a változása után újratölti, ahogy a Fájl &gt; Utolsó fájl újratöltése. A --set startup.reload_on_change=true|false egy futásra állítja be.</translation>
     </message>
+    <message>
+        <source>Instant boot into NextZXOS</source>
+        <translation>Azonnali indítás a NextZXOS-be</translation>
+    </message>
+    <message>
+        <source>Start a plain Next from a recording of the firmware boot, skipping the firmware and its menu; NextZXOS starts and runs its autoexec as usual. The first start, and one after a change to the firmware&apos;s files, takes about two seconds longer to record it. Not used when a program is loaded at start. Takes effect at the next start.</source>
+        <translation>A programbetöltés nélkül induló Nextet a firmware indulásának felvételéből indítja, a firmware és a menüje kihagyásával; a NextZXOS elindul, és az autoexec a szokásos módon lefut. Az első indítás, és az is, amely a firmware fájljainak változását követi, kb. két másodperccel tovább tart, mert ekkor készül a felvétel. Nem használja, ha induláskor program töltődik be. A következő indításkor lép életbe.</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

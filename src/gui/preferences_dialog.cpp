@@ -138,6 +138,7 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     fast_boot_spin_->setValue(current.fast_boot_seconds);
     fast_boot_hide_check_->setChecked(current.fast_boot_hide_screen);
     language_combo_->setCurrentIndex(language_combo_->findData(static_cast<int>(current.ui_language)));
+    instant_boot_check_->setChecked(current.instant_boot);
     when_slow_combo_->setCurrentIndex(
         when_slow_combo_->findData(static_cast<int>(current.when_slow_prefer)));
     mouse_release_combo_->setCurrentIndex(
@@ -335,6 +336,16 @@ QWidget* PreferencesDialog::build_startup_tab() {
         tr("The language of the menus, dialogs and the debugger. "
            "Takes effect at the next start."));
     form->addRow(tr("Language:"), language_combo_);
+
+    // GH #643 - a launch setting too.
+    instant_boot_check_ = new QCheckBox(tr("Instant boot into NextZXOS"), tab);
+    instant_boot_check_->setObjectName(QStringLiteral("instantBootCheck"));
+    instant_boot_check_->setToolTip(
+        tr("Start a plain Next from a recording of the firmware boot, skipping the firmware and its "
+           "menu; NextZXOS starts and runs its autoexec as usual. The first start, and one after a "
+           "change to the firmware's files, takes about two seconds longer to record it. Not used "
+           "when a program is loaded at start. Takes effect at the next start."));
+    form->addRow(QString(), instant_boot_check_);
 
     scale_combo_ = new QComboBox(tab);
     // Half steps (EmulatorWidget::set_scale_x2): 1x, 1.5x, 2x, 3x, with the size.
@@ -1258,6 +1269,7 @@ AppConfigData PreferencesDialog::collect() const {
     cfg.fast_boot_seconds = fast_boot_spin_->value();
     cfg.fast_boot_hide_screen = fast_boot_hide_check_->isChecked();
     cfg.ui_language = static_cast<ui_language::Choice>(language_combo_->currentData().toInt());
+    cfg.instant_boot = instant_boot_check_->isChecked();
     cfg.when_slow_prefer = static_cast<audio_pacing::WhenSlowPrefer>(
         when_slow_combo_->currentData().toInt());
     // hungarian-ui: Custom size keeps the step it leaves to (the dialog's starting one).

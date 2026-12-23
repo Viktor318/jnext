@@ -76,6 +76,7 @@ struct AppConfigData {
     // The language of the window and the debugger (startup.language). A launch
     // setting: read before the first window exists (gui/ui_language.h).
     ui_language::Choice ui_language   = ui_language::Choice::Auto;
+    bool        instant_boot           = false;   // GH #643
     // GH #594 - the HDMI picture's border around the 320x256 area (live), and fullscreen
     // that fills the screen at the picture's aspect instead of a whole-number scale.
     bool        full_border            = false;
