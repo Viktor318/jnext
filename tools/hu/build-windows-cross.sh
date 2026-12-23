@@ -158,7 +158,7 @@ VERSION=$(sed -n 's/^version:[[:space:]]*//p' "$REPO/version.yaml" | head -n1)
 [ -n "$VERSION" ] || die "no version in version.yaml"
 NAME=jnext-$VERSION-hu-windows-x64-$HASH
 
-# ── 6. Build jnext.exe ───────────────────────────────────────────────────────
+# ── 6. Build jnext.exe and jnext.com ───────────────────────────────────────────────────────
 [ "$CLEAN" -eq 1 ] && rm -rf "$BUILD"
 if [ -f "$BUILD/CMakeCache.txt" ] && ! grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$REPO\$" "$BUILD/CMakeCache.txt"; then
     rm -rf "$BUILD"
@@ -171,7 +171,8 @@ cmake -S "$REPO" -B "$BUILD" -G Ninja \
     -DQT_HOST_PATH="$QT_HOST" -DCMAKE_PREFIX_PATH="$QT_WIN;$SYSROOT" \
     -DENABLE_QT_UI=ON -DENABLE_TESTS=OFF -DJNEXT_WERROR=OFF >/dev/null
 say "build ($JOBS jobs) - $NAME"
-cmake --build "$BUILD" --target jnext -j"$JOBS"
+# jnext_console_launcher is jnext.com: typed at a cmd prompt, it waits for the exe.
+cmake --build "$BUILD" --target jnext jnext_console_launcher -j"$JOBS"
 
 # ── 7. Bundle: the exe, its DLLs and Qt plugins, docs, licences ──────────────
 say "bundle"
@@ -207,7 +208,8 @@ if ! bout=$(MINGW_SYSROOT=$BUNDLE_ROOT bash "$BUNDLER" "$BUILD/jnext.exe" "$D" 2
     grep -v 'libspdlog' <<<"$bout"; die "bundling failed / sikertelen csomagolás"
 fi
 grep -v 'libspdlog' <<<"$bout" || true
-for f in jnext.exe Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll platforms/qwindows.dll SDL3.dll; do
+cp "$BUILD/jnext.com" "$D/"
+for f in jnext.exe jnext.com Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll platforms/qwindows.dll SDL3.dll; do
     [ -f "$D/$f" ] || die "missing from the bundle: $f"
 done
 cp "$REPO"/{LICENSE,README.md,ChangeLog,USAGE.md} "$REPO/data/48rom.map" "$D/"
