@@ -10,10 +10,13 @@
 #
 # Usage / Használat (Ubuntu 24.04 or newer, in WSL or native; tried on 24.04 and 26.04):
 #   git clone -b hungarian-ui https://github.com/Viktor318/jnext ~/jnext
-#   ~/jnext/tools/hu/build-windows-cross.sh [nopull] [clean]
+#   ~/jnext/tools/hu/build-windows-cross.sh [nopull] [clean] [with-com]
 #
 #   nopull   do not run `git pull --ff-only` first / nincs git pull
 #   clean    rebuild jnext from scratch (the toolchain stays) / tiszta fordítás
+#   with-com also package jnext.com, the console launcher that makes a cmd prompt
+#            wait for jnext; off by default because ESET deletes it / a jnext.com
+#            is bekerül (alapból nem, mert az ESET törli)
 #
 # The first run sets up everything below $JNEXT_WIN_ENV (default
 # ~/jnext-win-env): the apt packages (asks for the sudo password), Qt 6.8.3 for
@@ -59,13 +62,14 @@ if [ -n "${JNEXT_WIN_OUT:-}" ]; then OUT=$JNEXT_WIN_OUT
 elif [ -d /mnt/c/Dev ]; then OUT=/mnt/c/Dev/jnext-bin
 else OUT=$HOME/jnext-windows; fi
 
-PULL=1; CLEAN=0
+PULL=1; CLEAN=0; WITH_COM=0
 for a in "$@"; do
     case "$a" in
         nopull) PULL=0 ;;
         clean)  CLEAN=1 ;;
+        with-com) WITH_COM=1 ;;
         -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d'; exit 0 ;;
-        *) echo "unknown option: $a (nopull, clean)" >&2; exit 2 ;;
+        *) echo "unknown option: $a (nopull, clean, with-com)" >&2; exit 2 ;;
     esac
 done
 
@@ -158,7 +162,7 @@ VERSION=$(sed -n 's/^version:[[:space:]]*//p' "$REPO/version.yaml" | head -n1)
 [ -n "$VERSION" ] || die "no version in version.yaml"
 NAME=jnext-$VERSION-hu-windows-x64-$HASH
 
-# ── 6. Build jnext.exe and jnext.com ───────────────────────────────────────────────────────
+# ── 6. Build jnext.exe ───────────────────────────────────────────────────────
 [ "$CLEAN" -eq 1 ] && rm -rf "$BUILD"
 if [ -f "$BUILD/CMakeCache.txt" ] && ! grep -q "CMAKE_HOME_DIRECTORY:INTERNAL=$REPO\$" "$BUILD/CMakeCache.txt"; then
     rm -rf "$BUILD"
@@ -171,8 +175,9 @@ cmake -S "$REPO" -B "$BUILD" -G Ninja \
     -DQT_HOST_PATH="$QT_HOST" -DCMAKE_PREFIX_PATH="$QT_WIN;$SYSROOT" \
     -DENABLE_QT_UI=ON -DENABLE_TESTS=OFF -DJNEXT_WERROR=OFF >/dev/null
 say "build ($JOBS jobs) - $NAME"
-# jnext_console_launcher is jnext.com: typed at a cmd prompt, it waits for the exe.
-cmake --build "$BUILD" --target jnext jnext_console_launcher -j"$JOBS"
+TARGETS=(jnext)
+[ "$WITH_COM" -eq 1 ] && TARGETS+=(jnext_console_launcher)   # jnext.com
+cmake --build "$BUILD" --target "${TARGETS[@]}" -j"$JOBS"
 
 # ── 7. Bundle: the exe, its DLLs and Qt plugins, docs, licences ──────────────
 say "bundle"
@@ -208,8 +213,8 @@ if ! bout=$(MINGW_SYSROOT=$BUNDLE_ROOT bash "$BUNDLER" "$BUILD/jnext.exe" "$D" 2
     grep -v 'libspdlog' <<<"$bout"; die "bundling failed / sikertelen csomagolás"
 fi
 grep -v 'libspdlog' <<<"$bout" || true
-cp "$BUILD/jnext.com" "$D/"
-for f in jnext.exe jnext.com Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll platforms/qwindows.dll SDL3.dll; do
+[ "$WITH_COM" -eq 1 ] && cp "$BUILD/jnext.com" "$D/"
+for f in jnext.exe Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll platforms/qwindows.dll SDL3.dll; do
     [ -f "$D/$f" ] || die "missing from the bundle: $f"
 done
 cp "$REPO"/{LICENSE,README.md,ChangeLog,USAGE.md} "$REPO/data/48rom.map" "$D/"
