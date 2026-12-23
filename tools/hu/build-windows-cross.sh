@@ -242,11 +242,19 @@ fi
 say "zip -> $OUT"
 (cd "$STAGE" && rm -f "$NAME.zip" && zip -rq "$NAME.zip" "$NAME")
 mkdir -p "$OUT"
-rm -rf "$OUT/jnext.new"
-cp -r "$D" "$OUT/jnext.new"
-rm -rf "$OUT/jnext"
-mv "$OUT/jnext.new" "$OUT/jnext"
 cp "$STAGE/$NAME.zip" "$OUT/"
+rm -rf "$OUT/jnext.new" "$OUT/jnext.old"
+cp -r "$D" "$OUT/jnext.new"
+# Windows refuses to rename a folder with a program running in it. So the old
+# folder is renamed first and deleted only once the new one is in place: a
+# running jnext stops the script here with that folder still whole.
+if [ -e "$OUT/jnext" ] && ! mv -T "$OUT/jnext" "$OUT/jnext.old"; then
+    rm -rf "$OUT/jnext.new"
+    echo "zip: $OUT/$NAME.zip"
+    die "$OUT/jnext is in use and was left as it was; close jnext and run again. / A mappa használatban van, változatlan maradt: zárd be a jnextet, és futtasd újra."
+fi
+mv -T "$OUT/jnext.new" "$OUT/jnext"
+rm -rf "$OUT/jnext.old"
 echo
 echo "Kész / Done: $OUT/jnext/jnext.exe"
 echo "             $OUT/$NAME.zip"
