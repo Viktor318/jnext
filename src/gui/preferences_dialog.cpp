@@ -173,6 +173,7 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     audio_dac_gain_slider_->setValue(
         static_cast<int>(std::lround(current.audio_gain_dac_db)));
     audio_oversample_check_->setChecked(current.audio_oversample);
+    audio_buffer_combo_->setCurrentIndex(audio_buffer_combo_->findData(static_cast<int>(current.audio_buffer)));
     ay_stereo_combo_->setCurrentIndex(
         ay_stereo_combo_->findData(static_cast<int>(current.audio_channels.ay_stereo)));
     for (int chip = 0; chip < 3; ++chip) ay_mono_check_[chip]->setChecked(current.audio_channels.ay_mono[chip]);
@@ -239,10 +240,10 @@ PreferencesDialog::PreferencesDialog(const AppConfigData& current, QWidget* pare
     watch_controls();
     mark_applied();
     audio_applied_ = current;
-    // Live sound: every control of the Audio tab but the oversampling box (it waits for OK or
-    // Apply) and the derived Layout list (it moves the pan sliders, which preview themselves).
+    // Live sound: every control of the Audio tab but the oversampling box and the buffer list
+    // (they wait for OK or Apply) and the derived Layout list (it moves the pan sliders, which preview themselves).
     for (QWidget* w : audio_tab_->findChildren<QWidget*>()) {
-        if (w == audio_oversample_check_ || w->property("derived").toBool()) continue;
+        if (w == audio_oversample_check_ || w == audio_buffer_combo_ || w->property("derived").toBool()) continue;
         if (auto* slider = qobject_cast<QSlider*>(w))
             connect(slider, &QSlider::valueChanged, this, &PreferencesDialog::preview_audio);
         else if (auto* box = qobject_cast<QCheckBox*>(w))
@@ -579,6 +580,20 @@ QWidget* PreferencesDialog::build_audio_tab() {
         tr("Mixes at 176.4 kHz and filters down to 44.1 kHz: clearer high notes for a few "
            "per cent more CPU. Takes effect at once; recordings include it."));
     form->addRow(audio_oversample_check_);
+
+    audio_buffer_combo_ = new QComboBox(tab);
+    audio_buffer_combo_->setObjectName(QStringLiteral("audioBufferCombo"));
+    audio_buffer_combo_->addItem(tr("Small"), static_cast<int>(audio_pacing::BufferSize::Small));
+    audio_buffer_combo_->addItem(tr("Medium"), static_cast<int>(audio_pacing::BufferSize::Medium));
+    audio_buffer_combo_->addItem(tr("Large"), static_cast<int>(audio_pacing::BufferSize::Large));
+    audio_buffer_combo_->setToolTip(
+        tr("How much sound is kept ready. Medium lasts through pauses of about 0.2 s and Large of about "
+           "0.4 s, such as a dialog opening, but the sound is heard that much later. Small answers "
+           "quickest. --set audio.buffer=small|medium|large sets it for one run."));
+    auto* buffer_row = new QHBoxLayout;
+    buffer_row->addWidget(audio_buffer_combo_);
+    buffer_row->addStretch(1);
+    form->addRow(tr("Sound buffer:"), buffer_row);
 
     return tab;
 }
@@ -1317,6 +1332,7 @@ AppConfigData PreferencesDialog::collect() const {
             static_cast<float>(audio_ay_gain_slider_[chip]->value());
     cfg.audio_gain_dac_db = static_cast<float>(audio_dac_gain_slider_->value());
     cfg.audio_oversample = audio_oversample_check_->isChecked();
+    cfg.audio_buffer = static_cast<audio_pacing::BufferSize>(audio_buffer_combo_->currentData().toInt());
     cfg.audio_channels.ay_stereo = static_cast<AyStereoOrder>(ay_stereo_combo_->currentData().toInt());
     for (int chip = 0; chip < 3; ++chip) cfg.audio_channels.ay_mono[chip] = ay_mono_check_[chip]->isChecked();
     for (int ch = 0; ch < DAC_MIX_CHANNELS; ++ch) {

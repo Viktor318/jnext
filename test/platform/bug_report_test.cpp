@@ -1404,7 +1404,7 @@ int main() {
             "startup.full_border", "startup.fullscreen_fit",
             "startup.reload_on_change",
             "audio.gain_db", "audio.gain_beeper_db", "audio.gain_ay0_db", "audio.gain_ay1_db",
-            "audio.gain_ay2_db", "audio.gain_dac_db", "audio.oversample",
+            "audio.gain_ay2_db", "audio.gain_dac_db", "audio.oversample", "audio.buffer",
             "audio.dac_a_gain_db", "audio.dac_b_gain_db", "audio.dac_c_gain_db", "audio.dac_d_gain_db",
             "audio.dac_a_pan", "audio.dac_b_pan", "audio.dac_c_pan", "audio.dac_d_pan",
             "audio.dac_a_solo", "audio.dac_b_solo", "audio.dac_c_solo", "audio.dac_d_solo",

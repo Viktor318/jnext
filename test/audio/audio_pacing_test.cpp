@@ -38,6 +38,7 @@
 // Run: ./build/test/audio_pacing_test
 
 #include "platform/audio_pacing.h"
+#include "platform/audio_fill.h"
 #include "audio/mixer.h"
 
 #include <cstdint>
@@ -874,6 +875,102 @@ int main()
         const double w24 = drive(audio_pacing::ESTIMATE_ENVELOPE_MS);
         check("AP-18h", "the band uses its own envelope: 43 ms never binds on a +-29 ms sawtooth, 24 ms does",
               w43 < 1e-9 && w24 > 1.0, fmt_d("worst43", w43) + " " + fmt_d("worst24", w24));
+    }
+
+    // --- AP-HU: the sound buffer (hungarian-ui, audio.buffer) -----------------
+    //
+    // Medium and Large are Small's band moved up as a whole. The stall rows run
+    // the chunked device with no ticks for a while: what a stopped GUI thread does.
+    {
+        using audio_pacing::BufferSize;
+        const BufferSize sizes[3] = {BufferSize::Small, BufferSize::Medium, BufferSize::Large};
+        const int lows[3] = {40, 175, 375}, maxs[3] = {120, 255, 455};
+        bool edges = true;
+        std::string bad;
+        for (int i = 0; i < 3; i++) {
+            const int shift = audio_pacing::band_shift_ms(sizes[i]);
+            const auto once = [shift](int q) {
+                audio_pacing::BandState b;
+                b.shift_ms = shift;
+                return audio_pacing::frames_for_tick(b, q);
+            };
+            const bool ok = once(lows[i] - 2) == 2 && once(lows[i]) == 1 && once(lows[i] + 49) == 1 &&
+                            once(lows[i] + 50) == 0 && once(maxs[i] - 21) == 0 && once(-1) == 1;
+            if (!ok) { edges = false; bad += std::to_string(i) + " "; }
+        }
+        check("AP-HU-01", "the bands are 40-90, 175-225 and 375-425 ms, each with its own catch-up and skip edges",
+              edges, bad);
+
+        // The controller does not know where its band is: the same readings moved up decide the same.
+        bool same = true;
+        audio_pacing::BandState a, m, l;
+        m.shift_ms = audio_pacing::band_shift_ms(BufferSize::Medium);
+        l.shift_ms = audio_pacing::band_shift_ms(BufferSize::Large);
+        uint32_t rng = 12345;
+        for (int t = 0; t < 5000; t++) {
+            rng = rng * 1664525u + 1013904223u;
+            const int q = static_cast<int>((rng >> 8) % 131u);
+            const int f = audio_pacing::frames_for_tick(a, q);
+            same = same && audio_pacing::frames_for_tick(m, q + m.shift_ms) == f
+                        && audio_pacing::frames_for_tick(l, q + l.shift_ms) == f;
+        }
+        check("AP-HU-02", "Medium and Large decide as Small does on the same readings moved up by their shift", same);
+
+        struct Stall { double min_ms; int back_ticks; int skips; };
+        const auto stall_run = [](int shift, double stall_ms) {
+            audio_pacing::BandState b;
+            b.shift_ms = shift;
+            double queued = 65.0 + shift, now = 0.0, due = CHUNK_N60_MS;
+            Stall s{1e9, -1, 0};
+            for (int t = 0; t < 400; t++) {
+                now += t == 100 ? stall_ms : TICK_N60_MS;   // tick 100 comes late
+                while (due <= now) {
+                    queued -= CHUNK_N60_MS;
+                    if (queued < s.min_ms) s.min_ms = queued;
+                    if (queued < 0.0) queued = 0.0;
+                    due += CHUNK_N60_MS;
+                }
+                if (t > 100 && s.back_ticks < 0 && queued >= shift + audio_pacing::QUEUE_LOW_MS) s.back_ticks = t - 100;
+                const int f = audio_pacing::frames_for_tick(b, static_cast<int>(queued));
+                if (f == 0) s.skips++;
+                queued += f * TICK_N60_MS;
+            }
+            return s;
+        };
+        const Stall s160 = stall_run(0, 160.0);
+        const Stall m160 = stall_run(audio_pacing::band_shift_ms(BufferSize::Medium), 160.0);
+        const Stall l360 = stall_run(audio_pacing::band_shift_ms(BufferSize::Large), 360.0);
+        check("AP-HU-03", "a 160 ms stall empties Small but not Medium; Large lasts through 360 ms",
+              s160.min_ms < 0.0 && m160.min_ms >= 0.0 && l360.min_ms >= 0.0,
+              fmt_d("small", s160.min_ms) + " " + fmt_d("medium", m160.min_ms) + " " + fmt_d("large", l360.min_ms));
+        check("AP-HU-04", "after the stall the queue is back in its band within 15 and 30 ticks, with no skipped frame",
+              m160.back_ticks > 0 && m160.back_ticks <= 15 && m160.skips == 0 &&
+                  l360.back_ticks > 0 && l360.back_ticks <= 30 && l360.skips == 0,
+              fmt_d("medium", m160.back_ticks) + " " + fmt_d("large", l360.back_ticks));
+
+        // Large -> Small while running: the queue drains, and no catch-up runs on the way.
+        {
+            audio_pacing::BandState b;
+            b.shift_ms = audio_pacing::band_shift_ms(BufferSize::Large);
+            double queued = 400.0, now = 0.0, due = CHUNK_N60_MS;
+            int doubles = 0, in_band = -1;
+            for (int t = 0; t < 400; t++) {
+                if (t == 100) b.shift_ms = 0;
+                now += TICK_N60_MS;
+                while (due <= now) { queued -= CHUNK_N60_MS; due += CHUNK_N60_MS; }
+                if (t > 100 && in_band < 0 && queued < audio_pacing::QUEUE_HIGH_MS) in_band = t - 100;
+                const int f = audio_pacing::frames_for_tick(b, static_cast<int>(queued));
+                if (f == 2) doubles++;
+                queued += f * TICK_N60_MS;
+            }
+            check("AP-HU-05", "going from Large to Small drains into the small band within 30 ticks and never doubles",
+                  in_band > 0 && in_band <= 30 && doubles == 0,
+                  fmt_d("ticks", in_band) + " " + fmt_d("doubles", doubles));
+        }
+        check("AP-HU-06", "SdlAudio's ring holds the Large ceiling plus one whole mixer ring and a device chunk",
+              audio_fill::RING_CAPACITY_PAIRS >=
+                  audio_pacing::ms_to_samples(audio_pacing::LARGEST_QUEUE_MAX_MS, Mixer::SAMPLE_RATE) +
+                      Mixer::RING_BUFFER_SIZE + 1024);
     }
 
     std::printf("\n====================================================\n");

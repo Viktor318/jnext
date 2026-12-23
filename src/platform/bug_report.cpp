@@ -370,6 +370,7 @@ ValueRule config_value_rule(config_keys::KeyId id)
         case K::AudioGainAy2Db:
         case K::AudioGainDacDb:
         case K::AudioOversample:
+        case K::AudioBuffer:
         case K::AudioDacAGainDb:
         case K::AudioDacBGainDb:
         case K::AudioDacCGainDb:

@@ -495,7 +495,7 @@ never see the mute. A state load rebuilds the copy. The cold boot carries both m
 opened in *callback* mode: SDL's audio thread pulls samples from a
 fixed-size ring buffer owned by `SdlAudio`, and `push_from_mixer()` drains the
 mixer into that ring once per frontend tick. It refuses to push when the ring
-is already past `QUEUE_MAX_MS`, and it *never* clears the ring — discarding
+is already past `QUEUE_MAX_MS` (moved up with the band, below), and it *never* clears the ring — discarding
 samples that are queued or freshly read punches a hole in the stream, and a
 hole in the stream is a click.
 
@@ -540,6 +540,12 @@ buffer — `SdlAudio` reads it back with `SDL_GetAudioDeviceFormat()` and logs
 `Audio device buffer: N sample frames at F Hz -> pacing estimate envelope E ms`
 — rounded up and never below `ESTIMATE_ENVELOPE_MS` (24 ms, SDL3's default
 1024-frame buffer at 44.1 kHz).
+In this fork (hungarian-ui) `audio.buffer` moves the whole band up:
+`band_shift_ms()` gives 0, 135 or 335 ms for `BufferSize` Small, Medium and Large,
+held in `BandState::shift_ms`, and `SdlAudio`'s ceiling moves with it. The
+controller is translation invariant, so its modelled behaviour carries over; the
+low guard's two frames a tick refill the queue after a stall. The ring holds 600 ms
+for the Large ceiling.
 The header records the alternatives that were modelled and rejected, so read it
 before changing a threshold.
 

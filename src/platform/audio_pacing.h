@@ -164,6 +164,24 @@ inline constexpr int QUEUE_FLOOR_MS = 30;
 /// resume, fastload burst) that we stop feeding it and let it drain.
 inline constexpr int QUEUE_MAX_MS = 120;
 
+/// hungarian-ui - how much sound is kept ready (`audio.buffer`): what a stopped
+/// GUI thread (a dialog opening, the native file chooser) can last without a
+/// break in the sound, at the cost of hearing everything that much later.
+/// Small is the band above, unchanged. The others are the same band moved up as
+/// a whole, so the modelled controller keeps its shape and only its place
+/// changes; QUEUE_FLOOR_MS (the rescue pad) stays. After a stall the low guard
+/// runs two frames a tick until the sound is back in the band.
+enum class BufferSize { Small, Medium, Large };
+
+/// How far the band is moved up: 40-90, 175-225 and 375-425 ms.
+inline constexpr int band_shift_ms(BufferSize s)
+{
+    return s == BufferSize::Large ? 335 : s == BufferSize::Medium ? 135 : 0;
+}
+
+/// The hard ceiling of the largest buffer, which SdlAudio's ring must hold.
+inline constexpr int LARGEST_QUEUE_MAX_MS = QUEUE_MAX_MS + band_shift_ms(BufferSize::Large);
+
 /// Band-smoothing state. Each frontend owns ONE instance next to its audio
 /// device (QtApp and SdlApp each have their own — never a global) and passes
 /// it to every frames_for_tick() call for that device.
@@ -175,6 +193,8 @@ struct BandState {
     /// How far the estimate may sit from a reading (ESTIMATE_ENVELOPE_MS).
     /// The frontend sets it from the opened device (envelope_for_device()).
     int envelope_ms = ESTIMATE_ENVELOPE_MS;
+    /// hungarian-ui - band_shift_ms() of the chosen buffer; may change at any time.
+    int shift_ms = 0;
 };
 
 /// Emulator frames to run this tick, given the current device queue depth in
@@ -203,21 +223,21 @@ inline constexpr int frames_for_tick(BandState& st, int queued_ms)
         st.smoothed_ms = queued_ms - st.envelope_ms;
 
     // Envelope emergencies act on the RAW reading (see the WHY above).
-    if (queued_ms >= QUEUE_MAX_MS - INTERVENTION_MS) {
+    if (queued_ms >= st.shift_ms + QUEUE_MAX_MS - INTERVENTION_MS) {
         st.smoothed_ms -= INTERVENTION_MS;   // feed the skip's effect forward
         return 0;
     }
-    if (queued_ms < EMERGENCY_LOW_MS) {
+    if (queued_ms < st.shift_ms + EMERGENCY_LOW_MS) {
         st.smoothed_ms += INTERVENTION_MS;   // feed the double's effect forward
         return 2;
     }
 
     // Cadence control acts on the smoothed estimate.
-    if (st.smoothed_ms >= QUEUE_HIGH_MS) {   // ahead of the card: let it drain
+    if (st.smoothed_ms >= st.shift_ms + QUEUE_HIGH_MS) {   // ahead of the card: let it drain
         st.smoothed_ms -= INTERVENTION_MS;
         return 0;
     }
-    if (st.smoothed_ms < QUEUE_LOW_MS) {     // behind the card: catch up
+    if (st.smoothed_ms < st.shift_ms + QUEUE_LOW_MS) {     // behind the card: catch up
         st.smoothed_ms += INTERVENTION_MS;
         return 2;
     }

@@ -3999,6 +3999,7 @@ void MainWindow::apply_startup_config(const AppConfigData& cfg, bool program_cpu
     // tick and there is no schedule or band state to re-anchor, so nothing
     // here needs a restart or a reboot.
     if (when_slow_prefer_callback_) when_slow_prefer_callback_(cfg.when_slow_prefer);
+    if (audio_buffer_callback_) audio_buffer_callback_(cfg.audio_buffer);   // hungarian-ui
 
     // Sync the CPU-speed / emulator-speed menu radio groups to match.
     if (speed_group_ && program_cpu_speed) {

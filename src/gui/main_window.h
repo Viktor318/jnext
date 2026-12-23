@@ -229,6 +229,9 @@ public:
     void set_when_slow_prefer_callback(WhenSlowPreferCallback cb) {
         when_slow_prefer_callback_ = std::move(cb);
     }
+    // hungarian-ui: the sound buffer (audio.buffer), the same way.
+    using AudioBufferCallback = std::function<void(audio_pacing::BufferSize)>;
+    void set_audio_buffer_callback(AudioBufferCallback cb) { audio_buffer_callback_ = std::move(cb); }
 
     // GH #626 - the controller mappings file lives in the GamepadHost the frontend
     // owns; Preferences hands it the (possibly unchanged) path on every Apply.
@@ -742,6 +745,7 @@ private:
     host_layout::ReleaseView release_view_of(const QKeyEvent* event) const;
     SpeedCallback    speed_callback_;
     WhenSlowPreferCallback when_slow_prefer_callback_;
+    AudioBufferCallback    audio_buffer_callback_;   // hungarian-ui
     GamepadMappingsCallback gamepad_mappings_callback_;   // GH #626
     LoadFileCallback load_file_callback_;
     // The file handle_load_path() last handed to load_file_callback_, until

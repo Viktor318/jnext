@@ -59,6 +59,11 @@ public:
     void set_when_slow_prefer(audio_pacing::WhenSlowPrefer prefer) {
         when_slow_prefer_ = prefer;
     }
+    /// hungarian-ui - how much sound is kept ready (--set audio.buffer).
+    void set_audio_buffer(audio_pacing::BufferSize size) {
+        pacing_band_.shift_ms = audio_pacing::band_shift_ms(size);
+        audio_.set_band_shift_ms(pacing_band_.shift_ms);
+    }
 
     /// GH #365 — how a captured mouse is released (--mouse-release). This
     /// frontend has no Preferences dialog, so the CLI is the only way in.

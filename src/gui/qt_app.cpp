@@ -172,6 +172,15 @@ void QtApp::set_when_slow_prefer(audio_pacing::WhenSlowPrefer prefer) {
     seq_.set_when_slow_prefer(prefer);
 }
 
+void QtApp::set_audio_buffer(audio_pacing::BufferSize size) {
+    const int shift = audio_pacing::band_shift_ms(size);
+    if (shift != seq_.band_shift_ms())
+        Log::platform()->info("sound buffer: {}-{} ms kept ready", audio_pacing::QUEUE_LOW_MS + shift,
+                              audio_pacing::QUEUE_HIGH_MS + shift);
+    seq_.set_band_shift_ms(shift);
+    if (audio_) audio_->set_band_shift_ms(shift);
+}
+
 void QtApp::set_delayed_exit(int delay_frames) {
     exit_countdown_ = cli::Delay::frames(delay_frames);
     // A run that ends by itself is unattended: the window must not stop it on
@@ -462,6 +471,7 @@ bool QtApp::init(int argc, char* argv[]) {
         [this](audio_pacing::WhenSlowPrefer prefer) {
             set_when_slow_prefer(prefer);
         });
+    main_window_->set_audio_buffer_callback([this](audio_pacing::BufferSize size) { set_audio_buffer(size); });
 
     // GH #626 - Preferences > Input > Gamepad mappings file. Apply always forwards
     // the path; only a changed path or an edited file re-loads (a reload re-opens

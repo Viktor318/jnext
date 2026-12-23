@@ -4,13 +4,13 @@
 #include <vector>
 
 // The audio_fill ring is sized against the push-side bounds (see the WHY at
-// audio_fill::RING_CAPACITY_PAIRS): QUEUE_MAX_MS of queue plus one full mixer
+// audio_fill::RING_CAPACITY_PAIRS): LARGEST_QUEUE_MAX_MS of queue plus one full mixer
 // ring per push. Pin the relation so neither side can drift silently.
 static_assert(audio_fill::RING_CAPACITY_PAIRS ==
-                  Mixer::SAMPLE_RATE * 250 / 1000,
-              "audio_fill ring is defined as 250 ms at the mixer sample rate");
+                  Mixer::SAMPLE_RATE * 600 / 1000,
+              "audio_fill ring is defined as 600 ms at the mixer sample rate");
 static_assert(audio_fill::RING_CAPACITY_PAIRS >
-                  audio_pacing::QUEUE_MAX_MS * Mixer::SAMPLE_RATE / 1000 +
+                  audio_pacing::LARGEST_QUEUE_MAX_MS * Mixer::SAMPLE_RATE / 1000 +
                       Mixer::RING_BUFFER_SIZE,
               "one push after the QUEUE_MAX_MS check must always fit the ring");
 
@@ -165,7 +165,7 @@ void SdlAudio::push_from_mixer(Mixer& mixer, bool hold_on_underrun)
     // draining the mixer: reading the ring buffer and then discarding what we
     // read would punch a hole in the sample stream, which is a click too.
     if (queued_pairs() >
-        audio_pacing::ms_to_samples(audio_pacing::QUEUE_MAX_MS, Mixer::SAMPLE_RATE)) {
+        audio_pacing::ms_to_samples(audio_pacing::QUEUE_MAX_MS + band_shift_ms_, Mixer::SAMPLE_RATE)) {
         return;
     }
 

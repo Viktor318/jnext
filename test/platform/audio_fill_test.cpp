@@ -30,6 +30,7 @@
 #include "platform/audio_fill.h"
 
 #include <cstdio>
+#include <memory>
 #include <string>
 #include "../row_id.h"
 
@@ -122,7 +123,8 @@ int main()
 
     // --- AFILL-10: ring basics ------------------------------------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         int16_t out[16] = {1, 1, 1, 1};
         check("AFILL-10a", "a new ring is empty and pop delivers nothing",
               r.size == 0 && ring_pop(r, out, 4) == 0);
@@ -143,7 +145,8 @@ int main()
     // Drive head near the end of the storage, then push a block that straddles
     // the seam. Both channels must cross intact and unswapped.
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         static int16_t out[RING_CAPACITY_PAIRS * 2];
         // Park head at capacity-3: fill, then drain all but nothing — simpler,
         // push capacity-3 pairs and pop them all, leaving head=capacity-3.
@@ -164,7 +167,8 @@ int main()
 
     // --- AFILL-12..14: ring bounds --------------------------------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         push_sig(r, 0, RING_CAPACITY_PAIRS - 4);   // leave 4 pairs free
         const int acc = push_sig(r, 500, 10);      // ask for 10
         check("AFILL-12a", "an overflowing push accepts only the free space",
@@ -184,7 +188,8 @@ int main()
               prefix_ok && tail_ok);
     }
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         push_sig(r, 0, 3);
         int16_t out[20 * 2];
         const int got = ring_pop(r, out, 20);
@@ -192,7 +197,8 @@ int main()
               got == 3 && r.size == 0);
     }
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         int16_t buf[4] = {7, 7, 7, 7};
         check("AFILL-14", "zero/negative push and pop are no-ops",
               ring_push(r, buf, 0) == 0 && ring_push(r, buf, -2) == 0 &&
@@ -201,7 +207,8 @@ int main()
 
     // --- AFILL-20: full supply passthrough ------------------------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         push_sig(r, 0, 32);
         int16_t out[32 * 2];
@@ -219,7 +226,8 @@ int main()
 
     // --- AFILL-21: partial supply — real first, then hold ---------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         // Give the state a PRE-callback hold level distinct from the incoming
         // data, so a fill taken from the stale level is distinguishable from
@@ -246,7 +254,8 @@ int main()
 
     // --- AFILL-22: starved callbacks hold the last real level -----------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         push_sig(r, 7, 4);
         int16_t out[16 * 2];
@@ -273,7 +282,8 @@ int main()
     // Silence rests at exact 0 since GH #116, so a callback that beats the
     // first push must deliver zeros — genuine silence, not a click.
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         int16_t out[8 * 2];
         for (int i = 0; i < 16; i++) out[i] = 999;  // poison
@@ -290,7 +300,8 @@ int main()
 
     // --- AFILL-24: the hold level advances ONLY from real samples -------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         int16_t out[8 * 2];
         push_sig(r, 0, 4);
@@ -307,7 +318,8 @@ int main()
     // It delivers nothing and carries no edge information, so it must neither
     // clear nor arm the fill-event detector.
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         int16_t out[4] = {5, 5, 5, 5};
         fill_request(r, st, out, 4);               // empty ring -> in_fill
@@ -322,7 +334,8 @@ int main()
 
     // --- AFILL-30: the counters count pairs exactly ---------------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         static int16_t out[64 * 2];
         push_sig(r, 0, 40);
@@ -337,7 +350,8 @@ int main()
 
     // --- AFILL-31: a fill EVENT is the no-fill -> fill edge -------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         static int16_t out[16 * 2];
         push_sig(r, 0, 16);
@@ -361,7 +375,8 @@ int main()
 
     // --- AFILL-32: the drain window -------------------------------------------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         static int16_t out[16 * 2];
         push_sig(r, 0, 8);
@@ -383,7 +398,8 @@ int main()
 
     // --- AFILL-33: pair integrity through fill_request across the seam --------
     {
-        Ring r;
+        auto r_store = std::make_unique<Ring>();   // hungarian-ui: 600 ms each, off the stack
+        Ring& r = *r_store;
         State st;
         static int16_t out[RING_CAPACITY_PAIRS * 2];
         push_sig(r, 0, RING_CAPACITY_PAIRS - 2);

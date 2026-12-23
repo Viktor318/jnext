@@ -83,6 +83,7 @@ enum class KeyId : uint8_t {
     AudioGainAy2Db,
     AudioGainDacDb,
     AudioOversample,
+    AudioBuffer,   // hungarian-ui
     AudioDacAGainDb,   // hungarian-ui: the four and the three stay in order (A-D, 0-2)
     AudioDacBGainDb,
     AudioDacCGainDb,
@@ -257,6 +258,9 @@ inline constexpr Key KEYS[] = {
     { KeyId::AudioOversample, "audio", "oversample", Type::Bool, 0, 0,
       "true|false", nullptr, QT | SDL | HEADLESS, false, Owner::AppConfig, nullptr,
       "4x oversampled sound: cleaner high notes, a few per cent more CPU" },
+    { KeyId::AudioBuffer, "audio", "buffer", Type::Word, 0, 0,
+      "small|medium|large", nullptr, QT | SDL, false, Owner::AppConfig, nullptr,
+      "Sound kept ready: small = quickest, medium and large last through longer pauses" },
     { KeyId::AudioDacAGainDb, "audio", "dac_a_gain_db", Type::Float, -24, 24,
       "-24..24", nullptr, QT | SDL | HEADLESS, false, Owner::AppConfig, nullptr,
       "DAC channel A gain in dB" },

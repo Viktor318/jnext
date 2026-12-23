@@ -69,6 +69,10 @@ public:
     /// open or SDL cannot report its buffer.
     int pacing_envelope_ms() const { return pacing_envelope_ms_; }
 
+    /// hungarian-ui - the chosen sound buffer (audio_pacing::band_shift_ms()): the
+    /// ceiling past which a push is refused moves up with the pacing band.
+    void set_band_shift_ms(int ms) { band_shift_ms_ = ms; }
+
     /// Shut down SDL audio.
     void shutdown();
 
@@ -96,6 +100,7 @@ private:
     SDL_AudioStream* stream_ = nullptr;
     bool initialized_ = false;
     int  pacing_envelope_ms_ = audio_pacing::ESTIMATE_ENVELOPE_MS;
+    int  band_shift_ms_ = 0;   // hungarian-ui
 
     /// Scratch the audio callback puts into the stream from. Pre-allocated:
     /// the callback runs on SDL's high-priority audio thread, where an

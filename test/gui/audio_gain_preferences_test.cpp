@@ -407,6 +407,30 @@ int main(int argc, char** argv)
         check("SGP-HU-15", pairs == 14 && far.empty());
     }
 
+    // hungarian-ui: the sound buffer list - filled, collected on Apply, not previewed, and
+    // forwarded by the window to the frontend.
+    {
+        AppConfigData cfg;
+        cfg.audio_buffer = audio_pacing::BufferSize::Medium;
+        PreferencesDialog dlg(cfg);
+        int previews = 0;
+        AppConfigData got;
+        dlg.set_audio_preview([&previews](const AppConfigData&) { ++previews; });
+        QObject::connect(&dlg, &PreferencesDialog::apply_requested, [&got](const AppConfigData& c) { got = c; });
+        auto* combo = dlg.findChild<QComboBox*>(QStringLiteral("audioBufferCombo"));
+        const bool filled = combo && combo->count() == 3 &&
+                            combo->currentData().toInt() == static_cast<int>(audio_pacing::BufferSize::Medium);
+        if (combo) combo->setCurrentIndex(2);
+        dlg.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply)->click();
+        check("SGP-HU-16", filled && previews == 0 && got.audio_buffer == audio_pacing::BufferSize::Large);
+
+        std::vector<audio_pacing::BufferSize> seen;
+        window.set_audio_buffer_callback([&seen](audio_pacing::BufferSize b) { seen.push_back(b); });
+        window.apply_startup_config(got);
+        window.set_audio_buffer_callback({});
+        check("SGP-HU-17", seen.size() == 1 && seen[0] == audio_pacing::BufferSize::Large);
+    }
+
     std::printf("Total: %d Passed: %d Failed: %d Skipped: 0\n",
                 passed + failed, passed, failed);
     return failed == 0 ? 0 : 1;

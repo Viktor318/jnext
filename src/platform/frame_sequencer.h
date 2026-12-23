@@ -129,6 +129,10 @@ public:
     /// SdlAudio::pacing_envelope_ms()). Set once the device is open.
     void set_audio_envelope_ms(int ms) { band_.envelope_ms = ms; }
 
+    /// hungarian-ui - the chosen sound buffer (audio_pacing::band_shift_ms()); live.
+    void set_band_shift_ms(int ms) { band_.shift_ms = ms; }
+    int  band_shift_ms() const { return band_.shift_ms; }
+
     /// (Re)anchor the frame schedule — timer start, cold boot, speed change.
     /// Returns the whole-ms interval to the first deadline.
     int rebase(int64_t now_us, int64_t period_us)

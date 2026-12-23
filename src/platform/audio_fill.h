@@ -33,17 +33,18 @@
 /// SDL at all (audio_fill_test).
 namespace audio_fill {
 
-/// Ring capacity in stereo pairs: 250 ms at 44100 Hz.
+/// Ring capacity in stereo pairs: 600 ms at 44100 Hz (hungarian-ui: 250 ms before the
+/// Large sound buffer, audio_pacing::BufferSize).
 ///
-/// WHY 250 ms — bounded above by construction, not by tuning. The push side
-/// refuses to push past audio_pacing::QUEUE_MAX_MS (120 ms), and ONE push
+/// WHY 600 ms — bounded above by construction, not by tuning. The push side
+/// refuses to push past audio_pacing::LARGEST_QUEUE_MAX_MS (455 ms), and ONE push
 /// after that check can add at most the mixer's own ring (4096 pairs ~ 93 ms).
-/// 120 + 93 = 213 ms, plus one ~23 ms device chunk of slack, still fits — so
+/// 455 + 93 = 548 ms, plus one ~23 ms device chunk of slack, still fits — so
 /// a correctly-guarded producer can never overflow this ring, and ring_push's
 /// truncation path is a can't-happen diagnostic, not a working mode.
 /// (sdl_audio.cpp static_asserts this constant against Mixer::SAMPLE_RATE and
 /// the mixer ring size so the relation cannot silently rot.)
-inline constexpr int RING_CAPACITY_PAIRS = 11025;  // 44100 * 250 / 1000
+inline constexpr int RING_CAPACITY_PAIRS = 26460;  // 44100 * 600 / 1000
 
 /// The producer/consumer sample ring: stereo int16 pairs, fixed storage, no
 /// allocation. POD on purpose — the audio thread reads it inside a device

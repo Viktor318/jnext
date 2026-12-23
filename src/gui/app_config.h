@@ -91,6 +91,7 @@ struct AppConfigData {
     float       audio_gain_ay_db[3]    = {0.0f, 0.0f, 0.0f};
     float       audio_gain_dac_db      = 0.0f;
     bool        audio_oversample       = false;   // hungarian-ui
+    audio_pacing::BufferSize audio_buffer = audio_pacing::BufferSize::Small;   // hungarian-ui: audio.buffer
     AudioChannels audio_channels;                 // hungarian-ui: DAC channel mixer, AY stereo override
 
     // Task 79 — per-connector host input source (index 0 = Joy 1, 1 = Joy 2).

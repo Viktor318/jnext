@@ -171,6 +171,7 @@ private:
     QSlider* audio_ay_gain_slider_[3] = {nullptr, nullptr, nullptr};
     QSlider* audio_dac_gain_slider_ = nullptr;
     QCheckBox* audio_oversample_check_ = nullptr;   // hungarian-ui
+    QComboBox* audio_buffer_combo_ = nullptr;       // hungarian-ui
     QComboBox* ay_stereo_combo_ = nullptr;
     QCheckBox* ay_mono_check_[3] = {nullptr, nullptr, nullptr};
     QLabel*    ay_machine_label_[3] = {nullptr, nullptr, nullptr};

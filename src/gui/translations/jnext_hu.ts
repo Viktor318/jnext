@@ -4471,6 +4471,26 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
         <source>Start a plain Next from a recording of the firmware boot, skipping the firmware and its menu; NextZXOS starts and runs its autoexec as usual. The first start, and one after a change to the firmware&apos;s files, takes about two seconds longer to record it. Not used when a program is loaded at start. Takes effect at the next start.</source>
         <translation>A programbetöltés nélkül induló Nextet a firmware indulásának felvételéből indítja, a firmware és a menüje kihagyásával; a NextZXOS elindul, és az autoexec a szokásos módon lefut. Az első indítás, és az is, amely a firmware fájljainak változását követi, kb. két másodperccel tovább tart, mert ekkor készül a felvétel. Nem használja, ha induláskor program töltődik be. A következő indításkor lép életbe.</translation>
     </message>
+    <message>
+        <source>Small</source>
+        <translation>Kicsi</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Közepes</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Nagy</translation>
+    </message>
+    <message>
+        <source>How much sound is kept ready. Medium lasts through pauses of about 0.2 s and Large of about 0.4 s, such as a dialog opening, but the sound is heard that much later. Small answers quickest. --set audio.buffer=small|medium|large sets it for one run.</source>
+        <translation>Mennyi hang legyen előre készen. A Közepes kb. 0,2, a Nagy kb. 0,4 másodperces szünetet hidal át, például amikor egy párbeszédablak megnyílik, de a hang ennyivel később szól. A Kicsi reagál a leggyorsabban. A --set audio.buffer=small|medium|large egy futásra állítja be.</translation>
+    </message>
+    <message>
+        <source>Sound buffer:</source>
+        <translation>Hangpuffer:</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

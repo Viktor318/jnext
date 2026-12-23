@@ -60,7 +60,8 @@ with `gain_beeper_db`, `gain_ay0_db`, `gain_ay1_db`, `gain_ay2_db`, and
 invalid value falls back to 0 dB. An explicit matching `--audio-gain-...-db`
 value overrides the saved setting for that run. `oversample` (`true` or `false`,
 default `false`) is the 4x oversampled sound of the Preferences **Audio** tab;
-`--set audio.oversample=true` turns it on for one run. `dac_a_gain_db` to
+`--set audio.oversample=true` turns it on for one run. `buffer` (`small`, `medium` or
+`large`, default `small`) is that tab's **Sound buffer**. `dac_a_gain_db` to
 `dac_d_gain_db` (-24 to +24), `dac_a_pan` to `dac_d_pan` (-100 left to 100 right; the
 words `left`, `centre` and `right` of an earlier version are still read) are the
 DAC channels of that tab (its solo boxes are not saved), `ay_stereo` (`machine`, `abc` or `acb`)

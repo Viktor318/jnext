@@ -564,6 +564,8 @@ static int run_main(int argc, char* argv[]) {
     audio_pacing::WhenSlowPrefer when_slow_prefer =
         audio_pacing::WhenSlowPrefer::Audio;
     bool        when_slow_prefer_set = false;  // was --when-slow-prefer given?
+    audio_pacing::BufferSize audio_buffer = audio_pacing::BufferSize::Small;   // hungarian-ui --set audio.buffer
+    bool        audio_buffer_set = false;
     // GH #499 - the fast boot's length, in seconds (0 = off); `_set` lets the command line win over the saved one.
     int         fast_boot_seconds = fast_boot::DEFAULT_SECONDS;
     bool        full_border = false, full_border_set = false;   // GH #594 --full-border / --set startup.full_border
@@ -737,6 +739,12 @@ static int run_main(int argc, char* argv[]) {
         case KeyId::AudioOversample:
             audio_oversample = on;
             audio_oversample_set = true;
+            break;
+        case KeyId::AudioBuffer:
+            audio_buffer = t == "large"    ? audio_pacing::BufferSize::Large
+                           : t == "medium" ? audio_pacing::BufferSize::Medium
+                                           : audio_pacing::BufferSize::Small;
+            audio_buffer_set = true;
             break;
         case KeyId::AudioDacAGainDb:
         case KeyId::AudioDacBGainDb:
@@ -3770,6 +3778,8 @@ static int run_main(int argc, char* argv[]) {
             gui_app_config.data().when_slow_prefer = merge_cli_precedence(
                 when_slow_prefer_set, when_slow_prefer,
                 gui_app_config.data().when_slow_prefer);
+            gui_app_config.data().audio_buffer = merge_cli_precedence(   // hungarian-ui
+                audio_buffer_set, audio_buffer, gui_app_config.data().audio_buffer);
             // GH #365 — the same CLI-over-saved resolution.
             gui_app_config.data().mouse_release = merge_cli_precedence(
                 mouse_release_set, mouse_release,
@@ -3797,6 +3807,7 @@ static int run_main(int argc, char* argv[]) {
         // path above, so on this frontend it was accepted and ignored (#138).
         if constexpr (std::is_same_v<std::decay_t<decltype(app)>, SdlApp>) {
             app.set_when_slow_prefer(when_slow_prefer);
+            app.set_audio_buffer(audio_buffer);   // hungarian-ui
             app.set_mouse_release_method(mouse_release);   // GH #365
             if (speed_percent_set) app.set_speed_percent(speed_percent);
 #ifdef JNEXT_BROWSER

@@ -6458,6 +6458,13 @@ disk, as Reload Last File does. Default false. The Qt window only.</dd>
 averaging straight to 44.1 kHz: clearer high notes, above all from
 the DACs, for a few per cent more CPU. WAV and video recordings
 include it. Default false. All frontends.</dd>
+<dt><code>audio.buffer</code> <em>small|medium|large</em></dt>
+<dd>How much sound is kept ready: 40-90, 175-225 or 375-425 ms. A larger
+buffer keeps the sound going through a pause of the program (a
+dialog opening, the system’s file chooser) of about 0.2 s or 0.4 s,
+after which the machine runs at up to double speed until it has
+caught up; everything is heard that much later. Default small. The
+Qt window and the SDL-only build.</dd>
 <dt><code>audio.dac_a_gain_db</code>, <code>audio.dac_b_gain_db</code>, <code>audio.dac_c_gain_db</code>, <code>audio.dac_d_gain_db</code> <em>-24..24</em></dt>
 <dd>The gain of each Soundrive DAC channel in dB, on top of
 <code>audio.gain_dac_db</code>. Default 0. All frontends.</dd>

@@ -1400,6 +1400,21 @@ int main()
             return n;
         };
 
+        // hungarian-ui: the sound buffer's shift reaches the band the ticks run on.
+        frame_sequencer::Sequencer m_seq;
+        m_seq.set_band_shift_ms(audio_pacing::band_shift_ms(audio_pacing::BufferSize::Medium));
+        FakeFrontend m_fx, s_fx;
+        m_fx.scripted_queue = {65};   // mid-band for Small, far below Medium's
+        s_fx.scripted_queue = {65};
+        start(m_seq, m_fx);
+        run_ticks(m_seq, m_fx, 20);
+        frame_sequencer::Sequencer s_seq;
+        start(s_seq, s_fx);
+        run_ticks(s_seq, s_fx, 20);
+        check("FS-HU-01", "a 65 ms queue is mid-band for the Small buffer and asks for a catch-up every tick with Medium",
+              m_fx.composites.size() == 40 && s_fx.composites.size() == 20,
+              "medium=" + s_int((long long)m_fx.composites.size()) + " small=" + s_int((long long)s_fx.composites.size()));
+
         check("FS-SLOW-01", "audio: each catch-up tick emulates two frames, presents once",
               a_fx.composites.size() == 40 && a_fx.presents == 20,
               "frames=" + s_int((long long)a_fx.composites.size()) +

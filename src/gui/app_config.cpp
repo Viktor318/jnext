@@ -35,6 +35,13 @@ static_assert(config_keys::word_at(config_keys::info(KeyId::StartupWhenSlowPrefe
               config_keys::word_at(config_keys::info(KeyId::StartupWhenSlowPrefer).values,
                   static_cast<int>(audio_pacing::WhenSlowPrefer::Video)) == "video",
               "config_keys when_slow_prefer words must follow the enum order");
+static_assert(config_keys::word_at(config_keys::info(KeyId::AudioBuffer).values,
+                  static_cast<int>(audio_pacing::BufferSize::Small)) == "small" &&
+              config_keys::word_at(config_keys::info(KeyId::AudioBuffer).values,
+                  static_cast<int>(audio_pacing::BufferSize::Medium)) == "medium" &&
+              config_keys::word_at(config_keys::info(KeyId::AudioBuffer).values,
+                  static_cast<int>(audio_pacing::BufferSize::Large)) == "large",
+              "config_keys audio.buffer words must follow the BufferSize order");
 static_assert(config_keys::word_at(config_keys::info(KeyId::StartupLanguage).values,
                   static_cast<int>(ui_language::Choice::Auto)) == "auto" &&
               config_keys::word_at(config_keys::info(KeyId::StartupLanguage).values,
@@ -99,6 +106,13 @@ QString ui_language_to_key(ui_language::Choice c) {
 QString windows_layout_to_key(host_layout::Mode m) {
     const std::string_view w = config_keys::word_at(
         config_keys::info(KeyId::InputWindowsLayout).values, static_cast<int>(m));
+    return QString::fromLatin1(w.data(), static_cast<qsizetype>(w.size()));
+}
+
+// audio.buffer (hungarian-ui): the table's own word for the size.
+QString audio_buffer_to_key(audio_pacing::BufferSize b) {
+    const std::string_view w = config_keys::word_at(
+        config_keys::info(KeyId::AudioBuffer).values, static_cast<int>(b));
     return QString::fromLatin1(w.data(), static_cast<qsizetype>(w.size()));
 }
 
@@ -461,6 +475,11 @@ void AppConfig::load() {
         load_gain(settings_, KeyId::AudioGainDacDb, data_.audio_gain_dac_db);
         data_.audio_oversample = settings_.value(
             N(KeyId::AudioOversample), data_.audio_oversample).toBool();
+        const int buffer_idx = config_keys::word_index(
+            config_keys::info(KeyId::AudioBuffer).values,
+            settings_.value(N(KeyId::AudioBuffer), audio_buffer_to_key(data_.audio_buffer))
+                .toString().trimmed().toLower().toStdString());
+        if (buffer_idx >= 0) data_.audio_buffer = static_cast<audio_pacing::BufferSize>(buffer_idx);
         load_audio_channels(settings_, data_.audio_channels);
     }
     settings_.endGroup();
@@ -701,6 +720,7 @@ void AppConfig::save() const {
     settings_.setValue(N(KeyId::AudioGainAy2Db), gain_text(data_.audio_gain_ay_db[2]));
     settings_.setValue(N(KeyId::AudioGainDacDb), gain_text(data_.audio_gain_dac_db));
     settings_.setValue(N(KeyId::AudioOversample), data_.audio_oversample);
+    settings_.setValue(N(KeyId::AudioBuffer), audio_buffer_to_key(data_.audio_buffer));
     save_audio_channels(settings_, data_.audio_channels);
     settings_.endGroup();
 

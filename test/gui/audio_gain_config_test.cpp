@@ -213,6 +213,28 @@ int main(int argc, char** argv)
         check("SGC-HU-06", r.data().audio_channels == want);
     }
 
+    // hungarian-ui: audio.buffer - small by default, kept, and an unknown word leaves the default.
+    {
+        const QString path = dir.filePath(QStringLiteral("buffer.conf"));
+        AppConfig w(path);
+        w.data().audio_buffer = audio_pacing::BufferSize::Large;
+        w.save();
+        AppConfig back(path);
+        back.load();
+        const QString word = QSettings(path, QSettings::IniFormat).value(QStringLiteral("audio/buffer")).toString();
+        const QString bad_path = dir.filePath(QStringLiteral("buffer-bad.conf"));
+        {
+            QSettings raw(bad_path, QSettings::IniFormat);
+            raw.setValue(QStringLiteral("audio/buffer"), QStringLiteral("huge"));
+        }
+        AppConfig bad(bad_path);
+        bad.load();
+        check("SGC-HU-07", AppConfigData().audio_buffer == audio_pacing::BufferSize::Small &&
+                           word == QStringLiteral("large") &&
+                           back.data().audio_buffer == audio_pacing::BufferSize::Large &&
+                           bad.data().audio_buffer == audio_pacing::BufferSize::Small);
+    }
+
     std::printf("Total: %d Passed: %d Failed: %d Skipped: 0\n",
                 passed + failed, passed, failed);
     return failed == 0 ? 0 : 1;

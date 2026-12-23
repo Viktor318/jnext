@@ -110,7 +110,7 @@ A felület Viktorral rajzról rajzra készült (hat vázlat); a döntései: csat
 
 ## A hátralévő lépések részletes terve (2026-12-22, Viktor kérésére)
 
-**Viktor döntése (2026-12-22): az állítható hangpuffer mehet, a lenti három fokozattal, alapból Kicsi.** Kód még nincs; szünet után ezzel folytatjuk (a kód a felhőben, a fordítás és a teszt a WSL-ben). A „tévé” szűrő az újrahallgatás utánra marad.
+**Viktor döntése (2026-12-22): az állítható hangpuffer mehet, a lenti három fokozattal, alapból Kicsi.** **Kész (2026-12-23, a felhőben megírva; a WSL-es teljes fordítás és Viktor próbája hátravan).** A „tévé” szűrő az újrahallgatás utánra marad.
 
 **Javasolt sorrend:** 1. állítható hangpuffer; 2. újrahallgatás, és csak ha még hiányzik, a „tévé” szűrő.
 
@@ -139,3 +139,10 @@ A felület Viktorral rajzról rajzra készült (hat vázlat); a döntései: csat
 - 100 Hz alatt és 10 kHz fölött vágó szűrő a keverő végén, `audio.tv_filter` (alapból ki), Beállítások > Hang; hatása: tompább, melegebb hang, kevesebb mély búgás.
 - Előbb újrahallgatás: Viktor „mélyebb és tisztább” megfigyelése a DMA-javítás, a RETI-javítás és a 4×-es túlmintavétel **előtti**; ezek a különbség egy részét megszüntethették. Összevetés: ugyanaz a dal a ZEsarUX-ban és a JNEXT-ben, a 4×-es hanggal.
 - Eldöntendő: a felvételekben is benne legyen-e (a túlmintavétel és a keverő ma benne van).
+
+### Állítható hangpuffer: ami elkészült (2026-12-23)
+
+- `audio_pacing::BufferSize` és `band_shift_ms()` (0 / 135 / 335 ms): az egész sáv felfelé tolva, `BandState::shift_ms`; a Kicsi útja változatlan. `SdlAudio` felső határa és a `frame_sequencer` sávja együtt mozdul; a gyűrű 600 ms (`audio_fill.h`). Qt- és SDL-felület.
+- Beállítás: `audio.buffer` (Beállítások > Hang > „Hangpuffer”: Kicsi / Közepes / Nagy, az OK-ra vagy az Alkalmazra hat, nem élő előnézet), `--set audio.buffer=…`, man page, mindkét kézikönyv, fordítás.
+- Tesztek: AP-HU-01..06 (sávhatárok; eltolva ugyanaz a döntés; 160 ms-os szünet Kicsin kiürít, Közepesen nem, 360 ms-ot a Nagy kibír; visszatöltés 15, ill. 30 ütemen belül; Nagyról Kicsire 30 ütemen belül, duplázás nélkül; a gyűrű elég nagy), FS-HU-01, SGC-HU-07, SGP-HU-16/17. A felhőben lefutott: `audio_pacing_test` 64, `audio_fill_test` 39, `frame_sequencer_test` 119, mind zöld; a többi csak szintaktikailag fordítva.
+- **Mellékhatás:** Közepesen és Nagyon induláskor, szünet (Pause) és sebességváltás után is rövid ideig (0,2–0,4 s) gyorsabban fut a gép, amíg a puffer feltöltődik; Kicsire váltáskor a kép ennyit áll.

@@ -94,6 +94,8 @@ public:
     /// opinion about it. Safe to call at any time, including before init() and
     /// live from Preferences.
     void set_when_slow_prefer(audio_pacing::WhenSlowPrefer prefer);
+    /// hungarian-ui - how much sound is kept ready (audio.buffer); live, as above.
+    void set_audio_buffer(audio_pacing::BufferSize size);
     audio_pacing::WhenSlowPrefer when_slow_prefer() const {
         return seq_.when_slow_prefer();
     }

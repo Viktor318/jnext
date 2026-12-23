@@ -1922,6 +1922,14 @@ use the key: the Qt window, the SDL-only build (both interactive) or
     the DACs, for a few per cent more CPU. WAV and video recordings
     include it. Default false. All frontends.
 
+`audio.buffer` *small\|medium\|large*
+:   How much sound is kept ready: 40-90, 175-225 or 375-425 ms. A larger
+    buffer keeps the sound going through a pause of the program (a
+    dialog opening, the system’s file chooser) of about 0.2 s or 0.4 s,
+    after which the machine runs at up to double speed until it has
+    caught up; everything is heard that much later. Default small. The
+    Qt window and the SDL-only build.
+
 `audio.dac_a_gain_db`, `audio.dac_b_gain_db`, `audio.dac_c_gain_db`, `audio.dac_d_gain_db` *-24..24*
 :   The gain of each Soundrive DAC channel in dB, on top of
     `audio.gain_dac_db`. Default 0. All frontends.
