@@ -422,6 +422,13 @@ int main(int argc, char** argv)
                             combo->currentData().toInt() == static_cast<int>(audio_pacing::BufferSize::Medium);
         if (combo) combo->setCurrentIndex(2);
         dlg.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply)->click();
+        // One row (Viktor): the list stands right of the oversampling box, their middles level.
+        dlg.findChild<QTabWidget*>()->setCurrentWidget(combo->parentWidget());
+        dlg.show();
+        QApplication::processEvents();
+        const auto* os_box = dlg.findChild<QCheckBox*>(QStringLiteral("audioOversampleCheck"));
+        const int off_level = combo->geometry().center().y() - os_box->geometry().center().y();
+        check("SGP-HU-18", combo->x() > os_box->geometry().right() && off_level >= -2 && off_level <= 2);
         check("SGP-HU-16", filled && previews == 0 && got.audio_buffer == audio_pacing::BufferSize::Large);
 
         std::vector<audio_pacing::BufferSize> seen;

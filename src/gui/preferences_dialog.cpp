@@ -579,8 +579,6 @@ QWidget* PreferencesDialog::build_audio_tab() {
     audio_oversample_check_->setToolTip(
         tr("Mixes at 176.4 kHz and filters down to 44.1 kHz: clearer high notes for a few "
            "per cent more CPU. Takes effect at once; recordings include it."));
-    form->addRow(audio_oversample_check_);
-
     audio_buffer_combo_ = new QComboBox(tab);
     audio_buffer_combo_->setObjectName(QStringLiteral("audioBufferCombo"));
     audio_buffer_combo_->addItem(tr("Small"), static_cast<int>(audio_pacing::BufferSize::Small));
@@ -590,10 +588,16 @@ QWidget* PreferencesDialog::build_audio_tab() {
         tr("How much sound is kept ready. Medium lasts through pauses of about 0.2 s and Large of about "
            "0.4 s, such as a dialog opening, but the sound is heard that much later. Small answers "
            "quickest. --set audio.buffer=small|medium|large sets it for one run."));
-    auto* buffer_row = new QHBoxLayout;
-    buffer_row->addWidget(audio_buffer_combo_);
-    buffer_row->addStretch(1);
-    form->addRow(tr("Sound buffer:"), buffer_row);
+    // One row with the oversampling box, close beside it (Viktor), as AY stereo and Mono are.
+    auto* sound_row = new QHBoxLayout;
+    sound_row->addWidget(audio_oversample_check_);
+    sound_row->addSpacing(line);
+    auto* buffer_label = new QLabel(tr("Sound buffer:"), tab);
+    buffer_label->setBuddy(audio_buffer_combo_);
+    sound_row->addWidget(buffer_label);
+    sound_row->addWidget(audio_buffer_combo_);
+    sound_row->addStretch(1);
+    form->addRow(sound_row);
 
     return tab;
 }
