@@ -81,7 +81,7 @@ before the bump commit**, so the released tag carries its own ChangeLog entry.
   previous ChangeLog record** (the last public release), not the whole history.
 - Follow the ChangeLog rules in `CLAUDE.md` (4 sections — User Features,
   Developer Features, Bug Fixes, Internal JNEXT Development — then the
-  "Contributors in this release" list — everyone but the owner who opened, commented, reviewed or tested since the previous public release, listed only if an issue they opened was closed since then and its fix is in this release, not the previous one (omit the section when nobody qualifies); no trivial fixes; no commit IDs;
+  "Contributors in this release" list — everyone but the owner who opened, commented, reviewed or tested since the previous public release, listed only if an issue they opened was closed since then and its fix is in this release, not the previous one, or a PR they authored was merged into this release (omit the section when nobody qualifies); no trivial fixes; no commit IDs;
   coalesce similar items).
 - Private patch bumps (answered `N`) do **not** require a ChangeLog entry.
 
@@ -515,12 +515,14 @@ format goes to each venue:
 - **Terse** — the whole post fits on one screen.
 - Never claim something untested or known-broken (same rule as the ChangeLog).
 
-### 8.4 Links (both mandatory)
+### 8.4 Link (one, mandatory; owner, 2026-12-23)
 
-Check them against `README.md` before posting — they have moved before:
+A single line closes every announcement, the site that holds both the downloads
+and the user guide:
 
-- **User guide**, the published online copy: <https://www.jnext.es/user-guide/>
-- **Downloads**: <https://github.com/jorgegv/jnext/releases>
+- **Downloads and User Guide**: <https://www.jnext.es>
+
+No other link lines (the earlier separate user-guide and GitHub releases links are retired).
 
 ### 8.5 Template — rich text
 
@@ -542,8 +544,7 @@ New features since last release (vA.B.C):
 
 Plus the regular list of rendering, timing, compatibility and bug fixes — see the ChangeLog.
 
-**User guide:** https://www.jnext.es/user-guide/
-**Downloads:** https://github.com/jorgegv/jnext/releases
+**Downloads and User Guide:** https://www.jnext.es
 ```
 
 ### 8.6 Template — phpBB
@@ -567,8 +568,7 @@ New features since last release (vA.B.C):
 
 Plus the regular list of rendering, timing, compatibility and bug fixes — see the ChangeLog.
 
-[b]User guide:[/b] [url=https://www.jnext.es/user-guide/]https://www.jnext.es/user-guide/[/url]
-[b]Downloads:[/b] [url=https://github.com/jorgegv/jnext/releases]https://github.com/jorgegv/jnext/releases[/url]
+[b]Downloads and User Guide:[/b] [url=https://www.jnext.es]https://www.jnext.es[/url]
 ```
 
 Use `[i]…[/i]` for file names, flags and identifiers — phpBB's `[code]` is

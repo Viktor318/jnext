@@ -200,7 +200,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.41</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -281,7 +281,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.41</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -2418,6 +2418,8 @@
       
         
       
+        
+      
     
     
     
@@ -2678,6 +2680,34 @@
     
   
     The magic breakpoint and the magic port
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../functions/22-the-magic-script-port.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The magic script port
   
 
     
@@ -4844,7 +4874,8 @@ debugger window (<strong>Alt+D</strong>):</p>
   is paused. A script with an error is not loaded, and a message box names the
   line and the column; the scripts already loaded are untouched.</li>
 <li><strong>Script ▸ Reload Scripts</strong> loads the same files again, in the same order: hit
-  counts start over and <code>once</code> rules are armed again.</li>
+  counts start over and <code>once</code> rules are armed again, and the files of
+  <code>log_target</code>s without <code>append</code> start empty again.</li>
 <li><strong>Script ▸ Unload Scripts</strong> removes them all.</li>
 <li><strong>Record Script...</strong>, <strong>Capture Screen</strong>, <strong>Stop Recording</strong>: the
   <a href="10-recording-and-replaying.html">recorder</a>.</li>
@@ -4862,9 +4893,9 @@ for every field:</p>
 <li>the buttons <strong>Load...</strong>, <strong>Reload</strong>, <strong>Unload All</strong>, and the recorder's
   <strong>Record...</strong>, <strong>Capture</strong>, <strong>Stop Recording</strong>;</li>
 <li>the <strong>verdict line</strong>: <strong>PASS: exit 0</strong> or <strong>FAIL: exit <em>n</em></strong> (the machine
-  paused; the GUI never exits from a script), <strong>FAIL: <em>n<em> stop(s), the last:
-  </em>reason</em></strong>, <strong>ERROR: <em>n<em> rule(s) disabled by a run-time error</em>*, </em></strong>n<em>
-  verdict(s) not reached yet</em>*;</li>
+  paused; the GUI never exits from a script), <strong>FAIL: <em>n</em> stop(s), the last:
+  <em>reason</em></strong>, <strong>ERROR: <em>n</em> rule(s) disabled by a run-time error</strong>, <strong><em>n</em>
+  verdict(s) not reached yet</strong>;</li>
 <li>one row per rule: its file, label (or <code>line:column</code>), the event with its
   filter as registered (symbols already turned into addresses), its state
   (<code>armed</code>, <code>disabled</code>, <code>spent (once)</code>, <code>error (disabled)</code>, plus <code>verdict not

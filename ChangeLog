@@ -1,6 +1,6 @@
 # ChangeLog
 
-## Unreleased (2026-12-20)
+## v1.5.46 (2026-12-23)
 
 ### User Features
 - SD card file manager: new empty card images of any size (also --sdcard-create), stored sparse; Copy Here and Cancel of a dropped copy sit in place of Close
@@ -14,9 +14,11 @@
 
 ### Developer Features
 - Debugger trace export shows each instruction disassembled beside its address and bytes
-- Magic script port: a program can end jnext with its own exit status (`--magic-script-port`)
+- Magic script port: a program can end jnext with its own exit status and print values with printf (`--magic-script-port`, `--magic-script-port-file`)
+- Debugger scripts: log lines to files of their own, raw, truncated or appended (`log_target`, `log to`), and printf-style log formats
 
 ### Bug Fixes
+- Warm start no longer records a program launched from a rearranged NextZXOS start-up menu
 - Border colour changes show at their raster position, so mid-line border effects are drawn as on hardware
 - +3 contention: memory wait states fall where the hardware inserts them, fixing timing-sensitive +3 programs
 - Tape > Rewind in real time replays the first block (mid-load it skipped it; after the end it did nothing); toggling Fast Load mid-tape continues from the right block
@@ -26,11 +28,9 @@
 ### Internal JNEXT Development
 - +3 wait-phase measurement program for real hardware (demo/p3_wait_phase), with contention and regression rows
 - `make test-affected` runs the screenshot-doc check when the screenshot list or its doc changes
-- Run-status panel shows how many remote build lanes are free, and when local builds are off; its Next list leaves out blocked issues
-- Build slots: with local builds off, queued runs wait for a remote lane instead of a local slot that never opens
 
 ### Contributors in this release
-- @janko-jj, @Junagu, @koseid72, @robpearmain
+- @bitbymonster, @janko-jj, @Junagu, @koseid72, @robpearmain
 
 ## v1.5.19 (2026-12-19)
 

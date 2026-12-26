@@ -5,6 +5,7 @@
 ```
 ; comments: ;  //  #   (never inside a string)
 var NAME = EXPR                          ; an integer, set once when the script loads
+log_target NAME "FILE" [append]          ; a file for `log to NAME`, emptied at load unless `append`
 
 [disabled] [LABEL:] on EVENT [once] [when EXPR] do
     ACTION ...
@@ -59,7 +60,7 @@ end
 
 | Action | |
 |---|---|
-| `log [indent N] "…"` | a log line; `${expr}`, `${expr:FMT}` with FMT `x2`, `x4` or `d` |
+| `log [to T] [indent N] "…" [, EXPR ...]` | a log line; `${expr}`, `${expr:FMT}` with FMT `x2`, `x4` or `d`; with `to T`, the bytes (no header, no newline: write `\n`) to a `log_target` file; with `, EXPR ...`, a C printf format |
 | `stop ["…"]`, `assert EXPR "…"` | fail: stop here (exit 3 headless) |
 | `exit N` | end the run with status N (0..255) |
 | `dump_regs`, `dump_mmu`, `dump_mem A LEN` | dumps (`LEN` ≤ 4096) |
@@ -100,6 +101,19 @@ Joystick bits: 0 right, 1 left, 2 down, 3 up, 4 B (fire 1), 5 C (fire 2), 6 A,
 | `--script-key FRAME N` | host key N at frame FRAME (headless) |
 | `--record-script FILE` | record the session |
 | `--delayed-automatic-exit-frames N` | the bound — and the watchdog |
+
+## From the program: the magic script port
+
+| | |
+|---|---|
+| `exit [N]` | the program ends the run with status N |
+| `printf "fmt", args` | print C-formatted debugger expressions to standard output |
+| `--magic-script-port-file FILE` | print to FILE (truncated at startup) |
+| `--magic-script-port-file-append` | append to FILE instead |
+
+The two commands are written to the `--magic-script-port PORT` port; the two
+options go on the command line: see [The magic
+script port](../functions/22-the-magic-script-port.md).
 
 ## Exit status (headless and SDL)
 

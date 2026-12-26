@@ -39,16 +39,16 @@ Ez a fájl a tároló `CLAUDE.md`-je mellett érvényes, a helyi (WSL, `~/jnext`
 - A GitHub Actions is használható (Viktor engedélyezte): `gh workflow run "Windows Build (manual)" -R Viktor318/jnext --ref hungarian-ui -f qt6=true -f qt5=false -f win32=false`, és a teljes teszt-CI: `gh workflow run CI -R Viktor318/jnext --ref hungarian-ui`.
 - SD-kép: Viktor a 26.11a-t használja (`JNEXT_SDCARD_DISTRO_URL` = `https://www.specnext.com/distro/26.11a/sn-emulator-26.11a.zip`). A jnext írja a képet: kézi próbához másolatot használj. A WSL-es `~/.jnext/sdcard/cspect-next-1gb-fixed.img`-et Viktor kézzel módosította, **ne írd felül** (az 1.4.21 óta az új kártyák neve `jnext-sdcard.img`; a régi nevű kártyát a jnext megtartja és használja, amíg nincs mellette `jnext-sdcard.img`, ezért oda ilyet ne hozz létre); a helyi tesztekhez az eredeti kártya másolata kell: `JNEXT_TEST_SD_IMAGE=~/.cache/jnext-hu-tools/test-home/copy.img`.
 
-## Ahol tartunk (2026-12-23)
+## Ahol tartunk (2026-12-27)
 
-Alap: upstream 1.5.41 (2026-12-23). Kész a `hungarian-ui`-n:
+Alap: upstream 1.5.46 (2026-12-27). Kész a `hungarian-ui`-n:
 
 - magyar felület: főablak, menük, Beállítások, párbeszédablakok (`1532a59c5`), nyelvválasztás (`17f3d198a`), hibakereső (`77f57b40f`);
 - 1.5x nagyítás (`53dbe28`);
 - Csak a kép / Shift+F11 (`c313eff`);
 - Windows-fordítás WSL-ből: `tools/hu/build-windows-cross.sh` (`a109030f6`);
 - a NextZXOS 26.11a az alapértelmezett letöltés (előbb saját beállítással, `a4ffecba6`; az 1.3.57 óta az upstreamben is);
-- upstream beolvasztva: 1.5.41 (2026-12-23; WSL-ben tesztelve, Viktor Windows-próbája hátravan), 1.5.33 (2026-12-22; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a teljes keretet kipróbálta: működik, de valószínűleg nem használja), 1.5.21 (2026-12-20; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a többi Windows-próba hátravan, `jnext-atadas.md` 6c; előtte 1.5.1, 1.5.0, 1.4.30, 1.4.15, 1.4.8, 1.4.1, 1.3.78, 1.3.72, 1.3.66, 1.3.57, 1.3.43);
+- upstream beolvasztva: 1.5.46 (2026-12-27; a WSL-es fordítás és teszt hátravan), 1.5.41 (2026-12-23; WSL-ben tesztelve, Viktor Windows-próbája hátravan), 1.5.33 (2026-12-22; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a teljes keretet kipróbálta: működik, de valószínűleg nem használja), 1.5.21 (2026-12-20; WSL-ben tesztelve, Viktor `dmatest`-je rendben, a többi Windows-próba hátravan, `jnext-atadas.md` 6c; előtte 1.5.1, 1.5.0, 1.4.30, 1.4.15, 1.4.8, 1.4.1, 1.3.78, 1.3.72, 1.3.66, 1.3.57, 1.3.43);
 - kézi GitHubos unit-teszt: `hu-tests.yml` (`77a02cb06`);
 - windowsos magyar billentyűzet (karakter szerinti gépelés, bal Alt + számjegy; `1263eb4`, `c743724`, `3f109af`), Viktor Windowson kipróbálta (2026-11-22);
 - a címsorra kattintás nem akasztja az emulációt (Windows, `gui/window_stalls.h`);
@@ -60,6 +60,6 @@ Alap: upstream 1.5.41 (2026-12-23). Kész a `hungarian-ui`-n:
 - a frissítésfigyelés (GH #593) a magyar buildben alapból ki (Viktor, 2026-12-01);
 - a főablak helye és a futás közben váltott nagyítás kilépéskor mentődik (`startup.window_position`, 2026-12-02).
 
-**Állítható hangpuffer kész** (2026-12-23, `audio.buffer`, `doc/hu/jnext-hang-terv.md` vége); Viktor kipróbálta: jó; a lista a 4x-es túlmintavétel mellé került (Viktor kipróbálta: működik). Utána újrahallgatás, és csak ha kell, a „tévé” szűrő. A DMA-időzítés mindkét módban lezárva (a kísérleti mód javítása: `71f04f6cb`, `6d4501c03`). Az átméretezhető ablak (2026-12-03: lépcsők + Egyéni méret, torzítás nélkül, „éles simítással”, teljes képernyőn is) kész: WSL-ben tesztelve (`ea89924`), Viktor Windowson kipróbálta („jó lett”); az Egyéni méret, a teljes méretre nagyítás és a hely kilépéskor mentődik. Az egér gombcseréje és sebessége (NR 0x0A, a firmware Settings és az NMI-menü beállítása; 2026-12-04) a felhőben megírva, a WSL-ben tesztelve, **Viktor Windows-próbájára vár** (`jnext-atadas.md`, 1b). **Ellenőrizni:** az 1.5.41 utáni legutóbbi CI-futást (`gh run list --workflow CI`; benne a `quick-snapshot-qt-func` sor is, `jnext-atadas.md` 1c). Felmérésre vár: a virtuális billentyűzet (5.), az állapotmentés kilépéskor (6.). A blitter (3.03-as core) egyelőre nem kell (Viktor, 2026-11-21).
+**Állítható hangpuffer kész** (2026-12-23, `audio.buffer`, `doc/hu/jnext-hang-terv.md` vége); Viktor kipróbálta: jó; a lista a 4x-es túlmintavétel mellé került (Viktor kipróbálta: működik). Utána újrahallgatás, és csak ha kell, a „tévé” szűrő. A DMA-időzítés mindkét módban lezárva (a kísérleti mód javítása: `71f04f6cb`, `6d4501c03`). Az átméretezhető ablak (2026-12-03: lépcsők + Egyéni méret, torzítás nélkül, „éles simítással”, teljes képernyőn is) kész: WSL-ben tesztelve (`ea89924`), Viktor Windowson kipróbálta („jó lett”); az Egyéni méret, a teljes méretre nagyítás és a hely kilépéskor mentődik. Az egér gombcseréje és sebessége (NR 0x0A, a firmware Settings és az NMI-menü beállítása; 2026-12-04) a felhőben megírva, a WSL-ben tesztelve, **Viktor Windows-próbájára vár** (`jnext-atadas.md`, 1b). Felmérésre vár: a virtuális billentyűzet (5.), az állapotmentés kilépéskor (6.). A blitter (3.03-as core) egyelőre nem kell (Viktor, 2026-11-21).
 
 A részletek (döntések, tervek, a további kívánságlista, hang, DMA) a tárolóban vannak: **`doc/hu/jnext-atadas.md`** (és mellette `jnext-magyaritas.md`, `jnext-dma-meres.md`, `jnext-hang-terv.md`, `jnext-blitter-becsles.md`). Ezeket munka közben olvasd és frissítsd; ha új döntés vagy terv születik, oda írd be, ugyanabban a commitban. A ZEsarUX-beszélgetésben készült JNEXT-jegyzetek a claude.ai-projektbe kerülhetnek; ha Viktor ilyet hoz, vezesd át ide.
