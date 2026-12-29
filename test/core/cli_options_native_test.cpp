@@ -1133,9 +1133,9 @@ int main() {
                 const int rc = run_split("--board issue3 --version");
                 const std::string e = slurp(err_path);
                 std::remove(bjds.c_str());
-                check("FPB-33", "NR 0x0F reads 00 by default, 03 for --board ks3 and for --set startup.board=issue5, "
+                check("FPB-33", "NR 0x0F reads 03 by default (hungarian-ui: KS3), 03 for --board ks3 and for --set startup.board=issue5, "
                                 "the later of the two wins, and --board issue3 exits non-zero naming the valid boards",
-                      d0 == "00" && a == "03" && b == "03" && c == "02" && d == "00" && rc != 0 &&
+                      d0 == "03" && a == "03" && b == "03" && c == "02" && d == "00" && rc != 0 &&
                           e.find("Unknown board: issue3") != std::string::npos,
                       "default=" + d0 + " ks3=" + a + " set=" + b + " then-set4=" + c + " then-ks1=" + d +
                           " rc=" + std::to_string(rc) + " " + e.substr(0, 160));
