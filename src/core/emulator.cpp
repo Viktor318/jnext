@@ -1,4 +1,5 @@
 #include "core/emulator.h"
+#include "peripheral/plus3_floppy.h"
 #include "core/output_files.h"
 #include <atomic>
 #include "debug/disasm.h"
@@ -290,10 +291,16 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // (clock_ went from ~113M back to 0, but frame_end stayed at 113M),
     // turning every supervisor soft reset into a ~28M-iteration spin
     // that lost all scheduled INT events and stalled iff1=0 forever.
+    const uint64_t floppy_old_clock = clock_.get();
     if (!preserve_memory) {
         clock_.reset();
     }
-    clock_.set_cpu_speed(cfg.cpu_speed);
+    // A reset copies NR 0x80 bit 3 into bit 7 (zxnext.vhd:2191): with the bus then on, the CPU
+    // runs at 3.5 MHz whatever speed was configured (GH #657).
+    const bool bus_on_after_reset = (nextreg_.cached(0x80) & 0x08) != 0;
+    clock_.set_cpu_speed(bus_on_after_reset ? CpuSpeed::MHZ_3_5 : cfg.cpu_speed);
+    port_1ffd_motor_ = false;   // port_1ffd_mtr_n is reset on every reset (zxnext.vhd:3748)
+    if (!preserve_memory) init_floppy_(cfg, floppy_old_clock);
     // GH #305 — publish the counter's unit for a HARD reset, where the
     // counter is zeroed with the clock (the divisor is this CPU's own, GH #551,
     // so a new machine does not inherit another's). A SOFT reset keeps the counter
@@ -366,7 +373,10 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // window pages 0..7 for Next) survives RESET_SOFT, matching VHDL: SRAM
     // is not in any reset domain (only the FF-based subsystems are).
     if (!preserve_memory) {
-        ram_.reset();
+        // The SRAM size follows the board. The storage may move: every pointer into
+        // it (MMU slots, DivMMC, Multiface) is re-seated below; do not move this later.
+        mmu_.sram_log_stop();
+        ram_.reset(board_ram_bytes(cfg.board));
         rom_.reset();
         // GH #492: RAM is clean again. Only a --no-sdcard machine (no ROM or firmware
         // bytes in it at all) starts clean for the bug report; the boot ROM
@@ -385,6 +395,8 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // GH #630: the experimental core reports 3.03.03 in NR 0x01 / NR 0x0E
     // (configuration: re-applied by NextReg::reset() and load_state()).
     nextreg_.set_core_version(cfg.experimental_core_30303 ? 0x33 : 0x32, 0x03);
+    // GH #656: the board issue NR 0x0F reports; configuration like the above.
+    nextreg_.set_board_issue(static_cast<uint8_t>(cfg.board));
     nextreg_.reset();
     // GH #263 — the video owners take the same hard/soft split. A soft reset
     // keeps the BRAMs (palette RAM, sprite attribute and pattern RAM — no
@@ -732,7 +744,8 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     const MachineType init_machine_type =
         preserve_memory ? mmu_.machine_type() : cfg.type;
     contention_.build(init_machine_type);
-    contention_.set_cpu_speed(static_cast<uint8_t>(cfg.cpu_speed) & 0x03);
+    contention_.set_cpu_speed(
+        bus_on_after_reset ? 0 : static_cast<uint8_t>(cfg.cpu_speed) & 0x03);
     contention_.set_zero_wait28(cfg.experimental_core_30303);
     contention_.set_turbo(false);   // reset clears NR 0x07 and with it turbo (GH #639, T6)
     cpu_.set_core30303_ops(cfg.experimental_core_30303);
@@ -1108,27 +1121,10 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                     // VHDL zxnext.vhd:4312:
                     //   when "0001" => mf_port_dat <=
                     //     "0000" & (NOT port_1ffd_mtr_n) & port_1ffd_reg;
-                    // VHDL zxnext.vhd:3744-3761 — the motor-N flip-flop is
-                    // forced to '1' (motor off) on every clock while
-                    // `nr_81_expbus_fdc = '0'` (the priority-2 elsif at
-                    // :3751-3753), regardless of the most recent port 0x1FFD
-                    // bit-3 write. Only when `nr_81_expbus_fdc = '1'` is the
-                    // motor latch updated to `NOT cpu_do(3)` on the port
-                    // 0x1FFD write at :3755-3757. Therefore:
-                    //   nr_81_expbus_fdc = '1' (NR 0x81 bit 3 = 1):
-                    //     readback bit 3 = NOT motor_n = cpu_do(3)
-                    //   nr_81_expbus_fdc = '0' (default; FDC disabled):
-                    //     readback bit 3 = NOT '1' = '0'
-                    // V14-NMP-01 (Pass-14 verify-audit fix): pre-fix returned
-                    // `port_1ffd_ & 0x0F` unconditionally, leaking the user's
-                    // last cpu_do(3) write through bit 3 even when FDC was
-                    // disabled (the jnext default — NR 0x81 power-on = 0x00).
-                    // jnext doesn't model the FDC pin per se, but the motor
-                    // latch is observable through this MF+3 readback path.
+                    // The motor latch (zxnext.vhd:3744-3761), held off while
+                    // nr_81_expbus_fdc = 0, not the stored 0x1FFD byte.
                     const uint8_t reg_lo3 = static_cast<uint8_t>(mmu_.port_1ffd() & 0x07);
-                    const bool fdc_en = (nr_81_ & 0x08) != 0;
-                    const uint8_t mtr_bit = fdc_en ? static_cast<uint8_t>(mmu_.port_1ffd() & 0x08)
-                                                   : static_cast<uint8_t>(0x00);
+                    const uint8_t mtr_bit = port_1ffd_motor_ ? 0x08 : 0x00;
                     return static_cast<uint8_t>(mtr_bit | reg_lo3);
                 }
                 case 0x7:  // 0x7xxx — port_7ffd readback (full 8-bit reg)
@@ -2381,8 +2377,10 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
         // lets Emulator::run_frame()'s post-instruction tick (where the
         // CPU is naturally bus-idle) commit shadow → effective via
         // commit_pending_cpu_speed_on_bus_idle(). G142 closure.
-        clock_.set_pending_cpu_speed(speed);
-        contention_.set_pending_cpu_speed(v & 0x03);
+        const CpuSpeed effective =
+            expbus_cpu_speed_(v, nmi_source_.expbus_eff_en());   // GH #657: 3.5 MHz with the bus on
+        clock_.set_pending_cpu_speed(effective);
+        contention_.set_pending_cpu_speed(static_cast<uint8_t>(effective));
         // Core 3.03.03 turbo bit (bit 2), committed with the speed. Interim
         // spec from measurements (GH #639, assumptions T1/T6); reserved in
         // 3.02.03, so the default mode never sees it.
@@ -2491,9 +2489,13 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
         uint8_t stored;
         if ((v & 0x07) == 0x07) {
             stored = 0x00;                           // VHDL :5210-5211
-        } else {
-            // Issue 2 board ("g_video_inc = 10"): only bit 0 captured.
+        } else if (nextreg_.board_issue() == 0) {
+            // Issue 2 board (g_video_inc = "10"): only bit 0 captured.
             stored = static_cast<uint8_t>(v & 0x01);
+        } else {
+            // Issue 4 / 5 (g_video_inc = "11", zxnext_top_issue4.vhd:2181,
+            // zxnext_top_issue5.vhd:2365): all three bits, :5215.
+            stored = static_cast<uint8_t>(v & 0x07);
         }
         return stored;  // bits 7:3 = 0 implicit (mask 0x07).
     });
@@ -2954,7 +2956,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // i.e. ACTIVE-HIGH combinational held-state of the F9 (M1, bit 0) and
     // F10 (Drive, bit 1) front-panel buttons, sampled live on every NR 0x10
     // read. coreid is tracked in nr_10_coreid_ (5 bits), config_mode-gated
-    // on writes per VHDL Issue 2/3 path. Reset default 0x01 ("00001"),
+    // on writes (which bits land depends on the board). Reset default 0x01 ("00001"),
     // VHDL zxnext.vhd:1133. G56.
     //
     // V16-NMP-01 (Pass-16 verify-audit fix): pre-fix the write_handler
@@ -2972,7 +2974,11 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     // bits 1:0 are recomposed on every read by the read_handler.
     nextreg_.set_write_handler(0x10, [this](uint8_t v) -> uint8_t {
         if (nextreg_.nr_03_config_mode()) {
-            nr_10_coreid_ = static_cast<uint8_t>(v & 0x1F);
+            if (nextreg_.board_issue() < 2) {
+                nr_10_coreid_ = static_cast<uint8_t>(v & 0x1F);     // :5677-5687
+            } else if ((v & 0x10) == 0 && (v & 0x0F) != 0x0F) {
+                nr_10_coreid_ = static_cast<uint8_t>(v & 0x0F);     // issue 4/5, :5691-5707
+            }
         }
         // Cache stores the static (button-less) portion. Read-handler
         // recomposes bits 1:0 live from i_SPKEY_BUTTONS at read time
@@ -3750,6 +3756,8 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
         // Pass-3 verify-audit (Task 2): pre-fix this bit was hard-
         // coded zero on readback.
         nr_02_bus_reset_ = (v & 0x80) != 0;
+        // GH #657: the same pin is the expansion bus RESET (zxnext_top_issue5.vhd:882).
+        if (nr_02_bus_reset_ && floppy_) floppy_->reset(floppy_now_());
 
         // VHDL zxnext.vhd:3879-3880 — NR 0xDA `nr_da_iotrap_cause`
         // clears when NR 0x02 is written with bit 4 = 0 (the
@@ -3893,94 +3901,57 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
         return static_cast<uint8_t>(nr_da_iotrap_cause_ & 0x03);
     });
 
-    // V19R-NMP-NIT-03 — NR 0xF0 XADC composed-read stub.
+    // NR 0xF0 / 0xF8 / 0xF9 / 0xFA: the Xilinx XADC and device DNA. The arm
+    // depends on the board (GH #656).
     //
-    // VHDL zxnext.vhd:6273-6274 read mux:
-    //   when X"F0" => port_253b_dat <= nr_f0_xdev_cmd;
+    // Issue 2/3 (g_board_issue <= 1, zxnext.vhd:7420-7436): all four are wired
+    // to 0.
     //
-    // The driver of `nr_f0_xdev_cmd` is board-issue dependent:
-    //   • Issue 2/3 (g_board_issue <= 1, zxnext.vhd:7420-7436):
-    //     nr_f0_xdev_cmd is hard-wired to (others => '0') — always 0x00,
-    //     irrespective of writes to NR 0xF0.
-    //   • Issue 4/5 (g_board_issue >= 2, zxnext.vhd:7438-7484):
-    //     `nr_f0_xdev_cmd` composes from XADC live state (`i_XADC_BUSY`,
-    //     `nr_f0_xadc_eoc`, `nr_f0_xadc_eos`) when xadc/xdna are enabled.
-    //
-    // jnext seeds NR 0x0F (= g_board_issue) to 0x00 (Issue 2; see
-    // src/port/nextreg.cpp). The Issue 2 VHDL path therefore applies,
-    // and the VHDL-faithful readback is a constant 0x00. The XADC and
-    // XDNA blocks are not modeled in jnext — there is no boot path nor
-    // any NextZXOS code that depends on the XADC temperature/voltage
-    // monitor, so this stub is conservative.
-    //
-    // Pre-V19R the read fell through to `regs_[0xF0]` which leaked the
-    // raw last-written byte (Class-(c) inert divergence). The stub
-    // returns the VHDL-correct constant regardless of writes.
-    nextreg_.set_read_handler(0xF0, []() -> uint8_t {
+    // Issue 4/5 (g_board_issue >= 2, zxnext.vhd:7438 on): NR 0xF0 holds a
+    // select bit (1 at reset) and two enables, written only when bits 7:6 are
+    // "11" (:7463-7465). Reading it (:7474-7484) gives, selected,
+    // 1000 00<xadc><dna>; else the DNA bit; else the XADC status
+    // 0 busy 0000 eoc eos. No DNA or XADC is modelled: DNA reads 0 (no serial
+    // number) and the status reads 0x03 (not busy, conversion and sequence
+    // done), so that a wait for either ends. The latches live in regs_[0xF0] as
+    // select<<7 | xadc<<1 | dna; reset() sets it to 0x80.
+    nextreg_.set_write_handler(0xF0, [this](uint8_t v) -> uint8_t {
+        if (nextreg_.board_issue() < 2) return v;
+        uint8_t enables = static_cast<uint8_t>(nextreg_.cached(0xF0) & 0x03);
+        if ((v & 0xC0) == 0xC0) {
+            const bool b0 = (v & 0x01) != 0;
+            const bool b1 = (v & 0x02) != 0;
+            enables = static_cast<uint8_t>(((b1 && !b0) ? 0x02 : 0x00) |
+                                           ((b0 && !b1) ? 0x01 : 0x00));
+        }
+        return static_cast<uint8_t>((v & 0x80) | enables);
+    });
+    nextreg_.set_read_handler(0xF0, [this]() -> uint8_t {
+        if (nextreg_.board_issue() < 2) return 0x00;
+        const uint8_t s = nextreg_.cached(0xF0);
+        if (s & 0x80) return static_cast<uint8_t>(0x80 | (s & 0x03));
+        if (s & 0x01) return 0x00;                  // DNA shift-out
+        if (s & 0x02) return 0x03;                  // XADC status
         return 0x00;
     });
 
-    // V19R-NMP-NIT-04 — NR 0xF8 XADC-daddr readback bit-7 mask.
-    //
-    // VHDL zxnext.vhd:6277-6278 read mux:
-    //   when X"F8" => port_253b_dat <= '0' & nr_f8_xadc_daddr;
-    // Bit 7 is hard-wired to '0' on read regardless of board issue.
-    //
-    // VHDL write path zxnext.vhd:7553-7558 (Issue 4/5):
-    //   nr_f8_xadc_dwe   <= nr_wr_dat(7);     -- bit 7 stored elsewhere
-    //   nr_f8_xadc_daddr <= nr_wr_dat(6:0);   -- only 7 bits land in daddr
-    // For Issue 2/3 path zxnext.vhd:7425, nr_f8_xadc_daddr is (others=>'0')
-    // — writes don't update it at all; the readback is therefore always 0.
-    //
-    // jnext is Issue 2 per NR 0x0F = 0x00, so the strictest VHDL-faithful
-    // stub would return 0x00 always. The conservative-but-Issue-4/5-aware
-    // stub is `regs_[0xF8] & 0x7F` — that drops the bit-7 leak and matches
-    // VHDL for any board issue (jnext could conceivably be retargeted to
-    // Issue 4/5 in the future).
-    //
-    // Pre-V19R the bare cache stored the full byte, leaking bit 7 on
-    // readback (Class-(c) inert divergence). The XADC is not modeled and
-    // never exercised by NextZXOS boot, so this is non-functional, but the
-    // strict VHDL-faithfulness rule requires the mask.
+    // NR 0xF8 reads '0' & daddr (zxnext.vhd:6277-6278).
+    // Issue 4/5 latch daddr from bits 6:0 of the byte written (:7553-7558).
+    // On issue 2/3 it is wired to 0 (:7425), so the read is 0x00 whatever was
+    // written.
     nextreg_.set_read_handler(0xF8, [this]() -> uint8_t {
-        return static_cast<uint8_t>(nextreg_.cached(0xF8) & 0x7F);
+        return nextreg_.board_issue() >= 2
+                   ? static_cast<uint8_t>(nextreg_.cached(0xF8) & 0x7F) : 0x00;
     });
 
-    // V20-NMP-XADC — NR 0xF9 / NR 0xFA XADC d0/d1 composed-read stubs.
-    //
-    // VHDL zxnext.vhd:6280-6284 read mux:
-    //   when X"F9" => port_253b_dat <= nr_f9_xadc_d0;
-    //   when X"FA" => port_253b_dat <= nr_fa_xadc_d1;
-    //
-    // The drivers of these signals are board-issue dependent:
-    //   • Issue 2/3 (g_board_issue <= 1, zxnext.vhd:7420-7436):
-    //     `nr_f9_xadc_d0` and `nr_fa_xadc_d1` are hard-wired to
-    //     (others => '0') (lines 7428-7429), irrespective of writes to
-    //     NR 0xF9/0xFA. The NR-write decoder still strobes `nr_f9_we` /
-    //     `nr_fa_we` (lines 4823-4824, 4904-4905), but the register
-    //     signals themselves are never updated on the Issue 2/3 path.
-    //   • Issue 4/5 (g_board_issue >= 2, zxnext.vhd:7438+):
-    //     The clocked processes around line 7570+ latch `nr_wr_dat` into
-    //     `nr_f9_xadc_d0` / `nr_fa_xadc_d1` on `nr_f9_we` / `nr_fa_we`.
-    //     The 16-bit XADC `o_XADC_DI` output (line 1719) concatenates
-    //     them as `nr_fa_xadc_d1 & nr_f9_xadc_d0`.
-    //
-    // jnext seeds NR 0x0F (= g_board_issue) to 0x00 (Issue 2; see
-    // src/port/nextreg.cpp). The Issue 2 VHDL path therefore applies,
-    // and the VHDL-faithful readback is a constant 0x00 for both NR 0xF9
-    // and NR 0xFA. The XADC block is not modeled in jnext — no NextZXOS
-    // boot path nor any application is known to depend on the XADC
-    // temperature/voltage monitor, so this stub is conservative.
-    //
-    // Pre-V20 the reads fell through to `regs_[0xF9]` / `regs_[0xFA]`
-    // which leaked the raw last-written byte (Class-(c) inert
-    // divergence). The stubs return the VHDL-correct constant
-    // regardless of writes. Same shape as V19R-NMP-NIT-03 for NR 0xF0.
-    nextreg_.set_read_handler(0xF9, []() -> uint8_t {
-        return 0x00;
+    // NR 0xF9 / 0xFA are the XADC data latches (zxnext.vhd:6280-6284): wired to
+    // 0 on issue 2/3 (:7428-7429), the last byte written on issue 4/5 (the
+    // unmodelled XADC never loads them).
+    nextreg_.set_read_handler(0xF9, [this]() -> uint8_t {
+        return nextreg_.board_issue() >= 2 ? nextreg_.cached(0xF9) : 0x00;
     });
-    nextreg_.set_read_handler(0xFA, []() -> uint8_t {
-        return 0x00;
+    nextreg_.set_read_handler(0xFA, [this]() -> uint8_t {
+        return nextreg_.board_issue() >= 2 ? nextreg_.cached(0xFA) : 0x00;
     });
 
     // Register 0x03: Machine type + config_mode transitions.
@@ -4199,22 +4170,16 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
 
     // Register 0x04: ROM/RAM bank select used by tbblue.fw's load_roms() to
     // populate Spectrum/DivMMC/Multiface ROMs in SRAM while config_mode=1.
-    // VHDL zxnext.vhd:1104,5716-5732 — we take all 8 bits (Issue-5 behaviour);
-    // out-of-range banks fall back to 0xFF reads via Ram::page_ptr()==nullptr.
+    // The stored width depends on the board (VHDL zxnext.vhd:5709-5738).
     nextreg_.set_write_handler(0x04, [this](uint8_t v) -> uint8_t {
-        // VHDL zxnext.vhd:5709-5722 (gen_romram_234, board issue ≤ 2):
-        //   nr_04_romram_bank <= '0' & nr_wr_dat(6 downto 0);
-        // i.e. bit 7 is forced to zero on Issue 2/3/4 boards (jnext defaults
-        // to ZXN_ISSUE2 — see emulator_config.h:67). Issue 5 stores the full
-        // 8 bits (gen_romram_5, :5724-5736). VERIFY4 / pass-4: prior code
-        // forwarded the raw byte verbatim to the SRAM address compose, so a
-        // firmware write of NR 0x04 with bit 7 set would route slot 0/1
-        // page index `(0xFF << 1) | slot` = page 0x1FE/0x1FF, out of the
-        // emulated 1 MiB SRAM range (256 × 8 KiB pages = pages 0..0xFF).
-        const uint8_t bank = static_cast<uint8_t>(v & 0x7F);
+        // Issue 2/3/4 (gen_romram_234, :5717) force bit 7 to '0'; issue 5
+        // (gen_romram_5, :5732) stores all 8 bits: a bank >= 0x80 is the upper 2 MB
+        // of the issue 5 board's SRAM (:3045).
+        const uint8_t bank = static_cast<uint8_t>(
+            nextreg_.board_issue() >= 3 ? v : (v & 0x7F));
         nextreg_.set_nr_04_romram_bank(bank);
         mmu_.set_nr_04_romram_bank(bank);
-        Log::emulator()->debug("NextREG 0x04 <- {:#04x}  (romram_bank, masked to {:#04x})", v, bank);
+        Log::emulator()->debug("NextREG 0x04 <- {:#04x}  (romram_bank, stored {:#04x})", v, bank);
         // G149: VHDL zxnext.vhd:5878-6289 read-mux has no entry for NR 0x04
         // (write-only ROM/RAM bank latch; only consumed by the SRAM
         // address-composition path). Fall-through is (others => '0'); return
@@ -5054,13 +5019,14 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     //
     // (G162 closure — MF-G162-02 in nmi_test plan.)
     port_.register_handler(0xF003, 0x2001,
-        [this](uint16_t) -> uint8_t {
+        [this](uint16_t port) -> uint8_t {
             // 0x2FFD READ — trap (VHDL:3835 port_2ffd_rd term).
             // When NR 0xD8 bit 0 is off, VHDL's `port_2ffd` decode is
             // false, no other internal decode responds at this address,
             // and the read falls to `cpu_di <= X"FF"` (zxnext.vhd:1877;
             // GH #109 — pre-fix returned floating_bus_read(), the
-            // port-0xFF-only mux). Gate on: FDC unmodelled → 0xFF too.
+            // port-0xFF-only mux). A +3 floppy interface on a KS3 board's
+            // bus answers instead (GH #657), trap on or off.
             if (nr_d8_io_trap_fdc_en_) {
                 nmi_source_.strobe_iotrap();
                 // VHDL zxnext.vhd:3871-3873 — port_2ffd_rd → cause "01"
@@ -5068,13 +5034,13 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                 if (nmi_accept_cause_()) {
                     nr_da_iotrap_cause_ = 0x01;
                 }
-                return 0xFF;  // FDC data port — open bus, FDC unmodelled.
+                return floppy_port_read_(port);  // FF with no drive live
             }
-            return 0xFF;  // undecoded — cpu_di <= X"FF" (zxnext.vhd:1877)
+            return floppy_port_read_(port);   // not trapped: FF unless a drive is live
         },
         nullptr);  // 0x2FFD WRITE: VHDL-only port_2ffd_wr is NOT an iotrap source.
     port_.register_handler(0xF003, 0x3001,
-        [this](uint16_t) -> uint8_t {
+        [this](uint16_t port) -> uint8_t {
             // 0x3FFD READ — trap (VHDL:3835 port_3ffd_rd term).
             if (nr_d8_io_trap_fdc_en_) {
                 nmi_source_.strobe_iotrap();
@@ -5083,9 +5049,9 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                 if (nmi_accept_cause_()) {
                     nr_da_iotrap_cause_ = 0x02;
                 }
-                return 0xFF;
+                return floppy_port_read_(port);
             }
-            return 0xFF;  // undecoded — cpu_di <= X"FF" (zxnext.vhd:1877)
+            return floppy_port_read_(port);   // not trapped: FF unless a drive is live
         },
         [this](uint16_t, uint8_t v) {
             // 0x3FFD WRITE — trap (VHDL:3835 port_3ffd_wr term).
@@ -5100,6 +5066,7 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
                     nr_d9_iotrap_write_ = v;
                 }
             }
+            floppy_port_write_(v);   // the drive strobe is separate from the trap (:1695)
             // The port_3ffd and port_7ffd decodes run in PARALLEL
             // (zxnext.vhd:2593, :2601): 7FFD only excludes port_1ffd, so a
             // 0x3FFD write also pages unless +3 timing needs A14=1. Decline,
@@ -5113,6 +5080,12 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     port_.register_handler(0xF003, 0x1001,
         nullptr,
         [this](uint16_t, uint8_t v) {
+            // The motor latch takes bit 3 before the paging enable and lock gates:
+            // its decode is port_xffd and A13:12 = 01 alone (zxnext.vhd:3755).
+            if (nr_81_ & 0x08) {
+                port_1ffd_motor_ = (v & 0x08) != 0;
+                update_floppy_motor_();
+            }
             // VHDL zxnext.vhd:2599: gated by port_1ffd_io_en (NR 0x82 bit 3).
             // With the gate off port_1ffd is 0, so the 0x7FFD decode
             // (:2593, `... and port_1ffd=0`) fires for this address instead:
@@ -6104,11 +6077,11 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     //           ExpBus debounce path so /NMI asserts immediately when the
     //           pin drops. Forwarded to NmiSource.
     //   bit 4 = expbus_clken                (zxnext.vhd:1224; stored, inert)
-    //   bit 3 = expbus_fdc                  (zxnext.vhd:1225; stored, inert)
-    //   bits 1:0 = expbus_speed[1:0]        (zxnext.vhd:1226-1227; stored, inert)
+    //   bit 3 = expbus_fdc                  (zxnext.vhd:1225) - the +3 floppy
+    //           signals of the bus (GH #657, KS3 boards).
+    //   bits 1:0 = expbus_speed[1:0]        (zxnext.vhd:1226-1227; always "00")
     //
-    // The inert bits are captured in `nr_81_` for VHDL-faithful read-back
-    // once an ExpBus emulation arrives; no consumers today.
+    // The inert bits are captured in `nr_81_` for VHDL-faithful read-back.
     // VHDL zxnext.vhd:6125 — port_253b_dat <= i_BUS_ROMCS_n &
     //   nr_81_expbus_ula_override & nr_81_expbus_nmi_debounce_disable &
     //   nr_81_expbus_clken & nr_81_expbus_fdc & '0' & nr_81_expbus_speed.
@@ -6141,6 +6114,9 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
     nextreg_.set_write_handler(0x81, [this](uint8_t v) -> uint8_t {
         nr_81_ = v;
         nmi_source_.set_expbus_debounce_disable((v & 0x20) != 0);
+        // zxnext.vhd:3751: the motor latch is held off while nr_81_expbus_fdc = 0.
+        if ((v & 0x08) == 0) port_1ffd_motor_ = false;
+        update_floppy_motor_();
         return v;
     });
     // V11-NMP-01 (Pass-11 verify-audit fix): VHDL zxnext.vhd:5496 hardwires
@@ -6187,6 +6163,12 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
         // above), so the helper sees the fresh state when consulted —
         // no override needed for NR 0x80 itself.
         propagate_effective_port_enables();
+        // GH #657: 3.5 MHz while the bus is on (committed at bus idle, like NR 0x07), and
+        // the drive motor follows the bus (the pin is inactive while it is off).
+        const CpuSpeed speed = expbus_cpu_speed_(nextreg_.cached(0x07), (v & 0x80) != 0);
+        clock_.set_pending_cpu_speed(speed);
+        contention_.set_pending_cpu_speed(static_cast<uint8_t>(speed));
+        update_floppy_motor_();
         return v;
     });
 
@@ -7886,6 +7868,18 @@ bool Emulator::init(const EmulatorConfig& cfg, bool preserve_memory)
             nextreg_.write(0x84, nr84_and);
             nextreg_.write(0x85, 0x8F & 0x03);
         }
+        // DELIBERATE DIFFERENCE FROM THE HARDWARE (owner, GH #657): the +3 personality with
+        // the floppy interface attached powers on with the floppy signals and the expansion
+        // bus on: NR 0x81 = 0x08 and NR 0x80 = 0x88 (bit 3 keeps them on across a reset).
+        // A real KS3 user types these (OUT 9275/9531) and then resets; without it the +3
+        // ROM, which probes the drive once at start, finds no controller.
+        if (floppy_ && cfg.type == MachineType::ZX_PLUS3) {
+            nextreg_.write(0x81, 0x08);
+            nextreg_.write(0x80, 0x88);
+            clock_.set_cpu_speed(CpuSpeed::MHZ_3_5);
+            contention_.set_cpu_speed(0);
+            cpu_.set_tstate_divisor(clock_.cpu_divisor());
+        }
     }
     propagate_effective_port_enables();
 
@@ -8657,6 +8651,7 @@ Emulator::WarmStartProgress Emulator::prepare_warm_start(uint32_t max_frames)
     warm_start::Identity id;
     id.machine_type   = static_cast<uint8_t>(config_.type);
     id.experimental_core_30303 = config_.experimental_core_30303;   // GH #630: its own cache file
+    id.board = config_.board;                                      // GH #656: likewise
     id.format_version = warm_start::kFormatVersion;
     id.recording_version = warm_start::kRecordingVersion;
 
@@ -8885,8 +8880,8 @@ Emulator::WarmStartProgress Emulator::prepare_warm_start(uint32_t max_frames)
         id.plain_bytes = measure.position();
     }
     // The recording came off a DIFFERENT Emulator, so the length it produced
-    // is asserted here rather than assumed. It cannot differ today — every
-    // Emulator constructs the same fixed-size Ram — but the length is the
+    // is asserted here rather than assumed. It cannot differ today — the recording
+    // Emulator is built from the same config, so its Ram has the same size — but the length is the
     // guard that stops a foreign stream writing past that buffer
     // (Ram::load_state reads a count-prefixed blob straight into it), and a
     // guard derived from an assumption is not one.
@@ -8925,7 +8920,7 @@ Emulator::WarmStartProgress Emulator::prepare_warm_start(uint32_t max_frames)
                               "will boot again", why);
     } else {
         // The on-disk size is read back rather than computed: it is the
-        // compressed length, the plain stream above is ~2.2 MB, and printing
+        // compressed length, the plain stream above is ~2.2 MB (~4.3 MB on issue 5), and printing
         // the number that is actually on the disk is the only way a reader
         // can tell the compression is doing anything.
         std::error_code sz_ec;
@@ -8991,6 +8986,7 @@ bool Emulator::instant_boot_state(std::vector<uint8_t>& state)
     id.boot = true;
     id.machine_type = static_cast<uint8_t>(config_.type);
     id.experimental_core_30303 = config_.experimental_core_30303;
+    id.board = config_.board;
     id.format_version = warm_start::kFormatVersion;
     id.recording_version = warm_start::kBootRecordingVersion;
     {
@@ -14185,7 +14181,14 @@ void Emulator::soft_reset()
     // installed. All FF-based state (CPU, MMU slots, NextReg, peripherals)
     // is reset via init()'s subsystem-reset loop — no separate pre-init
     // reset dance needed.
+    // GH #657: the bus RESET pin pulses on a soft reset while the bus is on, before it or
+    // after the reset has copied NR 0x80 bit 3 into bit 7 (zxnext_top_issue5.vhd:875-882).
+    const bool bus_was_on = nmi_source_.expbus_eff_en();
     init(config_, /*preserve_memory=*/true);
+    if (floppy_) {
+        if (bus_was_on || nmi_source_.expbus_eff_en()) floppy_->reset(clock_.get());
+        update_floppy_motor_();
+    }
 
     // The firmware's handover to NextZXOS (instant boot): a soft reset made after the machine
     // type was committed (VHDL zxnext.vhd:1102/5147, NR 0x03 config mode clear). Not state.
@@ -15956,8 +15959,11 @@ void Emulator::save_state(StateWriter& w) const
     // (0 or 1) has no prefix pending.
     {
         const uint8_t pp = cpu_.prefix_pending();
+        // Bits 4 and 5 (GH #657): the +3 motor latch and NR 0x81 bit 3 (expbus_fdc), carried
+        // here so that the stream of a machine without the floppy interface keeps its length.
         w.write_u8(static_cast<uint8_t>((cpu_.stackless_retn_active() ? 1 : 0) |
-                                        (pp == 0xDD ? 2 : pp == 0xFD ? 4 : 0)));
+                                        (pp == 0xDD ? 2 : pp == 0xFD ? 4 : 0) |
+                                        (port_1ffd_motor_ ? 0x10 : 0) | (nr_81_ & 0x08 ? 0x20 : 0)));
     }
     put_sentinel();   // "stackless_nmi"
 
@@ -16034,6 +16040,14 @@ void Emulator::save_state(StateWriter& w) const
     sd_card2_.save_state(w);
     put_sentinel();   // "sdcard2"
 
+    // GH #657: the floppy controller and drive mechanics, appended only with the interface attached
+    // (which a session does not change without a cold boot), so every other machine's stream is as it
+    // was. Disk contents are not rewound, as the SD card's are not.
+    if (floppy_) {
+        floppy_->save_state(w);
+        put_sentinel();   // "floppy"
+    }
+
     // Task 60b — bounds check: a snapshot buffer smaller than the state
     // stream would previously scribble past the allocation silently; the
     // StateWriter now suppresses the write and latches a sticky flag.
@@ -16055,6 +16069,7 @@ void Emulator::close_fast_boot_(const char* reason)
 
 bool Emulator::load_state(StateReader& r)
 {
+    const uint64_t floppy_old_clock = clock_.get();   // GH #657, see the floppy block
     // GH #492: a state from outside this session's own rewind ring carries RAM the
     // bug report cannot vouch for. FIRST, like the epoch bump: a restore that fails
     // part way has overwritten RAM too. A ring restore (rewind, step back) is this
@@ -16154,6 +16169,9 @@ bool Emulator::load_state(StateReader& r)
     if (!check_sentinel("mmu")) return false;
     nextreg_.load_state(r);
     if (!check_sentinel("nextreg")) return false;
+    // The Mmu keeps its own copy of NR 0x04: same mask as NextReg::load_state.
+    if (nextreg_.board_issue() < 3)
+        mmu_.set_nr_04_romram_bank(mmu_.nr_04_romram_bank() & 0x7F);
     // Task 58 — re-derive the effective NR 0x05 bit-0 latch from the
     // restored pending cache instead of serialising it (keeps the
     // snapshot format stable — same pattern as the Z80Cpu /INT-window
@@ -16257,7 +16275,10 @@ bool Emulator::load_state(StateReader& r)
         // gate re-push isn't clobbered.
         contention_.rebuild_for_type(mmu_.machine_type());
 
-        const uint8_t cs07 = static_cast<uint8_t>(nextreg_.cached(0x07) & 0x03);
+        // GH #657: with the expansion bus on the machine runs at 3.5 MHz, whatever NR 0x07 holds.
+        const bool bus_on = (nextreg_.cached(0x80) & 0x80) != 0;
+        const uint8_t cs07 = static_cast<uint8_t>(expbus_cpu_speed_(nextreg_.cached(0x07), bus_on));
+        if (bus_on) clock_.set_cpu_speed(CpuSpeed::MHZ_3_5);
         contention_.set_cpu_speed(cs07);
         contention_.set_pending_cpu_speed(cs07);
         // Turbo rides in the NextReg cache (GH #639, T6): re-derive it.
@@ -16448,8 +16469,8 @@ bool Emulator::load_state(StateReader& r)
     if (!r.eof()) {
         const uint8_t v = r.read_u8();
         // Bit 0 the stackless latch, bit 1 a pending DD, bit 2 a pending FD (GH #584); both
-        // prefix bits, or any other bit, is a corrupt stream.
-        if ((v & ~uint8_t{7}) != 0 || (v & 6) == 6) {
+        // prefix bits, or a bit other than these and 4-5 (the floppy latches), is a corrupt stream.
+        if ((v & ~uint8_t{0x37}) != 0 || (v & 6) == 6) {
             last_state_error_ = "bad-prefix-pending";
             ++state_error_generation_;
             Log::emulator()->error("load_state: stackless/prefix byte {:#04x} is not valid", v);
@@ -16457,6 +16478,8 @@ bool Emulator::load_state(StateReader& r)
         }
         cpu_.set_stackless_retn_active_for_load((v & 1) != 0);
         cpu_.set_prefix_pending_for_load((v & 2) ? 0xDD : (v & 4) ? 0xFD : 0);
+        port_1ffd_motor_ = (v & 0x10) != 0;
+        nr_81_ = static_cast<uint8_t>((nr_81_ & ~0x08) | ((v & 0x20) ? 0x08 : 0));
         if (!check_sentinel("stackless_nmi")) return false;
     } else {
         cpu_.set_stackless_retn_active_for_load(false);
@@ -16538,6 +16561,19 @@ bool Emulator::load_state(StateReader& r)
         if (!r.eof()) {
             sd_card2_.load_state(r);
             if (!check_sentinel("sdcard2")) return false;
+            // GH #657: the floppy block (the disks stay as they are: they are not rewound).
+            if (floppy_) {
+                if (!r.eof() && floppy_->load_state(r)) {
+                    if (!check_sentinel("floppy")) return false;
+                } else {
+                    // Recorded with no interface (warm start, instant boot): the live drives keep
+                    // their disks; chip and mechanics start as after a reset.
+                    floppy_->set_motor(false, floppy_old_clock);
+                    floppy_->rebase(floppy_old_clock, clock_.get());
+                    floppy_->reset(clock_.get());
+                    update_floppy_motor_();
+                }
+            }
         }
     }
 
@@ -17328,6 +17364,9 @@ EmulatorConfig Emulator::warm_start_boot_config(const EmulatorConfig& live)
     boot_cfg.joy_uart_rx_file.clear();
     boot_cfg.joy_uart_fifo.clear();
     boot_cfg.joy_uart_pty         = false;
+    // GH #657: recorded without the floppy interface; a restore keeps the live drives and disks
+    // (the floppy block of the state, which a detached machine writes as zero).
+    boot_cfg.floppy_attached      = false;
     boot_cfg.pi_uart_fifo_rx.clear();
     boot_cfg.pi_uart_fifo_tx.clear();
     boot_cfg.pi_uart_tcp_port     = 0;

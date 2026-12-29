@@ -88,6 +88,61 @@ inline const char* machine_type_key(MachineType t) {
     return "next";
 }
 
+/// GH #656 — the ZX Next board being emulated. The values are the FPGA top
+/// levels' `g_board_issue` generic (zxnext_top_issue{2,4,5}.vhd:39), which is
+/// what NR 0x0F reports and what zxnext.vhd's board generates test (<= 1, >= 2,
+/// >= 3). Issue 3 (value 1) is not offered. `MachineType::ZXN_ISSUE2` means
+/// "the Next" on every board, whatever its name says.
+enum class Board : uint8_t { Issue2 = 0, Issue4 = 2, Issue5 = 3 };
+
+/// hungarian-ui: the board jnext emulates when nobody chose one (no `--board`, no
+/// `startup.board` in the settings file): the KS3, the owner's own machine; upstream starts
+/// as issue 2. Only main() uses it. The structs below keep upstream's Issue2, so the core
+/// tests, which build an EmulatorConfig directly, run on the board they were written for.
+inline constexpr Board kDefaultBoard = Board::Issue5;
+
+/// SRAM fitted on a board: issue 5 wires all 22 address bits to a 4 MB chip
+/// (zxnext.vhd:1644-1658, zxnext_top_issue5.vhd:1224), issues 2 and 4 have 2 MB.
+inline size_t board_ram_bytes(Board b) {
+    return (b == Board::Issue5 ? 4096u : 2048u) * 1024u;
+}
+
+/// Canonical key of a Board (`--board`, `startup.board`, the settings file).
+inline const char* board_key(Board b) {
+    switch (b) {
+        case Board::Issue2: return "issue2";
+        case Board::Issue4: return "issue4";
+        case Board::Issue5: return "issue5";
+    }
+    return "issue2";
+}
+
+/// Display string of a Board.
+inline const char* board_label(Board b) {
+    switch (b) {
+        case Board::Issue2: return "Issue 2 (KS1)";
+        case Board::Issue4: return "Issue 4 (KS2)";
+        case Board::Issue5: return "Issue 5 (KS3)";
+    }
+    return "unknown";
+}
+
+/// Parse a board name: a whole key (`issue2|issue4|issue5`) or its Kickstarter
+/// synonym (`ks1|ks2|ks3`), surrounding blanks ignored, ASCII case folded (no
+/// locale). Returns false and leaves `out` alone for anything else.
+inline bool parse_board(const std::string& s, Board& out) {
+    const char* blanks = " \t\r\n";
+    const size_t b = s.find_first_not_of(blanks);
+    if (b == std::string::npos) return false;
+    std::string w = s.substr(b, s.find_last_not_of(blanks) - b + 1);
+    for (auto& c : w)
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+    if (w == "issue2" || w == "ks1") { out = Board::Issue2; return true; }
+    if (w == "issue4" || w == "ks2") { out = Board::Issue4; return true; }
+    if (w == "issue5" || w == "ks3") { out = Board::Issue5; return true; }
+    return false;
+}
+
 /// Task 28 — parse a `--rtc` datetime of the form "YYYY-MM-DD HH:MM:SS"
 /// (ISO-8601 "YYYY-MM-DDTHH:MM:SS" also accepted, so the value can be
 /// passed where shell quoting is awkward, e.g. regression_tests.conf)
@@ -150,6 +205,7 @@ inline bool parse_rtc_datetime(const std::string& s, std::tm& out) {
 
 struct EmulatorConfig {
     MachineType type        = MachineType::ZXN_ISSUE2;
+    Board       board       = Board::Issue2;   // GH #656, `--board`
     bool        turbo_sound = false;      // Enable TurboSound (3× AY chips)
     CpuSpeed    cpu_speed   = CpuSpeed::MHZ_3_5;
 
@@ -219,6 +275,15 @@ struct EmulatorConfig {
     // the boot card (card 0) is the only one the ROM extractor reads.
     std::string sd_card2_image;
     bool        sd_card2_readonly = false;
+
+    // The +3 floppy interface on the expansion bus (GH #657, `--floppy`): needs the issue 5
+    // board, the only one whose top level drives the three floppy pins (zxnext.vhd:1681-1697).
+    // Attached, the emulator holds a uPD765A with two drives; the paths are the disks put in
+    // when it is first built (a cold boot carries the drives over, with what was written).
+    bool        floppy_attached = false;
+    std::string floppy_disk[2];             // DSK/EDSK files for drives A and B; empty = empty drive
+    bool        floppy_readonly[2] = {false, false};
+    bool        floppy_save_on_exit = false;   // --disk-save: write changed disks back at exit
 
     // GH #234 — warm start: apply a loaded program on top of a RECORDING of a
     // real firmware boot (nextboot.rom -> TBBLUE.FW -> NextZXOS) instead of the

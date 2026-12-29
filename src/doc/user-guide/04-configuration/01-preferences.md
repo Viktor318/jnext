@@ -9,6 +9,7 @@
 | Setting | Choices | Notes |
 |---|---|---|
 | Machine type | 48K, 128K, +3, Pentagon, Next | See [5.1](../05-running-programs/01-choosing-a-machine.md) |
+| Board | Issue 2 (KS1), Issue 4 (KS2), Issue 5 (KS3, default) | The emulated Next board; `--board` for one run. See [5.1](../05-running-programs/01-choosing-a-machine.md#the-board) |
 | CPU speed | 3.5, 7, 14, 28 MHz | The emulated Next's own clock |
 | Emulator speed | 10%–1000% | How fast the emulator runs against real time |
 | When the host is too slow | Smooth sound / Smooth picture | Which of the two to sacrifice when one emulated frame costs more than its real-time budget; inert on a host with headroom |
@@ -23,7 +24,21 @@
 | Start muted | on / off | Takes effect on next launch only |
 | Tape fast-load by default | on / off | See [5.5](../05-running-programs/05-recording-and-playback.md) |
 | Tape: automatic play/stop | on / off | The deck stops between blocks while no program listens; see [5.5](../05-running-programs/05-recording-and-playback.md) |
+| +3 floppy interface | on / off (default off) | KS3 (issue 5) board only; `--floppy` for one run. With **+3** jnext turns it on at power-on (NextREG `0x81` = `0x08`, `0x80` = `0x88`). Changing it restarts the machine; see [5.14](../05-running-programs/14-floppy-disks.md) |
+| Disk in drive A, Disk in drive B | DSK file or none, write protect | Inserted when the machine starts; `--disk-a`, `--disk-b` for one run |
+| Write changed disks when JNEXT closes | on / off (default off) | `--disk-save` for one run |
 | Reload the last file when it changes on disk | on / off (default off) | Reloads the newest File > Recent Files entry when its file changes, as Reload Last File does; see [5](../05-running-programs/index.md). `--set startup.reload_on_change=true\|false` gives it for one run |
+
+**The floppy interface on a +3.** With the interface attached and machine **+3**,
+JNEXT sets NextREG `0x81` = `0x08` and `0x80` = `0x88` itself at power-on. On a
+real KS3 board you set them by hand, typed in +3 BASIC, and then press Reset:
+
+```
+OUT 9275,129: OUT 9531,8: OUT 9275,128: OUT 9531,8
+```
+
+It needs the attached interface; see
+[5.14](../05-running-programs/14-floppy-disks.md).
 
 **Input** picks what drives each of the Next's two joystick connectors — the
 first free USB gamepad, a particular connected gamepad by name, the host cursor
@@ -190,7 +205,7 @@ running at 28 MHz.
 
 Three settings cannot work that way, and each says so:
 
-- **Machine type** is a power cycle. If you change it, JNEXT asks whether to
+- **Machine type** and **Board** are a power cycle. If you change either, JNEXT asks whether to
   restart now and warns that anything running will be lost. Answer **No** and
   the machine keeps running — your choice is still saved and takes effect the
   next time JNEXT starts. Every *other* setting in the dialog applies either

@@ -42,6 +42,46 @@ JNEXT reads the BASIC ROMs from, exactly as real Next hardware does. See
 
 *A 48K start-up screen, and the Next booting NextZXOS.*
 
+## The board
+
+A ZX Spectrum Next was made with more than one circuit board. Pick the one
+JNEXT emulates with `--board`, or with **Board** on the Startup tab of the
+Preferences:
+
+| `--board` | Also | Board | NextREG 0x0F |
+|---|---|---|---|
+| `issue2` | `ks1` | Issue 2, the first Kickstarter | 0x00 |
+| `issue4` | `ks2` | Issue 4, the second Kickstarter | 0x02 |
+| `issue5` | `ks3` | Issue 5, the third Kickstarter (**default**) | 0x03 |
+
+A program sees the board in NextREG 0x0F. On issue 4 and 5, NextREG 0x11
+keeps all three bits of the video timing, NextREG 0x10 refuses some core
+numbers, and NextREG 0xF0 and 0xF8-0xFA (the chip's sensors and serial number)
+answer. On issue 5, NextREG 0x04 keeps all eight bits.
+
+An issue 5 board has 4 MB of RAM, the others 2 MB. As on the board, only two
+things reach the upper 2 MB: config mode (NextREG 0x03, with the bank in
+NextREG 0x04) and a zxnDDMA physical address. The MMU, Layer 2, DivMMC, the
+ROMs and the sprites and tiles stay in the lower 2 MB. A program that only uses
+the MMU sees no difference. The upper 2 MB can be read and written from a
+debugger script (`sram[]`) and the Memory panel.
+
+A `.jns` snapshot loads on the board that is running. One saved on issue 2 or 4
+loads on issue 5 with the upper 2 MB cleared. One saved on issue 5 loads on
+issues 2 and 4 if nothing was stored above 2 MB, and is refused (naming
+`--board issue5`) if something was. With rewind on, each frame holds twice as
+much on issue 5.
+
+What is not emulated, on any board: the serial number reads as empty and the
+sensors give no values, and the ESP's flow control is not used.
+
+The **KS3** board also has the floppy signals on its expansion bus, where
+[a +3 floppy interface](14-floppy-disks.md) can be attached.
+
+Changing the board means a new machine, as changing the machine type does. The
+board applies to every machine type. The firmware of an older SD card may refuse
+to start on issue 5; the card JNEXT downloads starts on it.
+
 > The Pentagon is the Next's own Pentagon 128 personality, the one the Next
 > firmware's machine menu starts: it uses the 128K ROM (`128.rom` on the SD
 > card). It is not a model of the original Russian clone's hardware.
@@ -58,7 +98,8 @@ follows the release notes, the zxnDDMA guide on the NextZXOS card (in
 
 - At 28 MHz, the CPU's memory reads take no wait state. The DMA's keep theirs, as measured on a KS3.
 - The DMA becomes the **zxnDDMA**: through port 0x6B it takes extended
-  22-bit physical addresses (2 MB on the emulated board, higher ones wrap), 2D transfers with a stride on each side, a fill mode,
+  22-bit physical addresses (4 MB on issue 5; 2 MB on the other boards, where
+  higher ones wrap), 2D transfers with a stride on each side, a fill mode,
   a transparent byte, and a destination given as an X,Y position in Layer 2.
   The new commands are ignored on port 0x0B and without the option.
 - The Z80N gains `NEXTREG A,n` (`ED C7 n`), which loads A with the value of

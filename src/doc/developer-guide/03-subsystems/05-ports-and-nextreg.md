@@ -119,6 +119,14 @@ handler the raw byte is stored. NR `0x01`, `0x0E` and `0x0F` are guarded
 read-only, being board-generic constants with no write strobe in the VHDL
 decoder.
 
+**The emulated board** (`EmulatorConfig::board`, `--board`) is configuration that
+`NextReg` holds as it holds the core version: `set_board_issue()` gets the VHDL
+`g_board_issue` value (0, 2 or 3), `reset()` and `load_state()` re-apply it to NR
+`0x0F`, and a state saved on another board is warned about and otherwise loaded.
+The handlers of NR `0x04`, `0x10`, `0x11`, `0xF0` and `0xF8`-`0xFA` test it the
+way `zxnext.vhd`'s board generates do. The unmodelled XADC reads "not busy, done"
+and the device DNA reads 0.
+
 **Reads** go through `read_handlers_[reg]`, which normally pull live state from
 the owning subsystem, and otherwise fall back to the cache. Two further shapes
 exist:
@@ -151,9 +159,11 @@ tick window (`Emulator::enqueue_cpu_nr_write`); see
 
 A few registers are stored and read back faithfully but drive nothing, because
 the hardware behind them is out of scope for a software emulator. The
-expansion-bus control bits of NR `0x81` are latched in `nr_81_` with no consumer
-— though bit 5, the NMI debounce, *is* wired — as is the expansion-bus/ESP reset
-line in NR `0x02` bit 7. The Pi GPIO output enables NR `0x90` and `0x93` are
+expansion-bus control bits of NR `0x81` are latched in `nr_81_` with no consumer,
+except bit 5 (the NMI debounce) and bit 3 (the floppy signals, see
+[the +3 floppy interface](06-peripherals.md#the-3-floppy-interface)). The
+expansion-bus/ESP reset line in NR `0x02` bit 7 resets the floppy controller and
+nothing else. The Pi GPIO output enables NR `0x90` and `0x93` are
 write-masked per the VHDL but drive no pins. The Pi and ESP GPIO **inputs**, NR
 `0x98`-`0x9B` and `0xA9`, get read handlers that return `0x00`, meaning "nothing
 attached" — deliberately, rather than letting the output shadow leak into the

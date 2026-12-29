@@ -200,7 +200,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.50</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -281,7 +281,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.50</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -1263,6 +1263,8 @@
       
         
       
+        
+      
     
     
     
@@ -1708,6 +1710,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#floppy-disks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Floppy disks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-tape" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1837,6 +1850,34 @@
     
   
     5.13 The SD card file manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="14-floppy-disks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.14 Floppy disks
   
 
     
@@ -4985,7 +5026,8 @@ dialog lists <code>.jns</code> alongside everything else.</p>
 </code></pre>
 <p>A <code>.jns</code> restores the machine <strong>type</strong> as well as its contents: one taken on a
 Next comes back as a Next even if <code>--machine</code> says otherwise. You do not have
-to remember what you saved. A <code>.sna</code>, <code>.szx</code> or <code>.z80</code> does the same: it runs on
+to remember what you saved. The board does not follow the snapshot: the running
+board stays. A <code>.sna</code>, <code>.szx</code> or <code>.z80</code> does the same: it runs on
 the machine it was saved on (see below), even over <code>--machine</code>.</p>
 <h2 id="loading-another-emulators-snapshot">Loading another emulator's snapshot<a class="headerlink" href="#loading-another-emulators-snapshot" title="Permanent link">&para;</a></h2>
 <p>A <code>.sna</code>, <code>.szx</code> or <code>.z80</code> says which machine it holds, and JNEXT switches to
@@ -5097,6 +5139,12 @@ always did.</p>
 and DivMMC ROM code paged into it. Those are not ours to redistribute and they
 are not yours either. Keep your snapshots; do not post them.</p>
 <p>If you want to hand somebody a program, hand them the <code>.nex</code>.</p>
+<h2 id="floppy-disks">Floppy disks<a class="headerlink" href="#floppy-disks" title="Permanent link">&para;</a></h2>
+<p>With the <a href="14-floppy-disks.html">+3 floppy interface</a> attached, a snapshot records
+each drive's disk by its file and a digest of it; a disk changed and not saved
+travels inside the snapshot. Loading it on another board than KS3 leaves the
+interface out, with a warning. A disk file that has moved or changed leaves its
+drive empty.</p>
 <h2 id="the-tape">The tape<a class="headerlink" href="#the-tape" title="Permanent link">&para;</a></h2>
 <p>The tape attached when you save is recorded by its full path, with a digest of
 the file, and the deck's position in it: which block, and how far through it. Loading

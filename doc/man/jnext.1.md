@@ -56,10 +56,27 @@ naming the option and the value, and exits with status 1.
     machine it was saved on instead, and **jnext** warns when that is not the
     one given here.
 
+**\--board** *BOARD*
+:   The ZX Next board to emulate: `issue2`, `issue4` or `issue5` (default), also
+    written `ks1`, `ks2` and `ks3` after the Kickstarter campaign that shipped
+    each. A program sees the board in NextREG `0x0F` (`0x00`, `0x02`, `0x03`)
+    and in the way NextREGs `0x04`, `0x10`, `0x11`, `0xF0` and `0xF8`-`0xFA`
+    behave. It applies to every **\--machine** type, and a change needs a new
+    machine. `issue5` has 4 MB of RAM, the others 2 MB; the upper 2 MB is
+    reached through config mode (NextREG `0x04`) and the zxnDDMA physical
+    address only, as on the board. `issue5` also has the floppy signals on its
+    expansion bus, where **\--floppy** attaches a +3 floppy interface; issues 2
+    and 4 do not have them. There is no FPGA serial number,
+    no voltage or temperature sensor and no ESP flow control. The
+    firmware of an older SD card may refuse `issue5`; the card **jnext**
+    downloads starts on it.
+
 **\--load** *FILE*
 :   Load a program. The format is detected from the extension: `.nex`, `.jns`,
-    `.sna`, `.szx`, `.z80`, `.tap`, `.tzx`, `.wav`, `.rzx`. (`.rzx` is accepted
-    here and plays back, as **\--rzx-play**.) A `.zip` archive holding one of
+    `.sna`, `.szx`, `.z80`, `.tap`, `.tzx`, `.wav`, `.rzx`, `.dsk`. (`.rzx` is
+    accepted here and plays back, as **\--rzx-play**. A `.dsk` floppy disk goes
+    into drive A, and on **\--machine plus3** the menu's Loader starts it; it
+    needs **\--board issue5 \--floppy**.) A `.zip` archive holding one of
     them loads that program, and a NEX in one also gets its directory in the
     archive (see the `.zip` entry of **LOADING PROGRAMS**).
 
@@ -132,7 +149,7 @@ naming the option and the value, and exits with status 1.
 :   Experimental core **3.03.03** mode. Implemented so far: **28 MHz zero
     wait states** (at 28 MHz, the CPU's memory reads take no wait state; the
     DMA's keep theirs, as measured on a KS3), and the **zxnDDMA**: the zxnDMA gains extended addressing to
-    22-bit physical addresses (2 MB on the emulated board, higher addresses wrap), 2D transfers, a fill mode, a transparent byte and a Layer 2 X,Y
+    22-bit physical addresses (4 MB on `issue5`, 2 MB on the other boards, where higher addresses wrap), 2D transfers, a fill mode, a transparent byte and a Layer 2 X,Y
     destination, through new commands on port 0x6B (not 0x0B), and the
     **NEXTREG A,n** read instruction (`ED C7 n`: A = NextReg n), and the
     **turbo** bit of NextReg 0x07 (bit 2): at 28 MHz the instructions whose
@@ -438,6 +455,43 @@ naming the option and the value, and exits with status 1.
     `--set startup.tape_fast_load=true` forces fast loading over a saved
     real-time setting, and `--set esp.allowed_hosts=` (empty) allows any host
     over a saved list.
+
+**\--floppy**
+:   Attach a +3 floppy interface (a uPD765A controller with drives A and B) to
+    the expansion bus of the KS3 board; needs **\--board issue5**. With
+    **\--machine plus3** jnext turns it on at power-on: it writes NextREG `0x81`
+    = `0x08` and NextREG `0x80` = `0x88`, so the machine starts as a real KS3
+    does after its user has set the two registers and reset. A real KS3 user sets
+    them by hand, typing
+    `OUT 9275,129: OUT 9531,8: OUT 9275,128: OUT 9531,8` in +3 BASIC and then
+    pressing Reset, so this is a deliberate difference from the hardware. On the
+    Next (**\--machine next**) the interface is attached but off, as on a real
+    KS3, until a program sets NextREG `0x81` bit 3 and then NextREG `0x80`
+    bit 7. While the expansion bus is on the CPU runs at 3.5 MHz. NextZXOS does
+    not use the drive. Without the interface the machine is unchanged. See
+    **FLOPPY DISKS** in the user guide.
+
+**\--disk-a** *FILE*
+:   Insert the DSK or extended DSK image *FILE* in drive A. It attaches the
+    interface and needs **\--board issue5**. The file is written only by
+    **File > Floppy Drives > Save** or by **\--disk-save**.
+
+**\--disk-b** *FILE*
+:   Insert *FILE* in drive B, as **\--disk-a** does for drive A.
+
+**\--disk-a-readonly**
+:   Write protect the disk in drive A at start, and a `.dsk` that **\--load** or
+    **File > Load NEX File...** puts there.
+
+**\--disk-b-readonly**
+:   Write protect the disk in drive B at start.
+
+**\--disk-save**
+:   Write changed disks back to their files at exit. Without it, a changed disk
+    at exit is reported in the log and its changes are lost. A disk taken from a
+    `.zip` cannot be written back. A file that no longer holds what was read from
+    it (another program wrote it) is left alone: jnext logs an error and exits
+    with status 1. A file that has gone is written again.
 
 **\--cpu-speed** *MHZ*
 :   The CPU speed the machine starts at: `3.5`, `7`, `14` or `28`, exactly. The
@@ -1681,6 +1735,10 @@ The entries say which frontends use the key: the Qt window, the SDL-only build
 `startup.machine_type` *48k|128k|plus3|pentagon|next*
 :   The machine type; **\--machine**. All frontends.
 
+`startup.board` *issue2|issue4|issue5*
+:   The ZX Next board; **\--board**. `ks1`, `ks2` and `ks3` are accepted too;
+    `issue5` when nothing is saved. All frontends.
+
 `startup.cpu_speed` *0..3*
 :   The CPU speed at start: 0 is 3.5 MHz, 1 is 7, 2 is 14, 3 is 28;
     **\--cpu-speed** takes the MHz. A starting value: NextZXOS sets its own
@@ -1940,6 +1998,26 @@ The entries say which frontends use the key: the Qt window, the SDL-only build
     **\--nextpi-audio** and **\--nextpi-qemu-args**. Surrounding blanks are
     removed. All frontends.
 
+`floppy.attached` *true|false*
+:   The +3 floppy interface on the KS3 board; **\--floppy**. All frontends.
+
+`floppy.disk_a` *FILE*
+:   The disk image in drive A at start; **\--disk-a**. Empty means no disk. A
+    saved file that no longer exists is reported and the drive is left empty.
+    All frontends.
+
+`floppy.disk_b` *FILE*
+:   The same for drive B; **\--disk-b**. All frontends.
+
+`floppy.disk_a_readonly` *true|false*
+:   Write protect drive A at start; **\--disk-a-readonly**. All frontends.
+
+`floppy.disk_b_readonly` *true|false*
+:   Write protect drive B at start; **\--disk-b-readonly**. All frontends.
+
+`floppy.save_on_exit` *true|false*
+:   Write changed disks back at exit; **\--disk-save**. All frontends.
+
 `debugger.attached` *true|false*
 :   Whether the debugger window follows the emulator window. The window opens
     as told for this run; the file keeps its value until the **Attach to
@@ -1972,7 +2050,8 @@ The entries say which frontends use the key: the Qt window, the SDL-only build
     clone's own hardware.
 
 `next`
-:   ZX Spectrum Next (Issue 2) - full Next hardware and extended features.
+:   ZX Spectrum Next - full Next hardware and extended features; the board is
+    chosen with **\--board**.
 
 Like the Next firmware's own 48K, 128K, +3 and Pentagon personalities, the four
 standalone machines start with the Next-only ports off: Timex port 0xFF, the
@@ -2699,10 +2778,16 @@ and the same option (it reads no configuration file), and reports in the log
 instead of the status bar. Plain F5/F9 and Alt+F5/F9 are unchanged.
 
 Loading a `.jns` restores the machine *type* as well as its contents, so one
-taken on a Next comes back as a Next whatever **\--machine** says. A snapshot
+taken on a Next comes back as a Next whatever **\--machine** says. The board
+does not follow the snapshot: the running board (**\--board**) stays. A snapshot
 is only ever taken at a frame boundary: if the debugger has stopped the machine
 part-way through a frame, that frame is completed first and the restored
 machine is up to one frame past where you stopped.
+
+A file saved on issue 2 or 4 (2 MB of RAM) loads on issue 5 with the upper 2 MB
+cleared. A file saved on issue 5 loads on issues 2 and 4 when nothing was stored
+above 2 MB, and is refused, naming **\--board** `issue5`, when something was.
+The log warns when the file was saved on another board.
 
 The attached tape is recorded by its path, with a digest and the deck's
 position, and put back at that position on load (a tape that came out of a
@@ -2806,10 +2891,10 @@ Notes worth knowing:
   or writing the picture from before the pause. The same holds for a
   **\--load**, **\--inject** or keypress still to come.
 - **\--delayed-screenshot-layers** isolates a layer. An excluded layer is
-  composed as if its hardware enable bit were clear, so the remaining ones
-  still follow the NR 0x15 priority order and the NR 0x4A fallback colour shows
-  through where everything is transparent. Excluding `ula` also removes the
-  border: the ULA is what draws it.
+  composed as if switched off, so the remaining ones still follow the NR 0x15
+  priority order and the NR 0x4A fallback colour shows through where everything
+  is transparent. Excluding `ula` also removes the border (the ULA is what
+  draws it), and an excluded `ula` adds nothing to the blend modes either.
 
 - Video recording (**\--record** *FILE*, or **File > Record MPEG4 Video**)
   pipes video and audio to ffmpeg, which must be installed.
@@ -4100,11 +4185,15 @@ that says so: **\--nextpi**, **\--nextpi-dir**, **\--nextpi-release**,
 **\--zrcp-port**, **\--debug-listen-address**, **\--debugger**, **\--break-at**,
 **\--script**, **\--script-key**,
 **\--record-script**, **\--map**, **\--annotations**, **\--import-skoolkit**,
+**\--floppy**, **\--disk-a**, **\--disk-b**, **\--disk-a-readonly**,
+**\--disk-b-readonly**, **\--disk-save**,
 **\--import-ghidra**, **\--sdcard2**, **\--sdcard2-readonly**, **\--sdcard2-writes**,
 **\--sdcard2-writes-reset**, **\--joy-uart-pty**, **\--joy-uart-fifo**, **\--headless** (it would block the tab for ever)
 and **\--rzx-record** (a page records from JavaScript, see The player). The debugger protocols are served to the page instead: see the debug option under JavaScript options. The settings of the refused flags are refused
 when given as set entries too: `esp.enabled`, `esp.allowed_hosts`, `nextpi.enabled`, `nextpi.dir`,
-`nextpi.release`, `nextpi.qemu_binary`, `nextpi.audio`, `nextpi.qemu_args`, `paths.sd_card2_path`.
+`nextpi.release`, `nextpi.qemu_binary`, `nextpi.audio`, `nextpi.qemu_args`, `paths.sd_card2_path`,
+`floppy.attached`, `floppy.disk_a`, `floppy.disk_b`, `floppy.disk_a_readonly`,
+`floppy.disk_b_readonly`, `floppy.save_on_exit`.
 
 # EXAMPLES
 

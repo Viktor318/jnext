@@ -2515,10 +2515,6 @@ A számítógép nem bírja a tempót. A zárójeles szám azt mutatja, mennyit 
         <translation>A(z) %1 nem játszható le: %2.</translation>
     </message>
     <message>
-        <source>it is not a NEX file and its extension is not one JNEXT loads (.nex, .jns, .sna, .szx, .z80, .tap, .tzx, .wav, .rzx, .zip); a .pok trainer file opens from Machine &gt; POK Trainers</source>
-        <translation>nem NEX-fájl, és a kiterjesztése sem olyan, amit a JNEXT betölt (.nex, .jns, .sna, .szx, .z80, .tap, .tzx, .wav, .rzx, .zip); a .pok trainerfájl a Gép &gt; POK-trainerek menüből nyitható meg</translation>
-    </message>
-    <message>
         <source>Experimental NEX V1.3</source>
         <translation>Kísérleti NEX V1.3</translation>
     </message>
@@ -2865,10 +2861,6 @@ A részletek a naplóban.</translation>
 %1</source>
         <translation>Nem sikerült képernyőképfájlt létrehozni itt:
 %1</translation>
-    </message>
-    <message>
-        <source>Spectrum Files (*.nex *.jns *.sna *.szx *.z80 *.tap *.tzx *.wav *.rzx *.zip);;NEX Files (*.nex);;jnext Snapshots (*.jns);;SNA Snapshots (*.sna);;SZX Snapshots (*.szx);;Z80 Snapshots (*.z80);;TAP Files (*.tap);;TZX Files (*.tzx);;WAV Files (*.wav);;RZX Recordings (*.rzx);;ZIP Archives (*.zip);;POK Trainers (*.pok);;All Files (*)</source>
-        <translation>Spectrum-fájlok (*.nex *.jns *.sna *.szx *.z80 *.tap *.tzx *.wav *.rzx *.zip);;NEX-fájlok (*.nex);;jnext-pillanatképek (*.jns);;SNA-pillanatképek (*.sna);;SZX-pillanatképek (*.szx);;Z80-pillanatképek (*.z80);;TAP-fájlok (*.tap);;TZX-fájlok (*.tzx);;WAV-fájlok (*.wav);;RZX-felvételek (*.rzx);;ZIP-archívumok (*.zip);;POK-trainerek (*.pok);;Minden fájl (*)</translation>
     </message>
     <message>
         <source>jnext snapshot (*.jns);;Spectrum snapshot (*.sna);;ZX-State snapshot (*.szx);;NEX program (*.nex);;All Files (*)</source>
@@ -3312,6 +3304,122 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
         <source>S&amp;top</source>
         <translation>Leállítá&amp;s</translation>
     </message>
+    <message>
+        <source>it is not a NEX file and its extension is not one JNEXT loads (.nex, .jns, .sna, .szx, .z80, .tap, .tzx, .wav, .rzx, .dsk, .zip); a .pok trainer file opens from Machine &gt; POK Trainers</source>
+        <translation>nem NEX-fájl, és a kiterjesztése sem olyan, amit a JNEXT betölt (.nex, .jns, .sna, .szx, .z80, .tap, .tzx, .wav, .rzx, .dsk, .zip); a .pok trainerfájl a Gép &gt; POK-trainerek menüből nyitható meg</translation>
+    </message>
+    <message>
+        <source>Spectrum Files (*.nex *.jns *.sna *.szx *.z80 *.tap *.tzx *.wav *.dsk *.rzx *.zip);;NEX Files (*.nex);;jnext Snapshots (*.jns);;SNA Snapshots (*.sna);;SZX Snapshots (*.szx);;Z80 Snapshots (*.z80);;TAP Files (*.tap);;TZX Files (*.tzx);;WAV Files (*.wav);;RZX Recordings (*.rzx);;+3 Disk Images (*.dsk);;ZIP Archives (*.zip);;POK Trainers (*.pok);;All Files (*)</source>
+        <translation>Spectrum-fájlok (*.nex *.jns *.sna *.szx *.z80 *.tap *.tzx *.wav *.dsk *.rzx *.zip);;NEX-fájlok (*.nex);;jnext-pillanatképek (*.jns);;SNA-pillanatképek (*.sna);;SZX-pillanatképek (*.szx);;Z80-pillanatképek (*.z80);;TAP-fájlok (*.tap);;TZX-fájlok (*.tzx);;WAV-fájlok (*.wav);;RZX-felvételek (*.rzx);;+3-as lemezképek (*.dsk);;ZIP-archívumok (*.zip);;POK-trainerek (*.pok);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Attaching or detaching the +3 floppy interface restarts the emulator - anything currently running will be lost.
+
+Restart now?
+
+(Choosing No keeps the machine running and applies it the next time jnext starts.)</source>
+        <translation>A +3-as lemezinterfész csatlakoztatása vagy leválasztása újraindítja az emulátort – ami most fut, elvész.
+
+Újraindítja most?
+
+(A Nem választásakor a gép tovább fut, és a változás a jnext következő indításakor lép életbe.)</translation>
+    </message>
+    <message>
+        <source>Switching to the %1 board restarts the emulator - anything currently running will be lost.
+
+Restart now?
+
+(Choosing No keeps the machine running and applies the new board the next time jnext starts.)</source>
+        <translation>A(z) %1 alaplapra váltás újraindítja az emulátort – ami most fut, elvész.
+
+Újraindítja most?
+
+(A Nem választásakor a gép tovább fut, és az új alaplap a jnext következő indításakor lép életbe.)</translation>
+    </message>
+    <message>
+        <source>+3 Floppy Interface</source>
+        <translation>+3-as lemezinterfész</translation>
+    </message>
+    <message>
+        <source>Change Board</source>
+        <translation>Alaplap váltása</translation>
+    </message>
+    <message>
+        <source>Floppy Drives</source>
+        <translation>Lemezmeghajtók</translation>
+    </message>
+    <message>
+        <source>Insert Disk in Drive %1...</source>
+        <translation>Lemez behelyezése a(z) %1 meghajtóba…</translation>
+    </message>
+    <message>
+        <source>Save Disk %1</source>
+        <translation>%1 lemez mentése</translation>
+    </message>
+    <message>
+        <source>Save Disk %1 As...</source>
+        <translation>%1 lemez mentése másként…</translation>
+    </message>
+    <message>
+        <source>Write Protect Disk %1</source>
+        <translation>%1 lemez írásvédelme</translation>
+    </message>
+    <message>
+        <source>Eject Disk %1</source>
+        <translation>%1 lemez kiadása</translation>
+    </message>
+    <message>
+        <source>Insert Disk in Drive %1</source>
+        <translation>Lemez behelyezése a(z) %1 meghajtóba</translation>
+    </message>
+    <message>
+        <source>+3 Disk Images (*.dsk);;All Files (*)</source>
+        <translation>+3-as lemezképek (*.dsk);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Save Disk %1 As</source>
+        <translation>%1 lemez mentése másként</translation>
+    </message>
+    <message>
+        <source>Eject Disk %1 (%2)</source>
+        <translation>%1 lemez kiadása (%2)</translation>
+    </message>
+    <message>
+        <source>Disk inserted in drive %1: %2</source>
+        <translation>Lemez a(z) %1 meghajtóban: %2</translation>
+    </message>
+    <message>
+        <source>Disk %1 was not saved: %2.</source>
+        <translation>A(z) %1 lemez mentése nem sikerült: %2.</translation>
+    </message>
+    <message>
+        <source>Floppy Disk</source>
+        <translation>Lemez</translation>
+    </message>
+    <message>
+        <source>Disk %1 saved: %2</source>
+        <translation>%1 lemez elmentve: %2</translation>
+    </message>
+    <message>
+        <source>The file of the disk in drive %1 (%2) was changed by another program since JNEXT read it.</source>
+        <translation>A(z) %1 meghajtóban lévő lemez fájlját (%2) egy másik program módosította, mióta a JNEXT beolvasta.</translation>
+    </message>
+    <message>
+        <source>Save As...</source>
+        <translation>Mentés másként…</translation>
+    </message>
+    <message>
+        <source>Overwrite</source>
+        <translation>Felülírás</translation>
+    </message>
+    <message>
+        <source>The disk in drive %1 (%2) has changes that are not saved. Save them?</source>
+        <translation>A(z) %1 meghajtóban lévő lemez (%2) változásai nincsenek elmentve. Elmenti őket?</translation>
+    </message>
+    <message>
+        <source>it is a +3 floppy disk image, and no +3 floppy interface is attached (Preferences &gt; Startup, with the KS3 board)</source>
+        <translation>ez +3-as lemezkép, de nincs +3-as lemezinterfész csatlakoztatva (Beállítások &gt; Indítás, KS3-alaplappal)</translation>
+    </message>
 </context>
 <context>
     <name>MemoryPanel</name>
@@ -3326,10 +3434,6 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
     <message>
         <source>Physical Page</source>
         <translation>Fizikai lap</translation>
-    </message>
-    <message>
-        <source>NR page number (hex, 00-DF):</source>
-        <translation>NR lapszám (hexa, 00-DF):</translation>
     </message>
     <message>
         <source>Find...</source>
@@ -3460,10 +3564,6 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
         <translation>%1 bájt kitöltve itt: %2, ezzel: %3</translation>
     </message>
     <message>
-        <source>Filled %1 of %2 bytes at %3 with %4: the rest is ROM, which is read-only</source>
-        <translation>%1 / %2 bájt kitöltve itt: %3, ezzel: %4: a maradék ROM, ami csak olvasható</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Keresés</translation>
     </message>
@@ -3554,6 +3654,22 @@ Ne használja tovább ezt a kártyát, és a fájlokat inkább a Fájl &gt; SD-k
     <message>
         <source>Slot %1 (%2)</source>
         <translation>%1. slot (%2)</translation>
+    </message>
+    <message>
+        <source>NR page (hex, 00-DF), or SRAM address (6 hex digits):</source>
+        <translation>NR lap (hexa, 00-DF) vagy SRAM-cím (6 hexa számjegy):</translation>
+    </message>
+    <message>
+        <source>the rest would run past the SRAM</source>
+        <translation>a maradék túlfutna az SRAM-on</translation>
+    </message>
+    <message>
+        <source>the rest is past the end of the RAM</source>
+        <translation>a maradék a RAM végén túl van</translation>
+    </message>
+    <message>
+        <source>Filled %1 of %2 bytes at %3 with %4: %5</source>
+        <translation>%1 / %2 bájt kitöltve itt: %3, ezzel: %4: %5</translation>
     </message>
 </context>
 <context>
@@ -4490,6 +4606,46 @@ Csak a módosított hozzárendelések kerülnek a beállításfájlba.</translat
     <message>
         <source>Sound buffer:</source>
         <translation>Hangpuffer:</translation>
+    </message>
+    <message>
+        <source>Board:</source>
+        <translation>Alaplap:</translation>
+    </message>
+    <message>
+        <source>+3 floppy interface (KS3 board)</source>
+        <translation>+3-as lemezinterfész (KS3-alaplap)</translation>
+    </message>
+    <message>
+        <source>A +3 disk interface with two drives on the expansion bus. Changing it restarts the emulator.</source>
+        <translation>+3-as lemezinterfész két meghajtóval a bővítőbuszon. A módosítása újraindítja az emulátort.</translation>
+    </message>
+    <message>
+        <source>empty</source>
+        <translation>üres</translation>
+    </message>
+    <message>
+        <source>The disk inserted when JNEXT starts; File &gt; Floppy Drives changes it while it runs.</source>
+        <translation>A JNEXT indulásakor behelyezett lemez; futás közben a Fájl &gt; Lemezmeghajtók menüben cserélhető.</translation>
+    </message>
+    <message>
+        <source>Write protected</source>
+        <translation>Írásvédett</translation>
+    </message>
+    <message>
+        <source>Disk image</source>
+        <translation>Lemezkép</translation>
+    </message>
+    <message>
+        <source>+3 Disk Images (*.dsk);;All Files (*)</source>
+        <translation>+3-as lemezképek (*.dsk);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Disk in drive %1:</source>
+        <translation>Lemez a(z) %1 meghajtóban:</translation>
+    </message>
+    <message>
+        <source>Write changed disks when JNEXT closes</source>
+        <translation>A módosult lemezek mentése a JNEXT bezárásakor</translation>
     </message>
 </context>
 <context>

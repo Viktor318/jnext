@@ -200,7 +200,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.50</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -281,7 +281,7 @@
   <div class="md-source__repository">
     GitHub
     <ul class="md-source__facts jnext-facts">
-      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.46</li>
+      <li class="md-source__fact" title="the jnext version this guide was rendered from">This version: v1.5.50</li>
       <li class="md-source__fact" id="jnext-latest-fact" title="version.yaml on GitHub main, fetched live and uncached">Latest version: &mdash;</li>
     </ul>
   </div>
@@ -1261,6 +1261,8 @@
       
         
       
+        
+      
     
     
     
@@ -1661,6 +1663,34 @@
     
   
     5.13 The SD card file manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-running-programs/14-floppy-disks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.14 Floppy disks
   
 
     
@@ -4926,7 +4956,7 @@ end
 <td>flags, interrupt state</td>
 </tr>
 <tr>
-<td><code>mem[a] mem16[a] phys[p, o] stack[n]</code></td>
+<td><code>mem[a] mem16[a] phys[p, o] sram[a] stack[n]</code></td>
 <td>memory</td>
 </tr>
 <tr>
@@ -5022,7 +5052,7 @@ end
 </tr>
 <tr>
 <td><code>set TARGET = EXPR</code></td>
-<td>change the machine (logged <code>MUTATE</code>); TARGET is a register, a flag, <code>IFF1</code>, <code>IFF2</code>, <code>IM</code>, <code>mem[]</code>, <code>mem16[]</code>, <code>phys[]</code>, <code>nextreg[]</code>, <code>AUDIO_MUTE</code> or <code>AUDIO_CHANNEL_MUTE</code></td>
+<td>change the machine (logged <code>MUTATE</code>); TARGET is a register, a flag, <code>IFF1</code>, <code>IFF2</code>, <code>IM</code>, <code>mem[]</code>, <code>mem16[]</code>, <code>phys[]</code>, <code>sram[]</code>, <code>nextreg[]</code>, <code>AUDIO_MUTE</code> or <code>AUDIO_CHANNEL_MUTE</code></td>
 </tr>
 <tr>
 <td><code>out PORT VALUE</code></td>

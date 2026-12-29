@@ -388,8 +388,8 @@ print("yes" if any((t - (h * 60 + m)) % 1440 in (0, 1, 2) for h, m in ((h0, m0),
             --delayed-automatic-exit-frames 5 > "$wc_w/e$wc_i.log" 2>&1 || true
     done
     for wc_i in 2 3; do
-        if [[ -s "$wc_w/e1/warm-start/warm-start-m0.jwss" ]] \
-            && cmp -s "$wc_w/e1/warm-start/warm-start-m0.jwss" "$wc_w/e$wc_i/warm-start/warm-start-m0.jwss"; then :; else
+        if [[ -s "$wc_w/e1/warm-start/warm-start-m0-issue5.jwss" ]] \
+            && cmp -s "$wc_w/e1/warm-start/warm-start-m0-issue5.jwss" "$wc_w/e$wc_i/warm-start/warm-start-m0-issue5.jwss"; then :; else
             wc_faults+=("E: the recording made under clock setting $wc_i differs from the first (or is missing)")
         fi
     done

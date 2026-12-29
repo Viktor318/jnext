@@ -37,6 +37,7 @@ struct AppConfigData {
 
     // --- Startup defaults (applied when the CLI did not override them) ---
     MachineType machine_type           = MachineType::ZXN_ISSUE2;
+    Board       board                  = Board::Issue2;   // GH #656
     CpuSpeed    cpu_speed              = CpuSpeed::MHZ_3_5;
     int         emulator_speed_percent = 100;   // 10..1000, matches --speed's clamp
     // The window scale in HALF steps (hungarian-ui): 2 = 1x, 3 = 1.5x, 4 = 2x,
@@ -171,6 +172,14 @@ struct AppConfigData {
     QString     nextpi_audio;          // "" = the Next's mixer (I2S); "host", a QEMU driver, "none" or "wav:FILE"
     QString     nextpi_qemu_args;      // "" = none; extra QEMU arguments, split at NextPi start (GH #407)
 
+    // --- +3 floppy interface (GH #657) ---
+    bool    floppy_attached     = false;
+    QString floppy_disk_a;                // DSK image in drive A at start ("" = none)
+    QString floppy_disk_b;
+    bool    floppy_disk_a_readonly = false;
+    bool    floppy_disk_b_readonly = false;
+    bool    floppy_save_on_exit    = false;
+
     // --- Paths (remembered across sessions) ---
     QString last_load_dir;    // seeds "Load Program..." / "Open Tape File..."
     QString sd_card_path;     // default --sdcard when the CLI gives none
@@ -273,6 +282,12 @@ public:
     /// Exposed so it can be asserted without touching the real user config.
     static QString default_config_path();
 
+    /// hungarian-ui: the board load() gives when the file names none or a wrong one. Process
+    /// wide, because MainWindow loads an AppConfig of its own; main() sets it before the first
+    /// load. Unset it is AppConfigData's, upstream's issue 2.
+    static void  set_default_board(Board board) { default_board_ = board; }
+    static Board default_board() { return default_board_; }
+
     /// (Re)load from the backing QSettings. Missing or malformed keys fall
     /// back to the AppConfigData default for that field; a value out of its
     /// valid range is rejected the same way. Always resets to full defaults
@@ -306,6 +321,8 @@ public:
     }
 
 private:
+    static inline Board default_board_ = AppConfigData{}.board;
+
     void normalise_legacy_layout() const;
 
     // mutable: QSettings::setValue()/sync() are non-const, but writing the

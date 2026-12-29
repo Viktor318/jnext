@@ -40,7 +40,7 @@ const putEntry = (page, url, buf) => page.evaluate(async ([u, b64]) => {
   const c = await caches.open('jnext-sdcard-v2');
   await c.put(u, new Response(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0))));
 }, [url, buf.toString('base64')]);
-const WS_FILE = '/jnext/warm-start/warm-start-m0.jwss';
+const WS_FILE = '/jnext/warm-start/warm-start-m0-issue5.jwss';
 
 const h = new Harness({ build: BUILD, page: path.join(ROOT, 'test/browser/page'), web: path.join(ROOT, 'web'),
                         nex: path.join(ROOT, 'test/00regression/nex') });
@@ -285,9 +285,9 @@ row('WBI-PW-07', 'what persists: IndexedDB holds exactly the warm-start file, Ca
 row('WBI-PW-08', 'a corrupted recording is refused and re-recorded, and the next visit restores', async () => {
   await visit(mainPage, cfg(CARD));   // ready, not started: the store is mounted and populated
   const len = await mainPage.evaluate(async () => {
-    const FS = window.jnextModule.FS, n = FS.readFile('/jnext/warm-start/warm-start-m0.jwss').length;
+    const FS = window.jnextModule.FS, n = FS.readFile('/jnext/warm-start/warm-start-m0-issue5.jwss').length;
     const g = new Uint8Array(n); for (let i = 0; i < n; i++) g[i] = (i * 31 + 7) & 255;
-    FS.writeFile('/jnext/warm-start/warm-start-m0.jwss', g);
+    FS.writeFile('/jnext/warm-start/warm-start-m0-issue5.jwss', g);
     await new Promise((res, rej) => FS.syncfs(false, (e) => (e ? rej(e) : res())));
     return n;
   });

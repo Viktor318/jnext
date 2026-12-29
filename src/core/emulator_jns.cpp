@@ -26,6 +26,7 @@
 // the two should not have to hold a permutation in their head.
 
 #include "core/emulator.h"
+#include "peripheral/plus3_floppy.h"
 
 #include "core/host_platform.h"
 #include "core/jns_snapshot.h"
@@ -53,6 +54,10 @@ using nlohmann::json;
 using jnext::save::JsonWriteDesc;
 
 namespace {
+
+/// The two SRAM sizes a Next board has: issues 2 and 4, and issue 5.
+constexpr std::size_t kRam2M = 2048u * 1024u;
+constexpr std::size_t kRam4M = 4096u * 1024u;
 
 /// `state/<name>.json`, the one place the member path is spelled.
 std::string state_member(const std::string& name) {
@@ -456,6 +461,9 @@ void Emulator::describe_jns_exceptions(jnext::save::StateDesc& d)
     // they are carried anyway, because "the writer deliberately had none" and
     // "the member is missing or corrupt" are different failures that §8 says
     // must not be conflated.
+    // GH #657 - the +3 motor latch (port 0x1FFD bit 3, zxnext.vhd:3744-3761).
+    d.boolean("port_1ffd_motor", jns_port_1ffd_motor_, false);
+
     d.boolean("joy_uart_present",  jns_joy_uart_present_,  false);
     d.boolean("multiface_present", jns_multiface_present_, true);
 }
@@ -543,6 +551,7 @@ void Emulator::stage_jns_exceptions_()
                            : cpu_.prefix_pending() == 0xFD ? 2 : 0;
     jns_joy_uart_present_  = (joy_uart_source_ != nullptr);
     jns_multiface_present_ = true;
+    jns_port_1ffd_motor_   = port_1ffd_motor_;
 }
 
 namespace {
@@ -742,6 +751,21 @@ bool Emulator::save_jns(const jnext::JnsSaveOptions& opt,
 
     m.esxdos_root = config_.esxdos_stub_root;
 
+    // ── media.floppy_a / floppy_b (GH #657) ─────────────────────────────
+    if (floppy_) {
+        for (int d = 0; d < Plus3Floppy::kDrives; ++d) {
+            if (!floppy_->present(d)) continue;
+            const FloppyMedium& fm = floppy_->medium(d);
+            jnext::jns::FloppyInfo& f = m.floppy[d];
+            f.present         = true;
+            f.write_protected = fm.read_only;
+            f.path            = fm.path;
+            f.sha256          = fm.sha256;
+            f.archive         = fm.archive;
+            f.member          = fm.member;
+        }
+    }
+
     w.set_manifest(m);
 
     // ── the subsystems ──────────────────────────────────────────────────
@@ -782,6 +806,9 @@ bool Emulator::save_jns(const jnext::JnsSaveOptions& opt,
         j["cwd"]     = esxdos_hostfs_.cwd_for_snapshot();
         if (!w.add_subsystem("esxdos_hostfs", j.dump(2, ' ', false, nlohmann::json::error_handler_t::replace) + "\n", why)) return false;
     }
+
+    // ── GH #657: the floppy interface, present only when attached ───────
+    if (floppy_ && !save_jns_floppy_(w, why)) return false;
 
     // ── §9.5(5): the joystick cable, present only when attached ─────────
     if (joy_uart_source_) {
@@ -924,6 +951,14 @@ struct LoadVisitor {
                 ok = false;
                 return;
             }
+            // RAM alone may differ in size between boards (check_jns allowed it):
+            // copy what both hold, zero the rest.
+            const bool other_board = std::string_view(member) == "mem/ram.bin" &&
+                                     (bytes.size() == kRam2M || bytes.size() == kRam4M) &&
+                                     (b.len == kRam2M || b.len == kRam4M);
+            if (other_board) {
+                bytes.resize(b.len, 0);
+            }
             if (bytes.size() != b.len) {
                 *why = std::string(member) + " is " +
                        std::to_string(bytes.size()) + " bytes, but " + name +
@@ -956,7 +991,9 @@ bool Emulator::check_jns(const uint8_t* data, std::size_t len,
     env.strict               = opt.strict;
     env.force_sdcard         = opt.force_sdcard;
 
-    env.constructible_ram_kb = { static_cast<uint32_t>(ram_.size() / 1024) };
+    // Either board's SRAM size: a file from the other one is checked against this
+    // machine below.
+    env.constructible_ram_kb = { kRam2M / 1024, kRam4M / 1024 };
 
     if (sd_card2_.mounted()) {
         std::string card_why;
@@ -1009,7 +1046,33 @@ bool Emulator::check_jns(const uint8_t* data, std::size_t len,
         }
     }
 
-    return jnext::jns::open_snapshot(data, len, env, zip, m, v);
+    if (!jnext::jns::open_snapshot(data, len, env, zip, m, v)) return false;
+
+    // The RAM member against the declared size, and against what this board holds.
+    // Refused here, so the machine is not touched.
+    const jnext::zip::Entry* ram = zip.find("mem/ram.bin");
+    if (!ram) return true;
+    const std::size_t declared = static_cast<std::size_t>(m.model.ram_kb) * 1024;
+    if (ram->uncomp_size != declared) {
+        v.refusal = "mem/ram.bin is " + std::to_string(ram->uncomp_size) +
+                    " bytes, but the snapshot declares " +
+                    std::to_string(m.model.ram_kb) + " KB of RAM";
+        return false;
+    }
+    if (declared > ram_.size()) {
+        std::vector<uint8_t> bytes;
+        std::string read_why;
+        if (!zip.read("mem/ram.bin", bytes, read_why)) {
+            v.refusal = "mem/ram.bin: " + read_why;
+            return false;
+        }
+        if (std::any_of(bytes.begin() + static_cast<std::ptrdiff_t>(ram_.size()),
+                        bytes.end(), [](uint8_t b) { return b != 0; })) {
+            v.refusal = "the snapshot uses RAM above 2 MB; start with --board issue5";
+            return false;
+        }
+    }
+    return true;
 }
 
 bool Emulator::probe_jns_file(const std::string& path, std::string& why)
@@ -1063,6 +1126,8 @@ bool Emulator::load_jns(const uint8_t* data, std::size_t len,
             init(config_);
         }
     }
+
+    const uint64_t floppy_old_clock = clock_.get();   // GH #657, before the restore moves it
 
     // ── the subsystems ──────────────────────────────────────────────────
     LoadVisitor lv;
@@ -1157,6 +1222,10 @@ bool Emulator::load_jns(const uint8_t* data, std::size_t len,
     cpu_.set_prefix_pending_for_load(jns_prefix_pending_ == 1 ? 0xDD
                                      : jns_prefix_pending_ == 2 ? 0xFD : 0);
 
+    // GH #657 - before the round trip below, which carries the restored chip and drives.
+    port_1ffd_motor_ = jns_port_1ffd_motor_;
+    load_jns_floppy_(zip, m, floppy_old_clock, report);
+
     // ── meta/preview.png (§10.2 P5) ─────────────────────────────────────
     if (m.preview.present && zip.has("meta/preview.png")) {
         std::string read_why;
@@ -1201,7 +1270,7 @@ bool Emulator::load_jns(const uint8_t* data, std::size_t len,
     // So: serialise the just-restored machine and load it straight back. The
     // round trip is a no-op on every field (`RW-RT-03`/`RW-RT-04` pin that
     // save->load->save is byte-identical) and runs every re-derivation in its
-    // own order, from the one place that defines it. It costs one ~2 MB
+    // own order, from the one place that defines it. It costs one ~2 MB (~4 MB on issue 5)
     // serialise per FILE load, which is not a rate anyone notices, and it
     // cannot drift from `load_state` because it IS `load_state`.
     {

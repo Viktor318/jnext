@@ -126,7 +126,8 @@ jnext state.jns
 
 A `.jns` restores the machine **type** as well as its contents: one taken on a
 Next comes back as a Next even if `--machine` says otherwise. You do not have
-to remember what you saved. A `.sna`, `.szx` or `.z80` does the same: it runs on
+to remember what you saved. The board does not follow the snapshot: the running
+board stays. A `.sna`, `.szx` or `.z80` does the same: it runs on
 the machine it was saved on (see below), even over `--machine`.
 
 ## Loading another emulator's snapshot
@@ -211,6 +212,14 @@ and DivMMC ROM code paged into it. Those are not ours to redistribute and they
 are not yours either. Keep your snapshots; do not post them.
 
 If you want to hand somebody a program, hand them the `.nex`.
+
+## Floppy disks
+
+With the [+3 floppy interface](14-floppy-disks.md) attached, a snapshot records
+each drive's disk by its file and a digest of it; a disk changed and not saved
+travels inside the snapshot. Loading it on another board than KS3 leaves the
+interface out, with a warning. A disk file that has moved or changed leaves its
+drive empty.
 
 ## The tape
 

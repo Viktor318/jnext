@@ -385,6 +385,11 @@ void AppConfig::load() {
         if (parse_machine_type(mt_key.toStdString(), parsed_mt))
             data_.machine_type = parsed_mt;
 
+        // GH #656: a value that names no board leaves the default.
+        data_.board = default_board_;   // hungarian-ui: KS3 in the program, see set_default_board()
+        parse_board(settings_.value(N(KeyId::StartupBoard), QString::fromLatin1(board_key(data_.board)))
+                        .toString().toStdString(), data_.board);
+
         const int speed_idx = settings_.value(
             N(KeyId::StartupCpuSpeed), static_cast<int>(data_.cpu_speed)).toInt(&ok);
         if (ok && speed_idx >= config_keys::info(KeyId::StartupCpuSpeed).lo
@@ -628,6 +633,18 @@ void AppConfig::load() {
         data_.debug_keys = jnext::dbgkeys::build_keymap(entries, debug_key_issues_, kQtCtrlIsCommand);
     }
 
+    settings_.beginGroup(S(KeyId::FloppyAttached));   // GH #657
+    data_.floppy_attached = settings_.value(N(KeyId::FloppyAttached), data_.floppy_attached).toBool();
+    data_.floppy_disk_a = ini_text(settings_.value(N(KeyId::FloppyDiskA), data_.floppy_disk_a));
+    data_.floppy_disk_b = ini_text(settings_.value(N(KeyId::FloppyDiskB), data_.floppy_disk_b));
+    data_.floppy_disk_a_readonly =
+        settings_.value(N(KeyId::FloppyDiskAReadonly), data_.floppy_disk_a_readonly).toBool();
+    data_.floppy_disk_b_readonly =
+        settings_.value(N(KeyId::FloppyDiskBReadonly), data_.floppy_disk_b_readonly).toBool();
+    data_.floppy_save_on_exit =
+        settings_.value(N(KeyId::FloppySaveOnExit), data_.floppy_save_on_exit).toBool();
+    settings_.endGroup();
+
     settings_.beginGroup(S(KeyId::EspEnabled));
     data_.esp_enabled = settings_.value(N(KeyId::EspEnabled), data_.esp_enabled).toBool();
     {
@@ -677,6 +694,7 @@ void AppConfig::save() const {
 
     settings_.beginGroup(S(KeyId::StartupMachineType));
     settings_.setValue(N(KeyId::StartupMachineType), machine_type_to_key(data_.machine_type));
+    settings_.setValue(N(KeyId::StartupBoard), QString::fromLatin1(board_key(data_.board)));
     settings_.setValue(N(KeyId::StartupCpuSpeed), static_cast<int>(data_.cpu_speed));
     settings_.setValue(N(KeyId::StartupEmulatorSpeedPercent), data_.emulator_speed_percent);
     settings_.setValue(N(KeyId::StartupFastBootSeconds), data_.fast_boot_seconds);
@@ -797,6 +815,15 @@ void AppConfig::save() const {
                                QString::fromStdString(u.second));
         settings_.endGroup();
     }
+
+    settings_.beginGroup(S(KeyId::FloppyAttached));   // GH #657
+    settings_.setValue(N(KeyId::FloppyAttached), data_.floppy_attached);
+    settings_.setValue(N(KeyId::FloppyDiskA), data_.floppy_disk_a);
+    settings_.setValue(N(KeyId::FloppyDiskB), data_.floppy_disk_b);
+    settings_.setValue(N(KeyId::FloppyDiskAReadonly), data_.floppy_disk_a_readonly);
+    settings_.setValue(N(KeyId::FloppyDiskBReadonly), data_.floppy_disk_b_readonly);
+    settings_.setValue(N(KeyId::FloppySaveOnExit), data_.floppy_save_on_exit);
+    settings_.endGroup();
 
     settings_.beginGroup(S(KeyId::EspEnabled));     // GH #25
     settings_.setValue(N(KeyId::EspEnabled), data_.esp_enabled);

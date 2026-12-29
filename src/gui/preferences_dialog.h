@@ -26,7 +26,7 @@ class ShortcutCaptureButton;
 
 /// Preferences dialog (Task 66 — Configurability).
 ///
-/// Nine tabs (seven without ENABLE_DEBUGGER): **Startup** (machine type, CPU speed, emulator speed, the
+/// Nine tabs (seven without ENABLE_DEBUGGER): **Startup** (machine type, board, CPU speed, emulator speed, the
 /// issue-#35 too-slow degradation policy, window scale, CRT filter, start
 /// muted, tape fast-load), **Input** (Task 79 —
 /// per-connector Joy 1 / Joy 2 host source: SDL gamepad vs cursor keys),
@@ -133,6 +133,12 @@ private:
     ControlState    applied_;
 
     QComboBox* machine_combo_    = nullptr;
+    QComboBox* board_combo_      = nullptr;   // GH #656
+    // GH #657 - the +3 floppy interface (Startup tab).
+    QCheckBox* floppy_attached_check_ = nullptr;
+    QLineEdit* floppy_disk_edit_[2] = {nullptr, nullptr};
+    QCheckBox* floppy_readonly_check_[2] = {nullptr, nullptr};
+    QCheckBox* floppy_save_check_ = nullptr;
     QComboBox* cpu_speed_combo_  = nullptr;
     QSpinBox*  emu_speed_spin_   = nullptr;
     QComboBox* when_slow_combo_  = nullptr;   // issue #35

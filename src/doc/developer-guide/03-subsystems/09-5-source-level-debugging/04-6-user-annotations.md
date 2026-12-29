@@ -9,8 +9,8 @@ fills a third store, `UserAnnotations`, which sits beside the toolchain's
 ## 1. The producer
 
 JNEXT. The Qt Map menu opens and saves it (section 10); `--annotations FILE`
-loads one at start-up (`main.cpp` stores `annotations_file` at `src/main.cpp:1250` and copies
-it to the configuration at `src/main.cpp:3339`, and `ScriptHost::start()` loads it (`annotations_file`,
+loads one at start-up (`main.cpp` stores `annotations_file` at `src/main.cpp:1315` and copies
+it to the configuration at `src/main.cpp:3466`, and `ScriptHost::start()` loads it (`annotations_file`,
 `src/script/script_host.cpp:201-215`), after `--map` and before the scripts, so a
 script's `@name` of the file resolves). `replace_annotations()` is the
 primitive an import builds on.
@@ -67,16 +67,16 @@ error is `line N: reason`.
    `"lone backslash"`, `:37`).
 4. **Names and text** are checked by the store, not the adapter, so the API and the
    file cannot disagree: `UserAnnotations::valid_label_name()`
-   (`src/debug/user_annotations.cpp:29`: components `[A-Za-z_][A-Za-z0-9_]*`
+   (`src/debug/user_annotations.cpp:30`: components `[A-Za-z_][A-Za-z0-9_]*`
    joined by single dots, exactly what the DSL's `@name` lexes,
-   `lex_symbol()`, `src/script/lexer.cpp:243-261`), `valid_utf8()` (`src/debug/user_annotations.cpp:39`: no overlong form, no
+   `lex_symbol()`, `src/script/lexer.cpp:243-261`), `valid_utf8()` (`src/debug/user_annotations.cpp:40`: no overlong form, no
    surrogate, nothing past U+10FFFF) and the uniqueness of a name
    (`set_label()`, `src/debug/user_annotations.cpp:62-80`).
 5. **A key the file can name.** `nameable()` (`src/debug/user_annotations.cpp:15`)
    refuses any memory with `parse_space_tag(space_tag(s)) != s` (page 0xE0, ROM 4,
    DivMMC bank 16 ...), so Save never writes a file that Load then refuses whole.
    The rule is the parser's own; there is no second range table.
-   `set_comment()` (`:92`) applies the same checks, turns CRLF and a lone CR into
+   `set_comment()` (`:93`) applies the same checks, turns CRLF and a lone CR into
    LF and treats empty text as "remove".
 
 ## 5. Space and extent
@@ -200,11 +200,11 @@ The same two views edit the store and draw it; nothing here changes what the sto
   `annotations_revision()` at the last Open, Save or `--annotations`; `annotations_unsaved()` compares them.
   `confirm_discard_annotations()` (`debugger_manager.cpp:1301`) asks Save / Discard / Cancel when they differ, and is
   asked by `on_open_annotations()` before it opens and by `MainWindow::closeEvent()`
-  (`confirm_discard_annotations`, `src/gui/main_window.cpp:4992`) before anything else, which ignores the event on Cancel or a failed Save (File ▸ Quit goes
+  (`confirm_discard_annotations`, `src/gui/main_window.cpp:5050`) before anything else, which ignores the event on Cancel or a failed Save (File ▸ Quit goes
   through `close()`, which then returns false). An unattended close (`unattended_`, the delayed automatic exit and
-  SIGINT/SIGTERM, tested at `src/gui/main_window.cpp:4989`) asks nothing: it logs that the unsaved changes were
+  SIGINT/SIGTERM, tested at `src/gui/main_window.cpp:5047`) asks nothing: it logs that the unsaved changes were
   discarded and quits (`QG-ANN-05`). With nothing changed there is no dialog. `set_annotations_file()`
-  (`debugger_manager.cpp:1202`), called by `QtApp` for `--annotations` (`set_annotations_file`, `src/gui/qt_app.cpp:429`), makes that file
+  (`debugger_manager.cpp:1202`), called by `QtApp` for `--annotations` (`set_annotations_file`, `src/gui/qt_app.cpp:430`), makes that file
   the Save target and the starting point of "unsaved".
 - **Settings.** None: the store has no Preferences field, so `config_keys.cpp` has no row; the CLI is
   `--annotations FILE`.

@@ -123,14 +123,14 @@ on failure (`-1`) the table and its owner are as they were.
 ### `--source-map`
 
 `EmulatorConfig::source_map_file` is set from `--source-map FILE`
-(`EmulatorConfig::source_map_file`, `src/main.cpp:1247`, `:3338`). `EmulatorConfig::source_map_no_program` (`emulator_config.h:345`),
-set at `src/main.cpp:3352`, says which of three cases it is: `0` a program loads and the map
+(`EmulatorConfig::source_map_file`, `src/main.cpp:1312`, `:3465`). `EmulatorConfig::source_map_no_program` (`emulator_config.h:410`),
+set at `src/main.cpp:3479`, says which of three cases it is: `0` a program loads and the map
 follows it; `1` there is no `--load`; `2` an RZX replay is the program (`--rzx-play`, or
 `--load R.rzx`, told by the extension).
 
 **With a program** (`0`). Each loop owner (`headless_app.cpp`, `sdl_app.cpp`,
 `gui/qt_app.cpp`) calls `load_program_sidecars()` after its first successful `--load`
-and then `emulator_attach_cli_source_map()` (`platform/emulator_boot.h:112`), the same call
+and then `emulator_attach_cli_source_map()` (`platform/emulator_boot.h:114`), the same call
 as a hand Load Source Map with a mismatch refused. A refusal logs an error and the run exits 1.
 When the program is a tape (`program_loads_later()`) the helper passes `deferred`, the map
 attaches pending, and the loop owner watches it once per tick with
@@ -140,7 +140,7 @@ attaches pending, and the loop owner watches it once per tick with
 **Without one** (`1` and `2`). There is no program to judge a map by, so only the map of a z88dk
 dot command is accepted. Each loop owner makes the load once, at start-up, before
 `ScriptHost::start()`, so a `file:line` rule in a script resolves
-(the guard is `source_map_no_program`: `headless_app.cpp:87-98`, `src/platform/sdl_app.cpp:293`, `gui/qt_app.cpp:387`). The call is
+(the guard is `source_map_no_program`: `headless_app.cpp:87-98`, `src/platform/sdl_app.cpp:294`, `gui/qt_app.cpp:388`). The call is
 `emulator_attach_cli_source_map(dbg, file, deferred = false, dot_only = true, rzx = (case 2))`,
 which passes `dot_only` to `load_source_map()`. After the adapter has parsed the file,
 `dot_only && !candidate.dot()` returns `SourceMapLoad::not_dot` with the error "it is not the map

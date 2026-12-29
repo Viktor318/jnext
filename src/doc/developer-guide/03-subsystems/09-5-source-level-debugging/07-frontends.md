@@ -90,8 +90,8 @@ the SDL-only and Windows trees test it): an absolute name; then the map's direct
 of its parents; then the search directories; tried suffix-major, the longest trailing part of
 the normalised name first, then the directories in order; a leading `..` is dropped.
 `DebuggerManager` owns the list: `set_source_dirs()` (`debugger_manager.cpp:412`) takes the
-configured one (`MainWindow::push_source_dirs()`, `main_window.cpp:4197`, fed by
-`apply_startup_config()`, `:3914`: the saved list with the command line's `--source-dir` or
+configured one (`MainWindow::push_source_dirs()`, `main_window.cpp:4255`, fed by
+`apply_startup_config()`, `:3922`: the saved list with the command line's `--source-dir` or
 `paths.source_dirs` value over it), and **Locate File...** (`SourcePanel::locate_file()`, `source_panel.cpp:464`)
 adds to a second, session-only list through `DebuggerManager::on_source_dir_located()` (`debugger_manager.cpp:440`). The effective
 list (configured, then located, duplicates dropped) is pushed to the panel by
@@ -395,7 +395,7 @@ Which space a view prints is a rule per view (design 10.3):
   its `@NN`, which is a different thing ([3.9.5.1](01-which-memory.md)).
 
 The instruction at the PC is read as the CPU will fetch it, not as a data read.
-`Debugger::memory_reader()` (`debugger_inspect.cpp:838`) takes the bytes of that one instruction
+`Debugger::memory_reader()` (`debugger_inspect.cpp:843`) takes the bytes of that one instruction
 (at most four) from `Emulator::predict_instruction_bytes()` and every other address from
 `Mmu::peek()`; at a DivMMC instant entry the M1 itself maps DivMMC, so a peek at the PC would show
 other bytes than the ones that execute. The Disassembly, `step_over()` (`debugger_control.cpp:333`: `is_call_like()` at `:362` and `step_successors()` at `:371`
